@@ -290,7 +290,8 @@ function SpillKnapp({ paa, sett }: { paa: boolean; sett: () => void }) {
     <button
       type="button"
       onClick={sett}
-      aria-label={`${paa ? "Pause" : "Spill av"} animasjonen: orkanens rotasjon`}
+      aria-label="Pause animasjonen: orkanens rotasjon"
+      aria-pressed={!paa}
       className="rounded-lg border border-border bg-card px-3 py-1.5 text-sm font-semibold text-muted-foreground hover:bg-muted"
     >
       <span aria-hidden="true">{paa ? "❚❚ " : "▶ "}</span>
