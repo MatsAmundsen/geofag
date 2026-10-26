@@ -207,10 +207,10 @@ export function HurricaneBody() {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <ModelPanel className="flex flex-col items-center">
-        <div className="mb-3 flex w-full items-center justify-between gap-2">
+        <div className="mb-3 flex w-full flex-wrap items-start justify-between gap-x-2 gap-y-1">
           <span className="text-sm font-medium text-[#e08a8a]">Nordlig halvkule</span>
-          <span className="rounded-md bg-[#e08a8a]/15 px-2 py-0.5 text-xs text-[#e08a8a]">
-            Mot klokken (Syklonal)
+          <span className="min-w-0 max-w-full rounded-md bg-[#e08a8a]/15 px-2 py-0.5 text-xs text-[#e08a8a] [overflow-wrap:anywhere]">
+            Syklonal – samme vei som jorda sett fra Nordpolen
           </span>
         </div>
         <HurricaneSvg hemisphere="north" />
@@ -221,17 +221,18 @@ export function HurricaneBody() {
             2. Coriolis bøyer innstrømningen mot <strong className="text-foreground">høyre</strong>.
           </p>
           <p>
-            3. Hele virvelen settes i rotasjon{" "}
-            <strong className="text-foreground">mot klokken</strong>.
+            3. Hele virvelen settes i{" "}
+            <strong className="text-foreground">syklonal rotasjon</strong>, samme vei som jorda
+            roterer sett ovenfra Nordpolen.
           </p>
         </div>
       </ModelPanel>
 
       <ModelPanel className="flex flex-col items-center">
-        <div className="mb-3 flex w-full items-center justify-between gap-2">
+        <div className="mb-3 flex w-full flex-wrap items-start justify-between gap-x-2 gap-y-1">
           <span className="text-sm font-medium text-[#e08a8a]">Sørlig halvkule</span>
-          <span className="rounded-md bg-[#e08a8a]/15 px-2 py-0.5 text-xs text-[#e08a8a]">
-            Med klokken (Syklonal)
+          <span className="min-w-0 max-w-full rounded-md bg-[#e08a8a]/15 px-2 py-0.5 text-xs text-[#e08a8a] [overflow-wrap:anywhere]">
+            Syklonal – samme vei som jorda sett fra Sydpolen
           </span>
         </div>
         <HurricaneSvg hemisphere="south" />
@@ -243,8 +244,10 @@ export function HurricaneBody() {
             <strong className="text-foreground">venstre</strong>.
           </p>
           <p>
-            3. Hele virvelen settes i rotasjon{" "}
-            <strong className="text-foreground">med klokken</strong>.
+            3. Hele virvelen settes i{" "}
+            <strong className="text-foreground">syklonal rotasjon</strong>, samme vei som jorda
+            roterer sett ovenfra Sydpolen. Sett fra samme side som i nord går den derfor motsatt
+            vei.
           </p>
         </div>
       </ModelPanel>
@@ -379,8 +382,10 @@ export function HurricaneSpinModel({ embedded = false }: { embedded?: boolean })
         <>
           <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-muted-foreground">
-              Innstrømmende luft avbøyes av Corioliskraften (f&nbsp;=&nbsp;2Ω&nbsp;sin&nbsp;φ). Mot
-              klokken i nord, med klokken i sør.
+              Innstrømmende luft avbøyes av Corioliseffekten (Coriolisparameteren
+              f&nbsp;=&nbsp;2Ω&nbsp;sin&nbsp;φ). Derfor roterer orkanen alltid samme vei som jorda,
+              sett ovenfra fra nærmeste pol. Det kalles syklonal rotasjon. Sett ovenfra roterer
+              orkaner i nord og sør derfor motsatt vei av hverandre.
             </p>
             <span className="shrink-0 rounded-md border border-[#e08a8a]/35 bg-[#e08a8a]/10 px-3 py-1 text-xs text-[#e08a8a]">
               Sentripetal akselerasjon og trykkfall mot L
