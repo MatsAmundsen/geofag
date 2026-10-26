@@ -33,14 +33,14 @@ export function RotasjonOgBreddegrad() {
   const { ref, t, spiller, toggle, redusert } = useOrkanKlokke<HTMLDivElement>();
   const [phi, setPhi] = useState(20);
   const sin = Math.sin((phi * Math.PI) / 180);
-  const vinkel = (-t * 60 * sin) % 360; // negativ = mot klokken i SVG når sin > 0
+  const vinkel = (-t * 60 * sin) % 360; // negativ = syklonal i nord (SVG-vinkel minker) når sin > 0
   const armer = [0, 120, 240];
   const retning =
     Math.abs(phi) < 1
-      ? "ingen rotasjon"
+      ? "ingen rotasjon (ved ekvator er Corioliseffekten null)"
       : phi > 0
-        ? "mot klokken (nordlig halvkule)"
-        : "med klokken (sørlig halvkule)";
+        ? "syklonal rotasjon, samme vei som jorda sett fra Nordpolen (nordlig halvkule)"
+        : "syklonal rotasjon, samme vei som jorda sett fra Sydpolen (sørlig halvkule)";
   const krumning = 60 * sin;
   return (
     <div
