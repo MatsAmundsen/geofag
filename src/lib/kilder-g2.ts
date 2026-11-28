@@ -55,7 +55,7 @@ export const KILDER_G2 = {
       href: "https://www.noaa.gov/jetstream/wxmaps-max",
     },
     {
-      prefix: "National Weather Service [NWS]. (u.å.). ",
+      prefix: "National Weather Service [NWS]. (u.å.-a). ",
       italic: "Unified surface analysis manual",
       suffix: ".",
       href: "https://www.wpc.ncep.noaa.gov/sfc/UASfcManualVersion1.pdf",
@@ -121,6 +121,12 @@ export const KILDER_G2 = {
       italic: "Norwegian cyclone model",
       suffix: ". JetStream.",
       href: "https://www.noaa.gov/jetstream/synoptic/norwegian-cyclone-model",
+    },
+    {
+      prefix: "National Oceanic and Atmospheric Administration [NOAA]. (u.å.-c). ",
+      italic: "Skew-T log-P diagrams",
+      suffix: ". JetStream.",
+      href: "https://www.noaa.gov/jetstream/upperair/skew-t-log-p-diagrams",
     },
     {
       prefix: "Store norske leksikon. (u.å.-a). ",
@@ -199,6 +205,12 @@ export const KILDER_G2 = {
       italic: "Inversjon (meteorologi)",
       suffix: ".",
       href: "https://snl.no/inversjon_-_meteorologi",
+    },
+    {
+      prefix: "Store norske leksikon. (u.å.-n). ",
+      italic: "Adiabatisk",
+      suffix: ".",
+      href: "https://snl.no/adiabatisk",
     },
     {
       prefix: "Utdanningsdirektoratet. (u.å.-a). ",

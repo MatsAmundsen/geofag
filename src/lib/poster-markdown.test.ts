@@ -14,6 +14,7 @@ import {
   stripCatalogImageCaptions,
   stripChapterEditorNotice,
 } from "./poster-markdown.ts";
+import { GEO_MARIA_VIDEOS, mariaWidgetFence } from "./youtube-geo-maria.ts";
 
 const chapterMarkdown = readFileSync(
   join(dirname(fileURLToPath(import.meta.url)), "platetektonikk-post.md"),
@@ -48,14 +49,20 @@ describe("injectPosterWidgets", () => {
     }
     // Redaktørens tekst har «setter igang platedrift», så SmeltingUnderTynnPlate kommer i tillegg.
     assert.equal(ids.has("SmeltingUnderTynnPlate"), true);
-    assert.equal(ids.size, POSTER_WIDGET_IDS.length + 1);
+    const maria = GEO_MARIA_VIDEOS.filter((video) =>
+      chapterMarkdown.includes(mariaWidgetFence(video.widgetId)),
+    ).length;
+    assert.equal(ids.size, POSTER_WIDGET_IDS.length + 1 + maria);
   });
 
   it("does not duplicate widgets that are already fenced", () => {
     const once = injectPosterWidgets(chapterMarkdown);
     const twice = injectPosterWidgets(once);
     assert.deepEqual([...listedWidgetIds(twice)].sort(), [...listedWidgetIds(once)].sort());
-    assert.equal(listedWidgetIds(twice).size, POSTER_WIDGET_IDS.length + 1);
+    const maria = GEO_MARIA_VIDEOS.filter((video) =>
+      chapterMarkdown.includes(mariaWidgetFence(video.widgetId)),
+    ).length;
+    assert.equal(listedWidgetIds(twice).size, POSTER_WIDGET_IDS.length + 1 + maria);
   });
 
   it("keeps an explicit widget where the author placed it", () => {
@@ -351,7 +358,10 @@ describe("jordskjelv poster", () => {
     assert.equal(md.replace(/!\[[^\]]*\]\([^)]*\)/g, "").includes("!"), false);
     assert.equal(md.includes("Her kan du redigere"), false);
     assert.equal(md.includes("Greens"), false);
-    assert.equal(md.includes("Eurokode"), false);
+    assert.equal(md.includes("Eurokode"), true);
+    assert.equal(md.includes("SjekkJordskjelvSkade"), true);
+    assert.equal(md.includes("YtMaria06"), true);
+    assert.equal(md.includes("YtMaria07"), false);
     assert.equal(md.includes("## Viktige begreper"), true);
     assert.equal(md.includes("## Test deg selv"), true);
   });
@@ -364,13 +374,22 @@ describe("jordskjelv-naturfare poster", () => {
       "utf8",
     );
     const ids = listedWidgetIds(injectPosterWidgets(md));
-    for (const id of ["SjekkSkjelvfare1", "SjekkSkjelvfare2", "SjekkSkjelvfare3", "QuizSkjelvfare"]) {
+    for (const id of [
+      "SjekkTsunami1",
+      "SjekkTsunami2",
+      "SjekkTsunami5",
+      "QuizTsunami",
+      "YtMaria07",
+    ]) {
       assert.equal(ids.has(id), true, `jordskjelv-naturfare missing ${id}`);
+    }
+    for (const id of ["SjekkSkjelvfare1", "SjekkSkjelvfare2", "SjekkSkjelvfare3", "QuizSkjelvfare", "YtMaria06"]) {
+      assert.equal(ids.has(id), false, `jordskjelv-naturfare still has ${id}`);
     }
     assert.equal(ids.has("QuizJordskjelv"), false);
     assert.equal(md.includes("FIGUR"), false);
     assert.equal(md.includes("[KILDE]"), false);
-    assert.equal(md.includes("](/geofag-1/jordskjelv)"), true);
+    assert.equal(md.includes("](/geofag-1/jordskjelv#jordskjelv-som-naturfare)"), true);
   });
 });
 
@@ -405,7 +424,8 @@ describe("jordsystemene poster", () => {
     assert.equal(md.includes("## Viktige begreper"), true);
     assert.equal(md.includes("## Test deg selv"), true);
     assert.equal(md.includes("## Kilder"), false);
-    assert.equal(ids.size, 10);
+    const maria = GEO_MARIA_VIDEOS.filter((video) => md.includes(mariaWidgetFence(video.widgetId))).length;
+    assert.equal(ids.size, 10 + maria);
     assert.equal(ids.has("QuizVulkaner"), false);
     assert.equal(ids.has("QuizHoytrykk"), false);
   });
@@ -665,10 +685,12 @@ describe("chapter posters from this pull request", () => {
   it("keeps the IOD poster on the template", () => {
     const md = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "posts/iod.md"), "utf8");
     const ids = listedWidgetIds(injectPosterWidgets(md));
-    for (const id of ["IodForklaring", "QuizIod"]) {
+    for (const id of ["IodForklaring", "SammendragIod", "QuizIod"]) {
       assert.equal(ids.has(id), true, `iod missing ${id}`);
       assert.equal((md.match(new RegExp(id, "g")) ?? []).length, 1, id);
     }
+    assert.equal(md.includes("**Hva tror du?**"), true);
+    assert.equal(md.includes("## Sammendrag"), true);
     assert.equal(md.includes("!"), false);
     assert.equal(md.includes("<"), false);
     assert.equal(md.includes("Her kan du redigere"), false);

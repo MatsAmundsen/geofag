@@ -4,6 +4,8 @@ import appCss from "../styles.css?url";
 
 const APP_NAME = "Geofag";
 
+const TEMA_SCRIPT = `try{if(localStorage.getItem("geofag-tema")==="mork")document.documentElement.setAttribute("data-tema","mork")}catch(e){}`;
+
 export const Route = createRootRoute({
   head: () => ({
     meta: [
@@ -23,7 +25,7 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&display=optional",
       },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
@@ -33,6 +35,8 @@ export const Route = createRootRoute({
   component: () => (
     <html lang="nb" className="antialiased" suppressHydrationWarning>
       <head>
+        {/* Setter valgt tema før første maling (ingen blink). Standard er lyst; bare «mork» lagres som avvik. */}
+        <script dangerouslySetInnerHTML={{ __html: TEMA_SCRIPT }} />
         <HeadContent />
         {/* Cloudflare Web Analytics (cookiefri, offentlig site-token) */}
         <script

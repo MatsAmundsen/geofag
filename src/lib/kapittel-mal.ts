@@ -138,6 +138,8 @@ import {
   QUIZ_SJEKK_PALEO_5,
   QUIZ_SJEKK_PALEO_6,
 } from "./poster-quizzes.ts";
+import { SAMMENDRAG_PAKKE_A, SJEKK_PAKKE_A } from "./poster-quizzes-pakke-a.ts";
+import { SAMMENDRAG_B, SJEKK_DEG_SELV_B } from "./kapittel-mal-b.ts";
 
 /** Nøkkelen blir widget-id-en med prefikset «Sjekk», f.eks. `Landformer1` → `SjekkLandformer1`. */
 export const SJEKK_DEG_SELV: Record<string, QuizQuestion[]> = {
@@ -268,6 +270,8 @@ export const SJEKK_DEG_SELV: Record<string, QuizQuestion[]> = {
   Paleo4: QUIZ_SJEKK_PALEO_4,
   Paleo5: QUIZ_SJEKK_PALEO_5,
   Paleo6: QUIZ_SJEKK_PALEO_6,
+  ...SJEKK_PAKKE_A,
+  ...SJEKK_DEG_SELV_B,
 };
 
 /** Nøkkelen blir widget-id-en med prefikset «Sammendrag». 4–6 punkter med hele setninger. */
@@ -284,7 +288,7 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
     "Solgangsvind er sjøbris inn fra havet om dagen og svakere landbris ut fra land om natten. Berg- og dalvind er det samme mønsteret i daler.",
     "Fuktig luft som tvinges over fjell, gir orografisk nedbør på luvsiden. På lesiden synker lufta, varmes opp og gir regnskygge og føn.",
     "Ved temperaturinversjon stiger temperaturen med høyden. Den varme lufta over virker som et lokk, og forurensning blir liggende.",
-    "Polarfrontsyklonene vandrer mot øst langs polarfronten og gir mye av nedbøren i Norge.",
+    "Polarfrontsyklonen følger trinnene bølge, varm- og kaldfront og okklusjon langs polarfronten, og gir mye av nedbøren i Norge.",
   ],
   Jet: [
     "En jetstrøm er et smalt belte med sterk vestavind høyt oppe, typisk rundt 9 km. Polarjeten ligger mellom 50° og 60°, og den subtropiske jetstrømmen ligger rundt 30°.",
@@ -292,20 +296,36 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
     "Jordrotasjonen gjør at lufta beveger seg fra vest mot øst i forhold til bakken.",
     "Jetstrømmen slynger seg, følger sola gjennom året og styrer banen til lavtrykkene.",
     "I positiv NAO er jetstrømmen over Atlanteren sterk og ligger langt nord. Da får Nord-Europa mer storm og nedbør.",
+    "En atmosfærisk elv er en smal korridor med sterk fukttransport foran kaldfronten. Den kan gi kraftig nedbør, slik Bjerknessenteret beskrev under ekstremværet Hans.",
+  ],
+  Nao: [
+    "NAO er den nordatlantiske oscillasjonen: svingninger i trykkforskjellen mellom Islandslavtrykket og Asorhøytrykket.",
+    "I positiv fase er trykkforskjellen stor. Jetstrømmen blir sterk og ligger lenger nord, og Nord-Europa får ofte mildere og våtere vintre enn normalt.",
+    "I negativ fase er trykkforskjellen liten. Jetstrømmen blir svakere og mer bølgete, og Nord-Europa får ofte kaldere og tørrere vintre enn normalt.",
+    "Polarvirvelen ligger i stratosfæren over Arktis. Den er ikke det samme som polarjetstrømmen i troposfæren.",
+    "NAO er i stor grad naturlig og kaotisk, og vanskelig å varsle mer enn en uke eller to fram. Norsk vinter styres mer av NAO enn av ENSO.",
   ],
   Katastrofer: [
     "Orkan som vindstyrke er middelvind over 32,6 m/s i ti minutter. En tropisk orkan er en tropisk syklon, og den måles med middelvind over ett minutt.",
     "Saffir-Simpson-skalaen anslår bare vindskade. Orkaner i alle kategorier kan gi dødelig stormflo, flom og tornadoer.",
     "Stormflo kommer av at vinden stuer vann mot kysten og at trykket er lavt. Den blir verst sammen med springflo.",
-    "Bombesykloner, atmosfæriske elver og polare lavtrykk er farlige værsystemer på våre breddegrader.",
-    "Klimaendringene har gjort kraftig nedbør hyppigere og mer intens på global skala, slik ekstremværet Hans er et eksempel på.",
+    "Polare lavtrykk dannes når kald arktisk luft strømmer over varmere hav. Bombesykloner og atmosfæriske elver er andre farlige systemer på våre breddegrader.",
+    "Ekstremvær drives av varme, fukt, ustabilitet og styrestrøm. IPCC har høy tillit til at kraftig nedbør har økt på global skala.",
+  ],
+  Enso: [
+    "ENSO er El Niño–sørlig oscillasjon, et naturlig samspill mellom hav og luft i det tropiske Stillehavet som skifter omtrent hvert andre til sjuende år.",
+    "Walker-sirkulasjonen er kretsen langs ekvator med stigning i vest og synking i øst. Passaten skyver varmt overflatevann vestover.",
+    "El Niño er den varme fasen: varmere sentrum og øst, svakere passat og ofte mindre regn over Indonesia. La Niña er den kalde fasen med motsatt mønster.",
+    "ONI er et tremåneders middel av temperaturavviket i Niño 3.4. CPC markerer varm eller kald periode når avviket ligger minst 0,5 grader over eller under normalen i fem overlappende sesonger.",
+    "Teleconnections er fjernvirkninger via endret sirkulasjon. De er sannsynlige, men ikke sikre. ENSO preger den globale middeltemperaturen mer enn norsk vinter, som styres mer av NAO.",
   ],
   Energi: [
     "Vind, tidevann, bølger og temperaturforskjeller i havet er energiressurser fra hav og atmosfære. Vindkraft gjør vind om til elektrisitet i et vindkraftverk.",
     "Vindkraft på land er fornybar, men omstridt fordi den legger beslag på store områder og kan ramme reindrift, slik Fosen-saken viser.",
     "Havvind kan stå på sokkelen eller flyte. Kina har mest havvind, fulgt av Storbritannia og Tyskland.",
-    "Hywind Tampen dekker om lag 35 prosent av strømbehovet på Snorre og Gullfaks og kutter om lag 200 000 tonn CO₂ i året, men plattformene er ikke utslippsfrie.",
+    "Hywind Tampen (94,6 MW) antas å dekke om lag 35 prosent av strømbehovet på Snorre og Gullfaks og ventes å kutte ca. 200 000 tonn CO₂ i året, men plattformene er ikke utslippsfrie.",
     "Tidevann kommer av månens og solas tiltrekning. Bølgekraft har stort potensial, men er teknisk krevende, og havvarmekraft passer best i tropene.",
+    "Effektkurven viser at en turbin starter ved 3 m/s, yter mest ved cirka 13 m/s og stopper ved 25 m/s. Solenergi er opphavet til vind og bølger, men ikke til tidevann. Saltkraft ble prøvd på Tofte, men Statkraft avsluttet satsingen i 2013. Bærekraft vurderes i tre dimensjoner: miljø, sosial og økonomi.",
   ],
   Isbre: [
     "En isbre er is av sammenpresset snø som siger nedover under sin egen tyngde. Næringsområdet øverst og tæringsområdet nederst avgjør massebalansen.",
@@ -493,6 +513,15 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
     "Varv, pollen, C-14 og årringer gir alder og vegetasjon etter istiden. En C-14-alder må kalibreres til kalenderår.",
     "Yngre dryas, for ca. 12 800–11 700 år siden, var trolig utløst av at smeltevann svekket AMOC kraftig. PETM viser hva et stort karbonutslipp gjør, men dagens utslipp går ca. ti ganger så fort. Paleoklima er ett av grunnlagene for at FNs klimapanel anslår klimafølsomheten til ca. 3 °C.",
   ],
+  Iod: [
+    "Den indiske hav-dipolen (IOD) er forskjellen i havtemperatur mellom vest og øst i den tropiske delen av Det indiske hav. Dipole Mode Index (DMI) over +0,4 °C i minst åtte uker regnes som positiv IOD.",
+    "I positiv fase er havet varmere utenfor Øst-Afrika og kjøligere nær Indonesia. Vestavinden svekkes, oppvelling øker i øst, og vind og hav forsterker hverandre (positiv tilbakekobling). Øst-Afrika får ofte mer regn, Indonesia og deler av Australia ofte mindre.",
+    "I negativ fase snur mønsteret. Da blir det ofte mer regn mot Indonesia og Sør-Australia, og tørrere vær i Øst-Afrika.",
+    "IOD er et eget mønster, men kan opptre samtidig med El Niño eller La Niña. Sammen kan de forsterke tørke eller regn i Australia.",
+    "Jetstrømmene følger temperaturforskjellene i lufta. En skarp havfront, som sør i Det indiske hav, kan forsterke polarjeten, men havet styrer den ikke alene.",
+  ],
+  ...SAMMENDRAG_PAKKE_A,
+  ...SAMMENDRAG_B,
 };
 
 export function sjekkWidgetIds(): string[] {

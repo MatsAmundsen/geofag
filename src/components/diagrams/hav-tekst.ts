@@ -26,3 +26,20 @@ export const GOLF_TEKST = {
   caption:
     "Golfstrømmen er den varme randstrømmen langs Nord-Amerika. Videre øst–nordøst over Atlanteren heter den Den nordatlantiske strømmen, og en gren inn i Norskehavet er Den norske atlanterhavsstrømmen. Skjematisk kart, nord opp.",
 };
+
+export const NORSK_TEKST = {
+  heading: "Strømmene langs Norge: atlanterhav og kyst",
+  title:
+    "Skjematisk kart over norskekysten med nord opp. Den norske atlanterhavsstrømmen kommer inn gjennom Færøy–Shetland-renna, følger kontinentalskråningen nordover og er nærmest land utenfor Vesterålen. Utenfor Troms deler den seg i Nordkappstrømmen inn i Barentshavet og Vestspitsbergenstrømmen mot Arktis. Nærmere land går Den norske kyststrømmen fra Skagerrak til Barentshavet — ferskere, full av virvler; i snitt nordover, kan i perioder gå sørover. Vis tall viser temperatur og saltholdighet fra kapitlet.",
+  caption:
+    "To strømmer langs Norge: atlanterhavsvann ute langs kontinentalskråningen, og ferskere kystvann nærmere land. Skjematisk kart, nord opp.",
+};
+
+export const GYRE_TEKST = {
+  heading: "smal og rask i vest, bred og langsom i øst",
+  title:
+    "Skjematisk kart over den nordatlantiske havvirvelen med nord opp. Overflatestrømmene går med klokken. På vestsiden er Golfstrømmen smal og rask; på østsiden er Kanaristrømmen bred og langsom. Den nordatlantiske strømmen lukker nordlig. Midt i virvelen står havspeilet høyere, og vannet strømmer langs hellingen rundt det høye havspeilet. Nord-Amerika og Afrika for orientering.",
+  caption:
+    "Havvirvelen går med klokken på den nordlige halvkulen. Vestlig randstrøm er smal og rask, østlig er bred og langsom. Høyere havspeil midt i — vannet strømmer langs hellingen. Skjematisk kart, nord opp.",
+};
+

@@ -47,6 +47,10 @@ Kvikkleireskred er en egen kategori. De løses ut i en leire som kan bli flytend
 SkredTyper
 ```
 
+```widget
+YtMaria51
+```
+
 ## Hva er kvikkleire?
 
 ```widget
@@ -99,6 +103,10 @@ NVE gjengir utvalgets hovedfunn slik: erosjon i Tistilbekken gjennom flere år h
 SjekkSkred1
 ```
 
+```widget
+YtMaria49
+```
+
 ## Hva er et fjellskred?
 
 Fjellskred er hundre tusen til flere millioner kubikkmeter stein i bevegelse (NVE, 2020c). NVE har det nasjonale ansvaret for risikoen knyttet til fjellskred. NGU kartlegger og risikoklassifiserer ustabile fjellpartier på oppdrag fra NVE. Partier med moderat risiko overvåkes periodisk. Partier med høy risiko overvåkes kontinuerlig. Per 2026 er 10 fjellpartier under kontinuerlig overvåking, og 23 overvåkes periodisk (NVE, u.å.-b).
@@ -107,7 +115,7 @@ Kontinuerlig overvåking bruker minst to uavhengige målesystemer. NVE varsler e
 
 Åknes er et ustabilt fjellparti på vestsiden av Sunnylvsfjorden i Stranda kommune. Faren har vært kjent siden 1960-tallet. Et skred kan gi store flodbølger i Storfjordområdet, og fjellpartiet overvåkes kontinuerlig for å kunne varsle i tide (NVE, 2026b).
 
-Hvor høyt en slik flodbølge kan nå, viste Tafjordulykka 7. april 1934. Om lag 3 millioner kubikkmeter stein raste ut i fjorden, og bølgene nådde på det meste 61 høydemeter opp på land. 40 mennesker omkom (NVE, u.å.-a). I Loen raste fjellskred fra Ramnefjellet ut i Lovatnet i 1905 og 1936. Flodbølgene gikk 40 og 74 høydemeter opp på land, og 61 og 73 mennesker omkom (NVE, u.å.-a). Flodbølger fra fjellskred står bak de største enkeltulykkene med skred i Norge. Mer om flodbølger og tsunamier står i kapitlet [Jordskjelv og tsunamier som naturfare](/geofag-1/jordskjelv-naturfare).
+Hvor høyt en slik flodbølge kan nå, viste Tafjordulykka 7. april 1934. Om lag 3 millioner kubikkmeter stein raste ut i fjorden, og bølgene nådde på det meste 61 høydemeter opp på land. 40 mennesker omkom (NVE, u.å.-a). I Loen raste fjellskred fra Ramnefjellet ut i Lovatnet i 1905 og 1936. Flodbølgene gikk 40 og 74 høydemeter opp på land, og 61 og 73 mennesker omkom (NVE, u.å.-a). Flodbølger fra fjellskred står bak de største enkeltulykkene med skred i Norge. Mer om flodbølger og tsunamier står i kapitlet [Tsunami](/geofag-1/tsunami#norske-tsunamier-tafjord-og-loen).
 
 ```widget
 FjellskredBolge
@@ -121,6 +129,14 @@ I 2014 ble et svært aktivt, lokalt parti påvist. Det fikk navnet Veslemannen o
 
 ```widget
 SjekkSkred2
+```
+
+```widget
+YtMaria52
+```
+
+```widget
+YtMaria53
 ```
 
 ## Hvordan kan vi forebygge og tilpasse oss?

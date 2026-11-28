@@ -14,6 +14,7 @@ export const MAAL_KART: MaalKart[] = [
       { to: "/tema/vindsystemet", label: "Vind" },
       { to: "/tema/vaerkart", label: "Værkart" },
       { to: "/tema/lokale-vaersystemer", label: "Lokalt" },
+      { to: "/tema/skyer-nedbor-klimasoner", label: "Skyer" },
       { to: "/tema/jetstrommer", label: "Jet" },
     ],
     exams: [
@@ -39,6 +40,8 @@ export const MAAL_KART: MaalKart[] = [
       { to: "/tema/klima/oversikt", label: "Klimasystemet" },
       { to: "/tema/klima/enso", label: "ENSO" },
       { to: "/tema/klima/nao", label: "NAO" },
+      { to: "/tema/klimaendring-menneskeskapt", label: "Menneskeskapt" },
+      { to: "/tema/klimaforskning", label: "Forskning" },
     ],
     exams: [
       { slug: "v2026", label: "Vår 2026", tasks: "2–3 (marin hete og Spania), 10 (arktisk forsterkning)" },
@@ -50,6 +53,8 @@ export const MAAL_KART: MaalKart[] = [
       { to: "/tema/kryosfaeren", label: "Kryosfæren" },
       { to: "/tema/paleoklima", label: "Paleoklima" },
       { to: "/tema/milankovitch", label: "Istider" },
+      { to: "/tema/klimaforskning", label: "Forskning" },
+      { to: "/tema/naturlige-klimapadriv", label: "Naturlige pådriv" },
     ],
     exams: [
       { slug: "v2026", label: "Vår 2026", tasks: "tema 3 (istider og klimaendringer)" },
@@ -66,6 +71,8 @@ export const MAAL_KART: MaalKart[] = [
     chapters: [
       { to: "/tema/vaerkatastrofer", label: "Værkatastrofer" },
       { to: "/tema/tilpasning", label: "Tilpasning" },
+      { to: "/tema/klimaendring-menneskeskapt", label: "Menneskeskapt" },
+      { to: "/tema/klimatiltak", label: "Klimatiltak" },
     ],
     exams: [
       { slug: "v2026", label: "Vår 2026", tasks: "3–4 og 6 (hete, orkan, Gyda)" },
@@ -74,7 +81,10 @@ export const MAAL_KART: MaalKart[] = [
   },
   {
     maal: "Drøfte utnyttelse av energiressurser fra hav og atmosfære.",
-    chapters: [{ to: "/tema/energi-hav-luft", label: "Energi" }],
+    chapters: [
+      { to: "/tema/energi-hav-luft", label: "Energi" },
+      { to: "/tema/energi-regning", label: "Regning" },
+    ],
     exams: [
       { slug: "eksempel", label: "Eksempel", tasks: "23–25 (havvind, ufullstendig)" },
       { slug: "baklengs", label: "Øv baklengs", tasks: "7" },

@@ -30,28 +30,40 @@ import { Route as Geofag1NorgesGeologiRouteImport } from './routes/geofag-1/norg
 import { Route as Geofag1PlatetektonikkRouteImport } from './routes/geofag-1/platetektonikk'
 import { Route as Geofag1RessurserOgFeltRouteImport } from './routes/geofag-1/ressurser-og-felt'
 import { Route as Geofag1SkredRouteImport } from './routes/geofag-1/skred'
+import { Route as Geofag1TsunamiRouteImport } from './routes/geofag-1/tsunami'
 import { Route as Geofag1VannFlomOgSkredRouteImport } from './routes/geofag-1/vann-flom-og-skred'
 import { Route as Geofag1VannOgFlomRouteImport } from './routes/geofag-1/vann-og-flom'
 import { Route as Geofag1VulkanerRouteImport } from './routes/geofag-1/vulkaner'
 import { Route as Geofag1VulkanerOgJordskjelvRouteImport } from './routes/geofag-1/vulkaner-og-jordskjelv'
+import { Route as GeografiIndexRouteImport } from './routes/geografi/index'
+import { Route as GeografiKapittelRouteImport } from './routes/geografi/$kapittel'
+import { Route as GeografiBegreperRouteImport } from './routes/geografi/begreper'
 import { Route as PosterIndexRouteImport } from './routes/poster/index'
 import { Route as TemaCoriolisRouteImport } from './routes/tema/coriolis'
 import { Route as TemaEnergiHavLuftRouteImport } from './routes/tema/energi-hav-luft'
+import { Route as TemaEnergiRegningRouteImport } from './routes/tema/energi-regning'
+import { Route as TemaEnsoRouteImport } from './routes/tema/enso'
 import { Route as TemaFeltHavLuftIsRouteImport } from './routes/tema/felt-hav-luft-is'
 import { Route as TemaHavstrommerRouteImport } from './routes/tema/havstrommer'
 import { Route as TemaHoytrykkLavtrykkRouteImport } from './routes/tema/hoytrykk-lavtrykk'
 import { Route as TemaJetstrommerRouteImport } from './routes/tema/jetstrommer'
+import { Route as TemaKlimaendringMenneskeskaptRouteImport } from './routes/tema/klimaendring-menneskeskapt'
+import { Route as TemaKlimaforskningRouteImport } from './routes/tema/klimaforskning'
+import { Route as TemaKlimatiltakRouteImport } from './routes/tema/klimatiltak'
 import { Route as TemaKryosfaerenRouteImport } from './routes/tema/kryosfaeren'
 import { Route as TemaKryosfareRouteImport } from './routes/tema/kryosfare'
 import { Route as TemaLokaleVaersystemerRouteImport } from './routes/tema/lokale-vaersystemer'
 import { Route as TemaMilankovitchRouteImport } from './routes/tema/milankovitch'
+import { Route as TemaNaturligeKlimapadrivRouteImport } from './routes/tema/naturlige-klimapadriv'
 import { Route as TemaNumeriskeModellerRouteImport } from './routes/tema/numeriske-modeller'
 import { Route as TemaPaleoklimaRouteImport } from './routes/tema/paleoklima'
+import { Route as TemaSkyerNedborKlimasonerRouteImport } from './routes/tema/skyer-nedbor-klimasoner'
 import { Route as TemaTilpasningRouteImport } from './routes/tema/tilpasning'
 import { Route as TemaVaerkartRouteImport } from './routes/tema/vaerkart'
 import { Route as TemaVaerkatastroferRouteImport } from './routes/tema/vaerkatastrofer'
 import { Route as TemaVindsystemetRouteImport } from './routes/tema/vindsystemet'
 import { Route as EksamenDataSlugRouteImport } from './routes/eksamen/data/$slug'
+import { Route as GeografiKapittelUnderRouteImport } from './routes/geografi/$kapittel_.$under'
 import { Route as PosterSlugIndexRouteImport } from './routes/poster/$slug/index'
 import { Route as PosterSlugRedigerRouteImport } from './routes/poster/$slug/rediger'
 import { Route as TemaKlimaIndexRouteImport } from './routes/tema/klima/index'
@@ -171,6 +183,11 @@ const Geofag1SkredRoute = Geofag1SkredRouteImport.update({
   path: '/geofag-1/skred',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Geofag1TsunamiRoute = Geofag1TsunamiRouteImport.update({
+  id: '/geofag-1/tsunami',
+  path: '/geofag-1/tsunami',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Geofag1VannFlomOgSkredRoute = Geofag1VannFlomOgSkredRouteImport.update({
   id: '/geofag-1/vann-flom-og-skred',
   path: '/geofag-1/vann-flom-og-skred',
@@ -192,6 +209,21 @@ const Geofag1VulkanerOgJordskjelvRoute =
     path: '/geofag-1/vulkaner-og-jordskjelv',
     getParentRoute: () => rootRouteImport,
   } as any)
+const GeografiIndexRoute = GeografiIndexRouteImport.update({
+  id: '/geografi/',
+  path: '/geografi/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GeografiKapittelRoute = GeografiKapittelRouteImport.update({
+  id: '/geografi/$kapittel',
+  path: '/geografi/$kapittel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GeografiBegreperRoute = GeografiBegreperRouteImport.update({
+  id: '/geografi/begreper',
+  path: '/geografi/begreper',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PosterIndexRoute = PosterIndexRouteImport.update({
   id: '/poster/',
   path: '/poster/',
@@ -205,6 +237,16 @@ const TemaCoriolisRoute = TemaCoriolisRouteImport.update({
 const TemaEnergiHavLuftRoute = TemaEnergiHavLuftRouteImport.update({
   id: '/tema/energi-hav-luft',
   path: '/tema/energi-hav-luft',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TemaEnergiRegningRoute = TemaEnergiRegningRouteImport.update({
+  id: '/tema/energi-regning',
+  path: '/tema/energi-regning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TemaEnsoRoute = TemaEnsoRouteImport.update({
+  id: '/tema/enso',
+  path: '/tema/enso',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TemaFeltHavLuftIsRoute = TemaFeltHavLuftIsRouteImport.update({
@@ -227,6 +269,22 @@ const TemaJetstrommerRoute = TemaJetstrommerRouteImport.update({
   path: '/tema/jetstrommer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TemaKlimaendringMenneskeskaptRoute =
+  TemaKlimaendringMenneskeskaptRouteImport.update({
+    id: '/tema/klimaendring-menneskeskapt',
+    path: '/tema/klimaendring-menneskeskapt',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TemaKlimaforskningRoute = TemaKlimaforskningRouteImport.update({
+  id: '/tema/klimaforskning',
+  path: '/tema/klimaforskning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TemaKlimatiltakRoute = TemaKlimatiltakRouteImport.update({
+  id: '/tema/klimatiltak',
+  path: '/tema/klimatiltak',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TemaKryosfaerenRoute = TemaKryosfaerenRouteImport.update({
   id: '/tema/kryosfaeren',
   path: '/tema/kryosfaeren',
@@ -247,6 +305,12 @@ const TemaMilankovitchRoute = TemaMilankovitchRouteImport.update({
   path: '/tema/milankovitch',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TemaNaturligeKlimapadrivRoute =
+  TemaNaturligeKlimapadrivRouteImport.update({
+    id: '/tema/naturlige-klimapadriv',
+    path: '/tema/naturlige-klimapadriv',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TemaNumeriskeModellerRoute = TemaNumeriskeModellerRouteImport.update({
   id: '/tema/numeriske-modeller',
   path: '/tema/numeriske-modeller',
@@ -257,6 +321,12 @@ const TemaPaleoklimaRoute = TemaPaleoklimaRouteImport.update({
   path: '/tema/paleoklima',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TemaSkyerNedborKlimasonerRoute =
+  TemaSkyerNedborKlimasonerRouteImport.update({
+    id: '/tema/skyer-nedbor-klimasoner',
+    path: '/tema/skyer-nedbor-klimasoner',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const TemaTilpasningRoute = TemaTilpasningRouteImport.update({
   id: '/tema/tilpasning',
   path: '/tema/tilpasning',
@@ -280,6 +350,11 @@ const TemaVindsystemetRoute = TemaVindsystemetRouteImport.update({
 const EksamenDataSlugRoute = EksamenDataSlugRouteImport.update({
   id: '/eksamen/data/$slug',
   path: '/eksamen/data/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GeografiKapittelUnderRoute = GeografiKapittelUnderRouteImport.update({
+  id: '/geografi/$kapittel_/$under',
+  path: '/geografi/$kapittel/$under',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PosterSlugIndexRoute = PosterSlugIndexRouteImport.update({
@@ -349,30 +424,42 @@ export interface FileRoutesByFullPath {
   '/geofag-1/platetektonikk': typeof Geofag1PlatetektonikkRoute
   '/geofag-1/ressurser-og-felt': typeof Geofag1RessurserOgFeltRoute
   '/geofag-1/skred': typeof Geofag1SkredRoute
+  '/geofag-1/tsunami': typeof Geofag1TsunamiRoute
   '/geofag-1/vann-flom-og-skred': typeof Geofag1VannFlomOgSkredRoute
   '/geofag-1/vann-og-flom': typeof Geofag1VannOgFlomRoute
   '/geofag-1/vulkaner': typeof Geofag1VulkanerRoute
   '/geofag-1/vulkaner-og-jordskjelv': typeof Geofag1VulkanerOgJordskjelvRoute
+  '/geografi/$kapittel': typeof GeografiKapittelRoute
+  '/geografi/begreper': typeof GeografiBegreperRoute
   '/tema/coriolis': typeof TemaCoriolisRoute
   '/tema/energi-hav-luft': typeof TemaEnergiHavLuftRoute
+  '/tema/energi-regning': typeof TemaEnergiRegningRoute
+  '/tema/enso': typeof TemaEnsoRoute
   '/tema/felt-hav-luft-is': typeof TemaFeltHavLuftIsRoute
   '/tema/havstrommer': typeof TemaHavstrommerRoute
   '/tema/hoytrykk-lavtrykk': typeof TemaHoytrykkLavtrykkRoute
   '/tema/jetstrommer': typeof TemaJetstrommerRoute
+  '/tema/klimaendring-menneskeskapt': typeof TemaKlimaendringMenneskeskaptRoute
+  '/tema/klimaforskning': typeof TemaKlimaforskningRoute
+  '/tema/klimatiltak': typeof TemaKlimatiltakRoute
   '/tema/kryosfaeren': typeof TemaKryosfaerenRoute
   '/tema/kryosfare': typeof TemaKryosfareRoute
   '/tema/lokale-vaersystemer': typeof TemaLokaleVaersystemerRoute
   '/tema/milankovitch': typeof TemaMilankovitchRoute
+  '/tema/naturlige-klimapadriv': typeof TemaNaturligeKlimapadrivRoute
   '/tema/numeriske-modeller': typeof TemaNumeriskeModellerRoute
   '/tema/paleoklima': typeof TemaPaleoklimaRoute
+  '/tema/skyer-nedbor-klimasoner': typeof TemaSkyerNedborKlimasonerRoute
   '/tema/tilpasning': typeof TemaTilpasningRoute
   '/tema/vaerkart': typeof TemaVaerkartRoute
   '/tema/vaerkatastrofer': typeof TemaVaerkatastroferRoute
   '/tema/vindsystemet': typeof TemaVindsystemetRoute
   '/eksamen/': typeof EksamenIndexRoute
   '/geofag-1/': typeof Geofag1IndexRoute
+  '/geografi/': typeof GeografiIndexRoute
   '/poster/': typeof PosterIndexRoute
   '/eksamen/data/$slug': typeof EksamenDataSlugRoute
+  '/geografi/$kapittel/$under': typeof GeografiKapittelUnderRoute
   '/poster/$slug/rediger': typeof PosterSlugRedigerRoute
   '/tema/klima/amoc': typeof TemaKlimaAmocRoute
   '/tema/klima/enso': typeof TemaKlimaEnsoRoute
@@ -403,30 +490,42 @@ export interface FileRoutesByTo {
   '/geofag-1/platetektonikk': typeof Geofag1PlatetektonikkRoute
   '/geofag-1/ressurser-og-felt': typeof Geofag1RessurserOgFeltRoute
   '/geofag-1/skred': typeof Geofag1SkredRoute
+  '/geofag-1/tsunami': typeof Geofag1TsunamiRoute
   '/geofag-1/vann-flom-og-skred': typeof Geofag1VannFlomOgSkredRoute
   '/geofag-1/vann-og-flom': typeof Geofag1VannOgFlomRoute
   '/geofag-1/vulkaner': typeof Geofag1VulkanerRoute
   '/geofag-1/vulkaner-og-jordskjelv': typeof Geofag1VulkanerOgJordskjelvRoute
+  '/geografi/$kapittel': typeof GeografiKapittelRoute
+  '/geografi/begreper': typeof GeografiBegreperRoute
   '/tema/coriolis': typeof TemaCoriolisRoute
   '/tema/energi-hav-luft': typeof TemaEnergiHavLuftRoute
+  '/tema/energi-regning': typeof TemaEnergiRegningRoute
+  '/tema/enso': typeof TemaEnsoRoute
   '/tema/felt-hav-luft-is': typeof TemaFeltHavLuftIsRoute
   '/tema/havstrommer': typeof TemaHavstrommerRoute
   '/tema/hoytrykk-lavtrykk': typeof TemaHoytrykkLavtrykkRoute
   '/tema/jetstrommer': typeof TemaJetstrommerRoute
+  '/tema/klimaendring-menneskeskapt': typeof TemaKlimaendringMenneskeskaptRoute
+  '/tema/klimaforskning': typeof TemaKlimaforskningRoute
+  '/tema/klimatiltak': typeof TemaKlimatiltakRoute
   '/tema/kryosfaeren': typeof TemaKryosfaerenRoute
   '/tema/kryosfare': typeof TemaKryosfareRoute
   '/tema/lokale-vaersystemer': typeof TemaLokaleVaersystemerRoute
   '/tema/milankovitch': typeof TemaMilankovitchRoute
+  '/tema/naturlige-klimapadriv': typeof TemaNaturligeKlimapadrivRoute
   '/tema/numeriske-modeller': typeof TemaNumeriskeModellerRoute
   '/tema/paleoklima': typeof TemaPaleoklimaRoute
+  '/tema/skyer-nedbor-klimasoner': typeof TemaSkyerNedborKlimasonerRoute
   '/tema/tilpasning': typeof TemaTilpasningRoute
   '/tema/vaerkart': typeof TemaVaerkartRoute
   '/tema/vaerkatastrofer': typeof TemaVaerkatastroferRoute
   '/tema/vindsystemet': typeof TemaVindsystemetRoute
   '/eksamen': typeof EksamenIndexRoute
   '/geofag-1': typeof Geofag1IndexRoute
+  '/geografi': typeof GeografiIndexRoute
   '/poster': typeof PosterIndexRoute
   '/eksamen/data/$slug': typeof EksamenDataSlugRoute
+  '/geografi/$kapittel/$under': typeof GeografiKapittelUnderRoute
   '/poster/$slug/rediger': typeof PosterSlugRedigerRoute
   '/tema/klima/amoc': typeof TemaKlimaAmocRoute
   '/tema/klima/enso': typeof TemaKlimaEnsoRoute
@@ -458,30 +557,42 @@ export interface FileRoutesById {
   '/geofag-1/platetektonikk': typeof Geofag1PlatetektonikkRoute
   '/geofag-1/ressurser-og-felt': typeof Geofag1RessurserOgFeltRoute
   '/geofag-1/skred': typeof Geofag1SkredRoute
+  '/geofag-1/tsunami': typeof Geofag1TsunamiRoute
   '/geofag-1/vann-flom-og-skred': typeof Geofag1VannFlomOgSkredRoute
   '/geofag-1/vann-og-flom': typeof Geofag1VannOgFlomRoute
   '/geofag-1/vulkaner': typeof Geofag1VulkanerRoute
   '/geofag-1/vulkaner-og-jordskjelv': typeof Geofag1VulkanerOgJordskjelvRoute
+  '/geografi/$kapittel': typeof GeografiKapittelRoute
+  '/geografi/begreper': typeof GeografiBegreperRoute
   '/tema/coriolis': typeof TemaCoriolisRoute
   '/tema/energi-hav-luft': typeof TemaEnergiHavLuftRoute
+  '/tema/energi-regning': typeof TemaEnergiRegningRoute
+  '/tema/enso': typeof TemaEnsoRoute
   '/tema/felt-hav-luft-is': typeof TemaFeltHavLuftIsRoute
   '/tema/havstrommer': typeof TemaHavstrommerRoute
   '/tema/hoytrykk-lavtrykk': typeof TemaHoytrykkLavtrykkRoute
   '/tema/jetstrommer': typeof TemaJetstrommerRoute
+  '/tema/klimaendring-menneskeskapt': typeof TemaKlimaendringMenneskeskaptRoute
+  '/tema/klimaforskning': typeof TemaKlimaforskningRoute
+  '/tema/klimatiltak': typeof TemaKlimatiltakRoute
   '/tema/kryosfaeren': typeof TemaKryosfaerenRoute
   '/tema/kryosfare': typeof TemaKryosfareRoute
   '/tema/lokale-vaersystemer': typeof TemaLokaleVaersystemerRoute
   '/tema/milankovitch': typeof TemaMilankovitchRoute
+  '/tema/naturlige-klimapadriv': typeof TemaNaturligeKlimapadrivRoute
   '/tema/numeriske-modeller': typeof TemaNumeriskeModellerRoute
   '/tema/paleoklima': typeof TemaPaleoklimaRoute
+  '/tema/skyer-nedbor-klimasoner': typeof TemaSkyerNedborKlimasonerRoute
   '/tema/tilpasning': typeof TemaTilpasningRoute
   '/tema/vaerkart': typeof TemaVaerkartRoute
   '/tema/vaerkatastrofer': typeof TemaVaerkatastroferRoute
   '/tema/vindsystemet': typeof TemaVindsystemetRoute
   '/eksamen/': typeof EksamenIndexRoute
   '/geofag-1/': typeof Geofag1IndexRoute
+  '/geografi/': typeof GeografiIndexRoute
   '/poster/': typeof PosterIndexRoute
   '/eksamen/data/$slug': typeof EksamenDataSlugRoute
+  '/geografi/$kapittel_/$under': typeof GeografiKapittelUnderRoute
   '/poster/$slug/rediger': typeof PosterSlugRedigerRoute
   '/tema/klima/amoc': typeof TemaKlimaAmocRoute
   '/tema/klima/enso': typeof TemaKlimaEnsoRoute
@@ -514,30 +625,42 @@ export interface FileRouteTypes {
     | '/geofag-1/platetektonikk'
     | '/geofag-1/ressurser-og-felt'
     | '/geofag-1/skred'
+    | '/geofag-1/tsunami'
     | '/geofag-1/vann-flom-og-skred'
     | '/geofag-1/vann-og-flom'
     | '/geofag-1/vulkaner'
     | '/geofag-1/vulkaner-og-jordskjelv'
+    | '/geografi/$kapittel'
+    | '/geografi/begreper'
     | '/tema/coriolis'
     | '/tema/energi-hav-luft'
+    | '/tema/energi-regning'
+    | '/tema/enso'
     | '/tema/felt-hav-luft-is'
     | '/tema/havstrommer'
     | '/tema/hoytrykk-lavtrykk'
     | '/tema/jetstrommer'
+    | '/tema/klimaendring-menneskeskapt'
+    | '/tema/klimaforskning'
+    | '/tema/klimatiltak'
     | '/tema/kryosfaeren'
     | '/tema/kryosfare'
     | '/tema/lokale-vaersystemer'
     | '/tema/milankovitch'
+    | '/tema/naturlige-klimapadriv'
     | '/tema/numeriske-modeller'
     | '/tema/paleoklima'
+    | '/tema/skyer-nedbor-klimasoner'
     | '/tema/tilpasning'
     | '/tema/vaerkart'
     | '/tema/vaerkatastrofer'
     | '/tema/vindsystemet'
     | '/eksamen/'
     | '/geofag-1/'
+    | '/geografi/'
     | '/poster/'
     | '/eksamen/data/$slug'
+    | '/geografi/$kapittel/$under'
     | '/poster/$slug/rediger'
     | '/tema/klima/amoc'
     | '/tema/klima/enso'
@@ -568,30 +691,42 @@ export interface FileRouteTypes {
     | '/geofag-1/platetektonikk'
     | '/geofag-1/ressurser-og-felt'
     | '/geofag-1/skred'
+    | '/geofag-1/tsunami'
     | '/geofag-1/vann-flom-og-skred'
     | '/geofag-1/vann-og-flom'
     | '/geofag-1/vulkaner'
     | '/geofag-1/vulkaner-og-jordskjelv'
+    | '/geografi/$kapittel'
+    | '/geografi/begreper'
     | '/tema/coriolis'
     | '/tema/energi-hav-luft'
+    | '/tema/energi-regning'
+    | '/tema/enso'
     | '/tema/felt-hav-luft-is'
     | '/tema/havstrommer'
     | '/tema/hoytrykk-lavtrykk'
     | '/tema/jetstrommer'
+    | '/tema/klimaendring-menneskeskapt'
+    | '/tema/klimaforskning'
+    | '/tema/klimatiltak'
     | '/tema/kryosfaeren'
     | '/tema/kryosfare'
     | '/tema/lokale-vaersystemer'
     | '/tema/milankovitch'
+    | '/tema/naturlige-klimapadriv'
     | '/tema/numeriske-modeller'
     | '/tema/paleoklima'
+    | '/tema/skyer-nedbor-klimasoner'
     | '/tema/tilpasning'
     | '/tema/vaerkart'
     | '/tema/vaerkatastrofer'
     | '/tema/vindsystemet'
     | '/eksamen'
     | '/geofag-1'
+    | '/geografi'
     | '/poster'
     | '/eksamen/data/$slug'
+    | '/geografi/$kapittel/$under'
     | '/poster/$slug/rediger'
     | '/tema/klima/amoc'
     | '/tema/klima/enso'
@@ -622,30 +757,42 @@ export interface FileRouteTypes {
     | '/geofag-1/platetektonikk'
     | '/geofag-1/ressurser-og-felt'
     | '/geofag-1/skred'
+    | '/geofag-1/tsunami'
     | '/geofag-1/vann-flom-og-skred'
     | '/geofag-1/vann-og-flom'
     | '/geofag-1/vulkaner'
     | '/geofag-1/vulkaner-og-jordskjelv'
+    | '/geografi/$kapittel'
+    | '/geografi/begreper'
     | '/tema/coriolis'
     | '/tema/energi-hav-luft'
+    | '/tema/energi-regning'
+    | '/tema/enso'
     | '/tema/felt-hav-luft-is'
     | '/tema/havstrommer'
     | '/tema/hoytrykk-lavtrykk'
     | '/tema/jetstrommer'
+    | '/tema/klimaendring-menneskeskapt'
+    | '/tema/klimaforskning'
+    | '/tema/klimatiltak'
     | '/tema/kryosfaeren'
     | '/tema/kryosfare'
     | '/tema/lokale-vaersystemer'
     | '/tema/milankovitch'
+    | '/tema/naturlige-klimapadriv'
     | '/tema/numeriske-modeller'
     | '/tema/paleoklima'
+    | '/tema/skyer-nedbor-klimasoner'
     | '/tema/tilpasning'
     | '/tema/vaerkart'
     | '/tema/vaerkatastrofer'
     | '/tema/vindsystemet'
     | '/eksamen/'
     | '/geofag-1/'
+    | '/geografi/'
     | '/poster/'
     | '/eksamen/data/$slug'
+    | '/geografi/$kapittel_/$under'
     | '/poster/$slug/rediger'
     | '/tema/klima/amoc'
     | '/tema/klima/enso'
@@ -677,30 +824,42 @@ export interface RootRouteChildren {
   Geofag1PlatetektonikkRoute: typeof Geofag1PlatetektonikkRoute
   Geofag1RessurserOgFeltRoute: typeof Geofag1RessurserOgFeltRoute
   Geofag1SkredRoute: typeof Geofag1SkredRoute
+  Geofag1TsunamiRoute: typeof Geofag1TsunamiRoute
   Geofag1VannFlomOgSkredRoute: typeof Geofag1VannFlomOgSkredRoute
   Geofag1VannOgFlomRoute: typeof Geofag1VannOgFlomRoute
   Geofag1VulkanerRoute: typeof Geofag1VulkanerRoute
   Geofag1VulkanerOgJordskjelvRoute: typeof Geofag1VulkanerOgJordskjelvRoute
+  GeografiKapittelRoute: typeof GeografiKapittelRoute
+  GeografiBegreperRoute: typeof GeografiBegreperRoute
   TemaCoriolisRoute: typeof TemaCoriolisRoute
   TemaEnergiHavLuftRoute: typeof TemaEnergiHavLuftRoute
+  TemaEnergiRegningRoute: typeof TemaEnergiRegningRoute
+  TemaEnsoRoute: typeof TemaEnsoRoute
   TemaFeltHavLuftIsRoute: typeof TemaFeltHavLuftIsRoute
   TemaHavstrommerRoute: typeof TemaHavstrommerRoute
   TemaHoytrykkLavtrykkRoute: typeof TemaHoytrykkLavtrykkRoute
   TemaJetstrommerRoute: typeof TemaJetstrommerRoute
+  TemaKlimaendringMenneskeskaptRoute: typeof TemaKlimaendringMenneskeskaptRoute
+  TemaKlimaforskningRoute: typeof TemaKlimaforskningRoute
+  TemaKlimatiltakRoute: typeof TemaKlimatiltakRoute
   TemaKryosfaerenRoute: typeof TemaKryosfaerenRoute
   TemaKryosfareRoute: typeof TemaKryosfareRoute
   TemaLokaleVaersystemerRoute: typeof TemaLokaleVaersystemerRoute
   TemaMilankovitchRoute: typeof TemaMilankovitchRoute
+  TemaNaturligeKlimapadrivRoute: typeof TemaNaturligeKlimapadrivRoute
   TemaNumeriskeModellerRoute: typeof TemaNumeriskeModellerRoute
   TemaPaleoklimaRoute: typeof TemaPaleoklimaRoute
+  TemaSkyerNedborKlimasonerRoute: typeof TemaSkyerNedborKlimasonerRoute
   TemaTilpasningRoute: typeof TemaTilpasningRoute
   TemaVaerkartRoute: typeof TemaVaerkartRoute
   TemaVaerkatastroferRoute: typeof TemaVaerkatastroferRoute
   TemaVindsystemetRoute: typeof TemaVindsystemetRoute
   EksamenIndexRoute: typeof EksamenIndexRoute
   Geofag1IndexRoute: typeof Geofag1IndexRoute
+  GeografiIndexRoute: typeof GeografiIndexRoute
   PosterIndexRoute: typeof PosterIndexRoute
   EksamenDataSlugRoute: typeof EksamenDataSlugRoute
+  GeografiKapittelUnderRoute: typeof GeografiKapittelUnderRoute
   PosterSlugRedigerRoute: typeof PosterSlugRedigerRoute
   TemaKlimaAmocRoute: typeof TemaKlimaAmocRoute
   TemaKlimaEnsoRoute: typeof TemaKlimaEnsoRoute
@@ -861,6 +1020,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Geofag1SkredRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/geofag-1/tsunami': {
+      id: '/geofag-1/tsunami'
+      path: '/geofag-1/tsunami'
+      fullPath: '/geofag-1/tsunami'
+      preLoaderRoute: typeof Geofag1TsunamiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/geofag-1/vann-flom-og-skred': {
       id: '/geofag-1/vann-flom-og-skred'
       path: '/geofag-1/vann-flom-og-skred'
@@ -889,6 +1055,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Geofag1VulkanerOgJordskjelvRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/geografi/': {
+      id: '/geografi/'
+      path: '/geografi'
+      fullPath: '/geografi/'
+      preLoaderRoute: typeof GeografiIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/geografi/$kapittel': {
+      id: '/geografi/$kapittel'
+      path: '/geografi/$kapittel'
+      fullPath: '/geografi/$kapittel'
+      preLoaderRoute: typeof GeografiKapittelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/geografi/begreper': {
+      id: '/geografi/begreper'
+      path: '/geografi/begreper'
+      fullPath: '/geografi/begreper'
+      preLoaderRoute: typeof GeografiBegreperRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/poster/': {
       id: '/poster/'
       path: '/poster'
@@ -908,6 +1095,20 @@ declare module '@tanstack/react-router' {
       path: '/tema/energi-hav-luft'
       fullPath: '/tema/energi-hav-luft'
       preLoaderRoute: typeof TemaEnergiHavLuftRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tema/energi-regning': {
+      id: '/tema/energi-regning'
+      path: '/tema/energi-regning'
+      fullPath: '/tema/energi-regning'
+      preLoaderRoute: typeof TemaEnergiRegningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tema/enso': {
+      id: '/tema/enso'
+      path: '/tema/enso'
+      fullPath: '/tema/enso'
+      preLoaderRoute: typeof TemaEnsoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tema/felt-hav-luft-is': {
@@ -938,6 +1139,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TemaJetstrommerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tema/klimaendring-menneskeskapt': {
+      id: '/tema/klimaendring-menneskeskapt'
+      path: '/tema/klimaendring-menneskeskapt'
+      fullPath: '/tema/klimaendring-menneskeskapt'
+      preLoaderRoute: typeof TemaKlimaendringMenneskeskaptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tema/klimaforskning': {
+      id: '/tema/klimaforskning'
+      path: '/tema/klimaforskning'
+      fullPath: '/tema/klimaforskning'
+      preLoaderRoute: typeof TemaKlimaforskningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tema/klimatiltak': {
+      id: '/tema/klimatiltak'
+      path: '/tema/klimatiltak'
+      fullPath: '/tema/klimatiltak'
+      preLoaderRoute: typeof TemaKlimatiltakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tema/kryosfaeren': {
       id: '/tema/kryosfaeren'
       path: '/tema/kryosfaeren'
@@ -966,6 +1188,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TemaMilankovitchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tema/naturlige-klimapadriv': {
+      id: '/tema/naturlige-klimapadriv'
+      path: '/tema/naturlige-klimapadriv'
+      fullPath: '/tema/naturlige-klimapadriv'
+      preLoaderRoute: typeof TemaNaturligeKlimapadrivRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tema/numeriske-modeller': {
       id: '/tema/numeriske-modeller'
       path: '/tema/numeriske-modeller'
@@ -978,6 +1207,13 @@ declare module '@tanstack/react-router' {
       path: '/tema/paleoklima'
       fullPath: '/tema/paleoklima'
       preLoaderRoute: typeof TemaPaleoklimaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tema/skyer-nedbor-klimasoner': {
+      id: '/tema/skyer-nedbor-klimasoner'
+      path: '/tema/skyer-nedbor-klimasoner'
+      fullPath: '/tema/skyer-nedbor-klimasoner'
+      preLoaderRoute: typeof TemaSkyerNedborKlimasonerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/tema/tilpasning': {
@@ -1013,6 +1249,13 @@ declare module '@tanstack/react-router' {
       path: '/eksamen/data/$slug'
       fullPath: '/eksamen/data/$slug'
       preLoaderRoute: typeof EksamenDataSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/geografi/$kapittel_/$under': {
+      id: '/geografi/$kapittel_/$under'
+      path: '/geografi/$kapittel/$under'
+      fullPath: '/geografi/$kapittel/$under'
+      preLoaderRoute: typeof GeografiKapittelUnderRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/poster/$slug/': {
@@ -1101,30 +1344,42 @@ const rootRouteChildren: RootRouteChildren = {
   Geofag1PlatetektonikkRoute: Geofag1PlatetektonikkRoute,
   Geofag1RessurserOgFeltRoute: Geofag1RessurserOgFeltRoute,
   Geofag1SkredRoute: Geofag1SkredRoute,
+  Geofag1TsunamiRoute: Geofag1TsunamiRoute,
   Geofag1VannFlomOgSkredRoute: Geofag1VannFlomOgSkredRoute,
   Geofag1VannOgFlomRoute: Geofag1VannOgFlomRoute,
   Geofag1VulkanerRoute: Geofag1VulkanerRoute,
   Geofag1VulkanerOgJordskjelvRoute: Geofag1VulkanerOgJordskjelvRoute,
+  GeografiKapittelRoute: GeografiKapittelRoute,
+  GeografiBegreperRoute: GeografiBegreperRoute,
   TemaCoriolisRoute: TemaCoriolisRoute,
   TemaEnergiHavLuftRoute: TemaEnergiHavLuftRoute,
+  TemaEnergiRegningRoute: TemaEnergiRegningRoute,
+  TemaEnsoRoute: TemaEnsoRoute,
   TemaFeltHavLuftIsRoute: TemaFeltHavLuftIsRoute,
   TemaHavstrommerRoute: TemaHavstrommerRoute,
   TemaHoytrykkLavtrykkRoute: TemaHoytrykkLavtrykkRoute,
   TemaJetstrommerRoute: TemaJetstrommerRoute,
+  TemaKlimaendringMenneskeskaptRoute: TemaKlimaendringMenneskeskaptRoute,
+  TemaKlimaforskningRoute: TemaKlimaforskningRoute,
+  TemaKlimatiltakRoute: TemaKlimatiltakRoute,
   TemaKryosfaerenRoute: TemaKryosfaerenRoute,
   TemaKryosfareRoute: TemaKryosfareRoute,
   TemaLokaleVaersystemerRoute: TemaLokaleVaersystemerRoute,
   TemaMilankovitchRoute: TemaMilankovitchRoute,
+  TemaNaturligeKlimapadrivRoute: TemaNaturligeKlimapadrivRoute,
   TemaNumeriskeModellerRoute: TemaNumeriskeModellerRoute,
   TemaPaleoklimaRoute: TemaPaleoklimaRoute,
+  TemaSkyerNedborKlimasonerRoute: TemaSkyerNedborKlimasonerRoute,
   TemaTilpasningRoute: TemaTilpasningRoute,
   TemaVaerkartRoute: TemaVaerkartRoute,
   TemaVaerkatastroferRoute: TemaVaerkatastroferRoute,
   TemaVindsystemetRoute: TemaVindsystemetRoute,
   EksamenIndexRoute: EksamenIndexRoute,
   Geofag1IndexRoute: Geofag1IndexRoute,
+  GeografiIndexRoute: GeografiIndexRoute,
   PosterIndexRoute: PosterIndexRoute,
   EksamenDataSlugRoute: EksamenDataSlugRoute,
+  GeografiKapittelUnderRoute: GeografiKapittelUnderRoute,
   PosterSlugRedigerRoute: PosterSlugRedigerRoute,
   TemaKlimaAmocRoute: TemaKlimaAmocRoute,
   TemaKlimaEnsoRoute: TemaKlimaEnsoRoute,

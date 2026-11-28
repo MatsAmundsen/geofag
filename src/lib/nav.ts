@@ -1,7 +1,9 @@
+import { GEOGRAFI_BANNERE } from "./geografi-banner.ts";
 export const NAV_HUB = [
   { to: "/", label: "Forside" },
   { to: "/geofag-1", label: "Geofag 1" },
   { to: "/geofag-2", label: "Geofag 2" },
+  { to: "/geografi", label: "Geografi" },
   { to: "/poster", label: "Poster" },
 ] as const;
 
@@ -12,7 +14,7 @@ export const NAV_GF1 = [
   { to: "/geofag-1/platetektonikk", label: "Plater" },
   { to: "/geofag-1/vulkaner", label: "Vulkaner" },
   { to: "/geofag-1/jordskjelv", label: "Jordskjelv" },
-  { to: "/geofag-1/jordskjelv-naturfare", label: "Skjelvfare" },
+  { to: "/geofag-1/tsunami", label: "Tsunami" },
   { to: "/geofag-1/bergarter", label: "Berg" },
   { to: "/geofag-1/geologisk-tid", label: "Tid" },
   { to: "/geofag-1/norges-geologi", label: "Norge" },
@@ -33,6 +35,21 @@ export const NAV_GF1 = [
  */
 export const NAV_GF1_ROWS = [NAV_GF1.slice(0, 8), NAV_GF1.slice(8)] as const;
 
+export type NavItem = { readonly to: string; readonly label: string };
+export type NavGroup = { readonly label: string | null; readonly items: readonly NavItem[] };
+
+/**
+ * Mobilmenyen (under md) deler samme lenker i grupper med overskrifter. Rekkefølgen og lenkenavnene er
+ * de samme som i NAV_GF1. Overskriftene er bare struktur og er ikke lenker.
+ */
+export const NAV_GF1_GROUPS: readonly NavGroup[] = [
+  { label: "Start", items: NAV_GF1.slice(0, 2) },
+  { label: "Jordas indre", items: NAV_GF1.slice(2, 7) },
+  { label: "Bergarter og Norge", items: NAV_GF1.slice(7, 10) },
+  { label: "Landskap og samfunn", items: NAV_GF1.slice(10, 16) },
+  { label: "Annet", items: NAV_GF1.slice(16) },
+];
+
 export const NAV_GF2 = [
   { to: "/", label: "Forside" },
   { to: "/geofag-2", label: "Oversikt" },
@@ -41,18 +58,23 @@ export const NAV_GF2 = [
   { to: "/tema/vindsystemet", label: "Vind" },
   { to: "/tema/vaerkart", label: "Værkart" },
   { to: "/tema/lokale-vaersystemer", label: "Lokalt" },
+  { to: "/tema/skyer-nedbor-klimasoner", label: "Skyer" },
   { to: "/tema/jetstrommer", label: "Jet" },
   { to: "/tema/coriolis", label: "Coriolis" },
   { to: "/tema/havstrommer", label: "Hav" },
   { to: "/tema/klima", label: "Klima" },
-  { to: "/tema/klima/jetstrommer-atmosfaeriske-elver", label: "Jetstrømmer og atmosfæriske elver" },
   { to: "/tema/kryosfaeren", label: "Is" },
   { to: "/tema/numeriske-modeller", label: "Modeller" },
   { to: "/tema/paleoklima", label: "Paleo" },
   { to: "/tema/milankovitch", label: "Istider" },
+  { to: "/tema/naturlige-klimapadriv", label: "Naturlig" },
   { to: "/tema/vaerkatastrofer", label: "Farer" },
   { to: "/tema/tilpasning", label: "Tilpasning" },
   { to: "/tema/energi-hav-luft", label: "Energi" },
+  { to: "/tema/energi-regning", label: "Regning" },
+  { to: "/tema/klimaendring-menneskeskapt", label: "Menneske" },
+  { to: "/tema/klimatiltak", label: "Tiltak" },
+  { to: "/tema/klimaforskning", label: "Forskning" },
   { to: "/tema/felt-hav-luft-is", label: "Felt" },
   { to: "/poster", label: "Poster" },
 ] as const;
@@ -62,7 +84,232 @@ export const NAV_GF2 = [
  * Rad 1 er inngang, vær og hav. Rad 2 er klima, is, samfunn og metode.
  * Rekkefølgen er den samme som NAV_GF2.
  */
-export const NAV_GF2_ROWS = [NAV_GF2.slice(0, 10), NAV_GF2.slice(10)] as const;
+export const NAV_GF2_ROWS = [NAV_GF2.slice(0, 13), NAV_GF2.slice(13)] as const;
+
+/** Henter lenker fra NAV_GF2 i den rekkefølgen de står her. Kaster hvis en lenke ikke finnes. */
+function gf2(...to: string[]): readonly NavItem[] {
+  return to.map((t) => {
+    const item = NAV_GF2.find((n) => n.to === t);
+    if (!item) throw new Error(`NAV_GF2 mangler ${t}`);
+    return item;
+  });
+}
+
+/**
+ * Mobilmenyens grupper for Geofag 2, etter tema: atmosfære, hav, kryosfære og klima.
+ * Lenkenavnene er de samme som i NAV_GF2. Hver lenke står i nøyaktig én gruppe.
+ * Overskriftene er bare struktur og er ikke lenker.
+ */
+export const NAV_GF2_GROUPS: readonly NavGroup[] = [
+  { label: "Start", items: gf2("/", "/geofag-2", "/eksamen") },
+  {
+    label: "Atmosfære",
+    items: gf2(
+      "/tema/coriolis",
+      "/tema/hoytrykk-lavtrykk",
+      "/tema/vindsystemet",
+      "/tema/vaerkart",
+      "/tema/lokale-vaersystemer",
+      "/tema/skyer-nedbor-klimasoner",
+      "/tema/jetstrommer",
+      "/tema/vaerkatastrofer",
+    ),
+  },
+  { label: "Hav", items: gf2("/tema/havstrommer") },
+  { label: "Kryosfære", items: gf2("/tema/kryosfaeren") },
+  {
+    label: "Klima",
+    items: gf2(
+      "/tema/klima",
+      "/tema/numeriske-modeller",
+      "/tema/paleoklima",
+      "/tema/milankovitch",
+      "/tema/naturlige-klimapadriv",
+      "/tema/klimaendring-menneskeskapt",
+      "/tema/klimatiltak",
+      "/tema/klimaforskning",
+      "/tema/tilpasning",
+    ),
+  },
+  { label: "Energi", items: gf2("/tema/energi-hav-luft", "/tema/energi-regning") },
+  { label: "Annet", items: gf2("/tema/felt-hav-luft-is", "/poster") },
+];
+
+/** Mobilmenyens grupper for forsiden (hub-lenker, ingen overskrifter). */
+export const NAV_HUB_GROUPS: readonly NavGroup[] = [{ label: null, items: NAV_HUB }];
+
+
+/** Geografi (GEO01-02) — kapittelkort og meny. */
+export const GEO_THEMES = [
+  {
+    slug: "geo-verktoy",
+    pathSlug: "verktoy",
+    to: "/geografi/verktoy",
+    title: "Geografisk tenkning og verktøy",
+    kicker: "Metoder",
+    image: `${GEOGRAFI_BANNERE["verktoy"].base}.jpg`,
+    alt: GEOGRAFI_BANNERE["verktoy"].alt,
+    blurb: "Utforske og presentere geografiske forhold med kilder og kart, og forberede feltarbeid.",
+    maal: ["KM487", "KM486"],
+    status: "utkast" as const,
+  },
+  {
+    slug: "geo-feltarbeid",
+    pathSlug: "feltarbeid",
+    to: "/geografi/feltarbeid",
+    title: "Feltarbeid",
+    kicker: "Metoder",
+    image: `${GEOGRAFI_BANNERE["feltarbeid"].base}.jpg`,
+    alt: GEOGRAFI_BANNERE["feltarbeid"].alt,
+    blurb: "Planlegge, gjennomføre og presentere et geografisk feltarbeid med trygghet og kildekritikk.",
+    maal: ["KM486", "KM487"],
+    status: "utkast" as const,
+  },
+  {
+    slug: "geo-indre-krefter",
+    pathSlug: "indre-krefter",
+    to: "/geografi/indre-krefter",
+    title: "Indre krefter: platetektonikk, jordskjelv og vulkaner",
+    kicker: "Landskap",
+    image: `${GEOGRAFI_BANNERE["indre-krefter"].base}.jpg`,
+    alt: GEOGRAFI_BANNERE["indre-krefter"].alt,
+    blurb: "Jordas oppbygning, platetektonikk, jordskjelv, vulkaner og berggrunn — egne Vg1-sider for Geografi.",
+    maal: ["KM480", "KM483"],
+    status: "utkast" as const,
+  },
+  {
+    slug: "geo-landskap",
+    pathSlug: "landskap",
+    to: "/geografi/landskap",
+    title: "Ytre krefter og landskapet i Norge",
+    kicker: "Landskap",
+    image: `${GEOGRAFI_BANNERE["landskap"].base}.jpg`,
+    alt: GEOGRAFI_BANNERE["landskap"].alt,
+    blurb: "Forvitring, is, elver og kyst former landskapet, og landformene påvirker bosetting og ressursbruk.",
+    maal: ["KM480", "KM483"],
+    status: "utkast" as const,
+  },
+  {
+    slug: "geo-klima",
+    pathSlug: "klima",
+    to: "/geografi/klima",
+    title: "Vær, klima og klimaendringer",
+    kicker: "Klima",
+    image: `${GEOGRAFI_BANNERE["klima"].base}.jpg`,
+    alt: GEOGRAFI_BANNERE["klima"].alt,
+    blurb: "Vær og klima, sirkulasjoner, drivhuseffekt og hva klimaendringer betyr lokalt og globalt.",
+    maal: ["KM482", "KM483", "KM485"],
+    status: "utkast" as const,
+  },
+  {
+    slug: "geo-naturfare",
+    pathSlug: "naturfare",
+    to: "/geografi/naturfare",
+    title: "Naturfare og katastrofer",
+    kicker: "Fare",
+    image: `${GEOGRAFI_BANNERE["naturfare"].base}.jpg`,
+    alt: GEOGRAFI_BANNERE["naturfare"].alt,
+    blurb: "Skille fare, risiko og sårbarhet, og utforske en aktuell natur- eller miljøkatastrofe.",
+    maal: ["KM483", "KM482", "KM487"],
+    status: "utkast" as const,
+  },
+  {
+    slug: "geo-ressurser",
+    pathSlug: "ressurser",
+    to: "/geografi/ressurser",
+    title: "Naturressurser og arealbruk",
+    kicker: "Ressurser",
+    image: `${GEOGRAFI_BANNERE["ressurser"].base}.jpg`,
+    alt: GEOGRAFI_BANNERE["ressurser"].alt,
+    blurb: "Ressurstyper, arealbruk og interessekonflikter i Norge, Sápmi og nordområdene.",
+    maal: ["KM481", "KM480", "KM485"],
+    status: "utkast" as const,
+  },
+  {
+    slug: "geo-baerekraft",
+    pathSlug: "baerekraft",
+    to: "/geografi/baerekraft",
+    title: "Bærekraftig utvikling",
+    kicker: "Bærekraft",
+    image: `${GEOGRAFI_BANNERE["baerekraft"].base}.jpg`,
+    alt: GEOGRAFI_BANNERE["baerekraft"].alt,
+    blurb: "Utvikling, bærekraftsmål, fotavtrykk og Norges ressursbruk i et globalt perspektiv.",
+    maal: ["KM485", "KM484", "KM481"],
+    status: "utkast" as const,
+  },
+  {
+    slug: "geo-naering",
+    pathSlug: "naering",
+    to: "/geografi/naering",
+    title: "Næringsliv og globalisering",
+    kicker: "Samfunn",
+    image: `${GEOGRAFI_BANNERE["naering"].base}.jpg`,
+    alt: GEOGRAFI_BANNERE["naering"].alt,
+    blurb: "Næringsstruktur, lokalisering, verdikjeder og hvordan forbruk påvirker produksjon andre steder.",
+    maal: ["KM485", "KM481", "KM484"],
+    status: "utkast" as const,
+  },
+  {
+    slug: "geo-befolkning",
+    pathSlug: "befolkning",
+    to: "/geografi/befolkning",
+    title: "Befolkning og levekår",
+    kicker: "Samfunn",
+    image: `${GEOGRAFI_BANNERE["befolkning"].base}.jpg`,
+    alt: GEOGRAFI_BANNERE["befolkning"].alt,
+    blurb: "Demografiske mål, befolkningspyramider, overgangsmodellen og ulike levekår i verden.",
+    maal: ["KM484", "KM485"],
+    status: "utkast" as const,
+  },
+  {
+    slug: "geo-migrasjon",
+    pathSlug: "migrasjon",
+    to: "/geografi/migrasjon",
+    title: "Migrasjon",
+    kicker: "Samfunn",
+    image: `${GEOGRAFI_BANNERE["migrasjon"].base}.jpg`,
+    alt: GEOGRAFI_BANNERE["migrasjon"].alt,
+    blurb: "Typer migrasjon, skyve- og trekkfaktorer, flytting i Norge og den globale flyktningsituasjonen.",
+    maal: ["KM484", "KM481"],
+    status: "utkast" as const,
+  },
+] as const;
+
+export const NAV_GEO = [
+  { to: "/", label: "Forside" },
+  { to: "/geografi", label: "Oversikt" },
+  { to: "/geografi/verktoy", label: "Verktøy" },
+  { to: "/geografi/feltarbeid", label: "Felt" },
+  { to: "/geografi/indre-krefter", label: "Indre" },
+  { to: "/geografi/landskap", label: "Landskap" },
+  { to: "/geografi/klima", label: "Klima" },
+  { to: "/geografi/naturfare", label: "Naturfare" },
+  { to: "/geografi/ressurser", label: "Ressurser" },
+  { to: "/geografi/baerekraft", label: "Bærekraft" },
+  { to: "/geografi/naering", label: "Næring" },
+  { to: "/geografi/befolkning", label: "Befolkning" },
+  { to: "/geografi/migrasjon", label: "Migrasjon" },
+  { to: "/geografi/begreper", label: "Begreper" },
+  { to: "/poster", label: "Poster" },
+] as const;
+
+export const NAV_GEO_ROWS = [NAV_GEO.slice(0, 8), NAV_GEO.slice(8)] as const;
+
+export const NAV_GEO_GROUPS: readonly NavGroup[] = [
+  { label: "Start", items: NAV_GEO.slice(0, 2) },
+  { label: "Metoder", items: NAV_GEO.slice(2, 4) },
+  { label: "Natur og klima", items: NAV_GEO.slice(4, 8) },
+  { label: "Ressurser og bærekraft", items: NAV_GEO.slice(8, 10) },
+  { label: "Samfunn", items: NAV_GEO.slice(10, 13) },
+  { label: "Annet", items: NAV_GEO.slice(13) },
+];
+
+export function navGroupsForPath(pathname: string): readonly NavGroup[] {
+  if (pathname === "/") return NAV_HUB_GROUPS;
+  if (pathname.startsWith("/geofag-1")) return NAV_GF1_GROUPS;
+  if (pathname.startsWith("/geografi")) return NAV_GEO_GROUPS;
+  return NAV_GF2_GROUPS;
+}
 
 /** @deprecated use NAV_GF2 — kept so older imports still typecheck during the move */
 export const NAV = NAV_GF2;
@@ -70,12 +317,16 @@ export const NAV = NAV_GF2;
 export function navForPath(pathname: string) {
   if (pathname === "/") return NAV_HUB;
   if (pathname.startsWith("/geofag-1")) return NAV_GF1;
+  if (pathname.startsWith("/geografi")) return NAV_GEO;
   return NAV_GF2;
 }
 
 export function brandForPath(pathname: string) {
   if (pathname.startsWith("/geofag-1")) {
     return { title: "Geofag 1", sub: "Jorda under oss" };
+  }
+  if (pathname.startsWith("/geografi")) {
+    return { title: "Geografi", sub: "Sted, landskap og samfunn" };
   }
   if (
     pathname.startsWith("/geofag-2") ||
@@ -126,6 +377,16 @@ export const GF2_THEMES = [
     alt: "Polarfronten som bølge mellom kald og varm luft, med lavtrykk i bølgen",
     blurb:
       "Polarfrontsyklon steg for steg. Sjøbris, dalvind og føn. Samme fysikk i tre målestokker.",
+    status: "klar" as const,
+  },
+  {
+    to: "/tema/skyer-nedbor-klimasoner",
+    title: "Skyer, nedbør og klimasoner",
+    kicker: "Atmosfæren",
+    image: "/images/fig-stigende.jpg",
+    alt: "Mørke, høye skyer med nedbør under",
+    blurb:
+      "Fra vanndamp til sky og nedbør. Skytyper, kyst og innland, høyde, urbane varmeøyer og Köppens klimasoner.",
     status: "klar" as const,
   },
   {
@@ -209,6 +470,16 @@ export const GF2_THEMES = [
     status: "klar" as const,
   },
   {
+    to: "/tema/naturlige-klimapadriv",
+    title: "Naturlige klimapådriv",
+    kicker: "Klima over tid",
+    image: "/images/banner-naturlige-padriv.jpg",
+    alt: "Lav sol over horisonten, et vulkanutbrudd med askesky og en brefront mot mørkt hav med isflak",
+    blurb:
+      "Sola, vulkanene, platetektonikken, livet og indre variabilitet. Hva som virker på hvilken tidsskala, og hvor mye de betyr for oppvarmingen siden 1850.",
+    status: "klar" as const,
+  },
+  {
     to: "/tema/vaerkatastrofer",
     title: "Værkatastrofer",
     kicker: "Naturfarer",
@@ -236,6 +507,46 @@ export const GF2_THEMES = [
     alt: "Passatskyer over hav — vinden som energikilde, før den blir kilowatt",
     blurb:
       "Vindkraft gjør vind om til elektrisk energi. Havvind kan stå på sokkelen eller flyte. Tidevann kommer av månen og sola.",
+    status: "klar" as const,
+  },
+  {
+    to: "/tema/energi-regning",
+    title: "Å regne med energi",
+    kicker: "Ressurser",
+    image: "/images/fig-innstraling.jpg",
+    alt: "Jorda sett fra verdensrommet med sollys inn fra siden — energien alle ressursene bygger på",
+    blurb:
+      "Fra joule til terawattime, fra effekt til årsproduksjon. Regn brukstid og kapasitetsfaktor for Fosen Vind og Furuseth, og se hvordan kraftmarkedet og prisområdene virker.",
+    status: "klar" as const,
+  },
+  {
+    to: "/tema/klimaendring-menneskeskapt",
+    title: "Klimaendring og mennesket",
+    kicker: "Menneskeskapt klimapåvirkning",
+    image: "/images/fig-drivhus.jpg",
+    alt: "Jordas kant sett fra bane, med lys fra byer på nattsiden",
+    blurb:
+      "Karbonkretsløpet, drivhusgasser og GWP, utslipp, karbonbudsjett, SSP-scenarier, Parisavtalen og norske utslipp.",
+    status: "klar" as const,
+  },
+  {
+    to: "/tema/klimatiltak",
+    title: "Klimatiltak",
+    kicker: "Redusere utslipp",
+    image: "/images/banner-vind.jpg",
+    alt: "Jordas atmosfære med skyer og den tynne blå kanten mot rommet",
+    blurb:
+      "Hva som må kuttes, tiltak i energi, arealbruk og etterspørsel, virkemidler, rettferdighet, CCS og CDR.",
+    status: "klar" as const,
+  },
+  {
+    to: "/tema/klimaforskning",
+    title: "Hvordan vet vi det? Klimaforskning",
+    kicker: "Observasjoner og IPCC",
+    image: "/images/banner-klima.jpg",
+    alt: "Iskant ved en stor isbre mot åpent polarhav",
+    blurb:
+      "IPCC og usikkerhetsspråk, målinger fra stasjoner, Argo, satellitter og droner, proxyer og fingeravtrykk.",
     status: "klar" as const,
   },
   {
@@ -297,21 +608,21 @@ export const GF1_THEMES = [
     image: "/images/geo-jordskjelv-bolger-3d.jpg",
     alt: "3D-snitt av forkastningsbrudd, seismiske bølger og overflateskader",
     blurb:
-      "Plutselig brudd, skjelvdybde, P-, S- og overflatebølger, magnitude og intensitet, hva bølgene forteller om jordas indre, og hvorfor Norge skjelver.",
+      "Plutselig brudd, bølger, magnitude og intensitet, jordas indre, norske skjelv, skader, varsling og risiko.",
     status: "klar" as const,
-    maal: "Gjøre rede for bevegelser i jordas indre og hvilke konsekvenser de har for jordskorpa og jordoverflaten.",
+    maal: "Gjøre rede for bevegelser i jordas indre og for jordskjelv som naturfare, inkludert skader, varsling og risikovurdering.",
   },
   {
     slug: "jordskjelv-naturfare",
-    to: "/geofag-1/jordskjelv-naturfare",
-    title: "Jordskjelv og tsunamier som naturfare",
-    kicker: "Naturfarer i geosfæren",
-    image: "/images/geo-jordskjelv-bolger-3d.jpg",
-    alt: "3D-snitt av forkastningsbrudd, seismiske bølger og overflateskader",
+    to: "/geofag-1/tsunami",
+    title: "Tsunami",
+    kicker: "Naturfarer i hav og fjord",
+    image: "/images/fig-fjellskred-fjord.jpg",
+    alt: "Bratt fjellside med skredarr ned mot en fjord, med hus langs strandlinjen",
     blurb:
-      "Tsunami fra skjelv og skred, skadetyper, varsling, og fare, eksponering, sårbarhet og risiko vurdert med en enkel modell.",
+      "Hvordan en tsunami blir til, fra dypt hav til kyst, norske skredbølger, varsling og risiko før en hendelse.",
     status: "klar" as const,
-    maal: "Gjøre rede for jordskjelv og tsunamier som naturfarer, vurdere hvordan mennesker kan forebygge og tilpasse seg dem, og vurdere risiko ved hjelp av modellering.",
+    maal: "Gjøre rede for tsunami som naturfare knyttet til geosfæren og hydrosfæren, og vurdere risiko i et bestemt område ved hjelp av modellering.",
   },
   {
     slug: "bergarter",
@@ -483,14 +794,14 @@ export const KLIMA_SUBTHEMES = [
 /** Interaktive klimamodeller. Ingen CMS-post (står derfor ikke i KLIMA_SUBTHEMES). */
 export const KLIMA_MODELS = [
   {
-    to: "/tema/klima/jetstrommer-atmosfaeriske-elver",
+    to: "/tema/jetstrommer",
     title: "Jetstrømmer og atmosfæriske elver",
     subtitle: "Interaktiv undervisningsmodell",
     kicker: "Interaktiv modell",
     image: "/images/jetstrommer-modell.jpg",
     alt: "Verdenskart med jetstrømmer og atmosfæriske elver",
     blurb:
-      "Polarjet og subtropisk jet, Rossby-bølger og atmosfæriske elver. Skru på ENSO og IOD og se hvordan jetstrøm og nedbør endres.",
+      "Polarjet og subtropisk jet, Rossby-bølger og atmosfæriske elver. Modellen ligger i jetstrømmer-kapitlet. Skru på ENSO og IOD og se hvordan jetstrøm og nedbør endres.",
     status: "klar" as const,
   },
 ] as const;
@@ -507,6 +818,13 @@ export function allThemePaths(): string[] {
     ...GF1_THEMES.map((t) => t.to),
     ...GF2_THEMES.map((t) => t.to),
     ...KLIMA_SUBTHEMES.map((t) => t.to),
+    ...GEO_THEMES.map((t) => t.to),
+    "/geografi",
     "/tema/kryosfare",
+    "/tema/klima/jetstrommer-atmosfaeriske-elver",
   ];
+}
+
+export function geoTheme(pathSlug: string) {
+  return GEO_THEMES.find((t) => t.pathSlug === pathSlug);
 }

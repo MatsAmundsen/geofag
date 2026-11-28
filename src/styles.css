@@ -1,8 +1,36 @@
 @import "tailwindcss";
 
+/* Lokal skrifttype med samme bredde som webfonten, så kald lasting ikke flytter meny eller brødtekst. */
+@font-face {
+  font-family: "Source Sans Fallback";
+  src: local("Liberation Sans"), local("Arial"), local("Nimbus Sans");
+  size-adjust: 92.5%;
+  ascent-override: 90%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: "Fraunces Fallback";
+  src: local("Liberation Serif"), local("Georgia"), local("Times New Roman");
+  size-adjust: 108%;
+  ascent-override: 80%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+  font-weight: 500 600;
+  font-style: normal;
+  font-display: optional;
+}
+
+/* Variant «lys:» gjelder når kapittelsidene står i lyst tema (standard). Mørkt tema = data-tema="mork" på <html>. */
+@custom-variant lys (:root:not([data-tema="mork"]) &);
+
 @theme {
-  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", "Source Sans Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", "Fraunces Fallback", ui-serif, Georgia, "Times New Roman", serif;
 
   --color-background: #0b1014;
   --color-foreground: #e8eef2;
@@ -56,6 +84,209 @@
     html {
       scroll-padding-top: calc(var(--site-header-h, 10rem) + 0.75rem);
     }
+  }
+
+  /* Plass til tsunami-modellene før JS-en er lastet. Høyden er den ferdige lab-boksen.
+     Fra 64rem står notatkortene ved siden av hverandre. Den enda lavere høyden gjelder
+     bare når artikkelspalten selv er bred, så plakaten ikke får kapittelhøyden. */
+  .tsunami-plass[data-modell="m1"] { height: 1865px; }
+  .tsunami-plass[data-modell="m2"] { height: 1948px; }
+  .tsunami-plass[data-modell="m3"] { height: 1960px; }
+  .tsunami-plass[data-modell="m4"] { height: 1400px; }
+  .tsunami-plass[data-modell="m5"] { height: 1739px; }
+  .tsunami-plass[data-modell="m6"] { height: 1713px; }
+  .tsunami-plass[data-modell="m7"] { height: 2092px; }
+
+  @media (min-width: 360px) {
+    .tsunami-plass[data-modell="m1"] { height: 1797px; }
+    .tsunami-plass[data-modell="m2"] { height: 1805px; }
+    .tsunami-plass[data-modell="m3"] { height: 1843px; }
+    .tsunami-plass[data-modell="m4"] { height: 1283px; }
+    .tsunami-plass[data-modell="m5"] { height: 1640px; }
+    .tsunami-plass[data-modell="m6"] { height: 1535px; }
+    .tsunami-plass[data-modell="m7"] { height: 1940px; }
+  }
+
+  @media (min-width: 390px) {
+    .tsunami-plass[data-modell="m1"] { height: 1750px; }
+    .tsunami-plass[data-modell="m2"] { height: 1759px; }
+    .tsunami-plass[data-modell="m3"] { height: 1796px; }
+    .tsunami-plass[data-modell="m4"] { height: 1261px; }
+    .tsunami-plass[data-modell="m5"] { height: 1573px; }
+    .tsunami-plass[data-modell="m6"] { height: 1493px; }
+    .tsunami-plass[data-modell="m7"] { height: 1897px; }
+  }
+
+  @media (min-width: 40rem) {
+    .tsunami-plass[data-modell="m1"] { height: 1400px; }
+    .tsunami-plass[data-modell="m2"] { height: 1179px; }
+    .tsunami-plass[data-modell="m3"] { height: 1225px; }
+    .tsunami-plass[data-modell="m4"] { height: 922px; }
+    .tsunami-plass[data-modell="m5"] { height: 1502px; }
+    .tsunami-plass[data-modell="m6"] { height: 1198px; }
+    .tsunami-plass[data-modell="m7"] { height: 1385px; }
+  }
+
+  @media (min-width: 64rem) {
+    .tsunami-plass[data-modell="m1"] { height: 1091px; }
+    .tsunami-plass[data-modell="m2"] { height: 1164px; }
+    .tsunami-plass[data-modell="m3"] { height: 1210px; }
+    .tsunami-plass[data-modell="m4"] { height: 884px; }
+    .tsunami-plass[data-modell="m5"] { height: 1510px; }
+    .tsunami-plass[data-modell="m6"] { height: 1160px; }
+    .tsunami-plass[data-modell="m7"] { height: 1415px; }
+  }
+
+  /* Jordskjelv-figurene. Målt ferdig boks. Diagrammene har et rullende minstemål, så høyden følger ikke beholderens sideforhold. */
+  .kapittel-plass[data-widget="HyposenterForklaring"] { height: 217px; }
+  .kapittel-plass[data-widget="ElasticRebound"] { height: 791px; }
+  .kapittel-plass[data-widget="SjekkJordskjelv1"] { height: 760px; }
+  .kapittel-plass[data-widget="BoundaryQuakes"] { height: 367px; }
+  .kapittel-plass[data-widget="SjekkJordskjelv2"] { height: 726px; }
+  .kapittel-plass[data-widget="Partikkelbolger"] { height: 818px; }
+  .kapittel-plass[data-widget="Bolgegenerering"] { height: 1624px; }
+  .kapittel-plass[data-widget="SjekkJordskjelv3"] { height: 644px; }
+  .kapittel-plass[data-widget="Seismogram"] { height: 426px; }
+  .kapittel-plass[data-widget="SjekkJordskjelvSkade"] { height: 742px; }
+  .kapittel-plass[data-widget="SjekkJordskjelvVarsling"] { height: 446px; }
+  .kapittel-plass[data-widget="SjekkJordskjelv4"] { height: 748px; }
+  .kapittel-plass[data-widget="SjekkJordskjelv5"] { height: 710px; }
+  .kapittel-plass[data-widget="JordasBolger"] { height: 938px; }
+  .kapittel-plass[data-widget="IntraplateForklaring"] { height: 217px; }
+  .kapittel-plass[data-widget="NorwayEarthquakes"] { height: 432px; }
+  .kapittel-plass[data-widget="SjekkJordskjelv6"] { height: 750px; }
+  .kapittel-plass[data-widget="QuizJordskjelv"] { height: 2704px; }
+
+  @media (min-width: 360px) {
+    .kapittel-plass[data-widget="HyposenterForklaring"] { height: 217px; }
+    .kapittel-plass[data-widget="ElasticRebound"] { height: 791px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv1"] { height: 700px; }
+    .kapittel-plass[data-widget="BoundaryQuakes"] { height: 364px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv2"] { height: 704px; }
+    .kapittel-plass[data-widget="Partikkelbolger"] { height: 776px; }
+    .kapittel-plass[data-widget="Bolgegenerering"] { height: 1542px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv3"] { height: 608px; }
+    .kapittel-plass[data-widget="Seismogram"] { height: 406px; }
+    .kapittel-plass[data-widget="SjekkJordskjelvSkade"] { height: 720px; }
+    .kapittel-plass[data-widget="SjekkJordskjelvVarsling"] { height: 428px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv4"] { height: 728px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv5"] { height: 688px; }
+    .kapittel-plass[data-widget="JordasBolger"] { height: 892px; }
+    .kapittel-plass[data-widget="IntraplateForklaring"] { height: 195px; }
+    .kapittel-plass[data-widget="NorwayEarthquakes"] { height: 429px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv6"] { height: 706px; }
+    .kapittel-plass[data-widget="QuizJordskjelv"] { height: 2562px; }
+  }
+
+  @media (min-width: 390px) {
+    .kapittel-plass[data-widget="HyposenterForklaring"] { height: 195px; }
+    .kapittel-plass[data-widget="ElasticRebound"] { height: 726px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv1"] { height: 662px; }
+    .kapittel-plass[data-widget="BoundaryQuakes"] { height: 356px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv2"] { height: 662px; }
+    .kapittel-plass[data-widget="Partikkelbolger"] { height: 776px; }
+    .kapittel-plass[data-widget="Bolgegenerering"] { height: 1493px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv3"] { height: 608px; }
+    .kapittel-plass[data-widget="Seismogram"] { height: 399px; }
+    .kapittel-plass[data-widget="SjekkJordskjelvSkade"] { height: 700px; }
+    .kapittel-plass[data-widget="SjekkJordskjelvVarsling"] { height: 408px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv4"] { height: 708px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv5"] { height: 648px; }
+    .kapittel-plass[data-widget="JordasBolger"] { height: 859px; }
+    .kapittel-plass[data-widget="IntraplateForklaring"] { height: 195px; }
+    .kapittel-plass[data-widget="NorwayEarthquakes"] { height: 402px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv6"] { height: 686px; }
+    .kapittel-plass[data-widget="QuizJordskjelv"] { height: 2484px; }
+  }
+
+  @media (min-width: 48rem) {
+    .kapittel-plass[data-widget="HyposenterForklaring"] { height: 126px; }
+    .kapittel-plass[data-widget="ElasticRebound"] { height: 618px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv1"] { height: 594px; }
+    .kapittel-plass[data-widget="BoundaryQuakes"] { height: 491px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv2"] { height: 594px; }
+    .kapittel-plass[data-widget="Partikkelbolger"] { height: 675px; }
+    .kapittel-plass[data-widget="Bolgegenerering"] { height: 984px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv3"] { height: 594px; }
+    .kapittel-plass[data-widget="Seismogram"] { height: 555px; }
+    .kapittel-plass[data-widget="SjekkJordskjelvSkade"] { height: 594px; }
+    .kapittel-plass[data-widget="SjekkJordskjelvVarsling"] { height: 380px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv4"] { height: 612px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv5"] { height: 594px; }
+    .kapittel-plass[data-widget="JordasBolger"] { height: 701px; }
+    .kapittel-plass[data-widget="IntraplateForklaring"] { height: 126px; }
+    .kapittel-plass[data-widget="NorwayEarthquakes"] { height: 515px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv6"] { height: 612px; }
+    .kapittel-plass[data-widget="QuizJordskjelv"] { height: 2060px; }
+  }
+
+  /* Plakaten er smalere enn kapittelsiden ved samme vindu. Den brede høyden gjelder først når spalten faktisk er bred. */
+  article {
+    container-name: kapittel-spalte;
+    container-type: inline-size;
+  }
+
+  @container kapittel-spalte (min-width: 50rem) {
+    .kapittel-plass[data-widget="ElasticRebound"] { height: 672px; }
+    .kapittel-plass[data-widget="BoundaryQuakes"] { height: 535px; }
+    .kapittel-plass[data-widget="Partikkelbolger"] { height: 713px; }
+    .kapittel-plass[data-widget="Bolgegenerering"] { height: 1046px; }
+    .kapittel-plass[data-widget="Seismogram"] { height: 581px; }
+    .kapittel-plass[data-widget="SjekkJordskjelv4"] { height: 594px; }
+    .kapittel-plass[data-widget="JordasBolger"] { height: 761px; }
+    .kapittel-plass[data-widget="IntraplateForklaring"] { height: 104px; }
+    .kapittel-plass[data-widget="NorwayEarthquakes"] { height: 559px; }
+    .tsunami-plass[data-modell="m1"] { height: 1048px; }
+    .tsunami-plass[data-modell="m2"] { height: 1078px; }
+    .tsunami-plass[data-modell="m3"] { height: 1144px; }
+    .tsunami-plass[data-modell="m4"] { height: 884px; }
+    .tsunami-plass[data-modell="m5"] { height: 1552px; }
+    .tsunami-plass[data-modell="m6"] { height: 1093px; }
+    .tsunami-plass[data-modell="m7"] { height: 1330px; }
+  }
+
+  /* Quizene er tekst. Høyden er målt ferdig boks ved 320, 390, 768 og 1280. */
+  .quiz-plass[data-quiz="SjekkTsunami1"] { height: 762px; }
+  .quiz-plass[data-quiz="SjekkTsunami2"] { height: 762px; }
+  .quiz-plass[data-quiz="SjekkTsunami3"] { height: 700px; }
+  .quiz-plass[data-quiz="SjekkTsunami4"] { height: 428px; }
+  .quiz-plass[data-quiz="SjekkTsunami5"] { height: 492px; }
+  .quiz-plass[data-quiz="SjekkTsunami6"] { height: 742px; }
+  .quiz-plass[data-quiz="QuizTsunami"] { height: 1868px; }
+
+  @media (min-width: 360px) {
+    .quiz-plass[data-quiz="SjekkTsunami1"] { height: 666px; }
+    .quiz-plass[data-quiz="SjekkTsunami2"] { height: 666px; }
+    .quiz-plass[data-quiz="SjekkTsunami3"] { height: 640px; }
+    .quiz-plass[data-quiz="SjekkTsunami4"] { height: 390px; }
+    .quiz-plass[data-quiz="SjekkTsunami5"] { height: 470px; }
+    .quiz-plass[data-quiz="SjekkTsunami6"] { height: 702px; }
+    .quiz-plass[data-quiz="QuizTsunami"] { height: 1724px; }
+  }
+
+  @media (min-width: 390px) {
+    .quiz-plass[data-quiz="SjekkTsunami1"] { height: 648px; }
+    .quiz-plass[data-quiz="SjekkTsunami2"] { height: 648px; }
+    .quiz-plass[data-quiz="SjekkTsunami3"] { height: 622px; }
+    .quiz-plass[data-quiz="SjekkTsunami4"] { height: 390px; }
+    .quiz-plass[data-quiz="SjekkTsunami5"] { height: 470px; }
+    .quiz-plass[data-quiz="SjekkTsunami6"] { height: 702px; }
+    .quiz-plass[data-quiz="QuizTsunami"] { height: 1624px; }
+  }
+
+  @media (min-width: 40rem) {
+    .quiz-plass[data-quiz="SjekkTsunami1"] { height: 594px; }
+    .quiz-plass[data-quiz="SjekkTsunami2"] { height: 594px; }
+    .quiz-plass[data-quiz="SjekkTsunami3"] { height: 594px; }
+    .quiz-plass[data-quiz="SjekkTsunami4"] { height: 380px; }
+    .quiz-plass[data-quiz="SjekkTsunami5"] { height: 402px; }
+    .quiz-plass[data-quiz="SjekkTsunami6"] { height: 594px; }
+    .quiz-plass[data-quiz="QuizTsunami"] { height: 1262px; }
+  }
+
+  @container kapittel-spalte (min-width: 50rem) {
+    .quiz-plass[data-quiz="SjekkTsunami5"] { height: 380px; }
+    .quiz-plass[data-quiz="QuizTsunami"] { height: 1222px; }
   }
 
   body {
@@ -413,7 +644,7 @@ article :is(p, li, figcaption, td, th, dd, blockquote) a:not(.no-underline):not(
   box-shadow: 0 0 0 2px #ffffff;
 }
 
-/* Jetstrømmer og atmosfæriske elver (undervisningsmodell, /tema/klima/jetstrommer-atmosfaeriske-elver) */
+/* Jetstrømmer og atmosfæriske elver (undervisningsmodell, embed i /tema/jetstrommer) */
 .jet-breakout {
   width: min(100vw - 2rem, 80rem);
   margin-inline: calc(50% - min(50vw - 1rem, 40rem));
@@ -548,4 +779,527 @@ article :is(p, li, figcaption, td, th, dd, blockquote) a:not(.no-underline):not(
   .lv-anim:not(.motion-unlocked) .lv-p {
     visibility: hidden;
   }
+}
+
+/*
+ * Kapittel- og emnesider: lyst tema «Lys mint og skog».
+ * Tema bytter med knappen i kapittelheaderen: data-tema="mork" på <html> (satt av script i <head>) gir det opprinnelige mørke temaet uten overstyringer.
+ * Temaet gjelder bare når siden har emne-layouten (.kapittel-lys i topic-layout.tsx). :root:has() gjør at også
+ * dialoger og menyer som rendres utenfor layouten (portaler) får samme farger. Forsidene (/, /geofag-1, /geofag-2)
+ * har ikke klassen og er uendret. Figurer og modeller er tegnet for mørk bunn og beholder det mørke temaet.
+ */
+:root:not([data-tema="mork"]):has(.kapittel-lys) {
+  color-scheme: light;
+  --color-background: #f2f8f4;
+  --color-foreground: #14261d;
+  --color-card: #ffffff;
+  --color-card-foreground: #14261d;
+  --color-muted: #e3efe7;
+  --color-muted-foreground: #46594d;
+  --color-primary: #17684a;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #dcebe1;
+  --color-secondary-foreground: #14261d;
+  --color-accent: #cde5d6;
+  --color-accent-foreground: #14261d;
+  --color-border: #bcd4c4;
+  --color-ring: #17684a;
+  --color-lava: #9a4109;
+  --color-lava-foreground: #ffffff;
+  --color-amber-200: oklch(41.4% 0.112 45.904);
+  --color-amber-300: oklch(47.3% 0.137 46.201);
+  --color-amber-400: oklch(47.3% 0.137 46.201);
+  --color-amber-500: oklch(66.6% 0.179 58.318);
+  --color-amber-600: oklch(55.5% 0.163 48.998);
+  --color-amber-900: oklch(92.4% 0.12 95.746);
+  --color-amber-950: oklch(96.2% 0.059 95.617);
+  --color-sky-200: oklch(39.1% 0.09 240.876);
+  --color-sky-300: oklch(44.3% 0.11 240.79);
+  --color-sky-400: oklch(50% 0.134 242.749);
+  --color-sky-500: oklch(58.8% 0.158 241.966);
+  --color-sky-600: oklch(50% 0.134 242.749);
+  --color-sky-900: oklch(90.1% 0.058 230.902);
+  --color-sky-950: oklch(95.1% 0.026 236.824);
+  --color-rose-200: oklch(41% 0.159 10.272);
+  --color-rose-300: oklch(45.5% 0.188 13.697);
+  --color-rose-400: oklch(51.4% 0.222 16.935);
+  --color-rose-500: oklch(58.6% 0.253 17.585);
+  --color-rose-600: oklch(51.4% 0.222 16.935);
+  --color-rose-700: oklch(45.5% 0.188 13.697);
+  --color-rose-950: oklch(94.1% 0.03 12.58);
+  --color-emerald-200: oklch(37.8% 0.077 168.94);
+  --color-emerald-300: oklch(43.2% 0.095 166.913);
+  --color-emerald-400: oklch(50.8% 0.118 165.612);
+  --color-emerald-500: oklch(59.6% 0.145 163.225);
+  --color-emerald-950: oklch(95% 0.052 163.051);
+  --color-teal-300: oklch(43.7% 0.078 188.216);
+  --color-teal-400: oklch(51.1% 0.096 186.391);
+  --color-teal-500: oklch(60% 0.118 184.704);
+  --color-teal-600: oklch(51.1% 0.096 186.391);
+  --color-teal-950: oklch(95.3% 0.051 180.801);
+  --color-orange-300: oklch(47% 0.157 37.304);
+  --color-orange-400: oklch(47% 0.157 37.304);
+  --color-orange-500: oklch(64.6% 0.222 41.116);
+  --color-orange-950: oklch(95.4% 0.038 75.164);
+  --color-red-500: oklch(57.7% 0.245 27.325);
+  --color-red-950: oklch(93.6% 0.032 17.717);
+  --color-yellow-300: oklch(47.6% 0.114 61.907);
+  --color-yellow-400: oklch(47.6% 0.114 61.907);
+  --color-slate-200: oklch(27.9% 0.041 260.031);
+  --color-slate-300: oklch(37.2% 0.044 257.287);
+  --color-slate-800: oklch(92.9% 0.013 255.508);
+  --color-slate-900: oklch(96.8% 0.007 247.896);
+  --color-slate-950: oklch(98.4% 0.003 247.858);
+}
+
+/*
+ * Figurer beholder det mørke temaet også på lyse kapittelsider (variablene over). Figurer
+ * uten egen bakgrunn arvet sidens lyse flate og fikk lys tekst på lys bunn (axe color-contrast).
+ * Her får de samme mørke kortflate som figurene med bg-card. I @layer base, så en bg-klasse
+ * på figuren går foran.
+ */
+@layer base {
+  :root:not([data-tema="mork"]):has(.kapittel-lys) :where(figure) {
+    background-color: var(--color-card);
+  }
+}
+
+:root:not([data-tema="mork"]):has(.kapittel-lys) :is(figure, .jet-root) {
+  --color-background: #0b1014;
+  --color-foreground: #e8eef2;
+  --color-card: #141c22;
+  --color-card-foreground: #e8eef2;
+  --color-muted: #1b262e;
+  --color-muted-foreground: #8b9aa6;
+  --color-primary: #6fb3b8;
+  --color-primary-foreground: #0b1014;
+  --color-secondary: #1b262e;
+  --color-secondary-foreground: #e8eef2;
+  --color-accent: #243038;
+  --color-accent-foreground: #e8eef2;
+  --color-border: #2a3943;
+  --color-ring: #6fb3b8;
+  --color-lava: #e0894a;
+  --color-lava-foreground: #1a0c08;
+  --color-amber-200: oklch(92.4% 0.12 95.746);
+  --color-amber-300: oklch(87.9% 0.169 91.605);
+  --color-amber-400: oklch(82.8% 0.189 84.429);
+  --color-amber-500: oklch(76.9% 0.188 70.08);
+  --color-amber-600: oklch(66.6% 0.179 58.318);
+  --color-amber-900: oklch(41.4% 0.112 45.904);
+  --color-amber-950: oklch(27.9% 0.077 45.635);
+  --color-sky-200: oklch(90.1% 0.058 230.902);
+  --color-sky-300: oklch(82.8% 0.111 230.318);
+  --color-sky-400: oklch(74.6% 0.16 232.661);
+  --color-sky-500: oklch(68.5% 0.169 237.323);
+  --color-sky-600: oklch(58.8% 0.158 241.966);
+  --color-sky-900: oklch(39.1% 0.09 240.876);
+  --color-sky-950: oklch(29.3% 0.066 243.157);
+  --color-rose-200: oklch(89.2% 0.058 10.001);
+  --color-rose-300: oklch(81% 0.117 11.638);
+  --color-rose-400: oklch(71.2% 0.194 13.428);
+  --color-rose-500: oklch(64.5% 0.246 16.439);
+  --color-rose-600: oklch(58.6% 0.253 17.585);
+  --color-rose-700: oklch(51.4% 0.222 16.935);
+  --color-rose-950: oklch(27.1% 0.105 12.094);
+  --color-emerald-200: oklch(90.5% 0.093 164.15);
+  --color-emerald-300: oklch(84.5% 0.143 164.978);
+  --color-emerald-400: oklch(76.5% 0.177 163.223);
+  --color-emerald-500: oklch(69.6% 0.17 162.48);
+  --color-emerald-950: oklch(26.2% 0.051 172.552);
+  --color-teal-300: oklch(85.5% 0.138 181.071);
+  --color-teal-400: oklch(77.7% 0.152 181.912);
+  --color-teal-500: oklch(70.4% 0.14 182.503);
+  --color-teal-600: oklch(60% 0.118 184.704);
+  --color-teal-950: oklch(27.7% 0.046 192.524);
+  --color-orange-300: oklch(83.7% 0.128 66.29);
+  --color-orange-400: oklch(75% 0.183 55.934);
+  --color-orange-500: oklch(70.5% 0.213 47.604);
+  --color-orange-950: oklch(26.6% 0.079 36.259);
+  --color-red-500: oklch(63.7% 0.237 25.331);
+  --color-red-950: oklch(25.8% 0.092 26.042);
+  --color-yellow-300: oklch(90.5% 0.182 98.111);
+  --color-yellow-400: oklch(85.2% 0.199 91.936);
+  --color-slate-200: oklch(92.9% 0.013 255.508);
+  --color-slate-300: oklch(86.9% 0.022 252.894);
+  --color-slate-800: oklch(27.9% 0.041 260.031);
+  --color-slate-900: oklch(20.8% 0.042 265.755);
+  --color-slate-950: oklch(12.9% 0.042 264.695);
+  color: var(--color-foreground);
+}
+
+/*
+ * Figurer tegnet for hvit bunn (mørk tekst som #334155, lyse kart og koropletkart) får hvit flate
+ * på lyse kapittelsider. De semantiske fargevariablene (foreground, card, border …) arves fra siden
+ * i stedet for figurens mørke variabler over, så tekst, skjemaer og kanter følger det lyse temaet.
+ * Tailwind-paletten (slate-200 osv.) beholder standardverdiene fra figurregelen over, siden disse
+ * figurene er tegnet med standardpaletten. Lista over figurer og flate står i
+ * src/lib/geografi-figurflate.ts og testes i geografi-figurflate.test.ts.
+ */
+:root:not([data-tema="mork"]):has(.kapittel-lys) figure.geo-lys-flate {
+  --color-background: inherit;
+  --color-foreground: inherit;
+  --color-card: inherit;
+  --color-card-foreground: inherit;
+  --color-muted: inherit;
+  --color-muted-foreground: inherit;
+  --color-primary: inherit;
+  --color-primary-foreground: inherit;
+  --color-secondary: inherit;
+  --color-secondary-foreground: inherit;
+  --color-accent: inherit;
+  --color-accent-foreground: inherit;
+  --color-border: inherit;
+  --color-ring: inherit;
+  --color-lava: inherit;
+  --color-lava-foreground: inherit;
+  background-color: #ffffff;
+  border-color: #bcd4c4;
+  color: var(--color-foreground);
+}
+:root:not([data-tema="mork"]):has(.kapittel-lys) figure.geo-lys-flate .geo-merkelapp {
+  border-color: #d97706;
+  background-color: #fef3c7;
+  color: #78350f;
+}
+
+/* Temaknappen (kapittelheader). Ikonet og teksten følger data-tema direkte i CSS, så de er riktige fra første maling. */
+.tema-knapp .tema-til-lys { display: none; }
+:root[data-tema="mork"] .tema-knapp .tema-til-lys { display: inline-flex; }
+:root[data-tema="mork"] .tema-knapp .tema-til-mork { display: none; }
+
+/*
+ * Markerte felt (markdown-blockquote).
+ * Standard (= /poster m.m.): samme diskrete venstrestrek som før grønn callout.
+ * Grønn callout med hvit tekst gjelder BARE kapittelsider (.kapittel-lys i topic-layout),
+ * ikke /poster/<slug>, forsider eller Callout-komponenten.
+ */
+.kapittel-callout {
+  border-left: 2px solid color-mix(in oklab, var(--color-primary) 50%, transparent);
+  padding-left: 1rem;
+  color: var(--color-muted-foreground);
+}
+
+.kapittel-lys .kapittel-callout {
+  --callout-bg: #145a40;
+  --callout-fg: #ffffff;
+  --callout-link: #b8e0c8;
+  --callout-link-hover: #e8fff0;
+  --callout-accent: #6ee7b7;
+  --callout-soft: color-mix(in srgb, #ffffff 14%, #145a40);
+  --callout-line: color-mix(in srgb, #ffffff 28%, #145a40);
+  /* N1: callout-bg som fallback; .scroll-frame setter ellers --color-background på nytt. */
+  --scroll-fade: var(--callout-bg);
+  margin-block: 1.25rem;
+  max-width: 100%;
+  padding: 1rem 1.15rem 1rem 1.05rem;
+  border-radius: 0.75rem;
+  border-left: 0.25rem solid var(--callout-accent);
+  background: var(--callout-bg);
+  color: var(--callout-fg);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.kapittel-lys .kapittel-callout > :first-child {
+  margin-top: 0;
+}
+
+.kapittel-lys .kapittel-callout > :last-child {
+  margin-bottom: 0;
+}
+
+.kapittel-lys .kapittel-callout :is(p, li, td, th, dd, dt, strong, b, em, i, h1, h2, h3, h4, h5, h6) {
+  color: var(--callout-fg);
+}
+
+.kapittel-lys .kapittel-callout :is(strong, b) {
+  font-weight: 700;
+}
+
+.kapittel-lys .kapittel-callout a:not(.no-underline):not(.flex):not(:has(p, h1, h2, h3, h4, img)) {
+  color: var(--callout-link);
+  text-decoration-line: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  text-decoration-skip-ink: auto;
+}
+
+.kapittel-lys .kapittel-callout a:not(.no-underline):not(.flex):not(:has(p, h1, h2, h3, h4, img)):hover,
+.kapittel-lys .kapittel-callout a:not(.no-underline):not(.flex):not(:has(p, h1, h2, h3, h4, img)):focus-visible {
+  color: var(--callout-link-hover);
+  text-decoration-thickness: 2px;
+}
+
+.kapittel-lys .kapittel-callout code {
+  background: var(--callout-soft);
+  color: var(--callout-fg);
+}
+
+.kapittel-lys .kapittel-callout :is(table, th, td) {
+  border-color: var(--callout-line);
+  color: var(--callout-fg);
+}
+
+.kapittel-lys .kapittel-callout hr {
+  border-color: var(--callout-line);
+}
+
+/* Hint-pille inne i grønn callout: hvit tekst på grønn pille (≥4,5:1). */
+.kapittel-lys .kapittel-callout .scroll-frame__hint {
+  color: var(--callout-fg);
+  border-color: var(--callout-line);
+  background: color-mix(in srgb, var(--callout-bg) 88%, #000000);
+}
+
+/* Mer spesifikk enn .scroll-frame { --scroll-fade: var(--color-background) } (:331). */
+.kapittel-lys .kapittel-callout .scroll-frame {
+  --scroll-fade: var(--callout-bg, #145a40);
+}
+
+/*
+ * Figurer med egen lys og mørk utgave (Geografi figur 8.5, baerekraft-valg.tsx). Mørk utgave
+ * som standard (mørkt tema og sider uten kapittel-layout). På lyse kapittelsider vises den lyse
+ * utgaven på hvit flate med lyse tekstfarger, i stedet for den mørke figurflaten over.
+ */
+.geo-tema-figur {
+  background-color: var(--color-card);
+}
+.geo-tema-figur__lys {
+  display: none;
+}
+.geo-tema-figur__mork,
+.geo-tema-figur__lys {
+  max-width: 100%;
+}
+:root:not([data-tema="mork"]):has(.kapittel-lys) .geo-tema-figur {
+  --color-foreground: #14261d;
+  --color-card-foreground: #14261d;
+  --color-muted-foreground: #46594d;
+  --color-border: #bcd4c4;
+  --color-primary: #17684a;
+  background-color: #ffffff;
+  border-color: #bcd4c4;
+  color: #14261d;
+}
+:root:not([data-tema="mork"]):has(.kapittel-lys) .geo-tema-figur .geo-tema-figur__lys {
+  display: block;
+}
+:root:not([data-tema="mork"]):has(.kapittel-lys) .geo-tema-figur .geo-tema-figur__mork {
+  display: none;
+}
+
+/*
+ * Innblikk-boks (Geografi, poster-body.tsx): samme grønne familie som callout-ene over
+ * (#145a40, grønn venstrestrek), men lys flate og egen etikett med ikon, så den skilles fra
+ * fakta-callouts. Brødtekst, figurer og tabeller inni beholder sidens farger.
+ * Mørkt tema er standard; lyst tema overstyres under.
+ */
+.innblikk-boks {
+  --innblikk-flate: color-mix(in srgb, #145a40 24%, var(--color-background));
+  --innblikk-kant: color-mix(in srgb, #6ee7b7 35%, var(--color-background));
+  --innblikk-strek: #6ee7b7;
+  margin-block: 2rem;
+  max-width: 100%;
+  min-width: 0;
+  padding: 1rem 1rem 1.15rem 1rem;
+  border: 1px solid var(--innblikk-kant);
+  border-left: 0.25rem solid var(--innblikk-strek);
+  border-radius: 0.75rem;
+  background: var(--innblikk-flate);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 640px) {
+  .innblikk-boks {
+    padding: 1.25rem 1.5rem 1.4rem 1.35rem;
+  }
+}
+:root:not([data-tema="mork"]):has(.kapittel-lys) .innblikk-boks {
+  --innblikk-flate: #e6f1ea;
+  --innblikk-kant: #9cc3ab;
+  --innblikk-strek: #145a40;
+}
+.innblikk-etikett {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.75rem;
+  padding: 0.2rem 0.65rem 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: #145a40;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.innblikk-innhold > :first-child > :first-child,
+.innblikk-innhold > :first-child > :first-child > :first-child {
+  margin-top: 0;
+}
+.innblikk-innhold > :last-child > :last-child {
+  margin-bottom: 0;
+}
+
+/* Geografi kap. 1–2: SVG-tekst skaleres med figuren. Under 390 px blir 15/34
+ * brukerenheter mindre enn 12 px, så de løftes her (CSS-px = brukerenheter i SVG).
+ * 18 × 0,675 ≈ 12,1 px ved 320; ved 390 og bredere gjelder attributtverdien. */
+@media (max-width: 389.98px) {
+  .geo-figur svg [font-size="15"] { font-size: 18px; }
+  .geo-figur svg [font-size="34"] { font-size: 40px; }
+}
+
+/* Reserve Geografi figure slots before the lazy registry or chapter arrives.
+ * flow-root contains the figure's margins: fallback and loaded widget share a
+ * persistent box (.geo-plass in poster-body.tsx). Per-widget sizes follow below. */
+.geo-plass {
+  display: flow-root;
+  margin-block: 2rem;
+  min-height: var(--geo-slot, 0px);
+}
+/* Rammen bærer margen, så den kollapser mot avsnittene som i main. Figuren og
+ * plassholderen inni har ingen egen ytre marg (heller ikke en figur som ligger
+ * først i en omsluttende div, slik som 1.4). */
+.geo-plass > * {
+  margin-block: 0;
+}
+.geo-plass > :first-child > figure:first-child {
+  margin-top: 0;
+}
+
+/* Default-state heights measured 10.11.2026 on /geografi/verktoy and /feltarbeid
+ * (320/390/640/768/1024 px), exact content height without the wrapper margin, no
+ * slack. Keep in sync with figure layout changes. Only a min-height: interaction
+ * may grow the slot. */
+.geo-plass[data-widget="GeoVerktoyMonster"] { --geo-slot: 627px; }
+.geo-plass[data-widget="GeoVerktoyMercator"] { --geo-slot: 631px; }
+.geo-plass[data-widget="GeoVerktoyGallPeters"] { --geo-slot: 744px; }
+.geo-plass[data-widget="GeoVerktoyGradnett"] { --geo-slot: 815px; }
+.geo-plass[data-widget="GeoVerktoyTopokart"] { --geo-slot: 1398px; }
+.geo-plass[data-widget="GeoVerktoyKartSammenlikning"] { --geo-slot: 811px; }
+.geo-plass[data-widget="GeoVerktoyMentalt"] { --geo-slot: 788px; }
+.geo-plass[data-widget="GeoVerktoyBlueMarble"] { --geo-slot: 604px; }
+.geo-plass[data-widget="GeoVerktoyGisLag"] { --geo-slot: 897px; }
+.geo-plass[data-widget="GeoVerktoySnow"] { --geo-slot: 918px; }
+.geo-plass[data-widget="GeoVerktoyTemaValg"] { --geo-slot: 688px; }
+.geo-plass[data-widget="GeoFeltUtvalg"] { --geo-slot: 630px; }
+.geo-plass[data-widget="GeoFeltProsess"] { --geo-slot: 692px; }
+.geo-plass[data-widget="GeoFeltPlanmal"] { --geo-slot: 1477px; }
+.geo-plass[data-widget="GeoFeltMetodevalg"] { --geo-slot: 1305px; }
+.geo-plass[data-widget="GeoFeltloggVg1"] { --geo-slot: 1422px; }
+.geo-plass[data-widget="GeoFeltMaalepunkter"] { --geo-slot: 680px; }
+.geo-plass[data-widget="GeoFeltEtikk"] { --geo-slot: 853px; }
+.geo-plass[data-widget="GeoFeltBearbeiding"] { --geo-slot: 536px; }
+.geo-plass[data-widget="GeoFeltFeilkilder"] { --geo-slot: 1445px; }
+.geo-plass[data-widget="GeoFeltMikroklimaEget"] { --geo-slot: 795px; }
+@media (min-width: 390px) {
+  .geo-plass[data-widget="GeoVerktoyMonster"] { --geo-slot: 569px; }
+  .geo-plass[data-widget="GeoVerktoyMercator"] { --geo-slot: 623px; }
+  .geo-plass[data-widget="GeoVerktoyGallPeters"] { --geo-slot: 694px; }
+  .geo-plass[data-widget="GeoVerktoyGradnett"] { --geo-slot: 813px; }
+  .geo-plass[data-widget="GeoVerktoyTopokart"] { --geo-slot: 1332px; }
+  .geo-plass[data-widget="GeoVerktoyKartSammenlikning"] { --geo-slot: 883px; }
+  .geo-plass[data-widget="GeoVerktoyMentalt"] { --geo-slot: 829px; }
+  .geo-plass[data-widget="GeoVerktoyBlueMarble"] { --geo-slot: 594px; }
+  .geo-plass[data-widget="GeoVerktoyGisLag"] { --geo-slot: 872px; }
+  .geo-plass[data-widget="GeoVerktoySnow"] { --geo-slot: 998px; }
+  .geo-plass[data-widget="GeoVerktoyTemaValg"] { --geo-slot: 597px; }
+  .geo-plass[data-widget="GeoFeltUtvalg"] { --geo-slot: 637px; }
+  .geo-plass[data-widget="GeoFeltProsess"] { --geo-slot: 638px; }
+  .geo-plass[data-widget="GeoFeltPlanmal"] { --geo-slot: 1455px; }
+  .geo-plass[data-widget="GeoFeltMetodevalg"] { --geo-slot: 1102px; }
+  .geo-plass[data-widget="GeoFeltloggVg1"] { --geo-slot: 1242px; }
+  .geo-plass[data-widget="GeoFeltMaalepunkter"] { --geo-slot: 693px; }
+  .geo-plass[data-widget="GeoFeltEtikk"] { --geo-slot: 801px; }
+  .geo-plass[data-widget="GeoFeltBearbeiding"] { --geo-slot: 490px; }
+  .geo-plass[data-widget="GeoFeltFeilkilder"] { --geo-slot: 1343px; }
+  .geo-plass[data-widget="GeoFeltMikroklimaEget"] { --geo-slot: 851px; }
+}
+@media (min-width: 640px) {
+  .geo-plass[data-widget="GeoVerktoyMonster"] { --geo-slot: 557px; }
+  .geo-plass[data-widget="GeoVerktoyMercator"] { --geo-slot: 710px; }
+  .geo-plass[data-widget="GeoVerktoyGallPeters"] { --geo-slot: 729px; }
+  .geo-plass[data-widget="GeoVerktoyGradnett"] { --geo-slot: 898px; }
+  .geo-plass[data-widget="GeoVerktoyTopokart"] { --geo-slot: 829px; }
+  .geo-plass[data-widget="GeoVerktoyKartSammenlikning"] { --geo-slot: 432px; }
+  .geo-plass[data-widget="GeoVerktoyMentalt"] { --geo-slot: 455px; }
+  .geo-plass[data-widget="GeoVerktoyBlueMarble"] { --geo-slot: 538px; }
+  .geo-plass[data-widget="GeoVerktoyGisLag"] { --geo-slot: 988px; }
+  .geo-plass[data-widget="GeoVerktoySnow"] { --geo-slot: 579px; }
+  .geo-plass[data-widget="GeoVerktoyTemaValg"] { --geo-slot: 669px; }
+  .geo-plass[data-widget="GeoFeltUtvalg"] { --geo-slot: 669px; }
+  .geo-plass[data-widget="GeoFeltProsess"] { --geo-slot: 710px; }
+  .geo-plass[data-widget="GeoFeltPlanmal"] { --geo-slot: 822px; }
+  .geo-plass[data-widget="GeoFeltMetodevalg"] { --geo-slot: 745px; }
+  .geo-plass[data-widget="GeoFeltloggVg1"] { --geo-slot: 952px; }
+  .geo-plass[data-widget="GeoFeltMaalepunkter"] { --geo-slot: 813px; }
+  .geo-plass[data-widget="GeoFeltEtikk"] { --geo-slot: 507px; }
+  .geo-plass[data-widget="GeoFeltBearbeiding"] { --geo-slot: 405px; }
+  .geo-plass[data-widget="GeoFeltFeilkilder"] { --geo-slot: 740px; }
+  .geo-plass[data-widget="GeoFeltMikroklimaEget"] { --geo-slot: 457px; }
+}
+@media (min-width: 768px) {
+  .geo-plass[data-widget="GeoVerktoyMonster"] { --geo-slot: 607px; }
+  .geo-plass[data-widget="GeoVerktoyMercator"] { --geo-slot: 787px; }
+  .geo-plass[data-widget="GeoVerktoyGallPeters"] { --geo-slot: 811px; }
+  .geo-plass[data-widget="GeoVerktoyGradnett"] { --geo-slot: 969px; }
+  .geo-plass[data-widget="GeoVerktoyTopokart"] { --geo-slot: 914px; }
+  .geo-plass[data-widget="GeoVerktoyKartSammenlikning"] { --geo-slot: 476px; }
+  .geo-plass[data-widget="GeoVerktoyMentalt"] { --geo-slot: 479px; }
+  .geo-plass[data-widget="GeoVerktoyBlueMarble"] { --geo-slot: 538px; }
+  .geo-plass[data-widget="GeoVerktoyGisLag"] { --geo-slot: 1093px; }
+  .geo-plass[data-widget="GeoVerktoySnow"] { --geo-slot: 629px; }
+  .geo-plass[data-widget="GeoVerktoyTemaValg"] { --geo-slot: 752px; }
+  .geo-plass[data-widget="GeoFeltUtvalg"] { --geo-slot: 759px; }
+  .geo-plass[data-widget="GeoFeltProsess"] { --geo-slot: 768px; }
+  .geo-plass[data-widget="GeoFeltPlanmal"] { --geo-slot: 802px; }
+  .geo-plass[data-widget="GeoFeltMetodevalg"] { --geo-slot: 645px; }
+  .geo-plass[data-widget="GeoFeltloggVg1"] { --geo-slot: 927px; }
+  .geo-plass[data-widget="GeoFeltMaalepunkter"] { --geo-slot: 880px; }
+  .geo-plass[data-widget="GeoFeltEtikk"] { --geo-slot: 467px; }
+  .geo-plass[data-widget="GeoFeltBearbeiding"] { --geo-slot: 382px; }
+  .geo-plass[data-widget="GeoFeltFeilkilder"] { --geo-slot: 613px; }
+  .geo-plass[data-widget="GeoFeltMikroklimaEget"] { --geo-slot: 502px; }
+}
+@media (min-width: 1024px) {
+  .geo-plass[data-widget="GeoVerktoyMonster"] { --geo-slot: 635px; }
+  .geo-plass[data-widget="GeoVerktoyMercator"] { --geo-slot: 866px; }
+  .geo-plass[data-widget="GeoVerktoyGallPeters"] { --geo-slot: 849px; }
+  .geo-plass[data-widget="GeoVerktoyGradnett"] { --geo-slot: 1082px; }
+  .geo-plass[data-widget="GeoVerktoyTopokart"] { --geo-slot: 1042px; }
+  .geo-plass[data-widget="GeoVerktoyKartSammenlikning"] { --geo-slot: 540px; }
+  .geo-plass[data-widget="GeoVerktoyMentalt"] { --geo-slot: 526px; }
+  .geo-plass[data-widget="GeoVerktoyBlueMarble"] { --geo-slot: 495px; }
+  .geo-plass[data-widget="GeoVerktoyGisLag"] { --geo-slot: 1169px; }
+  .geo-plass[data-widget="GeoVerktoySnow"] { --geo-slot: 681px; }
+  .geo-plass[data-widget="GeoVerktoyTemaValg"] { --geo-slot: 812px; }
+  .geo-plass[data-widget="GeoFeltUtvalg"] { --geo-slot: 826px; }
+  .geo-plass[data-widget="GeoFeltProsess"] { --geo-slot: 825px; }
+  .geo-plass[data-widget="GeoFeltPlanmal"] { --geo-slot: 802px; }
+  .geo-plass[data-widget="GeoFeltMetodevalg"] { --geo-slot: 555px; }
+  .geo-plass[data-widget="GeoFeltloggVg1"] { --geo-slot: 901px; }
+  .geo-plass[data-widget="GeoFeltMaalepunkter"] { --geo-slot: 970px; }
+  .geo-plass[data-widget="GeoFeltEtikk"] { --geo-slot: 447px; }
+  .geo-plass[data-widget="GeoFeltBearbeiding"] { --geo-slot: 382px; }
+  .geo-plass[data-widget="GeoFeltFeilkilder"] { --geo-slot: 565px; }
+  .geo-plass[data-widget="GeoFeltMikroklimaEget"] { --geo-slot: 524px; }
+}
+
+/* Rullbare figur- og tabellrammer (role="region" tabIndex=0) får synlig tastaturfokus. */
+[role="region"][tabindex="0"]:focus-visible {
+  outline: 2px solid var(--color-ring, currentColor);
+  outline-offset: 2px;
+}
+
+/*
+ * Geografi: aksentfarge per kapittel (src/lib/geografi-aksent.ts). Elementet med .geo-aksent får
+ * --kap-lys/--kap-mork inline. Mørkt tema (og /geografi, som alltid er mørk) bruker den lyse tonen,
+ * lyst kapitteltema den mørke. Begge er testet til minst 4,5:1 mot bakgrunn, kort og muted.
+ */
+.geo-aksent {
+  --kap-aksent: var(--kap-mork, var(--color-primary));
+}
+:root:not([data-tema="mork"]) .kapittel-lys.geo-aksent,
+:root:not([data-tema="mork"]) .kapittel-lys .geo-aksent {
+  --kap-aksent: var(--kap-lys, var(--color-primary));
 }

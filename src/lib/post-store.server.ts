@@ -19,6 +19,8 @@ import {
   oncePerKey,
   reseedFlaggedCopies as runCopyReseeds,
 } from "@/lib/copy-reseed";
+import { COPY_RESEEDS_B } from "@/lib/copy-reseeds-b";
+import { reseedGeografiFromMd } from "@/lib/geografi-reseed";
 import {
   CHAPTER_POST_SEEDS,
   nowStamp,
@@ -69,6 +71,8 @@ type Store = {
   list: () => Promise<Post[]>;
   get: (slug: string) => Promise<Post | null>;
   save: (input: PostInput) => Promise<void>;
+  /** Betinget skriving: oppdater bare hvis raden finnes og fortsatt har `expectedBody`. */
+  saveIfBody: (input: PostInput, expectedBody: string) => Promise<boolean>;
   remove: (slug: string) => Promise<void>;
   getMeta: (key: string) => Promise<string | null>;
   setMeta: (key: string, value: string) => Promise<void>;
@@ -260,6 +264,26 @@ async function d1Store(db: D1Database): Promise<Store> {
         )
         .run();
     },
+    async saveIfBody(input, expectedBody) {
+      const res = (await db
+        .prepare(
+          `UPDATE posts SET title = ?, summary = ?, ingress = ?, thumbnail = ?, body_markdown = ?, published = ?, updated_at = ?
+           WHERE slug = ? AND body_markdown = ?`,
+        )
+        .bind(
+          input.title,
+          input.summary,
+          input.ingress,
+          input.thumbnail,
+          input.bodyMarkdown,
+          input.published,
+          nowStamp(),
+          input.slug,
+          expectedBody,
+        )
+        .run()) as { meta?: { changes?: number } } | null;
+      return Number(res?.meta?.changes ?? 0) > 0;
+    },
     async remove(slug) {
       await db.prepare("DELETE FROM posts WHERE slug = ?").bind(slug).run();
     },
@@ -313,6 +337,25 @@ function postgresStore(sql: SqlClient): Store {
         ],
       );
     },
+    async saveIfBody(data, expectedBody) {
+      const rows = await sql.query(
+        `update posts set title = $2, summary = $3, ingress = $4, thumbnail = $5, body_markdown = $6,
+           published = $7, updated_at = now()
+         where slug = $1 and body_markdown = $8
+         returning slug`,
+        [
+          data.slug,
+          data.title,
+          data.summary,
+          data.ingress,
+          data.thumbnail,
+          data.bodyMarkdown,
+          data.published,
+          expectedBody,
+        ],
+      );
+      return rows.length > 0;
+    },
     async remove(slug) {
       await sql.query(`delete from posts where slug = $1`, [slug]);
     },
@@ -357,6 +400,11 @@ function memoryStore(): Store {
         updatedAt: stamp,
       });
     },
+    async saveIfBody(input, expectedBody) {
+      if (memory.posts.get(input.slug)?.bodyMarkdown !== expectedBody) return false;
+      await this.save(input);
+      return true;
+    },
     async remove(slug) {
       memory.posts.delete(slug);
     },
@@ -392,6 +440,10 @@ function durableStore(ns: DurableNs): Store {
     async save(input) {
       await callPostsDo(ns, { op: "save", input });
     },
+    async saveIfBody(input, expectedBody) {
+      const r = await callPostsDo<{ saved: boolean }>(ns, { op: "saveIfBody", input, expectedBody });
+      return Boolean(r?.saved);
+    },
     async remove(slug) {
       await callPostsDo(ns, { op: "remove", slug });
     },
@@ -415,6 +467,7 @@ export async function getPostStore(): Promise<Store> {
       if (!env?.POSTS_DB) throw new Error("POSTS_DB binding missing");
       const store = await d1Store(env.POSTS_DB);
       await reseedFlaggedCopies(store);
+      await reseedGeografi(store);
       return store;
     }
     if (backend === "do") {
@@ -1306,6 +1359,16 @@ const COPY_RESEEDS: CopyReseed[] = [
     ],
   },
   {
+    // Vindsystemet (G2): kvalitetsloft celle-kjede, Ferrel, klimabelter.
+    flag: "g2-vindsystemet-kvalitetsloft-2026-10-26",
+    slug: "vindsystemet",
+    stale: [
+      "Én sløyfe til polen går ikke. Vi skiller mellom tre celler",
+      "Hvordan rygger og tråg styrer lavtrykkene, tar vi i kapitlet om [jetstrømmer](/tema/jetstrommer).",
+      "> **Tre vanlige misforståelser**",
+    ],
+  },
+  {
     // Høytrykk og lavtrykk (G2): Terra Mater fase 1–2 (M1–M3) + NOAA norsk form.
     flag: "g2-hoytrykk-lavtrykk-terra-mater-2026-10-26",
     slug: "hoytrykk-lavtrykk",
@@ -1313,6 +1376,16 @@ const COPY_RESEEDS: CopyReseed[] = [
       "(78 %)",
       "(NOAA, u.å.-a)",
       "høye bygeskyer (cumulonimbus)",
+    ],
+  },
+  {
+    // Høytrykk og lavtrykk (G2): kvalitetsloft relativ L/H + trykk→vær-kjede.
+    flag: "g2-hoytrykk-kvalitetsloft-2026-10-26",
+    slug: "hoytrykk-lavtrykk",
+    stale: [
+      "Tenk deg et område der trykket i sentrum er 1015 hPa. Er det omgitt av høytrykk på 1025 hPa",
+      "> **To vanlige misforståelser**",
+      "Ligger det samme området mellom lavtrykk på 995 hPa, er det et høytrykk.",
     ],
   },
   {
@@ -1326,6 +1399,16 @@ const COPY_RESEEDS: CopyReseed[] = [
     ],
   },
   {
+    // Lokale værsystemer (G2): kvalitetsloft polarfrontsyklon + skalaskille.
+    flag: "g2-lokale-kvalitetsloft-2026-10-26",
+    slug: "lokale-vaersystemer",
+    stale: [
+      "Et slikt lavtrykk har et fast livsløp. Det starter som en bølge på fronten og får en varmfront og en kaldfront.",
+      "Det fylles ut når kaldfronten har tatt igjen varmfronten og dannet en okkludert front (NOAA, u.å.-b).",
+      "Sjøbris er ikke en polarfrontsyklon i miniatyr. Den er et kretsløp mellom land og hav, med returstrøm i høyden (NOAA, u.å.-a; Store norske leksikon, u.å.-e).",
+    ],
+  },
+  {
     // Jetstrømmer (G2): Terra Mater fase 1–2 (M1–M3) + NOAA norsk form.
     flag: "g2-jetstrommer-terra-mater-2026-10-26",
     slug: "jetstrommer",
@@ -1336,6 +1419,15 @@ const COPY_RESEEDS: CopyReseed[] = [
     ],
   },
   {
+    // Jetstrømmer (G2): atmosfæriske elver + modell-embed.
+    flag: "g2-jet-ar-2026-10-26",
+    slug: "jetstrommer",
+    stale: [
+      "```widget\nSjekkJet2\n```\n\n## Viktige begreper",
+      "**NAO:** Svingningen i trykkforskjellen mellom Island og Asorene. Den endrer styrken og beliggenheten til jetstrømmen over Atlanteren.\n\n## Sammendrag",
+    ],
+  },
+  {
     // Værkatastrofer (G2): Terra Mater fase 1–2 (M1–M3).
     flag: "g2-vaerkatastrofer-terra-mater-2026-10-26",
     slug: "vaerkatastrofer",
@@ -1343,6 +1435,16 @@ const COPY_RESEEDS: CopyReseed[] = [
       "(Udir, u.å.-b)",
       "74 mph, 64 knop",
       "NVE kaller Hans",
+    ],
+  },
+  {
+    // Værkatastrofer (G2): kvalitetsloft polarlavtrykk, drivkrefter, IPCC.
+    flag: "g2-vaerkatastrofer-kvalitetsloft-2026-10-26",
+    slug: "vaerkatastrofer",
+    stale: [
+      "Polare lavtrykk er små, men relativt intense lavtrykk som oppstår i vintersesongen over havområdene i Arktis. De forekommer hovedsakelig fra november til april (Store norske leksikon, u.å.-g). De oppstår nord for polarfronten. Fra 2000 til 2024",
+      "Tropiske luftmasser føres mot våre breddegrader, og når de kommer til Norge, blir vanndampen til regn.",
+      "## Klima og ekstremnedbør",
     ],
   },
   {
@@ -1369,6 +1471,17 @@ const COPY_RESEEDS: CopyReseed[] = [
     ],
   },
   {
+    // ENSO (G2): utvidelse + Hva tror du? / Sammendrag.
+    flag: "g2-enso-utvidelse-2026-10-26",
+    slug: "enso",
+    stale: [
+      "National Oceanic and Atmospheric Administration [NOAA], u.å.-a",
+      "## Test deg selv",
+      "Vi skiller mellom tre faser: nøytral, El Niño og La Niña.",
+      "Slike fjernvirkninger kalles teleconnections.",
+    ],
+  },
+  {
     // NAO (G2): Terra Mater fase 1–2 (M1–M3).
     flag: "g2-nao-terra-mater-2026-10-26",
     slug: "nao",
@@ -1377,6 +1490,16 @@ const COPY_RESEEDS: CopyReseed[] = [
       "må du forstå [det globale vindsystemet]",
       "i stratosfæren over Arktis, omtrent 16–48 km",
       "Havet er varmere enn normalt i et belte fra subtropene og nordover mot Island, og kjøligere lenger vest.",
+    ],
+  },
+  {
+    // NAO (G2): Hva tror du? + Sammendrag-mal.
+    flag: "g2-nao-mal-2026-10-26",
+    slug: "nao",
+    stale: [
+      "National Oceanic and Atmospheric Administration [NOAA], u.å.-a",
+      "## Test deg selv",
+      "dette kapittelet:",
     ],
   },
   {
@@ -1483,6 +1606,17 @@ const COPY_RESEEDS: CopyReseed[] = [
     ],
   },
   {
+    // Istider / Milankovitch (G2): kvalitetsloft – skarpere «hva Milankovitch forklarer / ikke forklarer» (tempo, retning, drivhusgasser), insolation→is→CO₂-kjede med gradert sikkerhet, *weichsel* harmonisert mot paleoklima.
+    flag: "g2-milankovitch-kvalitetsloft-2026-10-26",
+    slug: "milankovitch",
+    stale: [
+      "I dag går rekkefølgen motsatt vei. Under avsmeltingene startet det med innstrålingen, og CO₂ forsterket.",
+      "Når sommersola på 65°N blir sterkere etter en istid, smelter iskantene. Mørkere land og hav kommer fram, albedoen synker, og mer energi tas opp.",
+      "Den siste istiden kalles Weichsel.",
+      "**Glasial:** Kald fase med store isdekker på de nordlige kontinentene. Weichsel er den siste i Norden.",
+    ],
+  },
+  {
     // Den indiske hav-dipolen (IOD) (G2): Terra Mater fase 1–2 (må-punkter M1–M7: tilbakekoblingen vind–oppvelling–havtemperatur som kjede og positiv tilbakekobling med lenke til ENSO og Havstrømmer, «dipol» forklart, grenseverdi +0,4 °C i minst åtte uker og Dipole Mode Index, positiv IOD 2019 med flom i Øst-Afrika og tørke og skogbranner i Australia, jetstrømdelen gradert med polarjeten over havfronten og lenke til Jetstrømmer, fulle institusjonsnavn, «kapitlet», «mfl.» i kildene).
     flag: "g2-iod-terra-mater-2026-10-26",
     slug: "iod",
@@ -1490,6 +1624,15 @@ const COPY_RESEEDS: CopyReseed[] = [
       "Kraftig regn kan gi flom, fordi landskapet ikke er tilpasset så store nedbørmengder.",
       "Jetstrømmene følger altså de store temperaturgrensene i havet og på land.",
       "Derfor ligger jetstrømmene ofte over områder der havtemperaturen endrer seg raskt.",
+    ],
+  },
+  {
+    // IOD (G2): Terra Mater-mal – «Hva tror du?» tidlig og Sammendrag før quiz (Geo fagsjekker).
+    flag: "g2-iod-terra-mater-mal-2026-10-26",
+    slug: "iod",
+    stale: [
+      "De tre fasene er en slik modell.\n\n## Hva er den indiske hav-dipolen?",
+      "**Jetstrøm:** Smalt belte med sterk vind høyt oppe, langs grensen mellom varm og kald luft.\n\n## Test deg selv",
     ],
   },
   {
@@ -1504,7 +1647,119 @@ const COPY_RESEEDS: CopyReseed[] = [
     slug: "havstrommer",
     stale: ["```widget\nGolfDiagram\n```"],
   },
+  {
+    // Kryosfæren (G2): kvalitetsloft – lukket is–albedo-tilbakekobling med gradert sikkerhet, Arktis (sesonghavis) vs Antarktis (innlandsis) for havnivå, misforståelse havis≠innlandsis, lett lim AMOC/paleoklima.
+    flag: "g2-kryosfaeren-kvalitetsloft-2026-10-26",
+    slug: "kryosfaeren",
+    stale: [
+      "Som nevnt kaller vi en endring som forsterker seg selv, en positiv tilbakekobling. Her går kjeden rundt slik:",
+      "Arktis er et hav nesten omsluttet av land, så mye av isen blir liggende gjennom sommeren og kan vokse videre neste høst. Antarktis er et kontinent omsluttet av hav, og isen driver friere og blir sjeldnere like tykk.",
+      "Dette er en positiv tilbakekobling:\n\n1. Permafrosten tiner.",
+      "**Positiv tilbakekobling:** En endring som setter i gang noe som forsterker den samme endringen, for eksempel at mindre havis gir mer oppvarming og enda mindre is.\n\n**Permafrost:**",
+    ],
+  },
+  {
+    // Coriolis (G2): kvalitetsloft – begrepsliste (isobar, geostrofisk vind, ekmanlag), misforståelse «kraft som blåser», norsk Ekman/oppvelling med terskelkjede.
+    flag: "g2-coriolis-kvalitetsloft-2026-10-26",
+    slug: "coriolis",
+    stale: [
+      "Corioliseffekten setter altså ikke lufta i gang. Den endrer retningen.",
+      "På norskekysten kommer episoder med oppvelling ved langvarig og sterk nordavind, og de har betydning for utskifting av dypvannet i fjordene",
+      "**Treghetssystem:** Et referansesystem uten rotasjon, der Newtons lover gjelder uten fiktive krefter. Jorda er ikke et slikt system.\n\n**Ekmantransport:**",
+    ],
+  },
+  {
+    // Pakke A (G2): energi-hav-luft utvidet med effektkurve, tidevann/amfidromisk punkt, solenergi, saltkraft og bærekraft; Hywind Tampen 94,6 MW og «ventes å kutte».
+    flag: "g2-pakke-a-energi-hav-luft-2026-10-29",
+    slug: "energi-hav-luft",
+    stale: ["Hywind Tampen (88 MW)"],
+  },
+  {
+    // Pakke A (G2, T2): paleoklima utvidet med dryppstein (13C, U–Th), evaporitt/tillitt/kull og Fanerozoikum-kurven.
+    flag: "g2-paleoklima-gap-t2-2026-10-29",
+    slug: "paleoklima",
+    stale: ["kalkskall, pollen eller årringer, som henger sammen"],
+  },
+  {
+    // Jordskjelv får skade, varsling og risiko fra naturfarekapitlet. Ny tekst skal vises selv om CMS har den gamle seeden.
+    flag: "g1-jordskjelv-naturfare-inn-2026-11-06",
+    slug: "jordskjelv",
+    stale: [
+      "Les videre i kapitlet [Jordskjelv og tsunamier som naturfare](/geofag-1/jordskjelv-naturfare), om tsunamier, skader, varsling og risiko.",
+    ],
+  },
+  {
+    // Naturfarekapitlet er skrevet om til Tsunami. Samme CMS-nøkkel, ny tekst.
+    flag: "g1-tsunami-kapittel-2026-11-06b",
+    slug: "jordskjelv-naturfare",
+    stale: ["Hvilke skader gjør jordskjelv?"],
+  },
+  {
+    // M1–M7 inn i Tsunami-teksten. Nytt flagg så gjerder som manglet i forrige reseed, kommer med.
+    flag: "g1-tsunami-modeller-m1-m7-2026-11-06",
+    slug: "jordskjelv-naturfare",
+    stale: ["Når de interaktive modellene kommer, skal de brukes til å undersøke ideer"],
+  },
+  {
+    // Faglig gjennomgang: varslingskjede, Storegga-skille i teksten, Hellesylt og dødstall.
+    flag: "g1-tsunami-faglig-2026-11-06",
+    slug: "jordskjelv-naturfare",
+    stale: ["Målinger i havet bekrefter eller avkrefter at en bølge faktisk er på vei."],
+  },
+  {
+    // Faglig gjennomgang: NORSAR-intervaller tatt ut, Oslo-øvelsen bruker valgt 1904-scenario.
+    flag: "g1-jordskjelv-faglig-2026-11-06",
+    slug: "jordskjelv",
+    stale: ["magnitude 6 omtrent hvert hundrede år, og et med magnitude 7 omtrent hvert tusende år"],
+  },
+  {
+    flag: "g1-jordskjelv-tsunami-anker-2026-11-06",
+    slug: "jordskjelv",
+    stale: ["[Tsunami](/geofag-1/tsunami)."],
+  },
+  {
+    flag: "g1-skred-tsunami-anker-2026-11-06",
+    slug: "skred",
+    stale: ["[Tsunami](/geofag-1/tsunami)."],
+  },
+  {
+    flag: "g1-vulkaner-tsunami-anker-2026-11-06",
+    slug: "vulkaner",
+    stale: ["[Tsunami](/geofag-1/tsunami)."],
+  },
+  {
+    flag: "g1-tsunami-jordskjelv-anker-2026-11-06",
+    slug: "jordskjelv-naturfare",
+    stale: ["](/geofag-1/jordskjelv)."],
+  },
+  {
+    flag: "g2-coriolis-enso-adresse-2026-11-06",
+    slug: "coriolis",
+    stale: ["[ENSO](/tema/enso)"],
+  },
+  {
+    flag: "g2-numeriske-modeller-enso-adresse-2026-11-06",
+    slug: "numeriske-modeller",
+    stale: ["[ENSO](/tema/enso)"],
+  },
+  {
+    flag: "g1-tsunami-japan-noaa-tall-2026-11-06",
+    slug: "jordskjelv-naturfare",
+    stale: ["I jordskjelvkapitlet står et annet tall, om døde eller savnede, fra en annen kilde."],
+  },
+  {
+    flag: "g1-jordskjelv-mexico-skala-2026-11-06",
+    slug: "jordskjelv",
+    stale: ["Eldre rapporter kan oppgi Ms 8,1."],
+  },
+  {
+    // M1 og M3 flyttet, nye innledninger til M1–M3, M5-setningen følger gangtidsmodellen.
+    flag: "g1-tsunami-m1-m7-integrasjon-2026-11-09",
+    slug: "jordskjelv-naturfare",
+    stale: ["Ankomsttid i et idealisert hav, der land stopper den rette linjen"],
+  },
 ];
+COPY_RESEEDS.push(...COPY_RESEEDS_B);
 
 const COPY_RESEED_SEEDS = CHAPTER_POST_SEEDS.map((seed) => ({
   slug: seed.slug,
@@ -1566,9 +1821,34 @@ async function ensureChapterSeeds(store: Store): Promise<void> {
   }
 }
 
+/** Geografi: md vinner over urørte/stubb-rader, aldri over CMS-redigert tekst. */
+const GEO_SEEDS = CHAPTER_POST_SEEDS.filter((seed) => seed.slug.startsWith("geo-"));
+
+async function reseedGeografi(store: Store): Promise<void> {
+  try {
+    await reseedGeografiFromMd(
+      {
+        persist: store.persist,
+        get: (slug) => store.get(slug),
+        async save(slug, published, expectedBody) {
+          const seed = GEO_SEEDS.find((row) => row.slug === slug);
+          if (!seed) return false;
+          return store.saveIfBody({ ...toPostInput(seed), published }, expectedBody);
+        },
+        getMeta: (key) => store.getMeta(key),
+        setMeta: (key, value) => store.setMeta(key, value),
+      },
+      GEO_SEEDS,
+    );
+  } catch (err) {
+    console.error("[posts] Geografi reseed failed", err);
+  }
+}
+
 async function runChapterSeeds(store: Store, version: string): Promise<void> {
   await publishPlatetektonikkCopy(store);
   await reseedFlaggedCopies(store);
+  await reseedGeografi(store);
   if (store.persist === "do" || store.persist === "d1") {
     const saved = await store.getMeta(CHAPTER_SEED_FLAG);
     if (chapterSeedIsCurrent(saved, version)) return;

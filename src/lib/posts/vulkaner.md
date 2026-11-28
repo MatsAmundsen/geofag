@@ -134,6 +134,10 @@ De fleste vulkaner ligger ved plategrenser. Unntaket er *hotspots*, langvarige, 
 SjekkVulkaner2
 ```
 
+```widget
+YtMaria08
+```
+
 ## Pliniansk utbrudd
 
 Et *pliniansk utbrudd* er et svært eksplosivt utbrudd der en søyle av gass og aske stiger flere titalls kilometer til værs, helt opp i stratosfæren. *Stratosfæren* er luftlaget fra ca. 10–15 km til ca. 50 km over bakken.
@@ -241,6 +245,10 @@ VolcanicWinter
 SjekkVulkaner4
 ```
 
+```widget
+YtMaria09
+```
+
 ## Overvåking og varsling
 
 Vulkaner gir ofte målbare signaler før et utbrudd (Sigurdsson mfl., 2015). Observatorier følger særlig fire forhold.
@@ -252,7 +260,7 @@ Vulkaner gir ofte målbare signaler før et utbrudd (Sigurdsson mfl., 2015). Obs
 
 Målingene brukes i fargekoder for luftfart: grønn, gul, oransje og rød. Kodene administreres av FNs organisasjon for sivil luftfart (International Civil Aviation Organization, ICAO). Observatoriene sender også et eget varsel til flyselskapene (Volcano Observatory Notice for Aviation, VONA). Da kan flygninger legges om før asken når luftkorridorene.
 
-Les mer om jordskjelv i [Jordskjelv og jordas indre](/geofag-1/jordskjelv) og om tsunamier i [Jordskjelv og tsunamier som naturfare](/geofag-1/jordskjelv-naturfare).
+Les mer om jordskjelv i [Jordskjelv og jordas indre](/geofag-1/jordskjelv) og om tsunamier i [Tsunami](/geofag-1/tsunami#hva-er-en-tsunami).
 
 ```widget
 VolcanoMonitoring

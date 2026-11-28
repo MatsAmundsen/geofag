@@ -6,9 +6,11 @@
  * Den fulle figuren (modul, teksturer og SVG) lastes først når plassholderen nærmer seg skjermen.
  * Da slipper serveren å rendre figurene, og andre sider som importerer poster-body, laster dem ikke.
  */
-import { lazy, Suspense, useEffect, useRef, useState, type ComponentType, type CSSProperties, type JSX } from "react";
+import { Suspense, useEffect, useRef, useState, type ComponentType, type CSSProperties, type JSX } from "react";
+import { lazyWithReload as lazy } from "@/lib/lazy-with-reload";
 import { FigureFrame } from "@/components/figure-frame";
 import { BOTN_EGG_TIND_TEKST } from "./botn-egg-tind-tekst";
+import { BRE_ARBEID_TEKST } from "./bre-arbeid-tekst";
 import { DIAGENESE_TEKST } from "./diagenese-tekst";
 import { DIFFERENSIERING_TEKST } from "./differensiering-tekst";
 import { IONBYTTE_TEKST } from "./ionbytte-tekst";
@@ -26,7 +28,8 @@ import {
   VEST_OST_TEKST,
 } from "./jetstrommer-tekst";
 import { SJOBRIS_TEKST, SOLGANGSVIND_TEKST, SYKLON_TEKST } from "./lokale-tekst";
-import { EKMAN_TEKST, GOLF_TEKST, OPPVELLING_TEKST } from "./hav-tekst";
+import { EKMAN_TEKST, GOLF_TEKST, GYRE_TEKST, NORSK_TEKST, OPPVELLING_TEKST } from "./hav-tekst";
+import { OFFSHORE_TEKST, OTEC_TEKST } from "./energi-tekst";
 import { SYKLONMODELL_TEKST } from "./syklonmodell-tekst";
 import { LANDSKAP_TEKST } from "./landskap-tekst";
 import {
@@ -240,7 +243,7 @@ function useNaer() {
   return [ref, naer] as const;
 }
 
-type FigurProps = { heading?: string; caption?: React.ReactNode };
+type FigurProps = { heading?: string; caption?: React.ReactNode; geografi?: boolean };
 
 function lat<P extends FigurProps>(plass: Plass, last: () => Promise<ComponentType<P>>) {
   const Komponent = lazy(async () => ({ default: await last() }));
@@ -303,6 +306,12 @@ export const IonBytteV2FigurLat = lat<FigurProps>(
 export const BotnEggTindFigurLat = lat<FigurProps>(
   { ...BOTN_EGG_TIND_TEKST, smal: [520, 790], bred: [960, 600], over: [194.5, 14], under: [493, 265] },
   () => import("./botn-egg-tind-figur").then((m) => m.BotnEggTindFigur),
+);
+
+/** Breen i arbeid (geografi kap. 4): SVG med tidslinje, lastes først når figuren nærmer seg skjermen. Målene er målt i Chrome ved 390, 700 og 1280 px. */
+export const BreArbeidFigurLat = lat<FigurProps>(
+  { ...BRE_ARBEID_TEKST, smal: [520, 738], bred: [960, 640], over: [204.5, 14], under: [320, 190] },
+  () => import("./bre-arbeid-figur").then((m) => m.BreArbeidFigur),
 );
 
 /** Gamle vidder, unge fjorder og strandflaten (landformer): terrenget tegnes i canvas på klienten, serveren viser bare plassholderen. */
@@ -503,6 +512,76 @@ export const GolfFigurLat = lat<FigurProps>(
     },
   },
   () => import("./hav-golf").then((m) => m.GolfFigur),
+);
+
+/** Nordatlantisk havvirvel i fire steg (Havstrømmer, widget GyreDiagram). Samme ramme som Golf. */
+export const GyreFigurLat = lat<FigurProps>(
+  {
+    ...GYRE_TEKST,
+    ...LOKALE_MAAL,
+    smTrinn: { over: -40, under: 0 },
+    skala: {
+      smal: {
+        over: [[270, 239], [364, 239], [380, 219], [430, 187], [470, 177], [510, 187]],
+        under: [[290, 266], [310, 248], [325, 248], [340, 222], [550, 222], [610, 204]],
+      },
+      bred: { over: [[806, 127]], under: [[806, 58]] },
+    },
+  },
+  () => import("./hav-gyre").then((m) => m.GyreFigur),
+);
+
+/** Strømmene langs Norge (Havstrømmer, widget NorskekystStrommer). Samme ramme som Golf. */
+export const NorskekystFigurLat = lat<FigurProps>(
+  {
+    ...NORSK_TEKST,
+    ...LOKALE_MAAL,
+    smTrinn: { over: -40, under: 0 },
+    skala: {
+      smal: {
+        over: [[270, 239], [364, 239], [380, 219], [430, 187], [470, 177], [510, 187]],
+        under: [[290, 266], [310, 248], [325, 248], [340, 222], [550, 222], [610, 204]],
+      },
+      bred: { over: [[806, 127]], under: [[806, 58]] },
+    },
+  },
+  () => import("./hav-norskekyst").then((m) => m.NorskekystFigur),
+);
+
+
+
+/** OTEC lukket Rankine + ΔT (Energi fra hav og luft, widget OtecRankineCycle). Samme ramme som Golf. */
+export const OtecFigurLat = lat<FigurProps>(
+  {
+    ...OTEC_TEKST,
+    ...LOKALE_MAAL,
+    smTrinn: { over: -40, under: 0 },
+    skala: {
+      smal: {
+        over: [[270, 239], [364, 239], [380, 219], [430, 187], [470, 177], [510, 187]],
+        under: [[290, 266], [310, 248], [325, 248], [340, 222], [550, 222], [610, 204]],
+      },
+      bred: { over: [[806, 127]], under: [[806, 58]] },
+    },
+  },
+  () => import("./energi-otec").then((m) => m.OtecFigur),
+);
+
+/** Havvind på sokkelen (Energi fra hav og luft, widget OffshoreWindShelf). Samme ramme som OTEC. */
+export const OffshoreFigurLat = lat<FigurProps>(
+  {
+    ...OFFSHORE_TEKST,
+    ...LOKALE_MAAL,
+    smTrinn: { over: -40, under: 0 },
+    skala: {
+      smal: {
+        over: [[270, 239], [364, 239], [380, 219], [430, 187], [470, 177], [510, 187]],
+        under: [[310, 450], [340, 404.6], [380, 372.7], [430, 423.9], [490, 402.9], [550, 397.9], [730, 397.9]],
+      },
+      bred: { over: [[806, 127]], under: [[806, 58]] },
+    },
+  },
+  () => import("./energi-offshore").then((m) => m.OffshoreFigur),
 );
 
 export const EkmanSpiralFigurLat = lat<FigurProps>(
