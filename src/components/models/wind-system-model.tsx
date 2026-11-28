@@ -212,7 +212,7 @@ export function WindSystemModel() {
                     Orkan, nordlig halvkule
                   </text>
                   <text x="50" y="12" fill="#fde68a" fontSize="10" fontWeight="700">
-                    Mot klokken
+                    Spinner som jorda (N-pol)
                   </text>
                 </g>
 
@@ -229,7 +229,7 @@ export function WindSystemModel() {
                     Orkan, sørlig halvkule
                   </text>
                   <text x="50" y="12" fill="#fde68a" fontSize="10" fontWeight="700">
-                    Med klokken
+                    Spinner som jorda (S-pol)
                   </text>
                 </g>
               </svg>
@@ -248,15 +248,21 @@ export function WindSystemModel() {
                 </p>
               </ModelNote>
               <ModelNote title="Orkanens rotasjon" tone="low">
-                <p>Lavtrykket suger inn luft fra alle kanter. Coriolis bestemmer spinnet.</p>
+                <p>
+                  Lavtrykket suger inn luft fra alle kanter. Corioliseffekten bøyer lufta, så
+                  virvelen roterer samme vei som jorda, sett ovenfra nærmeste pol (syklonal
+                  rotasjon).
+                </p>
                 <div className="mt-2 grid grid-cols-2 gap-2 text-center">
                   <div className="rounded-lg border border-border bg-card p-2.5">
                     <p className="text-xs text-[#e08a8a]">Nordlig</p>
-                    <p className="mt-1 text-sm font-medium text-foreground">Mot klokken</p>
+                    <p className="mt-1 text-sm font-medium text-foreground">Som jorda sett fra Nordpolen</p>
+                    <p className="mt-1 text-xs text-muted-foreground">motsatt vei av den andre halvkula</p>
                   </div>
                   <div className="rounded-lg border border-border bg-card p-2.5">
                     <p className="text-xs text-[#e08a8a]">Sørlig</p>
-                    <p className="mt-1 text-sm font-medium text-foreground">Med klokken</p>
+                    <p className="mt-1 text-sm font-medium text-foreground">Som jorda sett fra Sydpolen</p>
+                    <p className="mt-1 text-xs text-muted-foreground">motsatt vei av den andre halvkula</p>
                   </div>
                 </div>
               </ModelNote>
