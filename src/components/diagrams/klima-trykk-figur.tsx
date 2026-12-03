@@ -20,6 +20,11 @@ const BAKKE = 440;
 const XL = 250;
 const XH = 710;
 const SKYBASE = 210;
+/** Fargekode: stigende luft er rød, synkende luft er blå (også i etiketter og tegnforklaring). */
+const STIGER = "#ff4d4d";
+const STIGER_TEKST = "#ffa8a8";
+const SYNKER = "#4da3ff";
+const SYNKER_TEKST = "#a9d0ff";
 
 /** Fast bakgrunn: himmel, varm bakke til venstre og kald, snødekt bakke til høyre. */
 const Landskap = memo(function Landskap() {
@@ -145,16 +150,16 @@ const HOYT = L("høytrykk", XH + 70, BAKKE + 78, { color: "#bfdbfe", weight: 800
 
 const etiketter: Lab[][] = [
   [VARM, KALD, L("sola varmer bakken, bakken varmer lufta", 210, 80, { color: K.sol, anchor: "start", at: [XL + 40, BAKKE - 40], badge: [XL + 160, 80] })],
-  [VARM, KALD, LAVT, L("varm luft utvider seg og stiger", XL + 150, 300, { color: K.varm, at: [XL + 40, 320], badge: [XL + 150, 300] }), L("lavere trykk ved bakken", XL, 410, { color: "#fecaca", size: 13, badge: [XL + 110, 410] })],
+  [VARM, KALD, LAVT, L("varm luft utvider seg og stiger", XL + 150, 300, { color: STIGER_TEKST, at: [XL + 40, 320], badge: [XL + 150, 300] }), L("lavere trykk ved bakken", XL, 410, { color: "#fecaca", size: 13, badge: [XL + 110, 410] })],
   [
     VARM, KALD, LAVT,
-    L("lufta avkjøles når den stiger", XL + 165, 270, { color: K.kald, at: [XL + 40, 260], badge: [XL + 165, 270] }),
+    L("lufta avkjøles når den stiger", XL + 165, 270, { color: STIGER_TEKST, at: [XL + 40, 260], badge: [XL + 165, 270] }),
     L("vanndamp kondenserer: skyer", XL + 150, 40, { color: K.tekst, at: [XL + 40, 92], badge: [XL + 150, 40] }),
     L("nedbør", XL - 150, 330, { color: K.regn, at: [XL - 100, 330], badge: [XL - 150, 320] }),
   ],
   [
     VARM, KALD, LAVT, HOYT,
-    L("lufta synker, presses sammen og varmes", XH, 90, { color: K.varmSterk, at: [XH, 170], badge: [XH - 130, 90] }),
+    L("lufta synker, presses sammen og varmes", XH, 90, { color: SYNKER_TEKST, at: [XH, 170], badge: [XH - 130, 90] }),
     L("skyene løses opp: tørt og klart", XH + 30, 340, { color: K.tekst, size: 13, at: [XH + 10, 300], badge: [XH + 150, 340] }),
   ],
   [
@@ -197,8 +202,8 @@ const def: Def<S> = {
   ],
   etiketter,
   keys: [
-    { text: "luft som stiger og avkjøles", color: K.varm, kind: "line" },
-    { text: "luft som synker og varmes", color: K.varmSterk, kind: "line" },
+    { text: "luft som stiger og avkjøles", color: STIGER, kind: "line" },
+    { text: "luft som synker og varmes", color: SYNKER, kind: "line" },
     { text: "vind fra H mot L", color: K.teal, kind: "line" },
   ],
   notes: ["Forenklet tverrsnitt, ikke i målestokk", "Kvalitativt: ingen trykkverdier, temperaturer eller vindstyrke"],
@@ -247,7 +252,7 @@ const def: Def<S> = {
         <g opacity={op(s.opp)}>
           {OPP.map((pts, i) => (
             <g key={i}>
-              <Pil pts={pts} farge={s.sky > 0.5 ? K.kald : K.varm} w={5} />
+              <Pil pts={pts} farge={STIGER} w={5} />
               <Strom pts={pts} farge="#f8fafc" fase={(f + i * 0.33) % 1} antall={3} r={4} />
             </g>
           ))}
@@ -260,7 +265,7 @@ const def: Def<S> = {
         <g opacity={op(s.ned)}>
           {NED.map((pts, i) => (
             <g key={i}>
-              <Pil pts={pts} farge={K.varmSterk} w={5} />
+              <Pil pts={pts} farge={SYNKER} w={5} />
               <Strom pts={pts} farge="#f8fafc" fase={(f + i * 0.33) % 1} antall={3} r={4} />
             </g>
           ))}

@@ -67,38 +67,56 @@ const CELLER = {
 const KANTER: [number, number][] = [[0, 1], [7, 8], [14, 15], [21, 22]];
 const CELLEPILER = Object.fromEntries(Object.entries(CELLER).map(([k, v]) => [k, sloyfePiler(v, KANTER)])) as Record<keyof typeof CELLER, P[][]>;
 
-/** Bakkevind i et belt: x-posisjon, midt-breddegrad og retning (dx, dy) i figurens koordinater (opp = nord). */
-type Vind = { x: number; b: number; dx: number; dy: number; farge: string };
-const VINDER: Vind[] = [
-  // nordøstpassat: fra nordøst mot sørvest
-  ...[150, 450].map((x) => ({ x, b: 15, dx: -1, dy: 0.42, farge: PASSAT })),
-  // sørøstpassat: fra sørøst mot nordvest
-  ...[150, 450].map((x) => ({ x, b: -15, dx: -1, dy: -0.42, farge: PASSAT })),
-  // vestavind på nordlig halvkule: fra sørvest mot nordøst
-  ...[160, 440].map((x) => ({ x, b: 45, dx: 1, dy: -0.36, farge: VEST })),
-  // vestavind på sørlig halvkule: fra nordvest mot sørøst
-  ...[160, 440].map((x) => ({ x, b: -45, dx: 1, dy: 0.36, farge: VEST })),
-  // polar østavind: fra nordøst og sørøst, nesten rett fra øst
-  ...[214, 386].map((x) => ({ x, b: 74, dx: -1, dy: 0.25, farge: POLVIND })),
-  ...[214, 386].map((x) => ({ x, b: -74, dx: -1, dy: -0.25, farge: POLVIND })),
+/**
+ * Bakkevind i beltene. Hver pil starter ved høytrykksbeltet og går først rett mot lavtrykksbeltet (trykkforskjellen).
+ * Jordrotasjonen svinger den gradvis: mot høyre på nordlig halvkule og mot venstre på sørlig halvkule. Banen er en
+ * jevn kurve som starter langs breddegradens nord–sør-retning og ender omtrent 40° fra øst–vest-retningen, så
+ * pilspissen peker langs den siste delen av kurven. Faste vindretninger: nordøstpassat (fra NØ mot SV),
+ * sørøstpassat (fra SØ mot NV), vestavind (fra SV mot NØ nord, fra NV mot SØ sør) og polar østavind (fra NØ mot SV nord, fra SØ mot NV sør).
+ */
+type Vind = { navn: string; lat0: number; lat1: number; mot: -1 | 1; spenn: [number, number][]; farge: string };
+const VINDBELTER: Vind[] = [
+  { navn: "nordøstpassat", lat0: 24, lat1: 3, mot: -1, spenn: [[66, 124], [130, 188]], farge: PASSAT },
+  { navn: "sørøstpassat", lat0: -24, lat1: -3, mot: -1, spenn: [[66, 124], [130, 188]], farge: PASSAT },
+  { navn: "vestavind nord", lat0: 36, lat1: 53, mot: 1, spenn: [[68, 114], [120, 166]], farge: VEST },
+  { navn: "vestavind sør", lat0: -36, lat1: -53, mot: 1, spenn: [[68, 114], [120, 166]], farge: VEST },
+  { navn: "polar østavind nord", lat0: 82, lat1: 63, mot: -1, spenn: [[46, 88]], farge: POLVIND },
+  { navn: "polar østavind sør", lat0: -82, lat1: -63, mot: -1, spenn: [[46, 88]], farge: POLVIND },
 ];
-const vindPts = (v: Vind, l: number): P[] => {
-  const y = yB(v.b);
-  const n = Math.hypot(v.dx, v.dy);
-  const ux = v.dx / n;
-  const uy = v.dy / n;
-  return [
-    [v.x - (ux * l) / 2, y - (uy * l) / 2],
-    [v.x + (ux * l) / 2, y + (uy * l) / 2],
-  ];
-};
-/** Uten jordrotasjon: rett fra høytrykk mot lavtrykk (nord–sør). */
-const RETT: { x: number; b: number; mot: 1 | -1 }[] = [
-  ...[150, 450].map((x) => ({ x, b: 15, mot: 1 as const })),
-  ...[150, 450].map((x) => ({ x, b: -15, mot: -1 as const })),
-  ...[160, 440].map((x) => ({ x, b: 45, mot: -1 as const })),
-  ...[160, 440].map((x) => ({ x, b: -45, mot: 1 as const })),
-];
+const SLUTTVINKEL = Math.tan((40 * Math.PI) / 180);
+/** Kvadratisk kurve fra startpunktet (først rett i trykkretningen) til sluttpunktet. Begge sider av kloden får samme retning (vest eller øst). */
+function svingbane(v: Vind, [lo, hi]: [number, number], hoyre: boolean): { pts: P[]; rett: P[] } {
+  const y0 = yB(v.lat0);
+  const y1 = yB(v.lat1);
+  const dy = y1 - y0;
+  const w = hi - lo;
+  // spennet er avstand fra midten: venstre side ligger på CX - hi … CX - lo, høyre side på CX + lo … CX + hi
+  const xmin = hoyre ? CX + lo : CX - hi;
+  const xmax = hoyre ? CX + hi : CX - lo;
+  // vestlig retning (mot = -1) starter i øst (xmax) og ender i vest, østlig starter i vest (xmin)
+  const x0 = v.mot < 0 ? xmax : xmin;
+  const dx = v.mot * w;
+  const k = Math.min(0.6, Math.max(0.1, 1 - (w * SLUTTVINKEL) / Math.abs(dy)));
+  const p0: P = [0, y0];
+  const p1: P = [0, y0 + dy * k];
+  const p2: P = [dx, y0 + dy];
+  const n = 24;
+  const pts: P[] = [];
+  for (let i = 0; i <= n; i++) {
+    const u = i / n;
+    const a = (1 - u) * (1 - u);
+    const b = 2 * u * (1 - u);
+    const c = u * u;
+    pts.push([a * p0[0] + b * p1[0] + c * p2[0], a * p0[1] + b * p1[1] + c * p2[1]]);
+  }
+  return {
+    pts: pts.map(([x, y]) => [x0 + x, y] as P),
+    rett: [[x0, y0], [x0, y1]],
+  };
+}
+const VINDBANER = VINDBELTER.flatMap((v) =>
+  v.spenn.flatMap((s) => [false, true].map((hoyre) => ({ farge: v.farge, ...svingbane(v, s, hoyre) }))),
+);
 
 const BELTER: { b: number; kind: "H" | "L" }[] = [
   { b: 0, kind: "L" },
@@ -192,9 +210,9 @@ const etiketter: Lab[][] = [
   [SNITT, HOYDE, ITCZ, SUBH, SUBL, POLH, HAD, FER, POLC],
   [
     SNITT, HOYDE, HAD, FER, POLC,
-    L("uten rotasjon: rett fra H mot L", CX, yB(15) + 5, { color: K.dempet, size: 13, badge: [CX, yB(15)] }),
-    L("nord: avbøyes mot høyre", CX, yB(45) + 5, { color: K.tekst, size: 13, badge: [CX, yB(45)] }),
-    L("sør: avbøyes mot venstre", CX, yB(-45) + 5, { color: K.tekst, size: 13, badge: [CX, yB(-45)] }),
+    L("stiplet: uten rotasjon", CX, yB(15) + 5, { color: "#cbd5e1", size: 13, badge: [CX, yB(15)] }),
+    L("avbøyes mot høyre", CX, yB(45) + 5, { color: K.tekst, size: 13, badge: [CX, yB(45)] }),
+    L("avbøyes mot venstre", CX, yB(-45) + 5, { color: K.tekst, size: 13, badge: [CX, yB(-45)] }),
   ],
   [
     SNITT, HOYDE, HAD, FER, POLC,
@@ -204,7 +222,7 @@ const etiketter: Lab[][] = [
     L("vestavindsbeltet", CX, yB(-45) + 5, { color: VEST, weight: 800, badge: [CX, yB(-45)] }),
     L("polar østavind", CX, yB(74) + 5, { color: POLVIND, weight: 800, badge: [CX, yB(74)] }),
     L("polar østavind", CX, yB(-74) + 5, { color: POLVIND, weight: 800, badge: [CX, yB(-74)] }),
-    L("Norge", CX + 64, yB(62) - 8, { color: K.tekst, size: 13, at: [CX + 64, yB(62) + 4], badge: [CX + 92, yB(62) - 8] }),
+    L("Norge", CX + 104, yB(62) - 8, { color: K.tekst, size: 13, at: [CX + 104, yB(62) + 4], badge: [CX + 132, yB(62) - 8] }),
   ],
 ];
 
@@ -221,7 +239,7 @@ const def: Def<S> = {
     "1. Sola varmer mest der strålene treffer brattest, rundt ekvator. Mot polene fordeles den samme energien over et større areal, og det blir kaldere.",
     "2. Ved ekvator stiger varm, fuktig luft. Det gir lavtrykk (ITCZ), skyer og mye regn. Høyt oppe strømmer lufta mot polene og synker rundt 30°. Der blir det høytrykk og tørt.",
     "3. Rundt 60° møtes mild luft og kald polarluft ved polarfronten. Lufta stiger, og det blir lavtrykk. Ved polene synker kald luft og gir høytrykk. Slik får hver halvkule tre celler.",
-    "4. Langs bakken strømmer lufta fra høytrykk mot lavtrykk. Jordrotasjonen avbøyer bevegelsen mot høyre på nordlig halvkule og mot venstre på sørlig halvkule.",
+    "4. Uten rotasjon ville lufta strømmet rett fra høytrykk mot lavtrykk (stiplede piler). Jordrotasjonen svinger bevegelsen gradvis mot høyre på nordlig halvkule og mot venstre på sørlig halvkule (fargede piler).",
     "5. Resultatet er faste vindbelter: passatvinder mot ekvator, vestavind mellom 30° og 60° og polar østavind nærmest polene. Norge ligger i vestavindsbeltet, nær polarfronten.",
   ],
   bilder: [
@@ -229,7 +247,7 @@ const def: Def<S> = {
     { sol: 1, h: 0, f: 0, p: 0, rett: 0, vind: 0, vaer: 0, norge: 0 },
     { sol: 0.2, h: 1, f: 0, p: 0, rett: 0, vind: 0, vaer: 1, norge: 0 },
     { sol: 0, h: 1, f: 1, p: 1, rett: 0, vind: 0, vaer: 1, norge: 0 },
-    { sol: 0, h: 1, f: 1, p: 1, rett: 1, vind: 0.35, vaer: 0.5, norge: 0 },
+    { sol: 0, h: 1, f: 1, p: 1, rett: 1, vind: 1, vaer: 0.5, norge: 0 },
     { sol: 0, h: 1, f: 1, p: 1, rett: 0, vind: 1, vaer: 0.5, norge: 1 },
   ],
   etiketter,
@@ -282,8 +300,8 @@ const def: Def<S> = {
             return (
               <g key={b} opacity={op(vis)}>
                 <rect x={CX - w} y={y - 7} width={2 * w} height={14} fill={kind === "H" ? HOY : LAV} opacity={0.22} data-nocheck="" />
-                <Trykk x={CX - w + 30} y={y} kind={kind} o={1} />
-                <Trykk x={CX + w - 30} y={y} kind={kind} o={1} />
+                <Trykk x={CX - w + 16} y={y} kind={kind} o={1} />
+                <Trykk x={CX + w - 16} y={y} kind={kind} o={1} />
               </g>
             );
           })}
@@ -319,26 +337,22 @@ const def: Def<S> = {
             </g>
           );
         })}
-        {/* bakkevind uten og med jordrotasjon */}
+        {/* bakkevind uten (stiplet) og med jordrotasjon (jevne sving) */}
         <g opacity={op(s.rett)}>
-          {RETT.map((r, i) => {
-            const y = yB(r.b);
-            return <Pil key={i} pts={[[r.x, y - r.mot * 24], [r.x, y + r.mot * 24]]} farge="#cbd5e1" w={3} dash="6 5" />;
-          })}
+          {VINDBANER.map((b, i) => (
+            <Pil key={i} pts={b.rett} farge="#cbd5e1" w={3} dash="6 5" />
+          ))}
         </g>
         <g opacity={op(s.vind)}>
-          {VINDER.map((v, i) => {
-            const pts = vindPts(v, Math.abs(v.b) > 60 ? 62 : 84);
-            return (
-              <g key={i}>
-                <Pil pts={pts} farge={v.farge} w={5} />
-                <Strom pts={pts} farge="#f8fafc" fase={(f * 2 + i * 0.13) % 1} antall={2} r={3} />
-              </g>
-            );
-          })}
+          {VINDBANER.map((b, i) => (
+            <g key={i}>
+              <Pil pts={b.pts} farge={b.farge} w={5} />
+              <Strom pts={b.pts} farge="#f8fafc" fase={(f * 2 + i * 0.13) % 1} antall={2} r={3} />
+            </g>
+          ))}
         </g>
         <g opacity={op(s.norge)}>
-          <circle cx={CX + 64} cy={yB(62) + 4} r={6} fill="#ef4444" stroke="#fff" strokeWidth={2} />
+          <circle cx={CX + 104} cy={yB(62) + 4} r={6} fill="#ef4444" stroke="#fff" strokeWidth={2} />
         </g>
       </>
     );

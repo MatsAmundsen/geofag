@@ -48,7 +48,7 @@ Klima handler også om hvor ofte uvanlige forhold oppstår, ikke bare om gjennom
 
 Rundt et lavtrykk strømmer luft nær bakken gjerne innover, mens luft stiger over området. Når luft stiger til lavere trykk, utvider den seg og avkjøles. Blir lufta mettet med vanndamp, kan vanndampen kondensere til små skydråper. Dråper eller ispartikler som vokser tilstrekkelig, kan falle som **nedbør**, altså regn, snø eller andre vannpartikler. Synkende luft i høytrykk varmes derimot opp, noe som ofte gir mindre skydannelse (UCAR, u.å.-a; Dannevig et al., u.å.).
 
-Figur 4.1 viser hvordan et lavtrykk og et høytrykk kan dannes når bakken varmes ulikt. Over en varm flate utvider lufta seg og stiger, og det blir litt mindre luft over bakken. Trykket ved bakken synker, og vi får et lavtrykk med skyer og kanskje nedbør. Over en kald flate synker lufta, presses sammen og varmes, og trykket ved bakken stiger. Vinden blåser langs bakken fra høytrykket mot lavtrykket, mens lufta høyt oppe går motsatt vei. Sett ovenfra avbøyer jordrotasjonen vinden, slik at den på nordlig halvkule virvler inn mot et lavtrykk mot klokka og ut fra et høytrykk med klokka (UCAR, u.å.-a, u.å.-b).
+Figur 4.1 viser hvordan et lavtrykk og et høytrykk kan dannes når bakken varmes ulikt. Over en varm flate utvider lufta seg og stiger, og det blir litt mindre luft over bakken. Trykket ved bakken synker, og vi får et lavtrykk med skyer og kanskje nedbør. Over en kald flate synker lufta, presses sammen og varmes, og trykket ved bakken stiger. Vinden blåser langs bakken fra høytrykket mot lavtrykket, mens lufta høyt oppe går motsatt vei. Sett ovenfra avbøyer jordrotasjonen vinden, slik at den på nordlig halvkule virvler inn mot et lavtrykk mot klokka og ut fra et høytrykk med klokka. I figuren er stigende luft tegnet med røde piler og synkende luft med blå piler (UCAR, u.å.-a, u.å.-b).
 
 ```widget
 GeoKlimaTrykk
@@ -92,7 +92,7 @@ Figur 4.4 viser det globale vindsystemet med breddegrader, trykkbelter og vindce
 
 Rundt 60° nord og sør møtes mild luft fra Ferrelcellen og kald luft fra polarcellen. Grensen mellom dem kaller vi **polarfronten**. Lufta stiger langs fronten, og det gir subpolare lavtrykk og ustabilt vær. Ved polene synker kald luft og gir polare høytrykk. Ferrelcellen fungerer omtrent som et tannhjul mellom de to andre cellene, og bevegelsene i den er mer sammensatte enn pilene viser (Met Office, u.å.).
 
-Langs bakken blåser vinden fra høytrykksbeltene mot lavtrykksbeltene, men jordrotasjonen avbøyer den. Mellom 30° og ekvator blir det nordøstpassat på nordlig halvkule og sørøstpassat på sørlig. Mellom 30° og 60° dominerer vind fra vest, og nærmest polene blåser polar østavind. Norge ligger i vestavindsbeltet, nær polarfronten, og derfor kommer mange lavtrykk inn fra Atlanterhavet (UCAR, u.å.-b; Met Office, u.å.; Dannevig & Harstveit, 2026).
+Langs bakken blåser vinden fra høytrykksbeltene mot lavtrykksbeltene, men jordrotasjonen avbøyer den. I figuren viser stiplede piler retningen uten rotasjon, rett fra høytrykk mot lavtrykk, mens de fargede pilene svinger mot høyre på nordlig halvkule og mot venstre på sørlig. Mellom 30° og ekvator blir det nordøstpassat på nordlig halvkule og sørøstpassat på sørlig. Mellom 30° og 60° dominerer vind fra vest, og nærmest polene blåser polar østavind. Norge ligger i vestavindsbeltet, nær polarfronten, og derfor kommer mange lavtrykk inn fra Atlanterhavet (UCAR, u.å.-b; Met Office, u.å.; Dannevig & Harstveit, 2026).
 
 ```widget
 GeoKlimaVindceller
@@ -244,7 +244,7 @@ Lavere framtidige utslipp gir mindre oppvarming enn høyere utslipp, men utvikli
 
 ### Tilbakekoplinger endrer styrken
 
-En **tilbakekopling** er en prosess der en endring setter i gang virkninger som påvirker den opprinnelige endringen. Ved en forsterkende tilbakekopling blir den første endringen større, mens en dempende tilbakekopling motvirker den. Når snø og is forsvinner, kan mørkere flater under ta opp mer solenergi. Da kan oppvarmingen forsterkes, slik at enda mer snø og is går tapt. Denne kjeden bygger på endret refleksjon av sollys, ikke på at isen selv lager varme (Lindsey, 2009).
+En **tilbakekopling** er en prosess der en endring setter i gang virkninger som påvirker den opprinnelige endringen. Ved en forsterkende tilbakekopling blir den første endringen større, mens en dempende tilbakekopling motvirker den. Hvor mye sollys en flate sender tilbake, kaller vi **albedo**. Lyse flater som snø og is har høy albedo og sender mye sollys tilbake til verdensrommet, mens mørkere hav og land tar opp mer. Når snø og is forsvinner, tar mørkere flater under opp mer solenergi. Da kan oppvarmingen forsterkes, slik at enda mer snø og is går tapt. Denne kjeden bygger på endret refleksjon av sollys, ikke på at isen selv lager varme (Lindsey, 2009).
 
 Vanndamp gir et annet eksempel på en forsterkning som knytter temperatur og drivhuseffekt sammen. Når verden varmes, kan mengden vanndamp i atmosfæren øke, og vanndamp virker som drivhusgass. Denne virkningen forsterker oppvarmingen som blant annet følger av økt CO₂ fra menneskelig aktivitet. En forsterkende tilbakekopling betyr likevel ikke at temperaturen nødvendigvis øker uten noen fysisk begrensning. Vi må undersøke hele energibalansen og flere prosesser samtidig, ikke én sløyfe isolert (NASA, u.å.-a; Lindsey, 2009).
 
@@ -385,6 +385,7 @@ Oppsummeringen bygger på kildene brukt i de tilsvarende underkapitlene, særlig
 | Drivhusgass | Gass som tar opp og sender ut varmestråling. |
 | Karbonkretsløp | Utveksling av karbon mellom luft, organismer, jord, hav og berggrunn. |
 | Tilbakekopling | Prosess der en virkning påvirker den opprinnelige endringen. |
+| Albedo | Andelen sollys en flate sender tilbake; snø og is har høy albedo, mørkt hav og land lav. |
 | Utslippsscenario | Mulig utslippsutvikling under bestemte forutsetninger om framtiden. |
 | Klimatilpasning | Tiltak som reduserer sårbarhet eller skade fra klima og klimaendringer. |
 | Utslippskutt | Reduksjon av menneskers utslipp av drivhusgasser. |

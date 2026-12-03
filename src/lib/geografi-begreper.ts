@@ -1,8 +1,8 @@
 /**
  * Levert av Pedagog 25.11.2026 (/workspace/geografi-innblikk/begreper-geografi.ts), faktasjekket av GeoBOT2.
  * Tillegg 25.11: Avgangsmasser, Karbonatitter og Sjødeponi (begreper-tillegg-kap07.md, godkjent av GeoBOT2).
- * Tillegg 3.12.2026 (klima, PR feat/geografi-klima-og-feltarbeid): ti begreper for trykk, lokale vinder,
- * vindsystemet og nedbørtyper. Må gjennomgås av Pedagog før merge.
+ * Tillegg 3.12.2026 (klima, PR feat/geografi-klima-og-feltarbeid): elleve begreper for trykk, lokale vinder,
+ * vindsystemet, nedbørtyper og albedo. Bør gjennomgås av Pedagog etter merge.
  * Rediger bare etter avtale med Pedagog. Testen geografi-seksjon.test.ts krever at hver forklaring
  * står ordrett i Begreper-tabellen i kapitlet.
  */
@@ -16,6 +16,7 @@ export type GeografiRegisterBegrep = {
 
 export const GEOGRAFI_BEGREPSREGISTER: readonly GeografiRegisterBegrep[] = [
   { begrep: "Aktsomhetsvurderinger", forklaring: "Arbeid med å undersøke og håndtere risiko for negative konsekvenser. Her gjelder det menneskerettigheter og arbeidsforhold.", kapitler: ["naering"] },
+  { begrep: "Albedo", forklaring: "Andelen sollys en flate sender tilbake; snø og is har høy albedo, mørkt hav og land lav.", kapitler: ["klima"] },
   { begrep: "Allmenningens tragedie", forklaring: "Modell som forklarer hvordan individuelle fordeler kan føre til overbruk av en felles ressurs.", kapitler: ["ressurser"] },
   { begrep: "Antropocen", forklaring: "Begrep om menneskelig påvirkning på jordsystemet, ikke en vedtatt formell geologisk epoke.", kapitler: ["baerekraft"] },
   { begrep: "Arbeidsinnvandring", forklaring: "Flytting til et annet land med arbeid som formål.", kapitler: ["migrasjon"] },

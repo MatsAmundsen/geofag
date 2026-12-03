@@ -14,6 +14,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     ]
   },
   {
+    "begrep": "Albedo",
+    "forklaring": "Andelen sollys en flate sender tilbake; snø og is har høy albedo, mørkt hav og land lav.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "klimaendringer-na"
+      }
+    ]
+  },
+  {
     "begrep": "Allmenningens tragedie",
     "forklaring": "Modell som forklarer hvordan individuelle fordeler kan føre til overbruk av en felles ressurs.",
     "steder": [
