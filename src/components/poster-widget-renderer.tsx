@@ -329,6 +329,11 @@ const PetroleumTrapModel = lazy(() => import("@/components/models/resource-ore-p
 
 const GeografiKlimadiagram = lazy(() => import("@/components/geografi/klima-diagrammer").then((m) => ({ default: m.GeografiKlimadiagram })));
 const KlimaTrykkFigur = lazy(() => import("@/components/diagrams/klima-trykk-figur").then((m) => ({ default: m.KlimaTrykkFigur })));
+const NaturfareRisikoFigur = lazy(() => import("@/components/diagrams/naturfare-risiko-figur").then((m) => ({ default: m.NaturfareRisikoFigur })));
+const NaturfareSkredFigur = lazy(() => import("@/components/diagrams/naturfare-skred-figur").then((m) => ({ default: m.NaturfareSkredFigur })));
+const NaturfareFjellskredFigur = lazy(() => import("@/components/diagrams/naturfare-fjellskred-figur").then((m) => ({ default: m.NaturfareFjellskredFigur })));
+const NaturfareSnoskredFigur = lazy(() => import("@/components/diagrams/naturfare-snoskred-figur").then((m) => ({ default: m.NaturfareSnoskredFigur })));
+const NaturfareFlomFigur = lazy(() => import("@/components/diagrams/naturfare-flom-figur").then((m) => ({ default: m.NaturfareFlomFigur })));
 const KlimaSjobrisFigur = lazy(() => import("@/components/diagrams/klima-sjobris-figur").then((m) => ({ default: m.KlimaSjobrisFigur })));
 const KlimaOrografiskFigur = lazy(() => import("@/components/diagrams/klima-orografisk-figur").then((m) => ({ default: m.KlimaOrografiskFigur })));
 const KlimaFrontFigur = lazy(() => import("@/components/diagrams/klima-front-figur").then((m) => ({ default: m.KlimaFrontFigur })));
@@ -438,7 +443,6 @@ const GeografiFlyktningVertslandKartLat = lazy(() => import("@/components/geogra
 
 const GeografiSkjelvPlaterSkjultLat = lazy(() => import("@/components/geografi/naturfare-skjulte").then(m => ({default:m.GeografiSkjelvPlater})));
 
-const GeografiFareEksponeringSkjultLat = lazy(() => import("@/components/geografi/naturfare-skjulte").then(m => ({default:m.GeografiFareEksponering})));
 
 const GeografiFattigdomKartSkjultLat = lazy(() => import("@/components/geografi/baerekraft-skjulte").then(m => ({default:m.GeografiFattigdomKart})));
 
@@ -489,7 +493,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   GeoBaerekraftCo2Kart: () => <Suspense fallback={<p>Laster figur.</p>}><GeografiCo2KartSkjultLat /></Suspense>,
   GeoBaerekraftPlanetaere: () => <Suspense fallback={<p>Laster figur.</p>}><GeografiPlanetaereGrenserSkjultLat /></Suspense>,
   GeoBaerekraftFattigdomKart: () => <Suspense fallback={<p>Laster figur.</p>}><GeografiFattigdomKartSkjultLat /></Suspense>,
-  GeoNaturfareFareEksponering: () => <Suspense fallback={<p>Laster figur.</p>}><GeografiFareEksponeringSkjultLat /></Suspense>,
+  GeoNaturfareFareEksponering: () => <NaturfareRisikoFigur heading="Figur 5.2 – Samme fare, ulik risiko" caption="Den samme flommen treffer to tenkte samfunn. Risikoen avhenger av naturfaren, eksponeringen og sårbarheten, og tiltak kan senke risikoen uten å endre selve faren. Huskekjeden er ingen formel som gir et risikotall. Egen prinsippskisse etter UNDRR (2017b, 2017f)." />,
   GeoNaturfareSkjelvPlater: () => <Suspense fallback={<p>Laster figur.</p>}><GeografiSkjelvPlaterSkjultLat /></Suspense>,
   GeoMigrasjonKommunekart: () => <Suspense fallback={<p>Laster figur med kontrollerte kildedata.</p>}><GeografiKommuneflyttingKartLat /></Suspense>,
   GeoMigrasjonVertslandKart: () => <Suspense fallback={<p>Laster figur med kontrollerte kildedata.</p>}><GeografiFlyktningVertslandKartLat /></Suspense>,
@@ -1704,9 +1708,10 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   GeoVulkanModell: () => <VolcanoModel geografi />,
   GeoBergartssyklus: () => <BergartssyklusFigurLat geografi heading="Figur 2.12: Bergartenes kretsløp" caption="Flere mulige veier mellom magma, sediment og bergarter. Omdanning skjer uten smelting. Heving endrer plasseringen, ikke automatisk bergartsgruppen. Ingen bergart må gjennom alle stasjonene (NGU, u.å.-c; USGS, u.å.-i)." />,
   GeoBaerekraftTre: () => <BaerekraftTreFigur geografi />,
-  GeoNaturfareSkredSoner: () => <SkredSonerDiagram caption="Figur 5.4: Materialet løsner, beveger seg og avsettes i et utløpsområde. Også steder nedenfor løsneområdet kan bli rammet. Skissen viser et forenklet skred i bratt terreng, ikke en farevurdering av en bestemt skråning (NVE, 2024b)." />,
-  GeoNaturfareKvikkleire: () => <KvikkleireDiagram caption="Figur 5.6: En bekk kan fjerne støtte i skråningsfoten. Når leire glir ut, kan bakkanten miste støtte. Nye utglidninger kan dermed spre skredet bakover. Dette er en forenklet prosesskisse, ikke et kart over Gjerdrum (Gjerdrumutvalget, 2021, s. 8–11; NVE, 2026)." />,
-  GeoNaturfareFjellskred: () => <FjellskredBolgeDiagram caption="Figur 5.5: Fjellmasser kan sette vann i bevegelse og lage flodbølger. Oppskyllingshøyde er hvor høyt vannet når opp på land. Rundt 60 meter i skissen viser til største oppskylling ved Tafjord-hendelsen i 1934, ikke høyden i alle bygdene eller en framtidig prognose (NVE, u.å.-a)." />,
+  GeoNaturfareSkredSoner: () => <NaturfareSkredFigur heading="Figur 5.4 – Der skredet løsner, går og stopper" caption="Massene løsner i et bratt løsneområde, får fart gjennom transportsonen og stopper i utløpsområdet. Steinsprang, jordskred og flomskred beveger seg ulikt: blokker spretter og ruller, vannmettet jord glir ut på åpen skråning, og flomskred følger bekkeløpet og bygger en vifte. Konstruert fjellside, ikke en farevurdering av en bestemt skråning (NVE, 2024b)." />,
+  GeoNaturfareFjellskred: () => <NaturfareFjellskredFigur heading="Figur 5.5 – Fjellskred i fjord blir flodbølge" caption="Tallene gjelder Tafjord-skredet 7. april 1934: om lag 3 millioner kubikkmeter stein, en sprekk som var kjent i 60 år, og oppskylling på det meste 61 moh. I bygdene Tafjord og Fjørå nådde vannet 17 og 10–12 moh. Tegningen er konstruert og ikke en prognose for andre fjorder (NVE, u.å.-a)." />,
+  GeoNaturfareSnoskred: () => <NaturfareSnoskredFigur heading="Figur 5.6 – Slik løsner et flakskred" caption="Et flakskred løsner når et svakt lag i snødekket kollapser under et fast flak. De fleste snøskred løsner i heng mellom 30 og 45 grader, men skredet kan nå langt ut i slakt terreng. Konstruert fjellside, ikke en veiledning for ferdsel i skredterreng (Varsom, u.å.-c, u.å.-d; NVE, 2024b)." />,
+  GeoNaturfareFlomOvervann: () => <NaturfareFlomFigur heading="Figur 5.9 – Fra regn til flom og overvann" caption="Åpen bakke slipper vannet ned, mens tette, mettede eller frosne flater gir overflateavrenning og overvann. Elva kan samtidig gå over breddene. Regnbed, fordrøyning og flomveier gir vannet plass. Figuren er kvalitativ og viser ingen nedbør- eller vannmengder (NVE, 2024a; Varsom, u.å.-a)." />,
   GeoNaturfareHydrogram: () => <HydrographCatchmentModel geografi />,
   GeoNaturfareOrkan: () => <GeografiOrkanSnittFigur />,
   GeoNaturfareStormflo: () => <GeografiStormfloFigur />,

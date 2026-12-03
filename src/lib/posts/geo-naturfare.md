@@ -48,6 +48,8 @@ En **naturfare** er et naturfenomen eller en naturlig prosess som kan føre til 
 GeoNaturfareFareEksponering
 ```
 
+Figur 5.2 følger den samme flommen gjennom fem trinn, fra naturfaren til tiltakene. Samfunn B får høyere risiko fordi flere hus står der vannet når, og fordi husene og varslingen gjør det mer sårbart. Arealbruk kan dermed øke risikoen uten at selve faren endres, for eksempel når nye boliger bygges på lavtliggende elvesletter (UNDRR, 2017b; NVE, 2024a). På samme måte kan tiltak som flomvoller, varsling og evakueringsplaner senke risikoen, selv om flommen er like stor.
+
 ### Når blir hendelsen en katastrofe?
 
 En **katastrofe** er en alvorlig forstyrrelse av et samfunn, med tap eller skader som får store følger. UNDRRs definisjon omfatter menneskelige, materielle, økonomiske og miljømessige konsekvenser når farlige hendelser møter et utsatt samfunn (UNDRR, 2017a). Et skred er dermed ikke automatisk en katastrofe bare fordi masser beveger seg nedover en skråning. Vi må undersøke hendelsens følger og samfunnets mulighet til å håndtere dem.
@@ -86,7 +88,7 @@ Et **skred** er en massebevegelse der tyngdekraften bidrar til å flytte stein, 
 GeoNaturfareSkredSoner
 ```
 
-Figur 5.4 viser sonene i en forenklet skisse av et skred i bratt terreng. Husene er illustrasjoner, ikke en bestemt bygd eller et kartlagt fareområde med beregnet rekkevidde. Vi bruker figuren til å følge massenes bevegelse, ikke til å avgjøre om en virkelig bolig er trygg. Skredtyper og nødvendig kunnskap om terreng og materiale må undersøkes nærmere før konkrete vurderinger kan gjøres (NVE, 2024b).
+Figur 5.4 viser sonene i en forenklet fjellside, og hvordan steinsprang, jordskred og flomskred beveger seg ulikt gjennom dem. Husene er illustrasjoner, ikke en bestemt bygd eller et kartlagt fareområde med beregnet rekkevidde. Vi bruker figuren til å følge massenes bevegelse, ikke til å avgjøre om en virkelig bolig er trygg. Skredtyper og nødvendig kunnskap om terreng og materiale må undersøkes nærmere før konkrete vurderinger kan gjøres (NVE, 2024b).
 
 ### Stein, jord, flom og snø
 
@@ -96,23 +98,33 @@ Ved **steinsprang** løsner én eller noen få blokker som faller, spretter, rul
 GeoNaturfareFjellskred
 ```
 
-I figur 5.5 ser vi hvordan fjellmasser kan fortrenge vann og gi oppskylling på land. **Oppskyllingshøyde** beskriver hvor høyt vannet når opp i terrenget, ikke bare bølgehøyden ute på vannet. Største oppskylling ved Tafjord-hendelsen i 1934 var 61 meter; høydene i de rammede bygdene var lavere (NVE, u.å.-a). Tallet i skissen er avrundet og skal ikke leses som en prognose for andre fjorder.
+I figur 5.5 ser vi hvordan fjellmasser kan fortrenge vann og gi oppskylling på land. **Oppskyllingshøyde** beskriver hvor høyt vannet når opp i terrenget, ikke bare bølgehøyden ute på vannet. I Tafjord 7. april 1934 løsnet om lag 3 millioner kubikkmeter stein, og største oppskylling var 61 moh.; i bygdene Tafjord og Fjørå nådde vannet 17 og 10–12 moh. (NVE, u.å.-a). Sprekken som skredet løsnet langs, hadde vært kjent i 60 år, og fjellet var urolig med mange steinsprang månedene før. Tallene gjelder denne hendelsen og skal ikke leses som en prognose for andre fjorder.
+
+Slike varseltegn er grunnen til at fjellpartier med høy risiko i dag overvåkes kontinuerlig. NVE følger blant annet Åknes ved Sunnylvsfjorden med minst to uavhengige målesystemer, som GPS og radar, slik at økt bevegelse kan oppdages tidlig og varsles (NVE, 2026b). Overvåkingen hindrer ikke skredet, men kan gi tid til evakuering før flodbølgen kommer.
 
 **Jordskred** er raske bevegelser av vannmettet løsmasse ned bratte skråninger utenfor definerte vannveier. **Flomskred** er raske, flomliknende bevegelser som særlig følger elve- og bekkeløp, med vann og løsmasser (NVE, 2024b). Store vannmengder kan dermed bidra til både oversvømmelse, erosjon og skred i samme område (Varsom, u.å.-b). Vi må følge sammenhengen mellom vannet, materialet og terrenget, ikke behandle hvert problem som helt uavhengig.
 
 **Snøskred** består av snømasser i bevegelse, blant annet som flakskred eller løssnøskred. Ved **flakskred** løsner et sammenhengende snøflak, mens løssnøskred gjerne starter med en mindre lokal utglidning. Er snøen vannmettet, kan det også dannes **sørpeskred**, som har mye vann i massene (NVE, 2024b). Oversikten er ingen opplæring i trygg ferdsel i skredterreng; slike vurderinger krever annen kunnskap og ansvarlig veiledning.
 
+Et flakskred krever et fast flak som ligger over et **svakt lag** av løse krystaller som henger dårlig sammen. Skredet løsner når belastningen fra snøen over blir større enn det svake laget tåler, for eksempel etter nysnø, snøfokk eller regn (Varsom, u.å.-d). Brattheten er avgjørende: løsneområdene er gjerne brattere enn 30 grader, og de fleste snøskred løsner mellom 30 og 45 grader (Varsom, u.å.-c). Massene kan likevel nå langt ut i slakt terreng nedenfor.
+
+```widget
+GeoNaturfareSnoskred
+```
+
+Figur 5.6 følger kjeden fra et lagdelt snødekke til et flak som glir ut. Bruddet starter i det svake laget og forplanter seg langs skråningen, slik at et stort flak kan løsne samtidig. Skissen viser prosessen, ikke hvor snødekket er stabilt; det kan bare vurderes på stedet og med aktuelle skredvarsler.
+
 ### Kvikkleire: fast grunn kan miste styrken
 
-**Kvikkleire** er marin leire som kan miste mye av styrken og bli flytende når strukturen kollapser. **Marin leire** er avsatt i havet, og kan senere ha kommet på land gjennom landheving. Ferskt grunnvann kan over lang tid vaske ut salt fra porevannet og svekke bindingene mellom partiklene (NVE, 2026). Ikke all marin leire er kvikk, og ikke all kvikkleire er i ferd med å rase.
+**Kvikkleire** er marin leire som kan miste mye av styrken og bli flytende når strukturen kollapser. **Marin leire** er avsatt i havet, og kan senere ha kommet på land gjennom landheving. I sjøvannet binder saltet de små, flate leirpartiklene sammen i en **korthusstruktur** som holder på vann. Ferskt grunnvann kan over flere tusen år vaske ut saltet fra porevannet og svekke bindingene mellom partiklene (NVE, 2026a). Alle steder under **marin grense**, det høyeste nivået havet nådde lokalt etter siste istid, kan ha marin leire. Ikke all marin leire er kvikk, og ikke all kvikkleire er i ferd med å rase.
 
-Erosjon fra en bekk kan fjerne støtte ved foten av en skråning og forverre stabiliteten. Menneskelige inngrep, som utgraving eller ekstra belastning på skråningen, kan også bidra til utløsning (NVE, 2026). Hvis leire glir ut og strømmer unna, kan kanten bak miste støtten sin. Skredet kan dermed spre seg bakover og sideveis; slik bakoverforplantning kalles **retrogressiv skredutvikling** (Gjerdrumutvalget, 2021, s. 8–11).
+Erosjon fra en bekk kan fjerne støtte ved foten av en skråning og forverre stabiliteten. Menneskelige inngrep, som utgraving eller ekstra belastning på skråningen, kan også bidra til utløsning (NVE, 2026a). Hvis leire glir ut og strømmer unna, kan kanten bak miste støtten sin. Skredet kan dermed spre seg bakover og sideveis; slik bakoverforplantning kalles **retrogressiv skredutvikling** (Gjerdrumutvalget, 2021, s. 8–11).
 
 ```widget
 GeoNaturfareKvikkleireSteg
 ```
 
-Figur 5.6 lar deg følge denne kjeden med neste-steg-kontroll og lokatorkart i fire trinn, uten å beregne stabilitet eller skredets rekkevidde. Bruk figuren til å forklare hvordan et skred kan ramme mer enn det første løsneområdet. I Gjerdrum beskrev utvalget at skredet forplantet seg fra skråningen ved Tistilbekken mot Nystulia (Gjerdrumutvalget, 2021, s. 11–12). En prosesskisse er likevel ikke en nøyaktig gjengivelse av terreng, grunnforhold eller tidspunkt på stedet.
+Figur 5.7 lar deg følge denne kjeden i seks trinn, fra leiren avsettes i sjøen til skredet sprer seg bakover. Innfeltet viser korthusstrukturen som kollapser når leiren blir overbelastet, slik at partiklene flyter i det frigjorte vannet (NVE, 2026a). Figuren beregner ikke stabilitet eller skredets rekkevidde. Bruk figuren til å forklare hvordan et skred kan ramme mer enn det første løsneområdet. I Gjerdrum beskrev utvalget at skredet forplantet seg fra skråningen ved Tistilbekken mot Nystulia (Gjerdrumutvalget, 2021, s. 11–12). En prosesskisse er likevel ikke en nøyaktig gjengivelse av terreng, grunnforhold eller tidspunkt på stedet.
 
 ## Flom og overvann
 
@@ -124,13 +136,19 @@ Et **nedbørfelt** er området som bidrar med vann til et bestemt vassdrag eller
 GeoNaturfareHydrogram
 ```
 
-I figur 5.7 kan vi endre nedbør, markfuktighet, innsjøandel og mengden tette flater i den opprinnelige nedbørsfeltmodellen. Tallene er valgte modellinput og beregnede undervisningsresultater, ikke målte observasjoner eller en kalibrert NVE-beregning. Modellen beregner verken flomstørrelse på et bestemt sted eller gjentaksintervall. Tette flater kan gi raskere avrenning fordi mindre vann trenger ned i bakken (NVE, 2024a). Bruk figuren til å forklare en sammenheng, ikke til å lage en lokal flomprognose. Returperiodeetiketter er fjernet fordi koblingen til modellens avrenning ikke er dokumentert (NVE, 2021).
+I figur 5.8 kan vi endre nedbør, markfuktighet, innsjøandel og mengden tette flater i den opprinnelige nedbørsfeltmodellen. Tallene er valgte modellinput og beregnede undervisningsresultater, ikke målte observasjoner eller en kalibrert NVE-beregning. Modellen beregner verken flomstørrelse på et bestemt sted eller gjentaksintervall. Tette flater kan gi raskere avrenning fordi mindre vann trenger ned i bakken (NVE, 2024a). Bruk figuren til å forklare en sammenheng, ikke til å lage en lokal flomprognose. Returperiodeetiketter er fjernet fordi koblingen til modellens avrenning ikke er dokumentert (NVE, 2021).
 
 ### Overvann: når vannet finner veien på overflaten
 
 **Overvann** er vann fra regn og snøsmelting som renner av på overflaten, utenfor vassdrag og avløpsnett. Det kan oppstå når bakken er mettet, frossen eller tett, eller ved nedbør som overstiger infiltrasjonen (NVE, 2024a). Da renner mer vann videre på overflaten og kan samle seg i lave områder. Resultatet kan bli skader på bygninger, veier og andre deler av infrastrukturen.
 
 Ved fortetting må vi derfor undersøke hvor vannet kan renne, og hvor det kan holdes tilbake. NVE framhever arealplanlegging, infiltrasjon, fordrøyning og trygge flomveier som sentrale deler av håndteringen (NVE, 2024a). **Infiltrasjon** betyr at vann trenger ned i bakken, mens **fordrøyning** betyr å holde vann midlertidig tilbake. En **flomvei** er her en planlagt vei for store vannmengder gjennom området, uten at de gir store skader.
+
+```widget
+GeoNaturfareFlomOvervann
+```
+
+Figur 5.9 setter disse begrepene sammen i ett nedbørfelt. I skog og myr trenger mye av regnet ned, mens asfalt og tak sender vannet videre på overflaten. Samtidig kan elven gå over breddene, slik at overvann og flom i vassdraget rammer det samme tettstedet. Tiltakene virker ved å gi vannet plass, ikke ved å fjerne regnet.
 
 ### En hundreårsflom følger ingen kalender
 
@@ -152,7 +170,7 @@ Varmt hav tilfører varme og fuktighet til lufta som trekkes inn mot lavtrykket 
 GeoNaturfareOrkan
 ```
 
-Figur 5.8 viser en forenklet orkan i snitt, med luftbevegelser og et skjematisk mønster for vind og trykk. Den er ikke et målt tverrsnitt av en bestemt storm eller et kart over skadeomfang. Når vi undersøker en hendelse, må vi også vite hvor uværet beveget seg og hva som var eksponert. Bjerknessenteret framhever både plassering, terreng, beredskap og bebyggelse som viktige for konsekvensene av tropiske sykloner (Bjerknessenteret, u.å.).
+Figur 5.10 viser en forenklet orkan i snitt, med luftbevegelser og et skjematisk mønster for vind og trykk. Den er ikke et målt tverrsnitt av en bestemt storm eller et kart over skadeomfang. Når vi undersøker en hendelse, må vi også vite hvor uværet beveget seg og hva som var eksponert. Bjerknessenteret framhever både plassering, terreng, beredskap og bebyggelse som viktige for konsekvensene av tropiske sykloner (Bjerknessenteret, u.å.).
 
 ### Stormflo og tornado: to forskjellige fenomener
 
@@ -162,7 +180,7 @@ Figur 5.8 viser en forenklet orkan i snitt, med luftbevegelser og et skjematisk 
 GeoNaturfareStormflo
 ```
 
-Figur 5.9 skiller mellom tidevann, lufttrykk, vind og bølger i en skjematisk situasjon ved en kai. Vi kan bruke den til å forklare hvorfor høy vannstand avhenger av mer enn ett forhold. Den gir ingen sikker høyde for et bestemt sted, og forholdene varierer langs kysten (Meteorologisk institutt, 2023). Ved en virkelig hendelse bruker vi aktuelle myndighetsvarsler og råd, ikke størrelser vi leser ut av skissen.
+Figur 5.11 skiller mellom tidevann, lufttrykk, vind og bølger i en skjematisk situasjon ved en kai. Vi kan bruke den til å forklare hvorfor høy vannstand avhenger av mer enn ett forhold. Den gir ingen sikker høyde for et bestemt sted, og forholdene varierer langs kysten (Meteorologisk institutt, 2023). Ved en virkelig hendelse bruker vi aktuelle myndighetsvarsler og råd, ikke størrelser vi leser ut av skissen.
 
 En **tornado** er en raskt roterende luftsøyle som har forbindelse mellom en bygesky og bakken. Tornadoer knyttes ofte til kraftige tordenvær, der vindendringer med høyden kan bidra til rotasjon. Oppstigende luft kan vippe og forsterke rotasjonen, men ikke ethvert tordenvær utvikler en tornado (Met Office, 2025). Tornadoen er dermed et annet fenomen og har en annen skala enn en tropisk syklon.
 
@@ -181,6 +199,8 @@ Lyn kan antenne vegetasjon, men menneskelig aktivitet utløser også mange skogb
 ### Klimaendringer: undersøk hvilken fare og hvilket sted
 
 Menneskeskapte klimaendringer påvirker allerede mange vær- og klimaekstremer og gir følger for natur og samfunn (IPCC, 2023). Videre oppvarming kan forsterke flere farer og gjøre sammensatte hendelser vanskeligere å håndtere. Det betyr ikke at alle naturfarer øker like mye, eller at alle områder får samme endring. Tørkefaren varierer geografisk; Gjelten et al. (2024) peker blant annet på store utfordringer rundt Middelhavet.
+
+I Norge viser framskrivningene at styrtregn vil komme oftere og bli kraftigere, noe som gir mer overvann. Regnflommene ventes å bli flere og større, og det ventes flere jord- og flomskred, særlig på sensommeren og høsten. Snøskred blir sjeldnere i lavlandet, men kan bli flere i høyereliggende områder, og det er usikkert om klimaendringer gir flere kvikkleireskred (Norsk klimaservicesenter, 2025). Framskrivningene bygger på et scenario med raskt økende utslipp og sier ingenting om når og hvor neste hendelse kommer.
 
 Når vi undersøker en katastrofe, bør vi skille mellom klimaets bakgrunnsvirkning og det som utløste hendelsen. Jordskjelv forklares for eksempel med bruddbevegelser og spenning i berggrunnen, ikke med en varm sommer (USGS, 2026). For værrelaterte hendelser må vi undersøke hva fagkildene sier om endret sannsynlighet eller styrke (IPCC, 2023). Mangler en slik analyse for den valgte hendelsen, skriver vi at vi ikke har dokumentert en bestemt klimapåvirkning.
 
@@ -276,6 +296,7 @@ Denne skoleundersøkelsen skal gjennomføres med kart og dokumenter, ikke gjenno
 - Naturfare beskriver en mulig skadelig prosess, mens risiko også handler om eksponering, sårbarhet og håndteringsevne.
 - En katastrofe er en alvorlig forstyrrelse av samfunnet, ikke bare en stor naturhendelse.
 - Skred må undersøkes ut fra materiale, utløsning og bevegelse fra løsneområde til utløp.
+- Kvikkleire dannes når ferskt grunnvann vasker ut saltet i marin leire, og flakskred løsner når et svakt lag i snødekket kollapser.
 - Flom og overvann påvirkes av vannmengder, tidsforløp, terreng og menneskelig arealbruk.
 - Tropiske orkaner, vindstyrken orkan, stormflo og tornadoer er ikke det samme.
 - Tørke og brann krever at vi skiller mellom bakgrunnsforhold, utløsning og konsekvenser.
@@ -297,6 +318,9 @@ Punktene sammenfatter forklaringene og kildene i underkapitlene.
 | Miljøkatastrofe | En alvorlig hendelse med omfattende miljøskade og samfunnsmessige følger. |
 | Skred | Massebevegelse der tyngdekraften bidrar til bevegelsen. |
 | Kvikkleire | Marin leire som kan miste styrken og bli flytende når strukturen kollapser, for eksempel ved omrøring eller overbelastning. |
+| Marin grense | Høyeste nivå havet nådde lokalt etter siste istid. |
+| Korthusstruktur | Åpen struktur der saltet binder flate leirpartikler sammen, med vann i hulrommene. |
+| Svakt lag | Lag i snødekket med løse krystaller som henger dårlig sammen, og som et flak kan gli på. |
 | Retrogressiv skredutvikling | Skredet forplanter seg bakover når nye kanter mister støtte. |
 | Flomsone | Område som kan oversvømmes under en definert flomsituasjon. |
 | Overvann | Regn- eller smeltevann som renner av på overflaten utenfor vassdrag og avløpsnett. |
@@ -316,8 +340,8 @@ Begrepene er forklart og kildebelagt i de tilhørende underkapitlene.
 
 1. Hva skiller naturfare, eksponering, sårbarhet og risiko fra hverandre?
 2. Hvorfor er ikke enhver stor naturhendelse automatisk en katastrofe?
-3. Hvordan skiller steinsprang, jordskred, flomskred og snøskred seg fra hverandre?
-4. Hvordan kan erosjon og bakoverforplantning inngå i utviklingen av et kvikkleireskred?
+3. Hvordan skiller steinsprang, jordskred, flomskred og snøskred seg fra hverandre, og hvilken rolle spiller et svakt lag i et flakskred?
+4. Hvordan kan erosjon og bakoverforplantning inngå i utviklingen av et kvikkleireskred, og hvorfor er saltet i leiren viktig?
 5. Hva er forskjellen mellom flom i et vassdrag og overvann i et bebygd område?
 6. Hvorfor betyr ikke en hundreårsflom at det er hundre år til neste store flom?
 7. Hva skiller en tropisk orkan, en tornado og stormflo fra hverandre?
@@ -346,7 +370,7 @@ c. Velg én dokumentert følge for mennesker, én for samfunnet og én for lands
 
 ### 2. Les modellen, ikke en prognose
 
-a. Bruk hydrografen i figur 5.7. Beskriv hva som skjer med den skjematiske regnflommen når du øker mengden tette flater.
+a. Bruk hydrografen i figur 5.8. Beskriv hva som skjer med den skjematiske regnflommen når du øker mengden tette flater.
 
 b. Forklar sammenhengen med infiltrasjon og overflateavrenning. Hvilke opplysninger mangler modellen for å beregne en faktisk flom på et bestemt sted?
 
@@ -376,6 +400,14 @@ b. Finn formuleringen som viser at utløsningen av oktoberflommen ikke var endel
 
 c. Let etter en nyere, datert fagkilde og sammenlikn forklaringen. Dersom du ikke finner en oppfølging, skriv det i stedet for å gjøre den foreløpige forklaringen sikker.
 
+### 6. Forklar to skredtyper med figurene
+
+a. Bruk figur 5.7. Forklar hvorfor saltet i sjøvannet og landhevingen etter istiden begge er nødvendige for at det kan dannes kvikkleire.
+
+b. Bruk figur 5.6. Forklar hvorfor et svakt lag, et fast flak og bratthet må være til stede samtidig for at et flakskred skal løsne.
+
+c. Sammenlikn de to skredtypene: Hva kan utløse dem, og hvilke tiltak kan redusere risikoen? Skill mellom tiltak mot faren, mot eksponeringen og mot sårbarheten, slik figur 5.2 gjør.
+
 ## Quiz
 
 ### Fleip eller fakta?
@@ -383,6 +415,12 @@ c. Let etter en nyere, datert fagkilde og sammenlikn forklaringen. Dersom du ikk
 «Et grønt regionalt jordskredvarsel betyr at det ikke kan gå kvikkleireskred på en bestemt tomt.»
 
 **Svar:** Fleip. Kvikkleireskred inngår ikke i jordskredvarslingen, og et regionalt varsel er ingen tomtevurdering (Varsom, u.å.-b).
+
+### Fleip eller fakta?
+
+«Snøskred kan bare ta deg når du står i terreng som er brattere enn 30 grader.»
+
+**Svar:** Fleip. Løsneområdet er gjerne brattere enn 30 grader, men skredet kan nå langt ut i slakere terreng nedenfor, og det kan utløses fra slakere terreng (Varsom, u.å.-c).
 
 ### Hvem skiller seg ut?
 

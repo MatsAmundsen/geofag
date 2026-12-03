@@ -1218,6 +1218,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     ]
   },
   {
+    "begrep": "Korthusstruktur",
+    "forklaring": "Åpen struktur der saltet binder flate leirpartikler sammen, med vann i hulrommene.",
+    "steder": [
+      {
+        "kapittel": "naturfare",
+        "kapittelNr": 5,
+        "under": "skred-i-norge"
+      }
+    ]
+  },
+  {
     "begrep": "Kritiske mineraler",
     "forklaring": "Råvarer med høy økonomisk betydning og høy risiko for forsyningssvikt.",
     "steder": [
@@ -1411,6 +1422,11 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
         "kapittel": "landskap",
         "kapittelNr": 3,
         "under": "landhevning-og-marin-grense"
+      },
+      {
+        "kapittel": "naturfare",
+        "kapittelNr": 5,
+        "under": "skred-i-norge"
       }
     ]
   },
@@ -2060,6 +2076,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
         "kapittel": "indre-krefter",
         "kapittelNr": 2,
         "under": "platetektonikk"
+      }
+    ]
+  },
+  {
+    "begrep": "Svakt lag",
+    "forklaring": "Lag i snødekket med løse krystaller som henger dårlig sammen, og som et flak kan gli på.",
+    "steder": [
+      {
+        "kapittel": "naturfare",
+        "kapittelNr": 5,
+        "under": "skred-i-norge"
       }
     ]
   },

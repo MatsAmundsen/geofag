@@ -3,6 +3,8 @@
  * Tillegg 25.11: Avgangsmasser, Karbonatitter og Sjødeponi (begreper-tillegg-kap07.md, godkjent av GeoBOT2).
  * Tillegg 3.12.2026 (klima, PR feat/geografi-klima-og-feltarbeid): elleve begreper for trykk, lokale vinder,
  * vindsystemet, nedbørtyper og albedo. Bør gjennomgås av Pedagog etter merge.
+ * Tillegg 3.12.2026 (naturfare, PR feat/geografi-naturfare-oppgradering): Korthusstruktur og Svakt lag,
+ * og Marin grense også i kapittel 5. Bør gjennomgås av Pedagog.
  * Rediger bare etter avtale med Pedagog. Testen geografi-seksjon.test.ts krever at hver forklaring
  * står ordrett i Begreper-tabellen i kapitlet.
  */
@@ -125,6 +127,7 @@ export const GEOGRAFI_BEGREPSREGISTER: readonly GeografiRegisterBegrep[] = [
   { begrep: "Kollisjonssone", forklaring: "Område der kontinenter møtes og skorpa presses sammen.", kapitler: ["indre-krefter"] },
   { begrep: "Konveksjonsstrøm", forklaring: "Strømningsbevegelse drevet av tetthetsforskjeller, ofte knyttet til temperatur.", kapitler: ["indre-krefter"] },
   { begrep: "Konvektiv nedbør", forklaring: "Nedbør som dannes når luft varmet opp fra bakken stiger, ofte som kraftige byger.", kapitler: ["klima"] },
+  { begrep: "Korthusstruktur", forklaring: "Åpen struktur der saltet binder flate leirpartikler sammen, med vann i hulrommene.", kapitler: ["naturfare"] },
   { begrep: "Kritiske mineraler", forklaring: "Råvarer med høy økonomisk betydning og høy risiko for forsyningssvikt.", kapitler: ["ressurser"] },
   { begrep: "Kvalitativ metode", forklaring: "Innsamling og analyse av blant annet tekstlige beskrivelser og utsagn.", kapitler: ["feltarbeid"] },
   { begrep: "Kvantitativ metode", forklaring: "Innsamling og analyse av opplysninger uttrykt som tall eller mengder.", kapitler: ["feltarbeid"] },
@@ -141,7 +144,7 @@ export const GEOGRAFI_BEGREPSREGISTER: readonly GeografiRegisterBegrep[] = [
   { begrep: "Magnitude", forklaring: "Mål på størrelsen til et jordskjelv, ikke en direkte skadeskala.", kapitler: ["indre-krefter"] },
   { begrep: "Malm", forklaring: "Mineralforekomst der innhold og økonomiske forhold gjør utvinning aktuell.", kapitler: ["ressurser"] },
   { begrep: "Mantel", forklaring: "Bergartslaget mellom skorpa og kjernen, i hovedsak fast.", kapitler: ["indre-krefter"] },
-  { begrep: "Marin grense", forklaring: "Høyeste nivå havet nådde lokalt etter siste istid.", kapitler: ["landskap"] },
+  { begrep: "Marin grense", forklaring: "Høyeste nivå havet nådde lokalt etter siste istid.", kapitler: ["landskap", "naturfare"] },
   { begrep: "Meander", forklaring: "Tydelig sving i et elveløp, ofte gjennom løsmasser.", kapitler: ["landskap"] },
   { begrep: "Menneske–miljø", forklaring: "Samspillet mellom menneskers virksomhet og naturforholdene i områder de bruker.", kapitler: ["verktoy"] },
   { begrep: "Menneskehandel", forklaring: "Handlinger med utnytting som formål; for voksne inngår bestemte midler som tvang, bedrag eller misbruk av sårbarhet.", kapitler: ["migrasjon"] },
@@ -201,6 +204,7 @@ export const GEOGRAFI_BEGREPSREGISTER: readonly GeografiRegisterBegrep[] = [
   { begrep: "Strandflate", forklaring: "Lavt, forholdsvis jevnt kystområde både over og under havnivået.", kapitler: ["landskap"] },
   { begrep: "Stratovulkan", forklaring: "Vanligvis bratt vulkan med lag av lava og oppstykket vulkansk materiale.", kapitler: ["indre-krefter"] },
   { begrep: "Subduksjon", forklaring: "En plate synker under en annen og ned i mantelen.", kapitler: ["indre-krefter"] },
+  { begrep: "Svakt lag", forklaring: "Lag i snødekket med løse krystaller som henger dårlig sammen, og som et flak kan gli på.", kapitler: ["naturfare"] },
   { begrep: "Sårbarhet", forklaring: "Forhold som gjør mennesker og verdier utsatt for skade.", kapitler: ["naturfare"] },
   { begrep: "Temakart", forklaring: "Et kart som framhever ett eller noen få utvalgte temaer.", kapitler: ["verktoy"] },
   { begrep: "Territorielle utslipp", forklaring: "Utslipp som føres etter territoriet i et nasjonalt klimaregnskap.", kapitler: ["baerekraft"] },
