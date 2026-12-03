@@ -1,5 +1,5 @@
 /**
- * Figur 4.7 (geografi kap. 4, «Drivhuseffekten»): den naturlige drivhuseffekten og hva mer drivhusgass gjør.
+ * Figur 4.12 (geografi kap. 4, «Drivhuseffekten»): den naturlige drivhuseffekten og hva mer drivhusgass gjør.
  *
  * Sollys tilfører energi. Jordoverflaten sender energi videre som langbølget stråling (varmestråling).
  * Drivhusgasser tar opp og sender ut slik stråling i flere retninger, også tilbake mot bakken og ut mot

@@ -34,3 +34,44 @@ export const OSLO_BLINDERN_NORMALER = [
   ["Nov", 2.2, 85],
   ["Des", -1.4, 54],
 ] as const;
+
+/** Two more unstarred stations from the same MET files (same checksums), read on 2026-12-03.
+ * Bergen – Florida (50540, 12 moh., Vestland) and Nesbyen – Todokk (24890, 166 moh., Viken in the file).
+ */
+export const KYST_INNLAND_STASJONER = [
+  { id: 50540, navn: "Bergen – Florida", hoydeMeter: 12, rolle: "kyst", arsnormalTemperatur: 8.4, arsnormalNedbor: 2496 },
+  { id: 18700, navn: "Oslo – Blindern", hoydeMeter: 94, rolle: "by i innlandet", arsnormalTemperatur: 7.0, arsnormalNedbor: 837 },
+  { id: 24890, navn: "Nesbyen – Todokk", hoydeMeter: 166, rolle: "innland", arsnormalTemperatur: 3.9, arsnormalNedbor: 511 },
+] as const;
+
+/** Station 50540, January–December: TAM (°C) and RR (mm). */
+export const BERGEN_FLORIDA_NORMALER = [
+  ["Jan", 2.6, 256],
+  ["Feb", 2.3, 209],
+  ["Mar", 3.8, 202],
+  ["Apr", 7.2, 141],
+  ["Mai", 10.7, 109],
+  ["Jun", 13.6, 132],
+  ["Jul", 15.6, 158],
+  ["Aug", 15.4, 208],
+  ["Sep", 12.6, 248],
+  ["Okt", 8.6, 268],
+  ["Nov", 5.3, 275],
+  ["Des", 3.1, 290],
+] as const;
+
+/** Station 24890, January–December: TAM (°C) and RR (mm). */
+export const NESBYEN_TODOKK_NORMALER = [
+  ["Jan", -7.4, 32],
+  ["Feb", -5.8, 20],
+  ["Mar", -0.6, 19],
+  ["Apr", 4.4, 25],
+  ["Mai", 9.4, 43],
+  ["Jun", 13.8, 59],
+  ["Jul", 16.1, 76],
+  ["Aug", 14.2, 72],
+  ["Sep", 9.7, 49],
+  ["Okt", 3.1, 46],
+  ["Nov", -2.5, 39],
+  ["Des", -7.2, 31],
+] as const;

@@ -1,5 +1,5 @@
 /**
- * Figur 4.6 (geografi kap. 4, «Fjell løfter lufta» og «Varmere luft på lesiden»): fjellnedbør og fønvind.
+ * Figur 4.11 (geografi kap. 4, «Fjell løfter lufta» og «Varmere luft på lesiden»): fjellnedbør og fønvind.
  *
  * Et tverrsnitt over en fjellrygg mellom hav og innlandsdal. Fuktig luft fra havet tvinges opp på losiden,
  * utvider seg og avkjøles. Blir lufta mettet, kan skyer og nedbør dannes. På lesiden synker lufta, trykket

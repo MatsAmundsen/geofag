@@ -149,7 +149,7 @@ export function ValleyWindDiagram() {
 export function FoehnAdiabaticDiagram({ geografi = false }: { geografi?: boolean } = {}) {
   const a = useLokalAnim("Fønvind");
   if (geografi) return (
-    <Diagram title="Luft stiger over fjellet og varmes når den synker på lesiden" heading="Figur 4.6 – Fjellnedbør og fønvind"
+    <Diagram title="Luft stiger over fjellet og varmes når den synker på lesiden" heading="Figur 4.11 – Fjellnedbør og fønvind"
       caption="På losiden stiger luft og avkjøles. Dersom lufta blir mettet, kan skyer og nedbør dannes. På lesiden synker lufta, trykket øker og lufta varmes. Uten tilført fuktighet faller den relative luftfuktigheten. Føn krever ikke at det først har regnet på losiden. Figuren er kvalitativ, uten temperaturer, høyder eller beregnet vindstyrke (Harstveit, 2024; Dannevig mfl., u.å.)." viewBox="0 0 900 450" wide scroll>
       {(m) => <>
         <path d="M 50 370 L 450 130 L 850 370 Z" fill="#17222a" stroke={C.dim} strokeWidth={2} />

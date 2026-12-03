@@ -21,7 +21,10 @@ GeoKlimaTemperaturserie
 Etter kapitlet kan vi
 
 - forklare forskjellen på vær og klima og lese klimadiagrammer
+- forklare hvordan lavtrykk og høytrykk dannes, og hvorfor det blir pålandsvind og fralandsvind
+- forklare det globale vindsystemet med trykkbelter, vindceller og vindbelter
 - forklare hvordan vind og havstrømmer fordeler varme og påvirker klimasonene
+- forklare orografisk nedbør, frontnedbør og konvektiv nedbør
 - forklare kystklima, innlandsklima, fjellnedbør og fønvind i Norge
 - forklare naturlig og forsterket drivhuseffekt og menneskers påvirkning på karbonkretsløpet
 - undersøke konsekvenser av klimaendringer lokalt, regionalt og globalt med daterte kilder
@@ -45,11 +48,29 @@ Klima handler også om hvor ofte uvanlige forhold oppstår, ikke bare om gjennom
 
 Rundt et lavtrykk strømmer luft nær bakken gjerne innover, mens luft stiger over området. Når luft stiger til lavere trykk, utvider den seg og avkjøles. Blir lufta mettet med vanndamp, kan vanndampen kondensere til små skydråper. Dråper eller ispartikler som vokser tilstrekkelig, kan falle som **nedbør**, altså regn, snø eller andre vannpartikler. Synkende luft i høytrykk varmes derimot opp, noe som ofte gir mindre skydannelse (UCAR, u.å.-a; Dannevig et al., u.å.).
 
+Figur 4.1 viser hvordan et lavtrykk og et høytrykk kan dannes når bakken varmes ulikt. Over en varm flate utvider lufta seg og stiger, og det blir litt mindre luft over bakken. Trykket ved bakken synker, og vi får et lavtrykk med skyer og kanskje nedbør. Over en kald flate synker lufta, presses sammen og varmes, og trykket ved bakken stiger. Vinden blåser langs bakken fra høytrykket mot lavtrykket, mens lufta høyt oppe går motsatt vei. Sett ovenfra avbøyer jordrotasjonen vinden, slik at den på nordlig halvkule virvler inn mot et lavtrykk mot klokka og ut fra et høytrykk med klokka (UCAR, u.å.-a, u.å.-b).
+
+```widget
+GeoKlimaTrykk
+```
+
+### Pålandsvind og fralandsvind
+
+Den samme sammenhengen mellom oppvarming, trykk og vind ser vi langs kysten en solrik dag. Land varmes raskere enn havet, fordi havet lagrer mye varme og reagerer langsommere på oppvarming og avkjøling. Lufta over land stiger, og det blir lavere trykk over land enn over havet. Da blåser **pålandsvind**, vind fra havet inn mot land. Denne lokale vinden kalles sjøbris, og om sommeren bruker vi også navnet solgangsvind. Sør i landet kan solgangsvinden bli ganske sterk (Seter, 2024; Lindsey, 2009; Dannevig & Harstveit, 2026).
+
+Om natta kjøles land raskere enn havet. Nå er havet varmere enn land, og det lavere trykket ligger over havet. Lufta siver da ut fra land som **fralandsvind**, vind fra land ut mot havet. Denne vinden kalles landbris og er som regel svakere enn sjøbrisen. Høyt oppe går lufta motsatt vei av vinden ved bakken, slik figur 4.2 viser (Seter, 2024; «Landbris», 2023).
+
+```widget
+GeoKlimaPalandsvind
+```
+
 ### Les to akser, ikke én
 
 Et **klimadiagram** viser hvordan temperatur og nedbør fordeler seg gjennom årets måneder. Temperatur framstilles ofte som en linje, mens nedbør framstilles med søyler. Vi leser temperaturen i grader celsius og nedbøren i millimeter på hver sin akse. En høy nedbørsøyle betyr derfor ikke at temperaturen også er høy den måneden. Først når vi har lest begge variablene, kan vi beskrive årstidsmønsteret (Meteorologisk institutt, 2021b).
 
-Figur 4.1 viser klimanormaler for **Oslo – Blindern**, en virkelig målestasjon med stasjonsnummer 18700. Både temperatur og nedbør gjelder normalperioden 1991–2020, ikke været i et enkelt år. Temperaturene er månedsmidler i grader celsius, mens nedbøren er normale månedsmengder i millimeter. Verdiene er hentet fra Meteorologisk institutts publiserte normalfiler, uten at vi har endret tallene. Stasjonsnavn, periode, enheter og kilder følger derfor både figuren og tabellen (Meteorologisk institutt, 2021a, 2024).
+Figur 4.3 viser klimanormaler for tre virkelige målestasjoner fra vest mot øst: **Oslo – Blindern** med stasjonsnummer 18700, Bergen – Florida ved kysten (50540) og Nesbyen – Todokk i Hallingdal (24890). Både temperatur og nedbør gjelder normalperioden 1991–2020, ikke været i et enkelt år. Temperaturene er månedsmidler i grader celsius, mens nedbøren er normale månedsmengder i millimeter. Verdiene er hentet fra Meteorologisk institutts publiserte normalfiler, uten at vi har endret tallene. Stasjonsnavn, periode, enheter og kilder følger derfor både figuren og tabellen (Meteorologisk institutt, 2021a, 2024).
+
+Alle tre diagrammene har samme skala, så vi kan sammenlikne dem direkte. Bergen – Florida får 2 496 mm nedbør i et normalår, mens Nesbyen – Todokk får 511 mm. I Bergen er februar kaldest med 2,3 °C og juli varmest med 15,6 °C. I Nesbyen er januar kaldest med −7,4 °C, mens juli har 16,1 °C. Forskjellen mellom vinter og sommer er altså mye større i innlandet. Vi kommer tilbake til årsakene når vi forklarer nedbørtypene og Norges klima (Meteorologisk institutt, 2021a, 2024).
 
 Normalene er beregnede referanseverdier, ikke en liste over enkeltmålinger som kan leses direkte fra et instrument. Beregningene kan ta hensyn til blant annet stasjonsflytting, instrumentskifter og mangler i måleseriene. Slik forsøker meteorologene å skille klimaforhold fra andre endringer som kan påvirke registreringene. Verdiene beskriver denne stasjonens normalperiode, ikke hele Oslo eller en sikker værmelding for neste måned. Norsk klimaservicesenter opplyser også at enkelte normalverdier kan få mindre justeringer (Tveito, 2021; Norsk klimaservicesenter, 2025).
 
@@ -63,7 +84,15 @@ GeoKlimaDiagram
 
 Solstrålene treffer jordoverflaten med ulike vinkler, og derfor fordeles energien ujevnt over kloden. Områdene rundt ekvator mottar gjennom året mer solenergi per areal enn polarområdene. Luft og hav flytter energi mellom områdene og reduserer forskjellene som ellers ville oppstått. **Global sirkulasjon** er de store bevegelsesmønstrene som fordeler varme og fuktighet rundt jorda. Vi undersøker et mønster over lang tid, ikke et detaljert værkart for i dag (Lindsey, 2009; Met Office, u.å.).
 
-I en forenklet modell beskriver vi tre sirkulasjonsceller på hver halvkule, som vist i figur 4.2. Nær ekvator stiger varm luft, mens luft synker i de subtropiske områdene lenger unna. Den stigende lufta gir lavtrykk nær ekvator, og den synkende lufta gir høytrykk i subtropene (L og H i figur 4.2). Denne delen av sirkulasjonen kalles **Hadleycellen**, en stor sirkulasjon mellom ekvatorområdet og subtropene. Lenger mot polene beskriver vi Ferrelcellen og polarcellen, som inngår i det samlede mønsteret. Cellene er ikke lukkede rør med faste grenser, og virkelig vær er mer sammensatt (Met Office, u.å.).
+I en forenklet modell beskriver vi tre sirkulasjonsceller på hver halvkule, som vist i figur 4.4. Nær ekvator stiger varm luft, mens luft synker i de subtropiske områdene lenger unna. Den stigende lufta gir lavtrykk nær ekvator, og den synkende lufta gir høytrykk i subtropene (L og H i figur 4.4). Denne delen av sirkulasjonen kalles **Hadleycellen**, en stor sirkulasjon mellom ekvatorområdet og subtropene. Lenger mot polene beskriver vi Ferrelcellen og polarcellen, som inngår i det samlede mønsteret. Cellene er ikke lukkede rør med faste grenser, og virkelig vær er mer sammensatt (Met Office, u.å.).
+
+### Tre celler på hver halvkule
+
+Figur 4.4 viser det globale vindsystemet med breddegrader, trykkbelter og vindceller. Ved ekvator møtes passatvindene fra nord og sør i **den intertropiske konvergenssonen**, forkortet ITCZ. Her stiger varm, fuktig luft, og det dannes tordenbyger og mye regn. Høyt oppe strømmer lufta mot polene og synker rundt 30° nord og sør. Der ligger subtropiske høytrykk med tørr luft, og her finner vi mange av verdens store ørkener, som Sahara (Met Office, u.å.).
+
+Rundt 60° nord og sør møtes mild luft fra Ferrelcellen og kald luft fra polarcellen. Grensen mellom dem kaller vi **polarfronten**. Lufta stiger langs fronten, og det gir subpolare lavtrykk og ustabilt vær. Ved polene synker kald luft og gir polare høytrykk. Ferrelcellen fungerer omtrent som et tannhjul mellom de to andre cellene, og bevegelsene i den er mer sammensatte enn pilene viser (Met Office, u.å.).
+
+Langs bakken blåser vinden fra høytrykksbeltene mot lavtrykksbeltene, men jordrotasjonen avbøyer den. Mellom 30° og ekvator blir det nordøstpassat på nordlig halvkule og sørøstpassat på sørlig. Mellom 30° og 60° dominerer vind fra vest, og nærmest polene blåser polar østavind. Norge ligger i vestavindsbeltet, nær polarfronten, og derfor kommer mange lavtrykk inn fra Atlanterhavet (UCAR, u.å.-b; Met Office, u.å.; Dannevig & Harstveit, 2026).
 
 ```widget
 GeoKlimaVindceller
@@ -85,10 +114,46 @@ En **havstrøm** er en vedvarende bevegelse av sjøvann som kan transportere var
 
 **Golfstrømmen** er den varme overflatestrømmen som går fra Floridastredet og videre langs USAs østkyst. Lenger ute i Atlanterhavet fortsetter varmetransporten gjennom Den nordatlantiske strømmen og dens forgreninger. Langs Norge bruker vi navnet Den norske atlanterhavsstrømmen, ikke Golfstrømmen om selve strømmen. Varmt hav avgir energi til lufta, og vind kan føre varme og fuktighet videre mot land. Norges milde klima skyldes derfor et samspill mellom havstrømmer, vind og geografiske forhold (Barthel, u.å.; Dannevig & Harstveit, 2026).
 
-**Den atlantiske omveltningen** er sirkulasjonen som knytter nordgående overflatevann til sørovergående strømmer i dypet. Vi bruker forkortelsen AMOC etter det engelske navnet (*Atlantic Meridional Overturning Circulation*). Golfstrømmen og AMOC er ikke to navn på nøyaktig den samme havstrømmen. Figur 4.4 viser prinsippet med overflatestrøm og dyp returstrøm, ikke et fullstendig havkart. Vi skal heller ikke lese skissen som et varsel om når en framtidig endring skjer (Barthel, u.å.; NOAA, u.å.).
+**Den atlantiske omveltningen** er sirkulasjonen som knytter nordgående overflatevann til sørovergående strømmer i dypet. Vi bruker forkortelsen AMOC etter det engelske navnet (*Atlantic Meridional Overturning Circulation*). Golfstrømmen og AMOC er ikke to navn på nøyaktig den samme havstrømmen. Figur 4.6 viser prinsippet med overflatestrøm og dyp returstrøm, ikke et fullstendig havkart. Vi skal heller ikke lese skissen som et varsel om når en framtidig endring skjer (Barthel, u.å.; NOAA, u.å.).
 
 ```widget
 GeoKlimaHav
+```
+
+## Tre typer nedbør
+
+### Lufta må løftes
+
+All nedbør krever at fuktig luft stiger og avkjøles. Når lufta stiger, kommer den under lavere trykk, utvider seg og blir kaldere. Dette kalles adiabatisk avkjøling. I skyfri luft synker temperaturen med omtrent 1 °C per 100 meter stigning. Når lufta er avkjølt så mye at den blir mettet, kondenserer vanndampen til skyer, og dråpene eller iskrystallene kan vokse til nedbør. Vi deler nedbøren inn etter hva som løfter lufta: fjell, fronter eller oppvarming fra bakken (Dannevig et al., u.å.).
+
+### Orografisk nedbør
+
+**Orografisk nedbør** dannes når fjell eller annet terreng tvinger fuktig luft til å stige. Siden vinden møter først, kalles **losiden**. Der avkjøles lufta, det dannes skyer og det faller mye nedbør. Bak fjellet ligger **lesiden**, der lufta synker, varmes og blir tørrere. Lesiden får **regnskygge**, altså mindre nedbør fordi fjellene har tatt ut mye av fuktigheten. Lo og le er ikke faste navn på vest og øst, men avhenger av vindretningen (Dannevig et al., u.å.; Harstveit, 2024).
+
+Norge er et tydelig eksempel. Vestavind fører fuktig luft fra Atlanterhavet inn mot kysten, og fjellene løfter lufta. Bergen – Florida får 2 496 mm nedbør i et normalår, mens Skjåk innerst i Ottadalen får 353 mm (Meteorologisk institutt, 2024). I regnskyggen øst for Breheimen faller det til dels under 300 mm i året, og enkelte steder på indre Østlandet får ned mot 200 mm. Figur 4.7 viser hvordan nedbøren fordeler seg langs et slikt profil (Dannevig & Harstveit, 2026; Dannevig et al., u.å.).
+
+```widget
+GeoKlimaOrografisk
+```
+
+### Frontnedbør
+
+En front er et skille mellom to luftmasser med ulik temperatur og tetthet. **Frontnedbør** dannes når varm luft løftes ved en slik front. Ved polarfronten dannes lavtrykk som trekker inn over Norge med en varmfront og en kaldfront. En **varmfront** er en front der varm luft rykker fram og glir opp over den kalde lufta. Frontflaten er slak, og det dannes lagdelte skyer over et stort område. Regnet er jevnt og kan vare lenge (Bjørndalen & Sivle, 2024; Dannevig et al., u.å.).
+
+En **kaldfront** er en front der kald luft rykker fram og presser seg under den varme lufta. Frontflaten er brattere, og den varme lufta løftes raskt. Da kan det dannes høye bygeskyer med kraftige, men mer kortvarige byger. Når et lavtrykk passerer, får et sted ofte først regn fra varmfronten og senere byger fra kaldfronten. På værkart tegnes varmfronten med røde halvsirkler og kaldfronten med blå trekanter, slik figur 4.8 viser (Bjørndalen & Sivle, 2024; Met Office, u.å.).
+
+```widget
+GeoKlimaFront
+```
+
+### Konvektiv nedbør
+
+**Konvektiv nedbør** dannes når luft som er varmet opp fra bakken, stiger. En varm sommerdag varmes noen flater mer enn andre, og varm luft stiger i bobler. Det kalles konveksjon. Lufta avkjøles og blir mettet, og det dannes cumulusskyer. Er lufta ustabil, kan oppvindene bli så sterke at skyene vokser til høye bygeskyer, cumulonimbus. Det gir bygenedbør, ofte med torden og noen ganger hagl (Dannevig et al., u.å.).
+
+Bygene er kraftige, men lokale og kortvarige. Det kan regne voldsomt på ett sted, mens det er tørt et kort stykke unna. I Norge kommer de mest intense bygene vanligvis på Østlandet, mens de største nedbørsummene over ett døgn eller mer kommer på Vestlandet. Figur 4.9 viser hvordan en byge bygger seg opp gjennom en varm dag (Dannevig et al., u.å.).
+
+```widget
+GeoKlimaKonvektiv
 ```
 
 ## Klimasoner
@@ -97,7 +162,7 @@ GeoKlimaHav
 
 En **klimasone** er et område som har bestemte fellestrekk i temperatur og nedbør. I Köppens klimainndeling brukes slike klimadata i sammenheng med vegetasjonens utbredelse. **Vegetasjon** er plantedekket i et område, og veksten avhenger blant annet av tilgjengelig vann. Temperatur, sollys og næringsstoffer påvirker også hvilke vekstvilkår planter møter gjennom året. Klimasoner hjelper oss derfor å se mønstre, men forklarer ikke alene alt som vokser et sted (Mamen, u.å.; Riebeek, 2011).
 
-Köppens inndeling har fem hovedgrupper: tropisk, tørt, varmtemperert, kaldtemperert og polart klima. Tropisk klima kjennetegnes av høye temperaturer gjennom året, men nedbøren kan variere mellom undertyper. I tørre klima er det lite nedbør sett i forhold til temperaturforholdene. Tempererte og polare grupper skilles blant annet gjennom temperaturene i kalde og varme måneder. Figur 4.5 viser hovedgruppene uten å late som de har rette grenser rundt hele jorda (Mamen, u.å.).
+Köppens inndeling har fem hovedgrupper: tropisk, tørt, varmtemperert, kaldtemperert og polart klima. Tropisk klima kjennetegnes av høye temperaturer gjennom året, men nedbøren kan variere mellom undertyper. I tørre klima er det lite nedbør sett i forhold til temperaturforholdene. Tempererte og polare grupper skilles blant annet gjennom temperaturene i kalde og varme måneder. Figur 4.10 viser hovedgruppene uten å late som de har rette grenser rundt hele jorda (Mamen, u.å.).
 
 ```widget
 GeoKlimaSoner
@@ -119,15 +184,15 @@ Vi kan bruke vegetasjonen som et spor, men ikke som et feilfritt termometer. Rie
 
 ### Fjell løfter lufta
 
-Når fuktig luft møter et fjellområde, kan terrenget tvinge lufta oppover langs fjellsiden. Lufta utvider seg og avkjøles når trykket blir lavere høyere oppe i atmosfæren. Dersom lufta blir mettet, kan det dannes skyer og deretter nedbør på **losiden**, siden vinden møter først. **Fjellnedbør**, også kalt orografisk nedbør, er nedbør som forsterkes gjennom slik heving over terreng. Dette bidrar til mye nedbør vest i Norge når fuktig luft kommer fra vest (Dannevig et al., u.å.; Dannevig & Harstveit, 2026).
+Når fuktig luft fra havet møter fjellene langs kysten, tvinges den oppover langs fjellsidene. Lufta avkjøles, og det dannes skyer og nedbør på losiden. Denne fjellnedbøren, eller orografiske nedbøren, gir mye nedbør vest i Norge når fuktig luft kommer fra vest. Mange steder i fjellene vest i landet får over 2 000 mm i året, og noen steder over 3 000 mm (Dannevig et al., u.å.; Dannevig & Harstveit, 2026).
 
-Bak fjellene ligger **lesiden**, siden som er skjermet fra den innkommende vinden. Områder her kan få **regnskygge**, altså mindre nedbør fordi fjellene påvirker luftstrømmen og nedbørfordelingen. Men lo og le er ikke faste navn på vest og øst. Når vinden kommer fra en annen kant, kan de to sidene bytte rolle. Vi må derfor begynne med vindretningen før vi forklarer et bestemt nedbørsmønster (Dannevig & Harstveit, 2026; Harstveit, 2024).
+Bak fjellene får dalene på Østlandet og i indre strøk regnskygge. Klimadiagrammene i figur 4.3 viser forskjellen mellom Bergen – Florida og Nesbyen – Todokk. Men vindretningen avgjør hvilken side som er lo og le. Kommer fuktig luft fra øst, blir østsida av fjellene loside. Vi må derfor begynne med vindretningen før vi forklarer et bestemt nedbørsmønster (Dannevig & Harstveit, 2026; Harstveit, 2024).
 
 ### Varmere luft på lesiden
 
 **Fønvind** er forholdsvis varm og tørr vind som kommer ned på lesiden av fjell. Når luft synker, øker trykket, og sammenpressingen gjør at lufta varmes opp. Uten tilførsel av fuktighet synker den relative luftfuktigheten samtidig som temperaturen stiger. **Relativ luftfuktighet** forteller hvor nær lufta er metning ved den temperaturen den har. Varmen skyldes altså ikke at lufta kommer nærmere sola, men prosessene under nedsynkingen (Harstveit, 2024).
 
-Regn på losiden kan inngå i en fønsituasjon, men er ikke et nødvendig vilkår. Luft kan også føres ned fra høyere luftlag gjennom mer sammensatte bevegelser over fjellene. Derfor blir forklaringen feil dersom vi alltid krever at skyene først må regne fra seg. Figur 4.6 viser den enkle årsakskjeden, uten å beregne temperaturer for en bestemt norsk dal. Vi bruker modellen til å forklare retningen på endringen, ikke til å lage et værvarsel (Harstveit, 2024).
+Regn på losiden kan inngå i en fønsituasjon, men er ikke et nødvendig vilkår. Luft kan også føres ned fra høyere luftlag gjennom mer sammensatte bevegelser over fjellene. Derfor blir forklaringen feil dersom vi alltid krever at skyene først må regne fra seg. Figur 4.11 følger lufta over fjellet og viser den enkle årsakskjeden på lesiden, uten å beregne temperaturer for en bestemt norsk dal. Vi bruker modellen til å forklare retningen på endringen, ikke til å lage et værvarsel (Harstveit, 2024).
 
 ```widget
 GeoKlimaFon
@@ -155,7 +220,7 @@ Mennesker øker drivhusgassene blant annet gjennom fossil forbrenning, jordbruk 
 
 **Karbonkretsløpet** er utvekslingen av karbon mellom atmosfæren, levende organismer, jord, hav og berggrunn. **Fotosyntese** er prosessen der planter bruker solenergi til å bygge organiske stoffer fra CO₂ og vann. Karbon blir dermed tatt opp fra lufta og lagret i plantematerialet som dannes. Gjennom **celleånding**, prosessen som frigjør energi fra organiske stoffer, kan CO₂ sendes tilbake. Nedbrytning og forbrenning kan også føre karbon videre fra lagre til atmosfæren (Riebeek, 2011).
 
-Havet utveksler CO₂ med atmosfæren, og karbon kan føres mellom overflatevann og dypere vannmasser. Karbon finnes også i berggrunn og fossile brensler, der lagringen kan være langvarig. Når vi brenner fossile brensler, flytter vi karbon fra slike lagre inn i det raske kretsløpet. Naturens opptak fjerner ikke hele tilførselen, og dermed øker mengden CO₂ i atmosfæren. Figur 4.8 viser utvalgte overføringer uten å framstille pilene som et fullstendig karbonregnskap (Riebeek, 2011; IPCC, 2023).
+Havet utveksler CO₂ med atmosfæren, og karbon kan føres mellom overflatevann og dypere vannmasser. Karbon finnes også i berggrunn og fossile brensler, der lagringen kan være langvarig. Når vi brenner fossile brensler, flytter vi karbon fra slike lagre inn i det raske kretsløpet. Naturens opptak fjerner ikke hele tilførselen, og dermed øker mengden CO₂ i atmosfæren. Figur 4.13 viser utvalgte overføringer uten å framstille pilene som et fullstendig karbonregnskap (Riebeek, 2011; IPCC, 2023).
 
 ```widget
 GeoKlimaKarbon
@@ -175,7 +240,7 @@ Naturlige variasjoner påvirker fortsatt enkeltår og kan forsterke eller dempe 
 
 Et **utslippsscenario** er en beskrivelse av mulig framtidig utvikling i utslipp under bestemte forutsetninger. Forutsetningene kan handle om energibruk, teknologi, økonomi, politikk og hvordan samfunnene utvikler seg. Klimamodeller brukes deretter til å undersøke hvordan klimasystemet kan reagere på ulike påvirkninger. Et scenario er derfor ikke en fasit eller en værmelding for en bestemt framtidig dato. Vi må lese resultatene som betingede svar: Dette kan følge dersom forutsetningene blir oppfylt (IPCC, 2023).
 
-Lavere framtidige utslipp gir mindre oppvarming enn høyere utslipp, men utviklingen har også usikkerhet. Noe usikkerhet skyldes hvilke valg mennesker gjør, mens noe gjelder klimasystemets respons og naturlige variasjon. Vi må derfor skille usikkerhet om størrelsen fra spørsmålet om oppvarmingens grunnleggende årsak. Figur 4.9 sammenlikner kvalitative årsakskjeder, ikke målte temperaturer eller beregnede IPCC-kurver. Figuren angir heller ingen sannsynlighet for at land velger den ene eller andre utslippsutviklingen (IPCC, 2023).
+Lavere framtidige utslipp gir mindre oppvarming enn høyere utslipp, men utviklingen har også usikkerhet. Noe usikkerhet skyldes hvilke valg mennesker gjør, mens noe gjelder klimasystemets respons og naturlige variasjon. Vi må derfor skille usikkerhet om størrelsen fra spørsmålet om oppvarmingens grunnleggende årsak. Figur 4.14 sammenlikner kvalitative årsakskjeder, ikke målte temperaturer eller beregnede IPCC-kurver. Figuren angir heller ingen sannsynlighet for at land velger den ene eller andre utslippsutviklingen (IPCC, 2023).
 
 ### Tilbakekoplinger endrer styrken
 
@@ -279,7 +344,10 @@ I lokalsamfunnet kan vi starte med å undersøke hvor vann samler seg, og hvilke
 
 - Vær beskriver forhold over kort tid. Klima beskriver langsiktige mønstre, med gjennomsnitt og variasjon.
 - Klimadiagrammer viser temperatur og nedbør gjennom året. Stasjon, enheter og periode må følge virkelige data.
-- Solenergi fordeles ujevnt, og luft og hav flytter varme. Jordrotasjonen påvirker bevegelsesretningen.
+- Stigende luft gir lavtrykk, skyer og nedbør. Synkende luft gir høytrykk og oppholdsvær. Vinden blåser fra høytrykk mot lavtrykk.
+- Land varmes og kjøles raskere enn havet. Det gir pålandsvind om dagen og fralandsvind om natta.
+- Solenergi fordeles ujevnt, og luft og hav flytter varme. Tre celler på hver halvkule gir trykkbelter, og jordrotasjonen avbøyer vinden til passatvind, vestavind og polar østavind.
+- Nedbør krever at lufta løftes. Fjell gir orografisk nedbør, fronter gir frontnedbør, og oppvarming fra bakken gir konvektiv nedbør.
 - Klimasoner bygger på temperatur og nedbør, ikke bare breddegrad. Vegetasjon og arealbruk må undersøkes sammen.
 - Norges klima påvirkes av hav, vind, fjell og beliggenhet. Fønvind varmes under nedsynking på lesiden.
 - Menneskelige utslipp forsterker drivhuseffekten ved å endre jordas energibalanse og karbonets fordeling.
@@ -287,7 +355,7 @@ I lokalsamfunnet kan vi starte med å undersøke hvor vann samler seg, og hvilke
 - Klimaendringer påvirker natur og samfunn ulikt. Hans og Bangladesh viser behovet for daterte, stedfestede undersøkelser.
 - Vi trenger både utslippskutt og tilpasning. Virkninger, begrensninger og fordeling må vurderes før tiltak velges.
 
-Oppsummeringen bygger på kildene brukt i de tilsvarende underkapitlene, særlig IPCC (2023), Meteorologisk institutt (2021b), Met Office (u.å.), Harstveit (2024) og Verdensbanken (2022).
+Oppsummeringen bygger på kildene brukt i de tilsvarende underkapitlene, særlig IPCC (2023), Meteorologisk institutt (2021b), UCAR (u.å.-a), Met Office (u.å.), Dannevig et al. (u.å.), Harstveit (2024) og Verdensbanken (2022).
 
 ## Begreper
 
@@ -298,8 +366,18 @@ Oppsummeringen bygger på kildene brukt i de tilsvarende underkapitlene, særlig
 | Klimadiagram | Diagram med temperatur og nedbør gjennom årets måneder. |
 | Høytrykk | Område med høyere lufttrykk enn omgivelsene. |
 | Lavtrykk | Område med lavere lufttrykk enn omgivelsene. |
+| Pålandsvind | Vind som blåser fra havet inn mot land, for eksempel sjøbris en solrik dag. |
+| Fralandsvind | Vind som blåser fra land ut mot havet, for eksempel landbris om natta. |
 | Passatvind | Dominerende vind mot ekvator med en østlig komponent. |
 | Vestavindsbeltet | Belte på midlere breddegrader der vestlige vinder dominerer over tid. |
+| Den intertropiske konvergenssonen | Lavtrykksbeltet nær ekvator der passatvindene møtes og lufta stiger (ITCZ). |
+| Polarfronten | Grensen mellom kald polarluft og mildere luft på midlere breddegrader, der lavtrykk ofte dannes. |
+| Orografisk nedbør | Nedbør som dannes når fjell eller annet terreng tvinger fuktig luft til å stige. |
+| Regnskygge | Område på lesiden av fjell som får lite nedbør. |
+| Frontnedbør | Nedbør som dannes når varm luft løftes ved en front mellom to luftmasser. |
+| Varmfront | Front der varm luft rykker fram og glir opp over kald luft. |
+| Kaldfront | Front der kald luft rykker fram og presser seg under varm luft. |
+| Konvektiv nedbør | Nedbør som dannes når luft varmet opp fra bakken stiger, ofte som kraftige byger. |
 | Havstrøm | Vedvarende bevegelse av sjøvann som kan transportere varme. |
 | Klimasone | Område med bestemte fellestrekk i temperatur og nedbør. |
 | Fønvind | Forholdsvis varm og tørr vind som synker ned på lesiden av fjell. |
@@ -312,25 +390,30 @@ Oppsummeringen bygger på kildene brukt i de tilsvarende underkapitlene, særlig
 | Utslippskutt | Reduksjon av menneskers utslipp av drivhusgasser. |
 | Klimakvote | Rett til et bestemt utslipp; i EUs system ett tonn CO₂-ekvivalenter. |
 
-Definisjonene er forenklet fra de forklarte fagavsnittene og deres kilder, særlig NASA (u.å.-a, u.å.-b), UCAR (u.å.-a, u.å.-b), Mamen (u.å.), Harstveit (2024), Riebeek (2011), IPCC (2023) og Europakommisjonen (u.å.).
+Definisjonene er forenklet fra de forklarte fagavsnittene og deres kilder, særlig NASA (u.å.-a, u.å.-b), UCAR (u.å.-a, u.å.-b), Seter (2024), Met Office (u.å.), Dannevig et al. (u.å.), Bjørndalen og Sivle (2024), Mamen (u.å.), Harstveit (2024), Riebeek (2011), IPCC (2023) og Europakommisjonen (u.å.).
 
 ## Spørsmål
 
 1. Hva skiller en værmåling fra en beskrivelse av klima?
 2. Hvorfor må vi oppgi normalperioden når vi sammenlikner temperaturavvik?
-3. Hvordan leser vi temperatur og nedbør på hver sin akse i et klimadiagram?
-4. Hva setter luft i bevegelse, og hva gjør corioliseffekten med bevegelsen?
-5. Hvordan skiller passatvind seg fra vindene i vestavindsbeltet?
-6. Hvorfor trenger vi både vind og havstrømmer for å forklare Norges klima?
-7. Hva skiller Golfstrømmen fra den atlantiske omveltningen?
-8. Hvorfor kan to steder på samme breddegrad ha ulike klimasoner?
-9. Hva skjer med lufttrykk, temperatur og relativ luftfuktighet når luft synker på lesiden?
-10. Hvordan skiller naturlig og forsterket drivhuseffekt seg fra hverandre?
-11. Hvordan flytter fossil forbrenning karbon mellom lagre?
-12. Hvorfor er et utslippsscenario ikke en værmelding for en bestemt dato?
-13. Hva er en forsterkende tilbakekopling, og hvorfor betyr den ikke nødvendigvis ubegrenset oppvarming?
-14. Hvorfor må vi undersøke sårbarhet når vi sammenlikner konsekvenser av klimaendringer?
-15. Hva skiller utslippskutt, klimatilpasning og karbonfjerning?
+3. Hvorfor blir det lavere trykk der lufta stiger, og høyere trykk der den synker?
+4. Hvorfor blåser det ofte pålandsvind en solrik sommerdag og fralandsvind om natta?
+5. Hvordan leser vi temperatur og nedbør på hver sin akse i et klimadiagram?
+6. Hvilke trykkbelter og vindbelter finner vi fra ekvator til polene?
+7. Hva setter luft i bevegelse, og hva gjør corioliseffekten med bevegelsen?
+8. Hvordan skiller passatvind seg fra vindene i vestavindsbeltet?
+9. Hva er felles for orografisk nedbør, frontnedbør og konvektiv nedbør, og hva skiller dem?
+10. Hvorfor gir en varmfront ofte langvarig regn, mens en kaldfront oftere gir kraftige byger?
+11. Hvorfor trenger vi både vind og havstrømmer for å forklare Norges klima?
+12. Hva skiller Golfstrømmen fra den atlantiske omveltningen?
+13. Hvorfor kan to steder på samme breddegrad ha ulike klimasoner?
+14. Hva skjer med lufttrykk, temperatur og relativ luftfuktighet når luft synker på lesiden?
+15. Hvordan skiller naturlig og forsterket drivhuseffekt seg fra hverandre?
+16. Hvordan flytter fossil forbrenning karbon mellom lagre?
+17. Hvorfor er et utslippsscenario ikke en værmelding for en bestemt dato?
+18. Hva er en forsterkende tilbakekopling, og hvorfor betyr den ikke nødvendigvis ubegrenset oppvarming?
+19. Hvorfor må vi undersøke sårbarhet når vi sammenlikner konsekvenser av klimaendringer?
+20. Hva skiller utslippskutt, klimatilpasning og karbonfjerning?
 
 ## Hva tror du?
 
@@ -345,7 +428,7 @@ Definisjonene er forenklet fra de forklarte fagavsnittene og deres kilder, særl
 
 ### 1. Les før vi forklarer
 
-a. Les klimadiagrammet for Oslo – Blindern i figur 4.1. Oppgi stasjonsnummer og normalperiode. Oppgi hvilken akse som viser temperatur, og hvilken som viser nedbør.
+a. Les klimadiagrammet for Oslo – Blindern i figur 4.3. Oppgi stasjonsnummer og normalperiode. Oppgi hvilken akse som viser temperatur, og hvilken som viser nedbør.
 
 b. Finn varmeste og kaldeste måned i normalperioden. Regn ut temperaturforskjellen, og summer de tolv månedsnormalene for nedbør.
 
@@ -353,17 +436,17 @@ c. Forklar hvorfor én stasjonsnormal ikke beskriver alle steder i Oslo eller vi
 
 ### 2. Følg lufta og vannet
 
-a. Bruk figur 4.2 og 4.3 til å forklare forskjellen mellom drivkraften bak vind og avbøyningen av vinden.
+a. Bruk figur 4.4 og 4.5 til å forklare forskjellen mellom drivkraften bak vind og avbøyningen av vinden.
 
-b. Lag en årsakskjede fra ujevn soloppvarming til store vindmønstre. Marker hvor modellen er forenklet.
+b. Bruk figur 4.1 og 4.4 til å lage en årsakskjede fra ujevn soloppvarming til trykkbelter og vindbelter. Marker hvor modellen er forenklet.
 
-c. Bruk figur 4.4 og Barthel (u.å.) til å forklare hvorfor Golfstrømmen, norske atlanterhavsstrømmer og AMOC ikke er utskiftbare navn.
+c. Bruk figur 4.6 og Barthel (u.å.) til å forklare hvorfor Golfstrømmen, norske atlanterhavsstrømmer og AMOC ikke er utskiftbare navn.
 
 ### 3. Sammenlikn kyst, innland og fjell
 
-a. Finn to norske steder i Dannevig og Harstveit (2026) som kan brukes til å undersøke kyst- og innlandspreg. Oppgi hvilke data og perioder du vil sammenlikne.
+a. Bruk figur 4.3 og tabellen til å sammenlikne Bergen – Florida og Nesbyen – Todokk. Finn årsnedbøren og forskjellen mellom varmeste og kaldeste måned for begge stasjonene, og forklar forskjellene med orografisk nedbør og avstand fra havet.
 
-b. Tegn en fjellprofil med en valgt vindretning. Forklar lo, le, mulig nedbør og oppvarming under nedsynking.
+b. Tegn en fjellprofil med en valgt vindretning. Forklar lo, le, mulig nedbør og oppvarming under nedsynking. Lag deretter to enkle skisser som viser hvordan lufta løftes ved frontnedbør og ved konvektiv nedbør.
 
 c. Snu vindretningen og forklar hva som endres. Begrunn hvorfor fønvind ikke alltid krever forutgående regn på losiden.
 
@@ -408,8 +491,9 @@ c. Skriv et kort, tenkt kommunalt beslutningsnotat med anbefaling og motargument
 3. Regn på losiden er alltid nødvendig før fønvind kan oppstå.
 4. Et utslippsscenario er betinget av forutsetninger, ikke en sikker værmelding.
 5. Klimatilpasning gjør utslippskutt unødvendige.
+6. En kaldfront gir vanligvis langvarig, jevnt regn over et stort område.
 
-**Svar med begrunnelse:** 1 er fakta: normalen er en referanse, ikke en omskriving av målingene. 2 er fleip: høyre i nord og venstre i sør må forstås i bevegelsesretningen. 3 er fleip: nedsynking og oppvarming kan også skje uten regn på losiden. 4 er fakta: resultatet avhenger av scenarioets forutsetninger. 5 er fleip: tilpasning har begrensninger og stanser ikke videre oppvarming fra nye utslipp (Meteorologisk institutt, 2021b; UCAR, u.å.-b; Harstveit, 2024; IPCC, 2023).
+**Svar med begrunnelse:** 1 er fakta: normalen er en referanse, ikke en omskriving av målingene. 2 er fleip: høyre i nord og venstre i sør må forstås i bevegelsesretningen. 3 er fleip: nedsynking og oppvarming kan også skje uten regn på losiden. 4 er fakta: resultatet avhenger av scenarioets forutsetninger. 5 er fleip: tilpasning har begrensninger og stanser ikke videre oppvarming fra nye utslipp. 6 er fleip: langvarig, jevnt regn hører oftest til varmfronten, mens kaldfronten oftere gir kraftige, kortvarige byger (Meteorologisk institutt, 2021b; UCAR, u.å.-b; Harstveit, 2024; IPCC, 2023; Bjørndalen & Sivle, 2024).
 
 ### En skal ut
 

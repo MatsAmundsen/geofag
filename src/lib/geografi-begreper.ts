@@ -1,6 +1,8 @@
 /**
  * Levert av Pedagog 25.11.2026 (/workspace/geografi-innblikk/begreper-geografi.ts), faktasjekket av GeoBOT2.
  * Tillegg 25.11: Avgangsmasser, Karbonatitter og Sjødeponi (begreper-tillegg-kap07.md, godkjent av GeoBOT2).
+ * Tillegg 3.12.2026 (klima, PR feat/geografi-klima-og-feltarbeid): ti begreper for trykk, lokale vinder,
+ * vindsystemet og nedbørtyper. Må gjennomgås av Pedagog før merge.
  * Rediger bare etter avtale med Pedagog. Testen geografi-seksjon.test.ts krever at hver forklaring
  * står ordrett i Begreper-tabellen i kapitlet.
  */
@@ -44,6 +46,7 @@ export const GEOGRAFI_BEGREPSREGISTER: readonly GeografiRegisterBegrep[] = [
   { begrep: "Demografi", forklaring: "Læren om befolkningers størrelse, sammensetning og endring.", kapitler: ["befolkning"] },
   { begrep: "Demografisk overgang", forklaring: "Modell for endring fra høye til lave fødsels- og dødsrater.", kapitler: ["befolkning"] },
   { begrep: "Demografisk treghet", forklaring: "Virkning av tidligere aldersstruktur på senere fødsler, dødsfall og befolkningsutvikling.", kapitler: ["befolkning"] },
+  { begrep: "Den intertropiske konvergenssonen", forklaring: "Lavtrykksbeltet nær ekvator der passatvindene møtes og lufta stiger (ITCZ).", kapitler: ["klima"] },
   { begrep: "Drivhuseffekt", forklaring: "Oppvarming knyttet til drivhusgassers opptak og utsending av varmestråling.", kapitler: ["klima"] },
   { begrep: "Drivhusgass", forklaring: "Gass som tar opp og sender ut varmestråling.", kapitler: ["klima"] },
   { begrep: "Dødsrate", forklaring: "Antall døde per tusen innbyggere i en periode, vanligvis ett år.", kapitler: ["befolkning"] },
@@ -72,7 +75,9 @@ export const GEOGRAFI_BEGREPSREGISTER: readonly GeografiRegisterBegrep[] = [
   { begrep: "Forvaltning", forklaring: "Arbeidet med å styre, bruke og ta vare på ressurser over tid.", kapitler: ["ressurser"] },
   { begrep: "Forventet levealder", forklaring: "Beregnet gjennomsnittlig levetid dersom periodens dødelighetsmønster vedvarer.", kapitler: ["befolkning"] },
   { begrep: "Forvitring", forklaring: "Nedbryting av bergarter på stedet, mekanisk eller kjemisk.", kapitler: ["landskap"] },
+  { begrep: "Fralandsvind", forklaring: "Vind som blåser fra land ut mot havet, for eksempel landbris om natta.", kapitler: ["klima"] },
   { begrep: "Frihandel", forklaring: "Handel der handelspolitiske hindringer er fjernet eller redusert.", kapitler: ["naering"] },
+  { begrep: "Frontnedbør", forklaring: "Nedbør som dannes når varm luft løftes ved en front mellom to luftmasser.", kapitler: ["klima"] },
   { begrep: "Fruktbarhet", forklaring: "Fødslene i en befolkning, målt med blant annet aldersspesifikke rater.", kapitler: ["befolkning"] },
   { begrep: "Fødselsrate", forklaring: "Antall levendefødte per tusen innbyggere i en periode, vanligvis ett år.", kapitler: ["befolkning"] },
   { begrep: "Fønvind", forklaring: "Forholdsvis varm og tørr vind som synker ned på lesiden av fjell.", kapitler: ["klima"] },
@@ -102,6 +107,7 @@ export const GEOGRAFI_BEGREPSREGISTER: readonly GeografiRegisterBegrep[] = [
   { begrep: "Isbre", forklaring: "Masse av snø og is som beveger seg ved tyngdekraften.", kapitler: ["landskap"] },
   { begrep: "Jordskorpe", forklaring: "Jordas ytterste lag av fast bergart.", kapitler: ["indre-krefter"] },
   { begrep: "Jordvarme", forklaring: "Varme fra jordas indre som mennesker kan utnytte.", kapitler: ["indre-krefter"] },
+  { begrep: "Kaldfront", forklaring: "Front der kald luft rykker fram og presser seg under varm luft.", kapitler: ["klima"] },
   { begrep: "Karbonatitter", forklaring: "Sjelden gruppe magmatiske bergarter som består av karbonatmineraler og kan inneholde sjeldne jordarter.", kapitler: ["ressurser"] },
   { begrep: "Karbonkretsløp", forklaring: "Utveksling av karbon mellom luft, organismer, jord, hav og berggrunn.", kapitler: ["klima"] },
   { begrep: "Kartogram", forklaring: "En geografisk framstilling av statistikk, for eksempel med farger eller proporsjonale sirkler.", kapitler: ["verktoy"] },
@@ -117,6 +123,7 @@ export const GEOGRAFI_BEGREPSREGISTER: readonly GeografiRegisterBegrep[] = [
   { begrep: "Klimatilpasning", forklaring: "Tiltak som reduserer sårbarhet eller skade fra klima og klimaendringer.", kapitler: ["klima"] },
   { begrep: "Kollisjonssone", forklaring: "Område der kontinenter møtes og skorpa presses sammen.", kapitler: ["indre-krefter"] },
   { begrep: "Konveksjonsstrøm", forklaring: "Strømningsbevegelse drevet av tetthetsforskjeller, ofte knyttet til temperatur.", kapitler: ["indre-krefter"] },
+  { begrep: "Konvektiv nedbør", forklaring: "Nedbør som dannes når luft varmet opp fra bakken stiger, ofte som kraftige byger.", kapitler: ["klima"] },
   { begrep: "Kritiske mineraler", forklaring: "Råvarer med høy økonomisk betydning og høy risiko for forsyningssvikt.", kapitler: ["ressurser"] },
   { begrep: "Kvalitativ metode", forklaring: "Innsamling og analyse av blant annet tekstlige beskrivelser og utsagn.", kapitler: ["feltarbeid"] },
   { begrep: "Kvantitativ metode", forklaring: "Innsamling og analyse av opplysninger uttrykt som tall eller mengder.", kapitler: ["feltarbeid"] },
@@ -153,15 +160,19 @@ export const GEOGRAFI_BEGREPSREGISTER: readonly GeografiRegisterBegrep[] = [
   { begrep: "Nordområdene", forklaring: "Her: fastland, øyer, havbunn og hav mellom polarsirkelen og Nordpolen.", kapitler: ["ressurser"] },
   { begrep: "Næringsstruktur", forklaring: "Fordelingen av økonomisk virksomhet mellom næringer i et område, målt på en oppgitt måte.", kapitler: ["naering"] },
   { begrep: "Observasjon", forklaring: "Systematisk registrering av forhold som er relevante for spørsmålet.", kapitler: ["feltarbeid"] },
+  { begrep: "Orografisk nedbør", forklaring: "Nedbør som dannes når fjell eller annet terreng tvinger fuktig luft til å stige.", kapitler: ["klima"] },
   { begrep: "Overforbruksdag", forklaring: "Kalenderuttrykk for når beregnet etterspørsel tilsvarer et helt års biokapasitet. Jordas overforbruksdag gjelder hele menneskehetens forbruk. En nasjonal overforbruksdag viser når dette ville skjedd dersom alle forbrukte som landets innbyggere, målt mot verdens biokapasitet per person.", kapitler: ["baerekraft"] },
   { begrep: "Overvann", forklaring: "Regn- eller smeltevann som renner av på overflaten utenfor vassdrag og avløpsnett.", kapitler: ["naturfare"] },
   { begrep: "Passatvind", forklaring: "Dominerende vind mot ekvator med en østlig komponent.", kapitler: ["klima"] },
   { begrep: "Pengeoverføring", forklaring: "Privat internasjonal overføring fra en migrant til familie eller andre forbindelser.", kapitler: ["migrasjon"] },
   { begrep: "Petroleum", forklaring: "Olje og naturgass dannet fra organisk materiale gjennom geologiske prosesser.", kapitler: ["ressurser"] },
   { begrep: "Planetære grenser", forklaring: "Forskningsrammeverk for prosesser som bidrar til jordas stabilitet og motstandskraft.", kapitler: ["baerekraft"] },
+  { begrep: "Polarfronten", forklaring: "Grensen mellom kald polarluft og mildere luft på midlere breddegrader, der lavtrykk ofte dannes.", kapitler: ["klima"] },
   { begrep: "Primærnæring", forklaring: "Her jordbruk, skogbruk og fiske, med akvakultur inkludert i datagruppen.", kapitler: ["naering"] },
   { begrep: "Problemstilling", forklaring: "Spørsmålet vi avgrenser undersøkelsen rundt og vil belyse med data.", kapitler: ["feltarbeid"] },
+  { begrep: "Pålandsvind", forklaring: "Vind som blåser fra havet inn mot land, for eksempel sjøbris en solrik dag.", kapitler: ["klima"] },
   { begrep: "Region", forklaring: "Et område avgrenset med utgangspunkt i valgte fellestrekk.", kapitler: ["verktoy"] },
+  { begrep: "Regnskygge", forklaring: "Område på lesiden av fjell som får lite nedbør.", kapitler: ["klima"] },
   { begrep: "Reindrift", forklaring: "Næring som bruker tamrein og beiter gjennom ulike årstider og områder.", kapitler: ["ressurser"] },
   { begrep: "Reliabilitet", forklaring: "Pålitelighet, uttrykt gjennom konsistens og stabilitet under sammenliknbare betingelser.", kapitler: ["feltarbeid"] },
   { begrep: "Ressursknapphet", forklaring: "Begrenset tilgang til en ressurs i forhold til behovet.", kapitler: ["ressurser"] },
@@ -214,6 +225,7 @@ export const GEOGRAFI_BEGREPSREGISTER: readonly GeografiRegisterBegrep[] = [
   { begrep: "Validitet", forklaring: "Hvor godt data belyser spørsmålet og gir grunnlag for gyldige slutninger.", kapitler: ["feltarbeid"] },
   { begrep: "Vannkraft", forklaring: "Energi fra vannets fall, utnyttet til mekanisk arbeid eller elektrisitet.", kapitler: ["ressurser"] },
   { begrep: "Varmeflekk (hotspot)", forklaring: "Langvarig vulkansk område knyttet til en varm kilde under platen.", kapitler: ["indre-krefter"] },
+  { begrep: "Varmfront", forklaring: "Front der varm luft rykker fram og glir opp over kald luft.", kapitler: ["klima"] },
   { begrep: "Varsling", forklaring: "Informasjon om en mulig eller pågående farlig situasjon som grunnlag for handling.", kapitler: ["naturfare"] },
   { begrep: "Verdikjede", forklaring: "Modell av aktiviteter som bidrar til verdiskaping rundt et produkt eller en tjeneste.", kapitler: ["naering"] },
   { begrep: "Vestavindsbeltet", forklaring: "Belte på midlere breddegrader der vestlige vinder dominerer over tid.", kapitler: ["klima"] },

@@ -728,6 +728,12 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
       href: "https://snl.no/Golfstr%C3%B8mmen",
     },
     {
+      prefix: "Bjørndalen, E., & Sivle, A. D. (2024, 25. november). ",
+      italic: "Front – meteorologi",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/front_-_meteorologi",
+    },
+    {
       prefix: "Dannevig, P., & Harstveit, K. (2026, 12. juni). ",
       italic: "Klima i Norge",
       suffix: ". I Store norske leksikon.",
@@ -770,6 +776,12 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
       href: "https://www.regjeringen.no/no/tema/klima-og-miljo/klima/innsiktsartikler-klima/de-internasjonale-klimaforhandlingene/id2741333/",
     },
     {
+      prefix: "",
+      italic: "Landbris",
+      suffix: ". (2023, 26. januar). I Store norske leksikon.",
+      href: "https://snl.no/landbris",
+    },
+    {
       prefix: "Lindsey, R. (2009, 14. januar). ",
       italic: "Climate and Earth’s Energy Budget",
       suffix: ". NASA Earth Observatory.",
@@ -790,7 +802,7 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
     {
       prefix: "Meteorologisk institutt. (2021a, 17. september). ",
       italic: "Månedsnormaler 1991–2020 for TAM, middeltemperatur",
-      suffix: " [Datasett, stasjon 18700]. Hentet 6. november 2026.",
+      suffix: " [Datasett, stasjon 18700, 24890 og 50540]. Hentet 6. november 2026 og 3. desember 2026.",
       href: "https://www.met.no/kss/_/attachment/download/a2d191d6-b9ef-4d78-ac26-9eee4ce28743:969dfb48bad54d95b9dca7685778f05448f42892/StNormaler_mnd_middeltemp_1991-2020.txt",
     },
     {
@@ -802,7 +814,7 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
     {
       prefix: "Meteorologisk institutt. (2024, 29. februar). ",
       italic: "Månedsnormaler 1991–2020 for RR, nedbør",
-      suffix: " [Datasett, rettet fil, stasjon 18700]. Hentet 6. november 2026.",
+      suffix: " [Datasett, rettet fil, stasjon 18700, 15660, 24890 og 50540]. Hentet 6. november 2026 og 3. desember 2026.",
       href: "https://www.met.no/kss/_/attachment/download/bb6a7fc4-429b-48a7-9788-9c5651774ba4:2a626567cdf7a7822a683029f30d0f8bf21efc18/StNormaler_mnd_nedbor_1991-2020_rettet.txt",
     },
     {
@@ -864,6 +876,12 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
       italic: "August 2023 vil bli husket for ekstremværet som rammet Sør-Norge",
       suffix: ". Meteorologisk institutt.",
       href: "https://www.met.no/nyhetsarkiv/august-2023-vil-bli-husket-for-ekstremvaeret-som-rammet-sor-norge",
+    },
+    {
+      prefix: "Seter, K. (2024, 25. november). ",
+      italic: "Sjøbris",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/sj%C3%B8bris",
     },
     {
       prefix: "Tveito, O. E. (2021, 25. august). ",

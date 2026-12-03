@@ -328,7 +328,7 @@ export function OneVsThreeCellsDiagram() {
  */
 export function WindCellsDiagram({ geografi = false }: { geografi?: boolean } = {}) {
   if (geografi) return (
-    <Diagram title="Tre vindceller på nordlig halvkule, vist som et forenklet tverrsnitt" heading="Figur 4.2 – Vindceller og dominerende vindbelter"
+    <Diagram title="Tre vindceller på nordlig halvkule, vist som et forenklet tverrsnitt" heading="Figur 4.4 – Vindceller og dominerende vindbelter"
       caption="Skissen viser et mønster over lang tid, ikke lukkede rør eller dagens vær. Grensene flytter seg. Pilene i tverrsnittet viser nord–sør-bevegelse, ikke vindens øst–vest-retning. Jordrotasjonen er med på å gi passatvind og vestavind. Ferrelcellen beskriver et gjennomsnitt av mer sammensatte bevegelser (Met Office, u.å.)." viewBox="0 0 900 370" wide scroll>
       {(m) => <>
         {[{ x: 65, name: "Hadleycellen", wind: "Passat mot ekvator", reverse: false }, { x: 335, name: "Ferrelcellen", wind: "Vestavindsbeltet", reverse: true }, { x: 605, name: "Polarcellen", wind: "Polare østavinder", reverse: false }].map(({ x, name, wind, reverse }) => <g key={name}>
@@ -847,7 +847,7 @@ export function SurfaceWindsDiagram() {
  */
 export function GlobalClimateZonesDiagram({ geografi = false }: { geografi?: boolean } = {}) {
   if (geografi) return (
-    <Diagram title="Köppens fem hovedgrupper bygger på temperatur og nedbør" heading="Figur 4.5 – Klimasoner er mer enn breddegrader"
+    <Diagram title="Köppens fem hovedgrupper bygger på temperatur og nedbør" heading="Figur 4.10 – Klimasoner er mer enn breddegrader"
       caption="Dette er en oversikt, ikke et kart eller nøyaktige sonegrenser. Köppens hovedgrupper bruker temperatur og nedbør i sammenheng med vegetasjon. Høyde, hav og vind gir avvik fra enkle breddegradsbelter. Samme breddegrad betyr derfor ikke nødvendigvis samme klimasone (Mamen, u.å.; Dannevig & Harstveit, 2026)." viewBox="0 0 900 430" wide scroll>
       {() => <>
         {[

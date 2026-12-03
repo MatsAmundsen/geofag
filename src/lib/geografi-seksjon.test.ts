@@ -57,7 +57,7 @@ describe("Geografi: begrepsregister", () => {
   });
 
   it("hver forklaring står ordrett i Begreper-tabellen i hvert kapittel begrepet hører til", () => {
-    assert.equal(GEOGRAFI_BEGREPSREGISTER.length, 206);
+    assert.equal(GEOGRAFI_BEGREPSREGISTER.length, 216);
     for (const b of GEOGRAFI_BEGREPSREGISTER) {
       for (const path of b.kapitler) {
         const kap = GEOGRAFI_KAPITLER.find((k) => k.path === path);

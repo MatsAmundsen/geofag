@@ -268,7 +268,7 @@ export function AmocDiagram({ geografi = false }: { geografi?: boolean } = {}) {
   return (
     <Diagram
       title="AMOC: omveltningen i Atlanterhavet"
-      heading={geografi ? "Figur 4.4 – Omveltning i Atlanterhavet" : "Varmt nordover i toppen, kaldt sørover i dypet"}
+      heading={geografi ? "Figur 4.6 – Omveltning i Atlanterhavet" : "Varmt nordover i toppen, kaldt sørover i dypet"}
       caption={geografi ? "Den atlantiske omveltningen (AMOC) knytter overflatestrømmer til returstrømmer i dypet. Avkjøling og saltholdighet påvirker vannets tetthet og dermed hvor vann synker. Skissen viser et prinsipp, ikke et kart eller en beregnet framtid. Golfstrømmen er en overflatestrøm og er ikke et annet navn på hele AMOC (Barthel, u.å.; NOAA, u.å.)." : "Den atlantiske meridionale omveltningen (AMOC) fører varmt, saltere vann nordover i overflaten. I Grønlandshavet, Irmingerhavet og Labradorhavet synker det som nordatlantisk dypvann og returnerer sørover på dypt vann. En svekket AMOC betyr mindre nordovertransport av varme. IPCC (2021): svært sannsynlig svekket i dette hundreåret, ikke brå kollaps før 2100 (middels sikkerhet)."}
       scroll={geografi}
       viewBox="0 0 840 360"

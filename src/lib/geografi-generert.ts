@@ -344,6 +344,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     ]
   },
   {
+    "begrep": "Den intertropiske konvergenssonen",
+    "forklaring": "Lavtrykksbeltet nær ekvator der passatvindene møtes og lufta stiger (ITCZ).",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "globale-sirkulasjoner"
+      }
+    ]
+  },
+  {
     "begrep": "Drivhuseffekt",
     "forklaring": "Oppvarming knyttet til drivhusgassers opptak og utsending av varmestråling.",
     "steder": [
@@ -652,6 +663,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     ]
   },
   {
+    "begrep": "Fralandsvind",
+    "forklaring": "Vind som blåser fra land ut mot havet, for eksempel landbris om natta.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "vaer-og-klima"
+      }
+    ]
+  },
+  {
     "begrep": "Frihandel",
     "forklaring": "Handel der handelspolitiske hindringer er fjernet eller redusert.",
     "steder": [
@@ -659,6 +681,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
         "kapittel": "naering",
         "kapittelNr": 8,
         "under": "globalisering"
+      }
+    ]
+  },
+  {
+    "begrep": "Frontnedbør",
+    "forklaring": "Nedbør som dannes når varm luft løftes ved en front mellom to luftmasser.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "tre-typer-nedbor"
       }
     ]
   },
@@ -987,6 +1020,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     ]
   },
   {
+    "begrep": "Kaldfront",
+    "forklaring": "Front der kald luft rykker fram og presser seg under varm luft.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "tre-typer-nedbor"
+      }
+    ]
+  },
+  {
     "begrep": "Karbonatitter",
     "forklaring": "Sjelden gruppe magmatiske bergarter som består av karbonatmineraler og kan inneholde sjeldne jordarter.",
     "steder": [
@@ -1148,6 +1192,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
         "kapittel": "indre-krefter",
         "kapittelNr": 2,
         "under": "platetektonikk"
+      }
+    ]
+  },
+  {
+    "begrep": "Konvektiv nedbør",
+    "forklaring": "Nedbør som dannes når luft varmet opp fra bakken stiger, ofte som kraftige byger.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "tre-typer-nedbor"
       }
     ]
   },
@@ -1558,6 +1613,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     ]
   },
   {
+    "begrep": "Orografisk nedbør",
+    "forklaring": "Nedbør som dannes når fjell eller annet terreng tvinger fuktig luft til å stige.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "tre-typer-nedbor"
+      }
+    ]
+  },
+  {
     "begrep": "Overforbruksdag",
     "forklaring": "Kalenderuttrykk for når beregnet etterspørsel tilsvarer et helt års biokapasitet. Jordas overforbruksdag gjelder hele menneskehetens forbruk. En nasjonal overforbruksdag viser når dette ville skjedd dersom alle forbrukte som landets innbyggere, målt mot verdens biokapasitet per person.",
     "steder": [
@@ -1624,6 +1690,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     ]
   },
   {
+    "begrep": "Polarfronten",
+    "forklaring": "Grensen mellom kald polarluft og mildere luft på midlere breddegrader, der lavtrykk ofte dannes.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "globale-sirkulasjoner"
+      }
+    ]
+  },
+  {
     "begrep": "Primærnæring",
     "forklaring": "Her jordbruk, skogbruk og fiske, med akvakultur inkludert i datagruppen.",
     "steder": [
@@ -1646,6 +1723,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     ]
   },
   {
+    "begrep": "Pålandsvind",
+    "forklaring": "Vind som blåser fra havet inn mot land, for eksempel sjøbris en solrik dag.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "vaer-og-klima"
+      }
+    ]
+  },
+  {
     "begrep": "Region",
     "forklaring": "Et område avgrenset med utgangspunkt i valgte fellestrekk.",
     "steder": [
@@ -1653,6 +1741,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
         "kapittel": "verktoy",
         "kapittelNr": 1,
         "under": "geografiske-begreper"
+      }
+    ]
+  },
+  {
+    "begrep": "Regnskygge",
+    "forklaring": "Område på lesiden av fjell som får lite nedbør.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "tre-typer-nedbor"
       }
     ]
   },
@@ -2229,6 +2328,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     ]
   },
   {
+    "begrep": "Varmfront",
+    "forklaring": "Front der varm luft rykker fram og glir opp over kald luft.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "tre-typer-nedbor"
+      }
+    ]
+  },
+  {
     "begrep": "Varsling",
     "forklaring": "Informasjon om en mulig eller pågående farlig situasjon som grunnlag for handling.",
     "steder": [
@@ -2312,8 +2422,9 @@ export const GEOGRAFI_UNDER_BESKRIVELSE: Readonly<Record<string, string>> = {
   "landskap/landskap-og-mennesker": "Landformer og løsmasser gir muligheter for jordbruk, bosetting, transport og uttak av naturressurser. Sand og grus er blant annet viktige råstoffer til…",
   "klima/vaer-og-klima": "En klimanormal er et gjennomsnitt som beregnes for en avtalt periode på tretti år. Meteorologisk institutt bruker perioden 1991–2020 som standardnormal fra og…",
   "klima/globale-sirkulasjoner": "Solstrålene treffer jordoverflaten med ulike vinkler, og derfor fordeles energien ujevnt over kloden. Områdene rundt ekvator mottar gjennom året mer solenergi…",
+  "klima/tre-typer-nedbor": "All nedbør krever at fuktig luft stiger og avkjøles. Når lufta stiger, kommer den under lavere trykk, utvider seg og blir kaldere. Dette kalles adiabatisk…",
   "klima/klimasoner": "En klimasone er et område som har bestemte fellestrekk i temperatur og nedbør. I Köppens klimainndeling brukes slike klimadata i sammenheng med vegetasjonens…",
-  "klima/norges-klima": "Når fuktig luft møter et fjellområde, kan terrenget tvinge lufta oppover langs fjellsiden. Lufta utvider seg og avkjøles når trykket blir lavere høyere oppe i…",
+  "klima/norges-klima": "Når fuktig luft fra havet møter fjellene langs kysten, tvinges den oppover langs fjellsidene. Lufta avkjøles, og det dannes skyer og nedbør på losiden. Denne…",
   "klima/drivhuseffekten": "Karbondioksid, metan og vanndamp er eksempler på drivhusgasser som inngår i dette systemet. Karbondioksid, med kjemisk formel CO₂, dannes blant annet når…",
   "klima/klimaendringer-na": "I synteserapporten fra 2023 oppgir klimapanelet rundt 1,1 °C global oppvarming for perioden 2011–2020. Sammenlikningsgrunnlaget er gjennomsnittet for…",
   "klima/klimaendringer-i-norge": "Varmere forhold påvirker vannets kretsløp, og sannsynligheten for kraftige nedbørhendelser øker i Norge. Men endringene varierer mellom landsdeler, årstider…",

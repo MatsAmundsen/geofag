@@ -5,6 +5,8 @@ import type { CopyReseed } from "@/lib/copy-reseed";
  * Flaggene overskriver CMS-redigeringer i disse kapitlene (se copy-reseed.ts).
  */
 export const COPY_RESEEDS_B: CopyReseed[] = [
+  // Geografi kapittel 4: trykk og lokale vinder, nytt vindsystem, tre nedbørtyper og klimadiagram for kyst og innland.
+  { flag: "geo-klima-nedbortyper-vindsystem-kap4-2026-12-03", slug: "geo-klima", stale: ["en virkelig målestasjon med stasjonsnummer"] },
   // Geografi: feltarbeid flyttet sist (kapittel 11); figurnumrene i kapittel 2–10 er forskjøvet.
   { flag: "geo-baerekraft-feltarbeid-sist-2026-12-03", slug: "geo-baerekraft", stale: ["Figur 8.3 viser d"] },
   { flag: "geo-befolkning-feltarbeid-sist-2026-12-03", slug: "geo-befolkning", stale: [" år i figur 10.8"] },
