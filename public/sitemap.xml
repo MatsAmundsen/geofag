@@ -13,13 +13,6 @@
   <url><loc>https://geofag.com/geografi/verktoy/temakart-og-mentale-kart</loc><priority>0.7</priority></url>
   <url><loc>https://geofag.com/geografi/verktoy/fjernmaling-og-gis</loc><priority>0.7</priority></url>
   <url><loc>https://geofag.com/geografi/verktoy/kildekritikk</loc><priority>0.7</priority></url>
-  <url><loc>https://geofag.com/geografi/feltarbeid</loc><priority>0.8</priority></url>
-  <url><loc>https://geofag.com/geografi/feltarbeid/hva-er-feltarbeid</loc><priority>0.7</priority></url>
-  <url><loc>https://geofag.com/geografi/feltarbeid/problemstilling-og-plan</loc><priority>0.7</priority></url>
-  <url><loc>https://geofag.com/geografi/feltarbeid/metoder-i-felt</loc><priority>0.7</priority></url>
-  <url><loc>https://geofag.com/geografi/feltarbeid/sikkerhet-og-etikk</loc><priority>0.7</priority></url>
-  <url><loc>https://geofag.com/geografi/feltarbeid/bearbeide-data</loc><priority>0.7</priority></url>
-  <url><loc>https://geofag.com/geografi/feltarbeid/presentere-feltarbeid</loc><priority>0.7</priority></url>
   <url><loc>https://geofag.com/geografi/indre-krefter</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/geografi/indre-krefter/geologisk-tid</loc><priority>0.7</priority></url>
   <url><loc>https://geofag.com/geografi/indre-krefter/jordas-oppbygning</loc><priority>0.7</priority></url>
@@ -41,6 +34,7 @@
   <url><loc>https://geofag.com/geografi/klima</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/geografi/klima/vaer-og-klima</loc><priority>0.7</priority></url>
   <url><loc>https://geofag.com/geografi/klima/globale-sirkulasjoner</loc><priority>0.7</priority></url>
+  <url><loc>https://geofag.com/geografi/klima/tre-typer-nedbor</loc><priority>0.7</priority></url>
   <url><loc>https://geofag.com/geografi/klima/klimasoner</loc><priority>0.7</priority></url>
   <url><loc>https://geofag.com/geografi/klima/norges-klima</loc><priority>0.7</priority></url>
   <url><loc>https://geofag.com/geografi/klima/drivhuseffekten</loc><priority>0.7</priority></url>
@@ -100,6 +94,13 @@
   <url><loc>https://geofag.com/geografi/migrasjon/global-migrasjon</loc><priority>0.7</priority></url>
   <url><loc>https://geofag.com/geografi/migrasjon/flyktninger</loc><priority>0.7</priority></url>
   <url><loc>https://geofag.com/geografi/migrasjon/menneskehandel</loc><priority>0.7</priority></url>
+  <url><loc>https://geofag.com/geografi/feltarbeid</loc><priority>0.8</priority></url>
+  <url><loc>https://geofag.com/geografi/feltarbeid/hva-er-feltarbeid</loc><priority>0.7</priority></url>
+  <url><loc>https://geofag.com/geografi/feltarbeid/problemstilling-og-plan</loc><priority>0.7</priority></url>
+  <url><loc>https://geofag.com/geografi/feltarbeid/metoder-i-felt</loc><priority>0.7</priority></url>
+  <url><loc>https://geofag.com/geografi/feltarbeid/sikkerhet-og-etikk</loc><priority>0.7</priority></url>
+  <url><loc>https://geofag.com/geografi/feltarbeid/bearbeide-data</loc><priority>0.7</priority></url>
+  <url><loc>https://geofag.com/geografi/feltarbeid/presentere-feltarbeid</loc><priority>0.7</priority></url>
   <url><loc>https://geofag.com/geografi/begreper</loc><priority>0.7</priority></url>
   <url><loc>https://geofag.com/eksamen</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/geofag-1/jordsystemene</loc><priority>0.8</priority></url>
