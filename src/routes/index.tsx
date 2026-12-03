@@ -249,8 +249,8 @@ function Hub() {
                   <p className="text-xs uppercase tracking-wider text-[#c5d0d8]">GEO01-02 · Vg1</p>
                   <h2 className="mt-2 font-display text-3xl font-medium tracking-tight">Geografi</h2>
                   <p className="mt-2 text-sm leading-relaxed text-foreground/85">
-                    Geografiske verktøy, feltarbeid, landskap, klima, naturfare, ressurser, bærekraft,
-                    næring, befolkning og migrasjon.
+                    Geografiske verktøy, landskap, klima, naturfare, ressurser, bærekraft, næring,
+                    befolkning, migrasjon og feltarbeid.
                   </p>
                 </Link>
               </div>

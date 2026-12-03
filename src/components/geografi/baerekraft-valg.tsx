@@ -5,7 +5,7 @@ const navn: Record<string, string> = { BRA: "Brasil", CRI: "Costa Rica", IND: "I
 const tall = (x: number, desimaler = 0) => x.toLocaleString("nb-NO", { maximumFractionDigits: desimaler });
 export function GeografiHdiBnp() {
   return <figure className="my-6 space-y-3 rounded-xl border p-4">
-    <h3 className="font-semibold">Figur 8.2 – HDI og BNP per innbygger, 2023</h3>
+    <h3 className="font-semibold">Figur 7.2 – HDI og BNP per innbygger, 2023</h3>
     <svg viewBox="0 0 760 450" role="img" aria-label="Punktdiagram over HDI og kjøpekraftsjustert BNP for åtte utvalgte land. Eksakte tall følger i tabellen." className="w-full text-foreground">
       {[0, .2, .4, .6, .8, 1].map((v) => <g key={v}><line x1="65" x2="710" y1={365 - v * 300} y2={365 - v * 300} stroke="currentColor" opacity=".18" /><text x="52" y={370 - v * 300} textAnchor="end" fill="currentColor" fontSize="15">{tall(v, 1)}</text></g>)}
       <path d="M65 60 V365 H710" fill="none" stroke="currentColor" />
@@ -24,7 +24,7 @@ export function GeografiLokalFotavtrykk() {
   const km = svar.map((v) => v.trim() === "" ? 0 : Number(v.replace(",", ".")));
   const utslipp = gyldig ? transportCO2(km) : null;
   return <figure className="my-6 space-y-4 rounded-xl border p-4">
-    <h3 className="font-semibold">Figur 8.5a – Lokal kalkulator: forenklet transportavtrykk</h3>
+    <h3 className="font-semibold">Figur 7.5a – Lokal kalkulator: forenklet transportavtrykk</h3>
     <p>Oppgi personkilometer for en selvvalgt periode, gjerne en oppdiktet øvingsprofil. Én person som reiser én kilometer, gir én personkilometer. Tomme felt regnes som null. Tallene sendes ikke og lagres ikke.</p>
     {TRANSPORT_FAKTORER.map((f, i) => <div key={f.id} className="flex flex-wrap items-center gap-3"><label className="min-w-56" htmlFor={`${id}-${f.id}`}>{f.navn}, personkilometer</label><input id={`${id}-${f.id}`} type="text" inputMode="decimal" value={svar[i]} aria-invalid={!gyldig} className="w-36 rounded border bg-background p-2" onChange={(e) => setSvar(svar.map((v, j) => j === i ? e.target.value : v))} /><span className="text-sm">× {tall(f.gram, 1)} g CO₂/personkm (2020)</span></div>)}
     <p aria-live="polite" className="font-medium">{utslipp === null ? "Skriv positive tall eller null, maksimalt 1 000 000 personkilometer per felt. Komma eller punktum kan brukes." : `Beregnet direkte CO₂: ${tall(utslipp, 2)} kg for den oppgitte perioden.`}</p>
@@ -38,7 +38,7 @@ const F85 = "/images/geografi/figur-8-5";
 const F85_ALT =
   "Linjediagram over verdens økologiske fotavtrykk og biokapasitet fra 1961 til 2025, i globale hektar per person. Biokapasiteten synker jevnt fra 3,17 i 1961 til 1,48 i 2025. Fotavtrykket stiger fra 2,20 i 1961, krysser biokapasiteten i 1973 og ligger mellom om lag 2,3 og 2,8 resten av perioden, med 2,51 i 2025. Feltet mellom linjene er overforbruket. De siste to årene er stiplet fordi de er anslag.";
 
-/** Én temavariant av figur 8.5: mobil (≤599 px, viewBox 720 bred, så teksten er minst 12 px ved 390) og desktop, WebP med PNG som reserve. */
+/** Én temavariant av figur 7.5: mobil (≤599 px, viewBox 720 bred, så teksten er minst 12 px ved 390) og desktop, WebP med PNG som reserve. */
 function Fotavtrykk85Bilde({ tema }: { tema: "lys" | "mork" }) {
   const b = `${F85}-${tema}`;
   return (
@@ -51,7 +51,7 @@ function Fotavtrykk85Bilde({ tema }: { tema: "lys" | "mork" }) {
   );
 }
 
-/** Figur 8.5. Datafigur med egen lys og mørk utgave; temaet følger siden (styles.css, .geo-tema-figur). */
+/** Figur 7.5. Datafigur med egen lys og mørk utgave; temaet følger siden (styles.css, .geo-tema-figur). */
 export function GeografiFotavtrykkBiokapasitet() {
   const figurRef = useRef<HTMLElement>(null);
   // Begge utgavene er lazy, så den skjulte ikke lastes. Chrome starter ikke alltid lastingen når
@@ -69,7 +69,7 @@ export function GeografiFotavtrykkBiokapasitet() {
   }, []);
   return (
     <figure ref={figurRef} className="geo-tema-figur my-6 space-y-3 rounded-xl border p-4">
-      <h3 className="font-semibold">Figur 8.5 – Økologisk fotavtrykk og biokapasitet i verden, 1961–2025</h3>
+      <h3 className="font-semibold">Figur 7.5 – Økologisk fotavtrykk og biokapasitet i verden, 1961–2025</h3>
       <Fotavtrykk85Bilde tema="lys" />
       <Fotavtrykk85Bilde tema="mork" />
       <figcaption className="text-sm">

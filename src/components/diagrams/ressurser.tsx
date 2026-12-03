@@ -58,7 +58,7 @@ export function FraBergartTilBruddDiagram({ geografi = false }: { geografi?: boo
     <div className="mx-auto w-full max-w-lg">
       <Diagram
         title={geografi ? "Eksempler på dannelse av mineralforekomster og bruk av bergarter og løsmasser" : "Tre spor: magma til magmatisk malm, og fast fjell (dypbergart) til naturstein og pukk; sprekk til hydrotermal malm; løsmasse til sedimentær malm, grus og sand."}
-        heading={geografi ? "Figur 7.3 – Fra bergart til mulig ressurs" : "Fra bergart til brudd"}
+        heading={geografi ? "Figur 6.3 – Fra bergart til mulig ressurs" : "Fra bergart til brudd"}
         caption={geografi ? "Geologiske prosesser kan samle nyttige mineraler. Forekomsten blir ikke automatisk drivverdig malm. Nederst viser vi avsetninger som kan gi mineralforekomster eller byggeråstoff, ikke at alle løsmasser blir malm. Larvikitt er et eksempel på naturstein. Uttak krever egne vurderinger og tillatelser (Rui, 2024; NGU, u.å.-a, u.å.-b, u.å.-c)." : "Magma, sprekk og løsmasse til malm, naturstein, pukk, grus og sand. Pukk er fast fjell som er sprengt og knust. Grus og sand tas ut fra løsmasser."}
         viewBox="0 0 440 560"
       >

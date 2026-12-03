@@ -70,35 +70,6 @@ export const GEOGRAFI_KAPITLER: readonly GeografiKapittel[] = [
     status: "ferdig",
   },
   {
-    path: "feltarbeid",
-    tekstKlar: true,
-    slug: "geo-feltarbeid",
-    title: "Feltarbeid",
-    navLabel: "Felt",
-    kicker: "Metoder",
-    blurb: "Planlegge, gjennomføre og presentere et geografisk feltarbeid med trygghet og kildekritikk.",
-    ...banner("feltarbeid"),
-    maal: ["KM486", "KM487"],
-    maalHoved: "KM486",
-    laeringsmaal: [
-      "formulere en geografisk problemstilling som kan undersøkes i felt",
-      "planlegge et feltarbeid (metode, utstyr, sikkerhet, tid)",
-      "samle inn data med observasjon, telling, måling, intervju, foto og GPS",
-      "bearbeide data til kart, diagrammer og tabeller",
-      "presentere funnene og vurdere feilkilder"
-    ],
-    underkapitler: [
-      { id: "hva-er-feltarbeid", title: "Hva er feltarbeid" },
-      { id: "problemstilling-og-plan", title: "Problemstilling og plan" },
-      { id: "metoder-i-felt", title: "Metoder i felt" },
-      { id: "sikkerhet-og-etikk", title: "Sikkerhet og etikk" },
-      { id: "bearbeide-data", title: "Bearbeide data" },
-      { id: "presentere-feltarbeid", title: "Presentere feltarbeid" }
-    ],
-    ingress: "Feltarbeid er å undersøke geografiske forhold ute. I dette kapitlet skal vi planlegge, samle inn, bearbeide og presentere data.",
-    status: "ferdig",
-  },
-  {
     path: "indre-krefter",
     tekstKlar: true,
     slug: "geo-indre-krefter",
@@ -166,13 +137,15 @@ export const GEOGRAFI_KAPITLER: readonly GeografiKapittel[] = [
     title: "Vær, klima og klimaendringer",
     navLabel: "Klima",
     kicker: "Klima",
-    blurb: "Vær og klima, sirkulasjoner, drivhuseffekt og hva klimaendringer betyr lokalt og globalt.",
+    blurb: "Vær og klima, trykk og vind, nedbørtyper, sirkulasjoner, drivhuseffekt og hva klimaendringer betyr lokalt og globalt.",
     ...banner("klima"),
     maal: ["KM482", "KM483", "KM485"],
     maalHoved: "KM482",
     laeringsmaal: [
       "forklare forskjellen på vær og klima og lese klimadiagrammer",
-      "forklare de globale vind- og havstrømmene og klimasonene",
+      "forklare hvordan lavtrykk og høytrykk dannes, og hva pålandsvind og fralandsvind er",
+      "forklare det globale vindsystemet, havstrømmene og klimasonene",
+      "forklare orografisk nedbør, frontnedbør og konvektiv nedbør",
       "forklare hvorfor Norge har kyst- og innlandsklima, og hva fønvind er",
       "forklare drivhuseffekten og årsakene til menneskeskapte klimaendringer",
       "utforske hva klimaendringer betyr for natur og samfunn lokalt, regionalt og globalt",
@@ -181,6 +154,7 @@ export const GEOGRAFI_KAPITLER: readonly GeografiKapittel[] = [
     underkapitler: [
       { id: "vaer-og-klima", title: "Vær og klima" },
       { id: "globale-sirkulasjoner", title: "Globale sirkulasjoner" },
+      { id: "tre-typer-nedbor", title: "Tre typer nedbør" },
       { id: "klimasoner", title: "Klimasoner" },
       { id: "norges-klima", title: "Norges klima" },
       { id: "drivhuseffekten", title: "Drivhuseffekten" },
@@ -372,6 +346,35 @@ export const GEOGRAFI_KAPITLER: readonly GeografiKapittel[] = [
       { id: "menneskehandel", title: "Menneskehandel" }
     ],
     ingress: "Folk flytter av mange grunner. I dette kapitlet skal vi skille typer migrasjon og se på Norge og verden.",
+    status: "ferdig",
+  },
+  {
+    path: "feltarbeid",
+    tekstKlar: true,
+    slug: "geo-feltarbeid",
+    title: "Feltarbeid",
+    navLabel: "Felt",
+    kicker: "Metoder",
+    blurb: "Planlegge, gjennomføre og presentere et geografisk feltarbeid med trygghet og kildekritikk.",
+    ...banner("feltarbeid"),
+    maal: ["KM486", "KM487"],
+    maalHoved: "KM486",
+    laeringsmaal: [
+      "formulere en geografisk problemstilling som kan undersøkes i felt",
+      "planlegge et feltarbeid (metode, utstyr, sikkerhet, tid)",
+      "samle inn data med observasjon, telling, måling, intervju, foto og GPS",
+      "bearbeide data til kart, diagrammer og tabeller",
+      "presentere funnene og vurdere feilkilder"
+    ],
+    underkapitler: [
+      { id: "hva-er-feltarbeid", title: "Hva er feltarbeid" },
+      { id: "problemstilling-og-plan", title: "Problemstilling og plan" },
+      { id: "metoder-i-felt", title: "Metoder i felt" },
+      { id: "sikkerhet-og-etikk", title: "Sikkerhet og etikk" },
+      { id: "bearbeide-data", title: "Bearbeide data" },
+      { id: "presentere-feltarbeid", title: "Presentere feltarbeid" }
+    ],
+    ingress: "Feltarbeid er å undersøke geografiske forhold ute. I dette kapitlet skal vi planlegge, samle inn, bearbeide og presentere data.",
     status: "ferdig",
   },
 ] as const;

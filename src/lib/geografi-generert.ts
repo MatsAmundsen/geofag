@@ -8,8 +8,19 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naering",
-        "kapittelNr": 9,
+        "kapittelNr": 8,
         "under": "forbruk-og-ansvar"
+      }
+    ]
+  },
+  {
+    "begrep": "Albedo",
+    "forklaring": "Andelen sollys en flate sender tilbake; snø og is har høy albedo, mørkt hav og land lav.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "klimaendringer-na"
       }
     ]
   },
@@ -19,7 +30,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "fornybare-ressurser"
       }
     ]
@@ -30,7 +41,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "planetare-grenser"
       }
     ]
@@ -41,7 +52,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "migrasjon",
-        "kapittelNr": 11,
+        "kapittelNr": 10,
         "under": "global-migrasjon"
       }
     ]
@@ -52,7 +63,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "arealbruk-og-konflikter"
       }
     ]
@@ -63,7 +74,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "arealbruk-og-konflikter"
       }
     ]
@@ -74,7 +85,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "jordas-oppbygning"
       }
     ]
@@ -85,7 +96,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "migrasjon",
-        "kapittelNr": 11,
+        "kapittelNr": 10,
         "under": "flyktninger"
       }
     ]
@@ -96,7 +107,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "arealbruk-og-konflikter"
       }
     ]
@@ -107,7 +118,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "landskap",
-        "kapittelNr": 4,
+        "kapittelNr": 3,
         "under": "ytre-krefter"
       }
     ]
@@ -118,7 +129,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "befolkning",
-        "kapittelNr": 10,
+        "kapittelNr": 9,
         "under": "befolkning-i-norge"
       }
     ]
@@ -129,7 +140,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "befolkning",
-        "kapittelNr": 10,
+        "kapittelNr": 9,
         "under": "befolkningspyramider"
       }
     ]
@@ -140,7 +151,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "migrasjon",
-        "kapittelNr": 11,
+        "kapittelNr": 10,
         "under": "hva-er-migrasjon"
       }
     ]
@@ -151,7 +162,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "forebygging-og-varsling"
       }
     ]
@@ -162,7 +173,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "bergarter"
       }
     ]
@@ -173,7 +184,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "norges-berggrunn"
       }
     ]
@@ -184,7 +195,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "hva-er-ressurser"
       }
     ]
@@ -206,7 +217,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "planetare-grenser"
       }
     ]
@@ -217,7 +228,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "mal-pa-utvikling"
       }
     ]
@@ -228,7 +239,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "mal-pa-utvikling"
       }
     ]
@@ -239,7 +250,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "mal-pa-utvikling"
       }
     ]
@@ -250,7 +261,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "landskap",
-        "kapittelNr": 4,
+        "kapittelNr": 3,
         "under": "landformer-fra-is"
       }
     ]
@@ -272,7 +283,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "baerekraftbegrepet"
       }
     ]
@@ -283,7 +294,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "baerekraftbegrepet"
       }
     ]
@@ -294,7 +305,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "baerekraftbegrepet"
       }
     ]
@@ -305,7 +316,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "landskap",
-        "kapittelNr": 4,
+        "kapittelNr": 3,
         "under": "elver-og-landformer"
       }
     ]
@@ -316,7 +327,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "befolkning",
-        "kapittelNr": 10,
+        "kapittelNr": 9,
         "under": "befolkningsvekst"
       }
     ]
@@ -327,7 +338,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "befolkning",
-        "kapittelNr": 10,
+        "kapittelNr": 9,
         "under": "demografisk-overgang"
       }
     ]
@@ -338,8 +349,19 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "befolkning",
-        "kapittelNr": 10,
+        "kapittelNr": 9,
         "under": "demografisk-overgang"
+      }
+    ]
+  },
+  {
+    "begrep": "Den intertropiske konvergenssonen",
+    "forklaring": "Lavtrykksbeltet nær ekvator der passatvindene møtes og lufta stiger (ITCZ).",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "globale-sirkulasjoner"
       }
     ]
   },
@@ -349,7 +371,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "klima",
-        "kapittelNr": 5,
+        "kapittelNr": 4,
         "under": "drivhuseffekten"
       }
     ]
@@ -360,7 +382,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "klima",
-        "kapittelNr": 5,
+        "kapittelNr": 4,
         "under": "drivhuseffekten"
       }
     ]
@@ -371,7 +393,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "befolkning",
-        "kapittelNr": 10,
+        "kapittelNr": 9,
         "under": "demografiske-mal"
       }
     ]
@@ -382,7 +404,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "risiko-og-sarbarhet"
       }
     ]
@@ -393,7 +415,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naering",
-        "kapittelNr": 9,
+        "kapittelNr": 8,
         "under": "ringvirkninger"
       }
     ]
@@ -415,7 +437,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "befolkning",
-        "kapittelNr": 10,
+        "kapittelNr": 9,
         "under": "befolkning-i-norge"
       }
     ]
@@ -426,7 +448,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "landskap",
-        "kapittelNr": 4,
+        "kapittelNr": 3,
         "under": "elver-og-landformer"
       }
     ]
@@ -437,7 +459,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "migrasjon",
-        "kapittelNr": 11,
+        "kapittelNr": 10,
         "under": "hva-er-migrasjon"
       }
     ]
@@ -448,7 +470,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "jordskjelv"
       }
     ]
@@ -459,7 +481,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "landskap",
-        "kapittelNr": 4,
+        "kapittelNr": 3,
         "under": "ytre-krefter"
       }
     ]
@@ -470,7 +492,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "landskap",
-        "kapittelNr": 4,
+        "kapittelNr": 3,
         "under": "landformer-fra-is"
       }
     ]
@@ -481,7 +503,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "feltarbeid",
-        "kapittelNr": 2,
+        "kapittelNr": 11,
         "under": "bearbeide-data"
       }
     ]
@@ -492,7 +514,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "feltarbeid",
-        "kapittelNr": 2,
+        "kapittelNr": 11,
         "under": "hva-er-feltarbeid"
       }
     ]
@@ -503,7 +525,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "feltarbeid",
-        "kapittelNr": 2,
+        "kapittelNr": 11,
         "under": "metoder-i-felt"
       }
     ]
@@ -525,7 +547,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "landskap",
-        "kapittelNr": 4,
+        "kapittelNr": 3,
         "under": "landformer-fra-is"
       }
     ]
@@ -536,7 +558,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naering",
-        "kapittelNr": 9,
+        "kapittelNr": 8,
         "under": "internasjonal-arbeidsdeling"
       }
     ]
@@ -547,7 +569,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "flom-og-overvann"
       }
     ]
@@ -558,7 +580,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "migrasjon",
-        "kapittelNr": 11,
+        "kapittelNr": 10,
         "under": "flyktninger"
       }
     ]
@@ -569,7 +591,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "migrasjon",
-        "kapittelNr": 11,
+        "kapittelNr": 10,
         "under": "hva-er-migrasjon"
       }
     ]
@@ -580,7 +602,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "norges-ressursbruk"
       }
     ]
@@ -591,7 +613,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "hva-er-ressurser"
       }
     ]
@@ -602,7 +624,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naering",
-        "kapittelNr": 9,
+        "kapittelNr": 8,
         "under": "verdikjeder"
       }
     ]
@@ -613,7 +635,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "befolkning",
-        "kapittelNr": 10,
+        "kapittelNr": 9,
         "under": "befolkning-i-norge"
       }
     ]
@@ -624,7 +646,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "fornybare-ressurser"
       }
     ]
@@ -635,7 +657,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "befolkning",
-        "kapittelNr": 10,
+        "kapittelNr": 9,
         "under": "fruktbarhet-og-dodelighet"
       }
     ]
@@ -646,8 +668,19 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "landskap",
-        "kapittelNr": 4,
+        "kapittelNr": 3,
         "under": "ytre-krefter"
+      }
+    ]
+  },
+  {
+    "begrep": "Fralandsvind",
+    "forklaring": "Vind som blåser fra land ut mot havet, for eksempel landbris om natta.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "vaer-og-klima"
       }
     ]
   },
@@ -657,8 +690,19 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naering",
-        "kapittelNr": 9,
+        "kapittelNr": 8,
         "under": "globalisering"
+      }
+    ]
+  },
+  {
+    "begrep": "Frontnedbør",
+    "forklaring": "Nedbør som dannes når varm luft løftes ved en front mellom to luftmasser.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "tre-typer-nedbor"
       }
     ]
   },
@@ -668,7 +712,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "befolkning",
-        "kapittelNr": 10,
+        "kapittelNr": 9,
         "under": "fruktbarhet-og-dodelighet"
       }
     ]
@@ -679,7 +723,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "befolkning",
-        "kapittelNr": 10,
+        "kapittelNr": 9,
         "under": "demografiske-mal"
       }
     ]
@@ -690,7 +734,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "klima",
-        "kapittelNr": 5,
+        "kapittelNr": 4,
         "under": "norges-klima"
       }
     ]
@@ -723,7 +767,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "geologisk-tid"
       }
     ]
@@ -745,7 +789,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "flom-og-overvann"
       }
     ]
@@ -756,7 +800,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naering",
-        "kapittelNr": 9,
+        "kapittelNr": 8,
         "under": "globalisering"
       }
     ]
@@ -767,7 +811,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "feltarbeid",
-        "kapittelNr": 2,
+        "kapittelNr": 11,
         "under": "metoder-i-felt"
       }
     ]
@@ -778,7 +822,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "norges-berggrunn"
       }
     ]
@@ -789,7 +833,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "dilemmaer"
       }
     ]
@@ -800,7 +844,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "klima",
-        "kapittelNr": 5,
+        "kapittelNr": 4,
         "under": "globale-sirkulasjoner"
       }
     ]
@@ -811,12 +855,12 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "mal-pa-utvikling"
       },
       {
         "kapittel": "befolkning",
-        "kapittelNr": 10,
+        "kapittelNr": 9,
         "under": "levekar-i-verden"
       }
     ]
@@ -827,7 +871,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "jordskjelv"
       }
     ]
@@ -838,7 +882,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "feltarbeid",
-        "kapittelNr": 2,
+        "kapittelNr": 11,
         "under": "problemstilling-og-plan"
       }
     ]
@@ -849,7 +893,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "klima",
-        "kapittelNr": 5,
+        "kapittelNr": 4,
         "under": "vaer-og-klima"
       }
     ]
@@ -860,7 +904,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "hva-er-ressurser"
       }
     ]
@@ -871,7 +915,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "migrasjon",
-        "kapittelNr": 11,
+        "kapittelNr": 10,
         "under": "hva-er-migrasjon"
       }
     ]
@@ -882,7 +926,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "feltarbeid",
-        "kapittelNr": 2,
+        "kapittelNr": 11,
         "under": "sikkerhet-og-etikk"
       }
     ]
@@ -893,7 +937,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "landskap",
-        "kapittelNr": 4,
+        "kapittelNr": 3,
         "under": "istider-og-isbreer"
       }
     ]
@@ -904,7 +948,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "jordskjelv"
       }
     ]
@@ -915,7 +959,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "arealbruk-og-konflikter"
       }
     ]
@@ -926,7 +970,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "migrasjon",
-        "kapittelNr": 11,
+        "kapittelNr": 10,
         "under": "hva-er-migrasjon"
       }
     ]
@@ -937,7 +981,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naering",
-        "kapittelNr": 9,
+        "kapittelNr": 8,
         "under": "internasjonal-arbeidsdeling"
       }
     ]
@@ -948,7 +992,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "migrasjon",
-        "kapittelNr": 11,
+        "kapittelNr": 10,
         "under": "flyktninger"
       }
     ]
@@ -959,7 +1003,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "landskap",
-        "kapittelNr": 4,
+        "kapittelNr": 3,
         "under": "istider-og-isbreer"
       }
     ]
@@ -970,7 +1014,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "jordas-oppbygning"
       }
     ]
@@ -981,8 +1025,19 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "ressurser-i-aktive-omrader"
+      }
+    ]
+  },
+  {
+    "begrep": "Kaldfront",
+    "forklaring": "Front der kald luft rykker fram og presser seg under varm luft.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "tre-typer-nedbor"
       }
     ]
   },
@@ -992,7 +1047,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "ressurser-i-berggrunnen"
       }
     ]
@@ -1003,7 +1058,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "klima",
-        "kapittelNr": 5,
+        "kapittelNr": 4,
         "under": "drivhuseffekten"
       }
     ]
@@ -1036,7 +1091,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "risiko-og-sarbarhet"
       }
     ]
@@ -1058,7 +1113,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "mal-pa-utvikling"
       }
     ]
@@ -1069,7 +1124,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "klima",
-        "kapittelNr": 5,
+        "kapittelNr": 4,
         "under": "vaer-og-klima"
       }
     ]
@@ -1080,7 +1135,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "klima",
-        "kapittelNr": 5,
+        "kapittelNr": 4,
         "under": "vaer-og-klima"
       }
     ]
@@ -1091,7 +1146,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "planetare-grenser"
       }
     ]
@@ -1102,7 +1157,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "klima",
-        "kapittelNr": 5,
+        "kapittelNr": 4,
         "under": "kutt-og-tilpasning"
       }
     ]
@@ -1113,7 +1168,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "klima",
-        "kapittelNr": 5,
+        "kapittelNr": 4,
         "under": "klimasoner"
       }
     ]
@@ -1124,7 +1179,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "klima",
-        "kapittelNr": 5,
+        "kapittelNr": 4,
         "under": "kutt-og-tilpasning"
       }
     ]
@@ -1135,7 +1190,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "platetektonikk"
       }
     ]
@@ -1146,8 +1201,19 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "platetektonikk"
+      }
+    ]
+  },
+  {
+    "begrep": "Konvektiv nedbør",
+    "forklaring": "Nedbør som dannes når luft varmet opp fra bakken stiger, ofte som kraftige byger.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "tre-typer-nedbor"
       }
     ]
   },
@@ -1157,7 +1223,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "ressurser-i-berggrunnen"
       }
     ]
@@ -1168,7 +1234,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "feltarbeid",
-        "kapittelNr": 2,
+        "kapittelNr": 11,
         "under": "metoder-i-felt"
       }
     ]
@@ -1179,7 +1245,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "feltarbeid",
-        "kapittelNr": 2,
+        "kapittelNr": 11,
         "under": "metoder-i-felt"
       }
     ]
@@ -1190,12 +1256,12 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "landskap",
-        "kapittelNr": 4,
+        "kapittelNr": 3,
         "under": "landhevning-og-marin-grense"
       },
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "skred-i-norge"
       }
     ]
@@ -1206,7 +1272,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "landskap",
-        "kapittelNr": 4,
+        "kapittelNr": 3,
         "under": "landhevning-og-marin-grense"
       }
     ]
@@ -1217,7 +1283,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "klima",
-        "kapittelNr": 5,
+        "kapittelNr": 4,
         "under": "vaer-og-klima"
       }
     ]
@@ -1239,12 +1305,12 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "hva-er-utvikling"
       },
       {
         "kapittel": "befolkning",
-        "kapittelNr": 10,
+        "kapittelNr": 9,
         "under": "levekar-i-verden"
       }
     ]
@@ -1255,7 +1321,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "jordas-oppbygning"
       }
     ]
@@ -1266,7 +1332,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naering",
-        "kapittelNr": 9,
+        "kapittelNr": 8,
         "under": "lokalisering"
       }
     ]
@@ -1277,7 +1343,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "landskap",
-        "kapittelNr": 4,
+        "kapittelNr": 3,
         "under": "ytre-krefter"
       }
     ]
@@ -1288,7 +1354,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "bergarter"
       }
     ]
@@ -1299,7 +1365,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "bergarter"
       }
     ]
@@ -1310,7 +1376,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "jordskjelv"
       }
     ]
@@ -1321,7 +1387,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "ressurser-i-berggrunnen"
       }
     ]
@@ -1332,7 +1398,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "jordas-oppbygning"
       }
     ]
@@ -1343,7 +1409,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "landskap",
-        "kapittelNr": 4,
+        "kapittelNr": 3,
         "under": "landhevning-og-marin-grense"
       }
     ]
@@ -1354,7 +1420,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "landskap",
-        "kapittelNr": 4,
+        "kapittelNr": 3,
         "under": "elver-og-landformer"
       }
     ]
@@ -1376,7 +1442,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "migrasjon",
-        "kapittelNr": 11,
+        "kapittelNr": 10,
         "under": "menneskehandel"
       }
     ]
@@ -1387,7 +1453,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "migrasjon",
-        "kapittelNr": 11,
+        "kapittelNr": 10,
         "under": "menneskehandel"
       }
     ]
@@ -1409,7 +1475,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "bergarter"
       }
     ]
@@ -1420,7 +1486,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "migrasjon",
-        "kapittelNr": 11,
+        "kapittelNr": 10,
         "under": "hva-er-migrasjon"
       }
     ]
@@ -1431,7 +1497,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "miljokatastrofer"
       }
     ]
@@ -1442,7 +1508,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "landskap",
-        "kapittelNr": 4,
+        "kapittelNr": 3,
         "under": "landformer-fra-is"
       }
     ]
@@ -1453,7 +1519,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "risiko-og-sarbarhet"
       }
     ]
@@ -1475,7 +1541,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "risiko-og-sarbarhet"
       }
     ]
@@ -1486,7 +1552,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "befolkning",
-        "kapittelNr": 10,
+        "kapittelNr": 9,
         "under": "demografiske-mal"
       }
     ]
@@ -1497,7 +1563,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "hva-er-ressurser"
       }
     ]
@@ -1508,7 +1574,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "befolkning",
-        "kapittelNr": 10,
+        "kapittelNr": 9,
         "under": "demografiske-mal"
       }
     ]
@@ -1519,7 +1585,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "migrasjon",
-        "kapittelNr": 11,
+        "kapittelNr": 10,
         "under": "flyktninger"
       }
     ]
@@ -1530,7 +1596,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "nordomradene"
       }
     ]
@@ -1541,7 +1607,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naering",
-        "kapittelNr": 9,
+        "kapittelNr": 8,
         "under": "naeringsstruktur"
       }
     ]
@@ -1552,8 +1618,19 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "feltarbeid",
-        "kapittelNr": 2,
+        "kapittelNr": 11,
         "under": "metoder-i-felt"
+      }
+    ]
+  },
+  {
+    "begrep": "Orografisk nedbør",
+    "forklaring": "Nedbør som dannes når fjell eller annet terreng tvinger fuktig luft til å stige.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "tre-typer-nedbor"
       }
     ]
   },
@@ -1563,7 +1640,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "norges-ressursbruk"
       }
     ]
@@ -1574,7 +1651,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "flom-og-overvann"
       }
     ]
@@ -1585,7 +1662,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "klima",
-        "kapittelNr": 5,
+        "kapittelNr": 4,
         "under": "globale-sirkulasjoner"
       }
     ]
@@ -1596,7 +1673,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "migrasjon",
-        "kapittelNr": 11,
+        "kapittelNr": 10,
         "under": "global-migrasjon"
       }
     ]
@@ -1607,7 +1684,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "olje-og-gass"
       }
     ]
@@ -1618,8 +1695,19 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "planetare-grenser"
+      }
+    ]
+  },
+  {
+    "begrep": "Polarfronten",
+    "forklaring": "Grensen mellom kald polarluft og mildere luft på midlere breddegrader, der lavtrykk ofte dannes.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "globale-sirkulasjoner"
       }
     ]
   },
@@ -1629,7 +1717,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naering",
-        "kapittelNr": 9,
+        "kapittelNr": 8,
         "under": "naeringsstruktur"
       }
     ]
@@ -1640,8 +1728,19 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "feltarbeid",
-        "kapittelNr": 2,
+        "kapittelNr": 11,
         "under": "problemstilling-og-plan"
+      }
+    ]
+  },
+  {
+    "begrep": "Pålandsvind",
+    "forklaring": "Vind som blåser fra havet inn mot land, for eksempel sjøbris en solrik dag.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "vaer-og-klima"
       }
     ]
   },
@@ -1657,12 +1756,23 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     ]
   },
   {
+    "begrep": "Regnskygge",
+    "forklaring": "Område på lesiden av fjell som får lite nedbør.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "tre-typer-nedbor"
+      }
+    ]
+  },
+  {
     "begrep": "Reindrift",
     "forklaring": "Næring som bruker tamrein og beiter gjennom ulike årstider og områder.",
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "sapmi-og-reindrift"
       }
     ]
@@ -1673,7 +1783,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "feltarbeid",
-        "kapittelNr": 2,
+        "kapittelNr": 11,
         "under": "bearbeide-data"
       }
     ]
@@ -1684,7 +1794,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "hva-er-ressurser"
       }
     ]
@@ -1695,7 +1805,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "skred-i-norge"
       }
     ]
@@ -1706,7 +1816,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "platetektonikk"
       }
     ]
@@ -1717,7 +1827,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naering",
-        "kapittelNr": 9,
+        "kapittelNr": 8,
         "under": "ringvirkninger"
       }
     ]
@@ -1728,7 +1838,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "risiko-og-sarbarhet"
       }
     ]
@@ -1750,7 +1860,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "feltarbeid",
-        "kapittelNr": 2,
+        "kapittelNr": 11,
         "under": "bearbeide-data"
       }
     ]
@@ -1761,7 +1871,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "befolkning",
-        "kapittelNr": 10,
+        "kapittelNr": 9,
         "under": "fruktbarhet-og-dodelighet"
       }
     ]
@@ -1772,7 +1882,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "bergarter"
       }
     ]
@@ -1783,7 +1893,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naering",
-        "kapittelNr": 9,
+        "kapittelNr": 8,
         "under": "naeringsstruktur"
       }
     ]
@@ -1794,7 +1904,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "migrasjon",
-        "kapittelNr": 11,
+        "kapittelNr": 10,
         "under": "flytting-i-norge"
       }
     ]
@@ -1805,7 +1915,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "veien-videre"
       }
     ]
@@ -1816,7 +1926,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "arealbruk-og-konflikter"
       }
     ]
@@ -1827,7 +1937,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "vulkaner"
       }
     ]
@@ -1838,7 +1948,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "skred-i-norge"
       }
     ]
@@ -1849,7 +1959,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "norges-berggrunn"
       }
     ]
@@ -1860,7 +1970,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "migrasjon",
-        "kapittelNr": 11,
+        "kapittelNr": 10,
         "under": "hvorfor-folk-flytter"
       }
     ]
@@ -1871,7 +1981,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "befolkning",
-        "kapittelNr": 10,
+        "kapittelNr": 9,
         "under": "fruktbarhet-og-dodelighet"
       }
     ]
@@ -1882,7 +1992,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "platetektonikk"
       }
     ]
@@ -1904,7 +2014,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "feltarbeid",
-        "kapittelNr": 2,
+        "kapittelNr": 11,
         "under": "metoder-i-felt"
       }
     ]
@@ -1915,7 +2025,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "stormer-orkaner-og-tornadoer"
       }
     ]
@@ -1926,7 +2036,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "landskap",
-        "kapittelNr": 4,
+        "kapittelNr": 3,
         "under": "kystlandskapet"
       }
     ]
@@ -1937,7 +2047,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "vulkaner"
       }
     ]
@@ -1948,7 +2058,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "platetektonikk"
       }
     ]
@@ -1959,7 +2069,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "risiko-og-sarbarhet"
       }
     ]
@@ -1981,7 +2091,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "norges-ressursbruk"
       }
     ]
@@ -1992,7 +2102,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naering",
-        "kapittelNr": 9,
+        "kapittelNr": 8,
         "under": "naeringsstruktur"
       }
     ]
@@ -2003,7 +2113,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "klima",
-        "kapittelNr": 5,
+        "kapittelNr": 4,
         "under": "klimaendringer-na"
       }
     ]
@@ -2014,7 +2124,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "stormer-orkaner-og-tornadoer"
       }
     ]
@@ -2025,7 +2135,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "feltarbeid",
-        "kapittelNr": 2,
+        "kapittelNr": 11,
         "under": "problemstilling-og-plan"
       }
     ]
@@ -2036,7 +2146,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "platetektonikk"
       }
     ]
@@ -2047,7 +2157,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "migrasjon",
-        "kapittelNr": 11,
+        "kapittelNr": 10,
         "under": "hvorfor-folk-flytter"
       }
     ]
@@ -2058,7 +2168,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "stormer-orkaner-og-tornadoer"
       }
     ]
@@ -2069,7 +2179,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "stormer-orkaner-og-tornadoer"
       }
     ]
@@ -2080,7 +2190,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "tsunamier"
       }
     ]
@@ -2091,7 +2201,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "torke-og-skogbrann"
       }
     ]
@@ -2102,7 +2212,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "landskap",
-        "kapittelNr": 4,
+        "kapittelNr": 3,
         "under": "landformer-fra-is"
       }
     ]
@@ -2113,7 +2223,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "befolkning",
-        "kapittelNr": 10,
+        "kapittelNr": 9,
         "under": "levekar-i-verden"
       }
     ]
@@ -2124,7 +2234,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "migrasjon",
-        "kapittelNr": 11,
+        "kapittelNr": 10,
         "under": "flytting-i-norge"
       }
     ]
@@ -2135,7 +2245,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "sapmi-og-reindrift"
       }
     ]
@@ -2146,7 +2256,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naering",
-        "kapittelNr": 9,
+        "kapittelNr": 8,
         "under": "internasjonal-arbeidsdeling"
       }
     ]
@@ -2157,7 +2267,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "klima",
-        "kapittelNr": 5,
+        "kapittelNr": 4,
         "under": "kutt-og-tilpasning"
       }
     ]
@@ -2168,7 +2278,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "klima",
-        "kapittelNr": 5,
+        "kapittelNr": 4,
         "under": "klimaendringer-na"
       }
     ]
@@ -2179,7 +2289,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "feltarbeid",
-        "kapittelNr": 2,
+        "kapittelNr": 11,
         "under": "problemstilling-og-plan"
       }
     ]
@@ -2190,7 +2300,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "hva-er-utvikling"
       }
     ]
@@ -2201,7 +2311,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "feltarbeid",
-        "kapittelNr": 2,
+        "kapittelNr": 11,
         "under": "bearbeide-data"
       }
     ]
@@ -2212,7 +2322,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "ressurser",
-        "kapittelNr": 7,
+        "kapittelNr": 6,
         "under": "energi"
       }
     ]
@@ -2223,8 +2333,19 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "indre-krefter",
-        "kapittelNr": 3,
+        "kapittelNr": 2,
         "under": "vulkaner"
+      }
+    ]
+  },
+  {
+    "begrep": "Varmfront",
+    "forklaring": "Front der varm luft rykker fram og glir opp over kald luft.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "tre-typer-nedbor"
       }
     ]
   },
@@ -2234,7 +2355,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naturfare",
-        "kapittelNr": 6,
+        "kapittelNr": 5,
         "under": "forebygging-og-varsling"
       }
     ]
@@ -2245,7 +2366,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "naering",
-        "kapittelNr": 9,
+        "kapittelNr": 8,
         "under": "verdikjeder"
       }
     ]
@@ -2256,7 +2377,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "klima",
-        "kapittelNr": 5,
+        "kapittelNr": 4,
         "under": "globale-sirkulasjoner"
       }
     ]
@@ -2267,7 +2388,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "klima",
-        "kapittelNr": 5,
+        "kapittelNr": 4,
         "under": "vaer-og-klima"
       }
     ]
@@ -2278,7 +2399,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     "steder": [
       {
         "kapittel": "baerekraft",
-        "kapittelNr": 8,
+        "kapittelNr": 7,
         "under": "planetare-grenser"
       }
     ]
@@ -2294,12 +2415,6 @@ export const GEOGRAFI_UNDER_BESKRIVELSE: Readonly<Record<string, string>> = {
   "verktoy/temakart-og-mentale-kart": "Et temakart framhever ett eller noen få temaer, for eksempel klima, bosetting eller arealbruk. Opplysningene kan legges over et topografisk kartgrunnlag, slik…",
   "verktoy/fjernmaling-og-gis": "Et geografisk informasjonssystem, forkortet GIS (geographic information system), brukes til å samle, lagre, analysere og vise stedfestede data. Stedfestede…",
   "verktoy/kildekritikk": "For kart undersøker vi blant annet tittel, dato, målestokk, tegnforklaring, kartmaker og oppgitte datakilder. Disse opplysningene hjelper oss å forstå både…",
-  "feltarbeid/hva-er-feltarbeid": "En tur til et sted og et feltarbeid kan derfor ha forskjellig formål og oppbygging. I vårt arbeidsopplegg starter vi med et spørsmål, og bestemmer hvordan vi…",
-  "feltarbeid/problemstilling-og-plan": "En problemstilling er spørsmålet vi avgrenser undersøkelsen rundt, og som datainnsamlingen skal bidra til å besvare. Metode og datamateriale må passe til…",
-  "feltarbeid/metoder-i-felt": "I et foreslått skoleprosjekt kan vi registrere ulike typer arealbruk langs en avtalt, trygg gangrute. Før vi starter, må gruppene bli enige om hva kategoriene…",
-  "feltarbeid/sikkerhet-og-etikk": "Læreren må avklare arbeidsområdet og opplegget etter skolens rutiner, mens vi øver på å oppdage og melde fra. Planlegg hvordan gruppene holder kontakt, hvor…",
-  "feltarbeid/bearbeide-data": "Start med å kontrollere at punkt-ID, enheter, tidspunkt og metoder faktisk betyr det samme mellom registreringene. Hvis ett felt er tomt, skriver vi at…",
-  "feltarbeid/presentere-feltarbeid": "Presentasjonen skal gjøre det mulig for andre å forstå spørsmålet, framgangsmåten og grunnlaget for konklusjonen. Læreplanen krever at vi både undersøker og…",
   "indre-krefter/geologisk-tid": "En million år er tusen ganger så lang tid som tusen år, mens en milliard er tusen millioner. Vi møter begge enhetene i geologi, og må passe på å ikke bytte…",
   "indre-krefter/jordas-oppbygning": "Vi kan sammenlikne lagdelingen med et kokt egg, der skallet er tynt sammenliknet med resten. USGS bruker denne sammenlikningen for å gjøre jordas indre…",
   "indre-krefter/platetektonikk": "Kald havbunnslitosfære kan synke ned i mantelen og trekke resten av platen etter seg. Dette kalles platetrekk, og USGS framhever synkende plater som en viktig…",
@@ -2318,8 +2433,9 @@ export const GEOGRAFI_UNDER_BESKRIVELSE: Readonly<Record<string, string>> = {
   "landskap/landskap-og-mennesker": "Landformer og løsmasser gir muligheter for jordbruk, bosetting, transport og uttak av naturressurser. Sand og grus er blant annet viktige råstoffer til…",
   "klima/vaer-og-klima": "En klimanormal er et gjennomsnitt som beregnes for en avtalt periode på tretti år. Meteorologisk institutt bruker perioden 1991–2020 som standardnormal fra og…",
   "klima/globale-sirkulasjoner": "Solstrålene treffer jordoverflaten med ulike vinkler, og derfor fordeles energien ujevnt over kloden. Områdene rundt ekvator mottar gjennom året mer solenergi…",
+  "klima/tre-typer-nedbor": "All nedbør krever at fuktig luft stiger og avkjøles. Når lufta stiger, kommer den under lavere trykk, utvider seg og blir kaldere. Dette kalles adiabatisk…",
   "klima/klimasoner": "En klimasone er et område som har bestemte fellestrekk i temperatur og nedbør. I Köppens klimainndeling brukes slike klimadata i sammenheng med vegetasjonens…",
-  "klima/norges-klima": "Når fuktig luft møter et fjellområde, kan terrenget tvinge lufta oppover langs fjellsiden. Lufta utvider seg og avkjøles når trykket blir lavere høyere oppe i…",
+  "klima/norges-klima": "Når fuktig luft fra havet møter fjellene langs kysten, tvinges den oppover langs fjellsidene. Lufta avkjøles, og det dannes skyer og nedbør på losiden. Denne…",
   "klima/drivhuseffekten": "Karbondioksid, metan og vanndamp er eksempler på drivhusgasser som inngår i dette systemet. Karbondioksid, med kjemisk formel CO₂, dannes blant annet når…",
   "klima/klimaendringer-na": "I synteserapporten fra 2023 oppgir klimapanelet rundt 1,1 °C global oppvarming for perioden 2011–2020. Sammenlikningsgrunnlaget er gjennomsnittet for…",
   "klima/klimaendringer-i-norge": "Varmere forhold påvirker vannets kretsløp, og sannsynligheten for kraftige nedbørhendelser øker i Norge. Men endringene varierer mellom landsdeler, årstider…",
@@ -2343,7 +2459,7 @@ export const GEOGRAFI_UNDER_BESKRIVELSE: Readonly<Record<string, string>> = {
   "ressurser/nordomradene": "Svalbard er under norsk suverenitet, og norske myndigheter har rett til å utøve myndighet på øygruppen. Svalbardtraktaten anerkjenner suvereniteten og stiller…",
   "baerekraft/hva-er-utvikling": "Med utvikling mener vi her endringer i menneskers levekår, muligheter og samfunnsforhold over tid. Levekår er forhold som påvirker hvordan mennesker lever,…",
   "baerekraft/mal-pa-utvikling": "En indikator er et mål som gir informasjon om et bestemt forhold vi ønsker å undersøke. Ulike indikatorer kan belyse verdiskaping, helse, utdanning, fattigdom…",
-  "baerekraft/baerekraftbegrepet": "Figur 8.3 viser dimensjonene som tre overlappende sirkler, med eksempler på hensyn vi må undersøke. Sirklene er en begrepsmodell, ikke målte arealer eller en…",
+  "baerekraft/baerekraftbegrepet": "Figur 7.3 viser dimensjonene som tre overlappende sirkler, med eksempler på hensyn vi må undersøke. Sirklene er en begrepsmodell, ikke målte arealer eller en…",
   "baerekraft/planetare-grenser": "I presentasjonen av Planetary Health Check 21. september 2026 oppgir PIK at sju av ni grenser er overskredet. De sju gjelder klima, naturens mangfold og…",
   "baerekraft/ditt-fotavtrykk": "Egne valg om mat, reiser, bolig og varer kan påvirke etterspørselen etter ressurser og tjenester. Samtidig inngår infrastruktur og felles tjenester i…",
   "baerekraft/norges-ressursbruk": "Et globalt perspektiv krever at vi følger ressursbruken videre enn til grensen mellom Norge og nabolandene. Produksjon av importerte varer kan gi utslipp i…",
@@ -2370,5 +2486,11 @@ export const GEOGRAFI_UNDER_BESKRIVELSE: Readonly<Record<string, string>> = {
   "migrasjon/utvandring-og-innvandring": "Norge var preget av stor oversjøisk utvandring på 1800-tallet og tidlig på 1900-tallet. I 1882 nådde utvandringen til oversjøiske land nærmere 29 000, ifølge…",
   "migrasjon/global-migrasjon": "Mottakersteder kan få viktig kompetanse og arbeidskraft, mens arbeidsinnvandrere kan få nye muligheter. Samtidig kan utrygge kontrakter, manglende rettigheter…",
   "migrasjon/flyktninger": "En flyktning etter flyktningkonvensjonen er utenfor sitt land og har velbegrunnet frykt for forfølgelse. Konvensjonen knytter forfølgelsen til rase, religion,…",
-  "migrasjon/menneskehandel": "Utnytting kan blant annet omfatte tvangsarbeid, seksuell utnytting eller tvang til å utføre kriminalitet. For voksne inngår midler som tvang, bedrag eller…"
+  "migrasjon/menneskehandel": "Utnytting kan blant annet omfatte tvangsarbeid, seksuell utnytting eller tvang til å utføre kriminalitet. For voksne inngår midler som tvang, bedrag eller…",
+  "feltarbeid/hva-er-feltarbeid": "En tur til et sted og et feltarbeid kan derfor ha forskjellig formål og oppbygging. I vårt arbeidsopplegg starter vi med et spørsmål, og bestemmer hvordan vi…",
+  "feltarbeid/problemstilling-og-plan": "En problemstilling er spørsmålet vi avgrenser undersøkelsen rundt, og som datainnsamlingen skal bidra til å besvare. Metode og datamateriale må passe til…",
+  "feltarbeid/metoder-i-felt": "I et foreslått skoleprosjekt kan vi registrere ulike typer arealbruk langs en avtalt, trygg gangrute. Før vi starter, må gruppene bli enige om hva kategoriene…",
+  "feltarbeid/sikkerhet-og-etikk": "Læreren må avklare arbeidsområdet og opplegget etter skolens rutiner, mens vi øver på å oppdage og melde fra. Planlegg hvordan gruppene holder kontakt, hvor…",
+  "feltarbeid/bearbeide-data": "Start med å kontrollere at punkt-ID, enheter, tidspunkt og metoder faktisk betyr det samme mellom registreringene. Hvis ett felt er tomt, skriver vi at…",
+  "feltarbeid/presentere-feltarbeid": "Presentasjonen skal gjøre det mulig for andre å forstå spørsmålet, framgangsmåten og grunnlaget for konklusjonen. Læreplanen krever at vi både undersøker og…"
 };

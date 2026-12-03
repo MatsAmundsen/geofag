@@ -1,5 +1,5 @@
 /**
- * Felles tegnesaker for modellene i geografi kap. 5 (Vær, klima og klimaendringer): himmel, skyer,
+ * Felles tegnesaker for modellene i geografi kap. 4 (Vær, klima og klimaendringer): himmel, skyer,
  * terreng, hav, piler og stråling som bølger. Alt er SVG og konstruert (ikke målestokk).
  * Hver figur importerer bare det den trenger; modulen er liten og lastes sammen med figurene (lat).
  */

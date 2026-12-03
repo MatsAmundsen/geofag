@@ -1,5 +1,5 @@
 /**
- * Tekstene til «Breen i arbeid» (geografi kap. 4, Ytre krefter og landskapet i Norge).
+ * Tekstene til «Breen i arbeid» (geografi kap. 3, Ytre krefter og landskapet i Norge).
  * Deles med plassholderen, så serveren ikke trenger figurmodulen.
  *
  * Fagstoffet bygger på kapitteltekstene (geo-landskap.md, isbreer-og-landformer.md), Geofag 1-biblioteket

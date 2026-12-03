@@ -996,7 +996,7 @@ export function CoriolisDiagram({ geografi = false }: { geografi?: boolean } = {
   return (
     <Diagram
       title="Avbøyning rundt trykksystemer"
-      heading={geografi ? "Figur 5.3 – Høyre i nord, venstre i sør" : "Høyre i nord, venstre i sør"}
+      heading={geografi ? "Figur 4.5 – Høyre i nord, venstre i sør" : "Høyre i nord, venstre i sør"}
       caption={geografi ? "Trykkforskjeller setter luft i bevegelse. Jordrotasjonen avbøyer bevegelsen mot høyre på nordlig halvkule og mot venstre på sørlig, sett i bevegelsesretningen. H betyr høytrykk, L betyr lavtrykk. Stiplede piler viser retningen uten avbøyning. Buene illustrerer prinsippet, ikke beregnede vindbaner (UCAR, u.å.-b)." : "Trykkgradienten vil sende luft rett fra H til L (stiplet). Coriolis dreier banen til høyre på nordlig halvkule og til venstre på sørlig. Når de to kreftene balanserer, går vinden langs isobarene — geostrofisk vind."}
       scroll={geografi}
       viewBox="0 0 840 330"

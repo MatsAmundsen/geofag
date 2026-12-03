@@ -1,4 +1,4 @@
-/** Geometri for figur 11.6 (migrantkorridorer). Ren funksjon, så den kan testes uten React. */
+/** Geometri for figur 10.6 (migrantkorridorer). Ren funksjon, så den kan testes uten React. */
 
 /** Radius på nummermarkørene. Med fontSize 13 i viewBox-bredde 600 blir tallene minst ca. 12 CSS-px
  *  ved 390 px skjermbredde, fordi rulleramma er minst 560 px bred (13 × 560/600 ≈ 12,1). */

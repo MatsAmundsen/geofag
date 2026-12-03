@@ -1,5 +1,5 @@
 /**
- * Geometri og farger for modellene i geografi kap. 5 (se klima-modell-kit.tsx for tegnedelene).
+ * Geometri og farger for modellene i geografi kap. 4 (se klima-modell-kit.tsx for tegnedelene).
  * Egen fil uten komponenter, så hurtigoppdatering i utvikling virker.
  */
 import { prng } from "./prosess-kit";
@@ -91,3 +91,22 @@ export function yPaa(pr: P[], x: number) {
 /** Glatt lukket flate under en profil ned til bunn-y. */
 export const flateUnder = (pr: P[], bunn: number) => `${linjeD(pr)} L${r1(pr[pr.length - 1][0])} ${bunn} L${r1(pr[0][0])} ${bunn} Z`;
 
+/**
+ * Lukket sløyfe delt i piler: hver pil går fra midten av én rett kant til midten av den neste, så pilspissene
+ * står midt på kantene og ikke i hjørnene. `kanter` er punktpar (indekser) for de rette kantene, i rekkefølge.
+ */
+export function sloyfePiler(pts: P[], kanter: [number, number][]): P[][] {
+  const l: number[] = [0];
+  for (let i = 1; i < pts.length; i++) l.push(l[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const tot = l[l.length - 1] || 1;
+  const midt = kanter.map(([a, b]) => (l[a] + l[b]) / 2);
+  const ved = (m: number): P => langsPkt(pts, (((m % tot) + tot) % tot) / tot);
+  return midt.map((a, k) => {
+    let b = midt[(k + 1) % midt.length];
+    if (b <= a) b += tot;
+    const inne: [number, P][] = [];
+    for (let i = 1; i < pts.length; i++) for (const m of [l[i], l[i] + tot]) if (m > a && m < b) inne.push([m, pts[i]]);
+    inne.sort((p, q) => p[0] - q[0]);
+    return [ved(a), ...inne.map(([, p]) => p), ved(b)];
+  });
+}

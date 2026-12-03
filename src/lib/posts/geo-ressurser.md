@@ -37,7 +37,7 @@ En forekomst i berggrunnen blir ikke automatisk en ressurs vi kan eller bør utv
 
 En **fornybar** ressurs blir fornyet gjennom naturlige prosesser innenfor tidsrom som er relevante for oss. Solinnstråling og vind er eksempler på energistrømmer vi ikke bruker opp ved vanlig utnyttelse. En **betinget fornybar** ressurs kan fornyes dersom vi bevarer grunnlaget for ny produksjon. Skog og fisk hører til her, fordi overbeskatning kan svekke muligheten for fornyelse. Ordet fornybar er altså ikke en garanti for ubegrenset uttak eller skadefri bruk (Olerud, 2025).
 
-En **ikke-fornybar** ressurs blir ikke erstattet i takt med uttaket innenfor menneskelige tidsperspektiver. Petroleum og metallforekomster er eksempler, selv om geologiske prosesser fortsatt virker i naturen. Metaller kan gjenvinnes og brukes igjen, mens brent olje ikke kan gjenvinnes som olje. Gjenvinning endrer derfor hvordan vi bruker en begrenset ressurs, ikke hvordan forekomsten ble dannet. Figur 7.1 skiller ressursens fornyelse fra virkningene av å utnytte den (Hofstad & Seip, 2025; Olerud, 2025).
+En **ikke-fornybar** ressurs blir ikke erstattet i takt med uttaket innenfor menneskelige tidsperspektiver. Petroleum og metallforekomster er eksempler, selv om geologiske prosesser fortsatt virker i naturen. Metaller kan gjenvinnes og brukes igjen, mens brent olje ikke kan gjenvinnes som olje. Gjenvinning endrer derfor hvordan vi bruker en begrenset ressurs, ikke hvordan forekomsten ble dannet. Figur 6.1 skiller ressursens fornyelse fra virkningene av å utnytte den (Hofstad & Seip, 2025; Olerud, 2025).
 
 ```widget
 GeoRessursFornyelse
@@ -85,7 +85,7 @@ Felles regler, offentlig regulering eller samarbeid mellom brukerne kan motvirke
 
 **Malm** er en mineralforekomst med innhold av metaller eller andre nyttige stoffer som gjør utvinning økonomisk aktuell. Vi må derfor skille mellom et mineral som finnes, og en drivverdig forekomst. Innholdet av nyttige stoffer, forekomstens størrelse og kostnadene ved utvinning påvirker vurderingen. Hvis prisene eller teknologien endrer seg, kan også vurderingen av en forekomst endres. Malm er altså både et geologisk og et økonomisk begrep, ikke bare navnet på en bestemt stein (Rui, 2024).
 
-Geologiske prosesser kan samle nyttige stoffer som ellers finnes mer spredt i berggrunnen. Noen forekomster dannes gjennom prosesser knyttet til magma som avkjøles og krystalliserer. Andre dannes når varme væsker frakter stoffer gjennom sprekker og mineraler felles ut. Sedimentære prosesser kan også føre til konsentrasjoner av nyttige mineraler i avsetninger. Figur 7.3 viser eksempler på slike veier, ikke en oppskrift som gjør alle bergarter til malm (Rui, 2024).
+Geologiske prosesser kan samle nyttige stoffer som ellers finnes mer spredt i berggrunnen. Noen forekomster dannes gjennom prosesser knyttet til magma som avkjøles og krystalliserer. Andre dannes når varme væsker frakter stoffer gjennom sprekker og mineraler felles ut. Sedimentære prosesser kan også føre til konsentrasjoner av nyttige mineraler i avsetninger. Figur 6.3 viser eksempler på slike veier, ikke en oppskrift som gjør alle bergarter til malm (Rui, 2024).
 
 ```widget
 GeoRessursBergartBrudd
@@ -123,7 +123,7 @@ Casen viser hvorfor vi skiller mellom en forekomst, et ressursestimat og en till
 
 Olje og gass kan bevege seg ut av kildebergarten og gjennom gjennomtrengelige bergarter. Denne forflytningen kalles **migrasjon**, og petroleum kan samles i en porøs **reservoarbergart**. Der ligger oljen i små hulrom mellom mineralkorn eller andre porer, ikke i store underjordiske innsjøer. En tett **takbergart** og en egnet **felle** kan hindre videre bevegelse oppover. For at petroleum skal samles, må slike forhold passe sammen når petroleumen kommer fram (Norskpetroleum, 2024).
 
-Figur 7.4 deler forklaringen i fem trinn som vi kan undersøke ett om gangen. Trinnene er en leserekkefølge, ikke en påstand om at alle feller dannes etter reservoarbergarten. Modellen viser én forenklet foldet felle, mens virkelige petroleumsfeller kan ha ulike former. Den beregner verken oljemengde, lekkasjerisiko eller økonomisk verdi for et virkelig felt. Slike vurderinger krever langt mer informasjon enn det vi har i en prinsippfigur (Norskpetroleum, 2024).
+Figur 6.4 deler forklaringen i fem trinn som vi kan undersøke ett om gangen. Trinnene er en leserekkefølge, ikke en påstand om at alle feller dannes etter reservoarbergarten. Modellen viser én forenklet foldet felle, mens virkelige petroleumsfeller kan ha ulike former. Den beregner verken oljemengde, lekkasjerisiko eller økonomisk verdi for et virkelig felt. Slike vurderinger krever langt mer informasjon enn det vi har i en prinsippfigur (Norskpetroleum, 2024).
 
 ```widget
 GeoRessursPetroleum
@@ -191,7 +191,7 @@ Kommunene har et sentralt ansvar for lokal arealplanlegging etter plan- og bygni
 
 Kommunestyret vedtar kommunale planer innenfor lovverk og nasjonale og regionale rammer. En privat utbygger kan foreslå en plan uten å overta kommunens myndighet til å avgjøre den. Enkelte myndigheter kan fremme **innsigelse**, en formell innvending som følger særskilte regler. En innsigelse er derfor noe annet enn en vanlig merknad fra en innbygger. Det er også viktig å skille kommunal arealplanlegging fra statlige ordninger for blant annet større energianlegg (Kommunal- og distriktsdepartementet, 2026).
 
-En **konsekvensutredning** undersøker mulige virkninger av en plan eller et tiltak når regelverket krever det. Vi bør se etter alternativer, usikkerhet og virkninger for både miljø og samfunn. En vedtatt arealplan betyr ikke automatisk at alle andre nødvendige tillatelser er på plass. Dessuten setter menneskerettighetene grenser som ikke kan gjøres om til vanlige plusser og minuser. Figur 7.6 viser spørsmål vi trenger å stille, ikke et poengsystem som avgjør en utbygging (Kommunal- og distriktsdepartementet, 2026; Høyesterett, 2021).
+En **konsekvensutredning** undersøker mulige virkninger av en plan eller et tiltak når regelverket krever det. Vi bør se etter alternativer, usikkerhet og virkninger for både miljø og samfunn. En vedtatt arealplan betyr ikke automatisk at alle andre nødvendige tillatelser er på plass. Dessuten setter menneskerettighetene grenser som ikke kan gjøres om til vanlige plusser og minuser. Figur 6.6 viser spørsmål vi trenger å stille, ikke et poengsystem som avgjør en utbygging (Kommunal- og distriktsdepartementet, 2026; Høyesterett, 2021).
 
 ```widget
 GeoRessursVindAvveining
@@ -348,7 +348,7 @@ c) Sammenlikn med en annen ressurs. Begrunn hvorfor «fornybar» ikke alene avgj
 
 ### 2. Les petroleumssystemet
 
-a) Bruk figur 7.4 og forklar hvert av de fem trinnene med egne ord.
+a) Bruk figur 6.4 og forklar hvert av de fem trinnene med egne ord.
 
 b) Tegn et snitt gjennom en felle og marker porøs reservoarbergart og tett takbergart. Forklar hvorfor olje ikke ligger i en stor innsjø.
 
@@ -374,7 +374,7 @@ c) Formuler to spørsmål om senere gjennomføring. Finn nyere kilder hvis de er
 
 a) Velg vannkraft, vindkraft på land, havvind og solkraft. Lag en tabell med energikilde, variasjon og mulige arealspørsmål.
 
-b) Bruk spørsmålene i figur 7.6 til å undersøke ett tenkt prosjekt. Ikke gi menneskerettigheter en poengsum som kan kjøpes opp av kraftnytte.
+b) Bruk spørsmålene i figur 6.6 til å undersøke ett tenkt prosjekt. Ikke gi menneskerettigheter en poengsum som kan kjøpes opp av kraftnytte.
 
 c) Begrunn hvilke opplysninger du trenger om sted, natur, nettilknytning og rettigheter før du anbefaler et alternativ.
 

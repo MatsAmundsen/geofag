@@ -5,6 +5,17 @@ import type { CopyReseed } from "@/lib/copy-reseed";
  * Flaggene overskriver CMS-redigeringer i disse kapitlene (se copy-reseed.ts).
  */
 export const COPY_RESEEDS_B: CopyReseed[] = [
+  // Geografi kapittel 4: trykk og lokale vinder, nytt vindsystem, tre nedbørtyper og klimadiagram for kyst og innland.
+  { flag: "geo-klima-nedbortyper-vindsystem-kap4-2026-12-03", slug: "geo-klima", stale: ["en virkelig målestasjon med stasjonsnummer"] },
+  // Geografi: feltarbeid flyttet sist (kapittel 11); figurnumrene i kapittel 2–10 er forskjøvet.
+  { flag: "geo-baerekraft-feltarbeid-sist-2026-12-03", slug: "geo-baerekraft", stale: ["Figur 8.3 viser d"] },
+  { flag: "geo-befolkning-feltarbeid-sist-2026-12-03", slug: "geo-befolkning", stale: [" år i figur 10.8"] },
+  { flag: "geo-indre-krefter-feltarbeid-sist-2026-12-03", slug: "geo-indre-krefter", stale: ["len i figur 3.5"] },
+  { flag: "geo-landskap-feltarbeid-sist-2026-12-03", slug: "geo-landskap", stale: ["024). Figur 4.1"] },
+  { flag: "geo-migrasjon-feltarbeid-sist-2026-12-03", slug: "geo-migrasjon", stale: ["under figur 11.3"] },
+  { flag: "geo-naering-feltarbeid-sist-2026-12-03", slug: "geo-naering", stale: ["Figur 9.2 viser e"] },
+  { flag: "geo-naturfare-feltarbeid-sist-2026-12-03", slug: "geo-naturfare", stale: ["Figur 6.3 gir en "] },
+  { flag: "geo-ressurser-feltarbeid-sist-2026-12-03", slug: "geo-ressurser", stale: ["nnet. Figur 7.1"] },
   { flag: "geo-klima-lavtrykk-hoytrykk-setning-kap5-2026-11-11", slug: "geo-klima", stale: ["lenger unna. Denne delen"] },
   { flag: "geo-landskap-bre-arbeid-setning-kap4-2026-11-10", slug: "geo-landskap", stale: ["ser likt ut.\n\nSmeltevann", "ser likt ut.\n\n```widget"] },
   { flag: "geo-migrasjon-figurnummer-kap11-2026-11-09", slug: "geo-migrasjon", stale: ["er i figur 11.7 for 2015"] },

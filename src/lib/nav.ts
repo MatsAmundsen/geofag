@@ -154,18 +154,6 @@ export const GEO_THEMES = [
     status: "utkast" as const,
   },
   {
-    slug: "geo-feltarbeid",
-    pathSlug: "feltarbeid",
-    to: "/geografi/feltarbeid",
-    title: "Feltarbeid",
-    kicker: "Metoder",
-    image: `${GEOGRAFI_BANNERE["feltarbeid"].base}.jpg`,
-    alt: GEOGRAFI_BANNERE["feltarbeid"].alt,
-    blurb: "Planlegge, gjennomføre og presentere et geografisk feltarbeid med trygghet og kildekritikk.",
-    maal: ["KM486", "KM487"],
-    status: "utkast" as const,
-  },
-  {
     slug: "geo-indre-krefter",
     pathSlug: "indre-krefter",
     to: "/geografi/indre-krefter",
@@ -273,13 +261,24 @@ export const GEO_THEMES = [
     maal: ["KM484", "KM481"],
     status: "utkast" as const,
   },
+  {
+    slug: "geo-feltarbeid",
+    pathSlug: "feltarbeid",
+    to: "/geografi/feltarbeid",
+    title: "Feltarbeid",
+    kicker: "Metoder",
+    image: `${GEOGRAFI_BANNERE["feltarbeid"].base}.jpg`,
+    alt: GEOGRAFI_BANNERE["feltarbeid"].alt,
+    blurb: "Planlegge, gjennomføre og presentere et geografisk feltarbeid med trygghet og kildekritikk.",
+    maal: ["KM486", "KM487"],
+    status: "utkast" as const,
+  },
 ] as const;
 
 export const NAV_GEO = [
   { to: "/", label: "Forside" },
   { to: "/geografi", label: "Oversikt" },
   { to: "/geografi/verktoy", label: "Verktøy" },
-  { to: "/geografi/feltarbeid", label: "Felt" },
   { to: "/geografi/indre-krefter", label: "Indre" },
   { to: "/geografi/landskap", label: "Landskap" },
   { to: "/geografi/klima", label: "Klima" },
@@ -289,6 +288,7 @@ export const NAV_GEO = [
   { to: "/geografi/naering", label: "Næring" },
   { to: "/geografi/befolkning", label: "Befolkning" },
   { to: "/geografi/migrasjon", label: "Migrasjon" },
+  { to: "/geografi/feltarbeid", label: "Felt" },
   { to: "/geografi/begreper", label: "Begreper" },
   { to: "/poster", label: "Poster" },
 ] as const;
@@ -297,10 +297,11 @@ export const NAV_GEO_ROWS = [NAV_GEO.slice(0, 8), NAV_GEO.slice(8)] as const;
 
 export const NAV_GEO_GROUPS: readonly NavGroup[] = [
   { label: "Start", items: NAV_GEO.slice(0, 2) },
-  { label: "Metoder", items: NAV_GEO.slice(2, 4) },
-  { label: "Natur og klima", items: NAV_GEO.slice(4, 8) },
-  { label: "Ressurser og bærekraft", items: NAV_GEO.slice(8, 10) },
-  { label: "Samfunn", items: NAV_GEO.slice(10, 13) },
+  { label: "Kart og verktøy", items: NAV_GEO.slice(2, 3) },
+  { label: "Natur og klima", items: NAV_GEO.slice(3, 7) },
+  { label: "Ressurser og bærekraft", items: NAV_GEO.slice(7, 9) },
+  { label: "Samfunn", items: NAV_GEO.slice(9, 12) },
+  { label: "Feltarbeid", items: NAV_GEO.slice(12, 13) },
   { label: "Annet", items: NAV_GEO.slice(13) },
 ];
 

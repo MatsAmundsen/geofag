@@ -102,7 +102,7 @@ function GeografiEarthLayersDiagram() {
     { name: "Indre kjerne", color: "#f5d57b", text: "Fast metall under høyt trykk." },
   ];
   return (
-    <Diagram title="Jordas fire hovedlag" heading="Figur 3.2: Fra skorpe til kjerne"
+    <Diagram title="Jordas fire hovedlag" heading="Figur 2.2: Fra skorpe til kjerne"
       caption="Forenklet lagdeling uten målestokk. Litosfæren omfatter skorpa og stiv øvre mantel; astenosfæren er en svakere sone i øvre mantel. Fargene viser ulike lag, ikke målte temperaturer (NGU, u.å.-e)."
       viewBox="0 0 760 400" scroll>
       {() => <>
@@ -965,7 +965,7 @@ export function DecompressionMeltingDiagram() {
  */
 export function BoundaryOverviewDiagram({ geografi = false, selected }: { geografi?: boolean; selected?: GeografiPlategrense } = {}) {
   if (geografi) return (
-    <FigureFrame heading={selected ? "Se bevegelse og følger sammen" : "Figur 3.4: Fire plategrensemiljøer"}
+    <FigureFrame heading={selected ? "Se bevegelse og følger sammen" : "Figur 2.4: Fire plategrensemiljøer"}
       caption="Tre hovedbevegelser, med subduksjon og kontinentkollisjon vist hver for seg. De tre første er skjematiske snitt; transformgrensen er sett ovenfra. Pilene viser relative retninger, ikke fart. Figurene har ingen felles målestokk (USGS, u.å.-h).">
       <div className={selected ? "grid gap-4" : "grid gap-4 sm:grid-cols-2"}>
         {GEOGRAFI_PLATEGRENSER.filter((item) => !selected || item.id === selected).map((item) => (

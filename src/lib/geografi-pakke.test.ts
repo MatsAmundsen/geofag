@@ -8,7 +8,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import ReactMarkdown from "react-markdown";
 import { parsePosterMarkdown } from "./poster-markdown.ts";
 import { beregnGeografiMassebalanse } from "./geografi-massebalanse.ts";
-import { KLIMANORMAL_STASJON, OSLO_BLINDERN_NORMALER } from "./geografi-klimanormaler.ts";
+import { BERGEN_FLORIDA_NORMALER, KLIMANORMAL_STASJON, KYST_INNLAND_STASJONER, NESBYEN_TODOKK_NORMALER, OSLO_BLINDERN_NORMALER } from "./geografi-klimanormaler.ts";
 import { FLYTTING_REGIONER, LANDSDEL_FLYTTING_RA, LANDSDELER, INNVANDRING_GRUNN_RA, INNVANDRING_GRUNN_SERIER, MIGRASJON_HISTORIE, MIGRASJON_KILDER, NORD_SOR, UNHCR_FAKTA } from "./geografi-migrasjonsdata.ts";
 import { ALDERSGRUPPER, BEFOLKNING_KILDER, NORGE_RA, NORGE_PYRAMIDER, LAND_RA, LAND_PYRAMIDER, NORGE_SFT, VERDENSBEFOLKNING, NORGE_ENDRING, NORGE_MIDDELFOLK, NORGE_NATURLIG, NORGE_NETTOFLYTTING, NORGE_REGISTERAVVIK } from "./geografi-befolkningsdata.ts";
 import { NAERING_AR, NAERING_KILDE, NAERING_RASERIER, NAERING_STRUKTUR } from "./geografi-naeringsdata.ts";
@@ -18,7 +18,6 @@ const read = (p: string) => readFileSync(join(here, p), "utf8");
 
 const CHAPTERS = [
   { path: "verktoy", slug: "geo-verktoy" },
-  { path: "feltarbeid", slug: "geo-feltarbeid" },
   { path: "indre-krefter", slug: "geo-indre-krefter" },
   { path: "landskap", slug: "geo-landskap" },
   { path: "klima", slug: "geo-klima" },
@@ -28,6 +27,7 @@ const CHAPTERS = [
   { path: "naering", slug: "geo-naering" },
   { path: "befolkning", slug: "geo-befolkning" },
   { path: "migrasjon", slug: "geo-migrasjon" },
+  { path: "feltarbeid", slug: "geo-feltarbeid" },
 ] as const;
 
 describe("Geografi skjelett (PR A)", () => {
@@ -201,7 +201,7 @@ describe("Geografi kapittel 1: fagtekst (PR B)", () => {
 });
 
 
-describe("Geografi kapittel 2: feltarbeid (PR C)", () => {
+describe("Geografi kapittel 11: feltarbeid (PR C)", () => {
   const md = read("posts/geo-feltarbeid.md");
   const sources = read("kilder-geografi.ts")
     .split('"geo-feltarbeid": [')[1]
@@ -317,7 +317,7 @@ describe("Geografi kapittel 2: feltarbeid (PR C)", () => {
 });
 
 
-describe("Geografi kapittel 6: naturfare (PR D)", () => {
+describe("Geografi kapittel 5: naturfare (PR D)", () => {
   const md = read("posts/geo-naturfare.md");
   const sources = read("kilder-geografi.ts").split('"geo-naturfare": [')[1].split("] as const")[0];
 
@@ -377,7 +377,7 @@ describe("Geografi kapittel 6: naturfare (PR D)", () => {
 });
 
 
-describe("Geografi kapittel 8: bærekraftig utvikling (PR E)", () => {
+describe("Geografi kapittel 7: bærekraftig utvikling (PR E)", () => {
   const md = read("posts/geo-baerekraft.md");
   const sources = read("kilder-geografi.ts").split('"geo-baerekraft": [')[1].split("] as const")[0];
 
@@ -430,7 +430,7 @@ describe("Geografi kapittel 8: bærekraftig utvikling (PR E)", () => {
     const figure = read("../components/diagrams/g2a-sol-salt.tsx");
     assert.match(figure, /geografi \? GEOGRAFI_DIM : DIM/);
     assert.match(figure, /geografi = false/);
-    assert.match(figure, /Figur 8.3/);
+    assert.match(figure, /Figur 7.3/);
   });
 
   it("registrerer tekstklar side og engangsreseed", () => {
@@ -439,7 +439,7 @@ describe("Geografi kapittel 8: bærekraftig utvikling (PR E)", () => {
   });
 });
 
-describe("Geografi kapittel 3: indre krefter (PR F)", () => {
+describe("Geografi kapittel 2: indre krefter (PR F)", () => {
   const md = read("posts/geo-indre-krefter.md");
   const sources = read("kilder-geografi.ts").split('"geo-indre-krefter": [')[1].split('"geo-landskap"')[0];
   const widgets = ["GeoJordasLag", "GeoPlateGrenser", "GeoPlateModell", "GeoJordskjelvBrudd", "GeoVulkanModell", "GeoBergartssyklus"];
@@ -491,7 +491,7 @@ describe("Geografi kapittel 3: indre krefter (PR F)", () => {
 });
 
 
-describe("Geografi kapittel 4: ytre krefter og landskap", () => {
+describe("Geografi kapittel 3: ytre krefter og landskap", () => {
   const md = read("posts/geo-landskap.md");
   const sources = read("kilder-geografi.ts").split('"geo-landskap": [')[1].split('"geo-klima"')[0];
   const widgets = ["GeoLandskapFrost", "GeoLandskapMassebalanse", "GeoLandskapBrelandskap", "GeoLandskapBotn", "GeoLandskapBreArbeid", "GeoLandskapMarinGrense", "GeoLandskapKvikkleire"];
@@ -567,13 +567,13 @@ describe("Geografi kapittel 4: ytre krefter og landskap", () => {
 });
 
 
-describe("Geografi kapittel 5: vær, klima og klimaendringer", () => {
+describe("Geografi kapittel 4: vær, klima og klimaendringer", () => {
   const md = read("posts/geo-klima.md");
   const sources = read("kilder-geografi.ts").split('"geo-klima": [')[1].split('"geo-naturfare"')[0];
-  const widgets = ["GeoKlimaDiagram", "GeoKlimaVindceller", "GeoKlimaCoriolis", "GeoKlimaHav", "GeoKlimaSoner", "GeoKlimaFon", "GeoKlimaStraling", "GeoKlimaKarbon", "GeoKlimaScenario"];
+  const widgets = ["GeoKlimaTrykk", "GeoKlimaPalandsvind", "GeoKlimaDiagram", "GeoKlimaVindceller", "GeoKlimaCoriolis", "GeoKlimaHav", "GeoKlimaOrografisk", "GeoKlimaFront", "GeoKlimaKonvektiv", "GeoKlimaSoner", "GeoKlimaFon", "GeoKlimaStraling", "GeoKlimaKarbon", "GeoKlimaScenario"];
 
-  it("dekker ni underkapitler og hele den pedagogiske malen", () => {
-    for (const title of ["Vær og klima", "Globale sirkulasjoner", "Klimasoner", "Norges klima", "Drivhuseffekten", "Klimaendringer nå", "Klimaendringer i Norge", "Klimaendringer globalt", "Kutt og tilpasning", "Læringsmål", "Oppsummering", "Begreper", "Spørsmål", "Hva tror du?", "Oppgaver", "Quiz"])
+  it("dekker ti underkapitler og hele den pedagogiske malen", () => {
+    for (const title of ["Vær og klima", "Globale sirkulasjoner", "Tre typer nedbør", "Klimasoner", "Norges klima", "Drivhuseffekten", "Klimaendringer nå", "Klimaendringer i Norge", "Klimaendringer globalt", "Kutt og tilpasning", "Læringsmål", "Oppsummering", "Begreper", "Spørsmål", "Hva tror du?", "Oppgaver", "Quiz"])
       assert.ok(md.includes(`## ${title}\n`), title);
     assert.match(md, /Hovedmål, KM482/);assert.match(md, /støtter KM483/);assert.match(md, /støtter KM485/);
     assert.ok(md.indexOf("Kompetansemål") < md.indexOf("## Et bilde fra en våt august"));
@@ -583,7 +583,7 @@ describe("Geografi kapittel 5: vær, klima og klimaendringer", () => {
     assert.doesNotMatch(md, /## Status|## Planlagte underkapitler|under arbeid|[!<]/i);
   });
 
-  it("har tolv figurposisjoner, tolv registrerte figurer og ingen skjulte markører", () => {
+  it("har sytten figurer (4.0–4.16), alle registrert, og ingen skjulte markører", () => {
     assert.deepEqual([...md.matchAll(/^\[figur-5-(\d+)\]: # \(FIGURPLASSHOLDER/gm)].map((m) => Number(m[1])).sort((a, b) => a - b), []);
     for (const id of widgets) {
       assert.ok(md.includes(["```widget", id, "```"].join("\n")), id);
@@ -595,26 +595,26 @@ describe("Geografi kapittel 5: vær, klima og klimaendringer", () => {
     assert.doesNotMatch(md, /[Ss]e figur 5\.(?:0|10|11)\b/);
   });
 
-  it("knytter lavtrykk ved ekvator og høytrykk i subtropene til figur 5.2, med eget reseed-flagg", () => {
-    assert.ok(md.includes("Den stigende lufta gir lavtrykk nær ekvator, og den synkende lufta gir høytrykk i subtropene (L og H i figur 5.2)."));
+  it("knytter lavtrykk ved ekvator og høytrykk i subtropene til figur 4.4, med eget reseed-flagg", () => {
+    assert.ok(md.includes("Den stigende lufta gir lavtrykk nær ekvator, og den synkende lufta gir høytrykk i subtropene (L og H i figur 4.4)."));
     assert.ok(!md.includes("lenger unna. Denne delen"));
     assert.match(read("copy-reseeds-b.ts"), /flag: "geo-klima-lavtrykk-hoytrykk-setning-kap5-2026-11-11", slug: "geo-klima", stale: \["lenger unna\. Denne delen"\]/);
   });
 
-  it("registrerer 34 eksterne kilder uten bibliotek eller lærebok i elevteksten", () => {
-    assert.equal((sources.match(/href: /g) ?? []).length, 34);
+  it("registrerer 37 eksterne kilder uten bibliotek eller lærebok i elevteksten", () => {
+    assert.equal((sources.match(/href: /g) ?? []).length, 37);
     assert.ok(sources.includes("https://doi.org/10.1038/s41597-023-02549-6"), "Beck mfl. (2023)");
     for (const domain of ["ipcc.ch", "met.no", "nve.no", "snl.no", "science.nasa.gov", "scied.ucar.edu", "metoffice.gov.uk", "noaa.gov", "kartverket.no", "worldbank.org", "regjeringen.no", "ec.europa.eu", "miljodirektoratet.no", "udir.no"])
       assert.ok(sources.includes(domain), domain);
     assert.doesNotMatch(sources + md, /Terra Nova|bibliotek|Aunivers/);
-    for (const citation of ["IPCC, 2023", "NASA, u.å.-a", "NASA, u.å.-b", "UCAR, u.å.-a", "UCAR, u.å.-b", "Met Office, u.å.", "Meteorologisk institutt, 2021b", "Meteorologisk institutt, 2021a, 2024", "Tveito, 2021", "Norsk klimaservicesenter, 2025", "Dannevig & Harstveit, 2026", "Harstveit, 2024", "Barthel, u.å.", "Mamen, u.å.", "Riebeek, 2011", "Lindsey, 2009", "Verdensbanken, 2022", "Sanna, 2023", "Sanna & Holte, 2023", "NVE, 2025", "Kartverket, 2024", "Klima- og miljødepartementet, 2025", "Europakommisjonen, u.å.", "Miljødirektoratet, 2026"])
+    for (const citation of ["Seter, 2024", "«Landbris», 2023", "Bjørndalen & Sivle, 2024", "Meteorologisk institutt, 2024)", "IPCC, 2023", "NASA, u.å.-a", "NASA, u.å.-b", "UCAR, u.å.-a", "UCAR, u.å.-b", "Met Office, u.å.", "Meteorologisk institutt, 2021b", "Meteorologisk institutt, 2021a, 2024", "Tveito, 2021", "Norsk klimaservicesenter, 2025", "Dannevig & Harstveit, 2026", "Harstveit, 2024", "Barthel, u.å.", "Mamen, u.å.", "Riebeek, 2011", "Lindsey, 2009", "Verdensbanken, 2022", "Sanna, 2023", "Sanna & Holte, 2023", "NVE, 2025", "Kartverket, 2024", "Klima- og miljødepartementet, 2025", "Europakommisjonen, u.å.", "Miljødirektoratet, 2026"])
       assert.ok(md.includes(citation), citation);
   });
 
-  it("forklarer alle 18 avtalte begreper i brødtekst og begrepsliste", () => {
-    for (const term of ["Vær", "Klima", "Klimadiagram", "Høytrykk", "Lavtrykk", "Passatvind", "Vestavindsbeltet", "Havstrøm", "Klimasone", "Fønvind", "Drivhuseffekt", "Drivhusgass", "Karbonkretsløp", "Tilbakekopling", "Utslippsscenario", "Klimatilpasning", "Utslippskutt", "Klimakvote"])
+  it("forklarer alle 28 avtalte begreper i brødtekst og begrepsliste", () => {
+    for (const term of ["Vær", "Klima", "Klimadiagram", "Høytrykk", "Lavtrykk", "Pålandsvind", "Fralandsvind", "Passatvind", "Vestavindsbeltet", "Den intertropiske konvergenssonen", "Polarfronten", "Orografisk nedbør", "Regnskygge", "Frontnedbør", "Varmfront", "Kaldfront", "Konvektiv nedbør", "Havstrøm", "Klimasone", "Fønvind", "Drivhuseffekt", "Drivhusgass", "Karbonkretsløp", "Tilbakekopling", "Utslippsscenario", "Klimatilpasning", "Utslippskutt", "Klimakvote"])
       assert.ok(md.includes(`| ${term} |`), term);
-    for (const term of ["vær", "klima", "klimadiagram", "høytrykk", "lavtrykk", "passatvind", "vestavindsbeltet", "havstrøm", "klimasone", "fønvind", "drivhuseffekten", "drivhusgass", "karbonkretsløpet", "tilbakekopling", "utslippsscenario", "klimatilpasning", "utslippskutt", "klimakvote"])
+    for (const term of ["vær", "klima", "klimadiagram", "høytrykk", "lavtrykk", "pålandsvind", "fralandsvind", "passatvind", "vestavindsbeltet", "den intertropiske konvergenssonen", "polarfronten", "orografisk nedbør", "regnskygge", "frontnedbør", "varmfront", "kaldfront", "konvektiv nedbør", "havstrøm", "klimasone", "fønvind", "drivhuseffekten", "drivhusgass", "karbonkretsløpet", "tilbakekopling", "utslippsscenario", "klimatilpasning", "utslippskutt", "klimakvote"])
       assert.ok(md.toLowerCase().includes(`**${term}**`), term);
   });
 
@@ -624,26 +624,35 @@ describe("Geografi kapittel 5: vær, klima og klimaendringer", () => {
     assert.doesNotMatch(md, /13 millioner|9 prosent av|1\.1 °C|hele august skyldtes bare/);
   });
 
-  it("bruker lastede modeller for figur 5.2–5.9 uten tall, og en enkel geografiversjon av vindcellene", () => {
+  it("bruker lastede modeller for figur 4.1–4.14 uten tall, og en detaljert geografimodell av vindsystemet", () => {
     const reg = read("../components/poster-widget-renderer.tsx");
     for (const [widget, komp, fil] of [
+      ["GeoKlimaTrykk", "KlimaTrykkFigur", "klima-trykk-figur"], ["GeoKlimaPalandsvind", "KlimaSjobrisFigur", "klima-sjobris-figur"],
+      ["GeoKlimaOrografisk", "KlimaOrografiskFigur", "klima-orografisk-figur"], ["GeoKlimaFront", "KlimaFrontFigur", "klima-front-figur"],
+      ["GeoKlimaKonvektiv", "KlimaKonvektivFigur", "klima-konvektiv-figur"],
       ["GeoKlimaVindceller", "KlimaVindcellerFigur", "klima-vindceller-figur"],
       ["GeoKlimaCoriolis", "KlimaCoriolisFigur", "klima-coriolis-figur"], ["GeoKlimaHav", "KlimaAmocFigur", "klima-amoc-figur"],
       ["GeoKlimaSoner", "KlimaKoppenFigur", "klima-koppen-figur"], ["GeoKlimaFon", "KlimaFonFigur", "klima-fon-figur"],
       ["GeoKlimaStraling", "KlimaDrivhusFigur", "klima-drivhus-figur"], ["GeoKlimaKarbon", "KlimaKarbonFigur", "klima-karbon-figur"],
       ["GeoKlimaScenario", "KlimaScenarioFigur", "klima-scenario-figur"],
     ] as const) {
-      assert.match(reg, new RegExp(`${widget}: \\(\\) => <${komp} heading="Figur 5\\.`), widget);
+      assert.match(reg, new RegExp(`${widget}: \\(\\) => <${komp} heading="Figur 4\\.`), widget);
       assert.ok(reg.includes(`const ${komp} = lazy(() => import("@/components/diagrams/${fil}")`), komp);
       assert.doesNotMatch(reg, new RegExp(`^import .*${fil}`, "m"), fil);
       assert.doesNotMatch(read(`../components/diagrams/${fil}.tsx`), /\d+\s?(?:°C|W\/m|GtC|prosent)/, fil);
     }
-    // Figur 5.2 er en egen, enklere geografimodell (ikke Geofag 2-figuren) med bare kapitlets begreper.
-    assert.match(reg, /GeoKlimaVindceller: \(\) => <KlimaVindcellerFigur heading="Figur 5\.2 – Vindceller og dominerende vindbelter"/);
+    // Figur 4.4 er en egen geografimodell (ikke Geofag 2-figuren): klode med breddegrader, trykkbelter og avbøyde bakkevinder, og tverrsnitt med tre celler.
+    assert.match(reg, /GeoKlimaVindceller: \(\) => <KlimaVindcellerFigur heading="Figur 4\.4 – Det globale vindsystemet"/);
     const celler = read("../components/diagrams/klima-vindceller-figur.tsx");
-    for (const ord of ["Hadleycellen", "Ferrelcellen", "polarcellen", "passatvind", "vestavindsbeltet", "subtropene", "ekvator"])
+    for (const ord of ["Hadleycellen", "Ferrelcellen", "polarcellen", "ITCZ", "subtropisk høytrykk", "subpolart lavtrykk", "polarfronten", "polart høytrykk", "nordøstpassat", "sørøstpassat", "vestavindsbeltet", "polar østavind", "30° N", "60° N", "90° N", "30° S", "60° S", "90° S", "0°"])
       assert.ok(celler.includes(ord), ord);
-    assert.doesNotMatch(celler, /ITCZ|subsidens|hestebredde|jetstrøm|tropopause|\d+\s?°/i);
+    assert.doesNotMatch(celler, /subsidens|hestebredde|jetstrøm|tropopause/i);
+    // Nedbørtypene har hver sin figur med egne trinn.
+    assert.match(read("../components/diagrams/klima-front-figur.tsx"), /varmfront[\s\S]*kaldfront/);
+    assert.match(read("../components/diagrams/klima-sjobris-figur.tsx"), /pålandsvind \(sjøbris\)[\s\S]*fralandsvind \(landbris\)/);
+    assert.match(read("../components/diagrams/klima-konvektiv-figur.tsx"), /cumulonimbus/);
+    assert.match(read("../components/diagrams/klima-orografisk-figur.tsx"), /regnskygge/);
+    assert.match(read("../components/diagrams/klima-trykk-figur.tsx"), /fra høytrykk mot lavtrykk/);
     for (const gammel of ["WindCellsDiagram", "CoriolisDiagram", "AmocDiagram", "GlobalClimateZonesDiagram", "FoehnAdiabaticDiagram", "EarthRadiationBudgetDiagram", "CarbonCycleDiagram"])
       assert.ok(!reg.includes(`<${gammel} geografi />`), gammel);
     // Köppen-kartet bygger på Beck mfl. (2023) med lisensfil og kreditering i figuren.
@@ -651,10 +660,10 @@ describe("Geografi kapittel 5: vær, klima og klimaendringer", () => {
     assert.match(read("../../public/images/koppen-verden-grupper-beck-1991-2020.lisens.txt"), /CC BY 4\.0/);
   });
 
-  it("viser en dokumentert stasjonsnormal med tabell, periode og datakreditering", () => {
+  it("viser dokumenterte stasjonsnormaler for kyst og innland med tabell, periode og datakreditering", () => {
     const figure = read("../components/geografi/klima-diagrammer.tsx");
     const chartOnly = figure.split("export function GeografiKlimaScenario")[0];
-    for (const expected of ["Oslo – Blindern", "18700", "1991–2020", "<table", "<caption", 'scope="col"', 'scope="row"', "Data fra Meteorologisk institutt", "CC BY 4.0", "2021a, 2024", "Tveito, 2021"]) assert.ok(chartOnly.includes(expected), expected);
+    for (const expected of ["Oslo – Blindern", "Bergen – Florida", "Nesbyen – Todokk", "KYST_INNLAND_STASJONER", "samme skala", "1991–2020", "<table", "<caption", 'scope="col"', 'scope="row"', "Data fra Meteorologisk institutt", "CC BY 4.0", "2021a, 2024", "Tveito, 2021"]) assert.ok(chartOnly.includes(expected), expected);
     assert.doesNotMatch(chartOnly, /konstruert|Øvingsdata|Øvingstall|øvingsdatasett|fetch\(/);
     assert.doesNotMatch(md, /øvingsdiagrammet|øvingsåret|konstruert øvingsdatasett/);
     assert.match(md, /normalperioden 1991–2020/);
@@ -675,6 +684,19 @@ describe("Geografi kapittel 5: vær, klima og klimaendringer", () => {
     assert.equal(KLIMANORMAL_STASJON.hoydeMeter, 94);
     assert.equal(KLIMANORMAL_STASJON.temperaturKode, "TAM");
     assert.equal(KLIMANORMAL_STASJON.nedborKode, "RR");
+  });
+
+  it("bruker de publiserte normalene for Bergen – Florida (50540) og Nesbyen – Todokk (24890) fra de samme MET-filene", () => {
+    assert.deepEqual(BERGEN_FLORIDA_NORMALER.map((r) => r[1]), [2.6, 2.3, 3.8, 7.2, 10.7, 13.6, 15.6, 15.4, 12.6, 8.6, 5.3, 3.1]);
+    assert.deepEqual(BERGEN_FLORIDA_NORMALER.map((r) => r[2]), [256, 209, 202, 141, 109, 132, 158, 208, 248, 268, 275, 290]);
+    assert.deepEqual(NESBYEN_TODOKK_NORMALER.map((r) => r[1]), [-7.4, -5.8, -0.6, 4.4, 9.4, 13.8, 16.1, 14.2, 9.7, 3.1, -2.5, -7.2]);
+    assert.deepEqual(NESBYEN_TODOKK_NORMALER.map((r) => r[2]), [32, 20, 19, 25, 43, 59, 76, 72, 49, 46, 39, 31]);
+    assert.equal(BERGEN_FLORIDA_NORMALER.reduce((sum, row) => sum + row[2], 0), 2496);
+    assert.equal(NESBYEN_TODOKK_NORMALER.reduce((sum, row) => sum + row[2], 0), 511);
+    assert.deepEqual(KYST_INNLAND_STASJONER.map((s) => [s.id, s.hoydeMeter, s.arsnormalTemperatur, s.arsnormalNedbor]), [[50540, 12, 8.4, 2496], [18700, 94, 7.0, 837], [24890, 166, 3.9, 511]]);
+    assert.match(md, /2 496 mm/);
+    assert.match(md, /Skjåk innerst i Ottadalen får 353 mm/);
+    assert.match(read("copy-reseeds-b.ts"), /flag: "geo-klima-nedbortyper-vindsystem-kap4-2026-12-03", slug: "geo-klima"/);
   });
 
   it("kobler normalene til originalfilene, datalisensen og et nytt reseed", () => {
@@ -701,7 +723,7 @@ describe("Geografi kapittel 5: vær, klima og klimaendringer", () => {
   });
 });
 
-describe("Geografi kapittel 7: naturressurser og arealbruk", () => {
+describe("Geografi kapittel 6: naturressurser og arealbruk", () => {
   const md = read("posts/geo-ressurser.md");
   const sources = read("kilder-geografi.ts").split('"geo-ressurser": [')[1].split('"geo-baerekraft"')[0];
   const widgets = ["GeoRessursFornyelse", "GeoRessursKobber", "GeoRessursBergartBrudd", "GeoRessursPetroleum", "GeoRessursKraftproduksjon", "GeoRessursVindAvveining", "GeoRessursFosenKart", "GeoRessursHavsoner", "GeoRessursSysselNord"];
@@ -777,7 +799,7 @@ describe("Geografi kapittel 7: naturressurser og arealbruk", () => {
 });
 
 
-describe("Geografi kapittel 9: næringsliv og globalisering", () => {
+describe("Geografi kapittel 8: næringsliv og globalisering", () => {
   const md = read("posts/geo-naering.md");
   const sources = read("kilder-geografi.ts").split('"geo-naering": [')[1].split('"geo-befolkning"')[0];
   const widgets = ["GeoNaeringTjenesteKart", "GeoNaeringStruktur", "GeoNaeringLokalisering", "GeoNaeringRjukanLokator", "GeoNaeringRingvirkninger", "GeoNaeringFiskEksport", "GeoNaeringVerdikjede", "GeoNaeringTelefonSteder"];
@@ -879,7 +901,7 @@ describe("Geografi kapittel 9: næringsliv og globalisering", () => {
   });
 });
 
-describe("Geografi kapittel 10: befolkning og levekår", () => {
+describe("Geografi kapittel 9: befolkning og levekår", () => {
   const md = read("posts/geo-befolkning.md");
   const sources = read("kilder-geografi.ts").split('"geo-befolkning": [')[1].split('"geo-migrasjon"')[0];
   const widgets = ["GeoBefolkningFruktbarhetKart", "GeoBefolkningVerden", "GeoBefolkningGrunnformel", "GeoBefolkningNorgePyramider", "GeoBefolkningLandPyramider", "GeoBefolkningOvergang", "GeoBefolkningLevekarKart", "GeoBefolkningNorgeFruktbarhet"];
@@ -1001,7 +1023,7 @@ describe("Geografi kapittel 10: befolkning og levekår", () => {
   });
 });
 
-describe("Geografi kapittel 11: migrasjon", () => {
+describe("Geografi kapittel 10: migrasjon", () => {
   const md = read("posts/geo-migrasjon.md");
   const sources = read("kilder-geografi.ts").split('"geo-migrasjon": [')[1];
   const csv = (id: string) => {

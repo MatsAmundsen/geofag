@@ -1,216 +1,359 @@
 /**
- * Figur 5.2 (geografi kap. 5, «Ujevn oppvarming setter lufta i bevegelse»): tre vindceller på nordlig halvkule.
+ * Figur 4.4 (geografi kap. 4, «Tre celler på hver halvkule»): det globale vindsystemet.
  *
- * Et forenklet tverrsnitt fra ekvator til polarområdene. Bare begreper fra kapittelteksten: ujevn oppvarming,
- * varm luft som stiger nær ekvator (lavtrykk, mye nedbør), luft som synker i subtropene (høytrykk, tørrere forhold),
- * Hadleycellen, Ferrelcellen og polarcellen, passatvind og vestavindsbeltet (kapitteltekst: Lindsey, 2009;
- * Met Office, u.å.; UCAR, u.å.-a). Ingen breddegrader, høyder eller hastigheter. Pilene viser nord–sør-bevegelse
- * og bevegelse opp og ned, ikke vindens øst–vest-retning. Cellene er ikke lukkede rør.
+ * Til venstre en skjematisk klode med breddegradene 0°, 30° og 60° på begge halvkuler og polene, trykkbeltene
+ * (ekvatorialt lavtrykk/ITCZ, subtropisk høytrykk, subpolart lavtrykk ved polarfronten og polart høytrykk) og de
+ * avbøyde bakkevindene (nordøstpassat, sørøstpassat, vestavindsbeltet og polar østavind). Til høyre et tverrsnitt
+ * med Hadleycellen, Ferrelcellen og polarcellen på begge halvkuler, på samme høyde som breddegradene på kloden,
+ * med vær der lufta stiger og synker (kapitteltekst: Met Office, u.å.; UCAR, u.å.-a, u.å.-b; Lindsey, 2009).
+ * Breddegradene er like langt fra hverandre for lesbarhetens skyld (skjematisk, ikke en kartprojeksjon).
+ * Ingen hastigheter, høyder eller temperaturer. Beltene flytter seg med årstidene, og virkelig vær er mer sammensatt.
  */
 import { memo } from "react";
 import { type Def, type Lab } from "./steg-figur";
 import { lagFigur } from "./steg-kit";
-import { KlimaDefs, Pil, Skog, Sky, Sol, Strom } from "./klima-modell-kit";
-import { K, op, ruProfil, type P } from "./klima-modell-geo";
+import { KlimaDefs, Pil, Sky, Sol, Strom } from "./klima-modell-kit";
+import { K, bue, op, sloyfePiler, type P } from "./klima-modell-geo";
 
 const ID = "kvc";
-const BAKKE = 430;
-const TAK = 96;
-const X0 = 60;
-const XS = 350;
-const XM = 650;
-const XP = 910;
+const CX = 300;
+const CY = 270;
+const R = 230;
+/** Skjematisk: breddegrad (−90…90) til y, like avstander mellom breddegradene. */
+const yB = (b: number) => CY - (b / 90) * R;
+/** Halv bredde av kloden på høyden y. */
+const hb = (y: number) => Math.sqrt(Math.max(0, R * R - (y - CY) ** 2));
 
-/** Bakken: regnskog ved ekvator, ørken i subtropene, skog på midlere breddegrader og is mot polen. */
-const PROFIL = ruProfil([[0, BAKKE], [960, BAKKE]], 7, 10, 3);
+const PANEL_X0 = 622;
+const PANEL_X1 = 930;
+const IKON_X = 575;
 
-/** Rund sløyfe som punktliste: opp ved `xOpp`, ned ved `xNed`, bort langs taket og tilbake langs bakken. */
-function sloyfe(xOpp: number, xNed: number, topp: number, bunn: number): P[] {
-  const r = 46;
-  const s = Math.sign(xNed - xOpp);
+const LAV = "#f87171";
+const HOY = "#60a5fa";
+const PASSAT = K.teal;
+const VEST = K.gronn;
+const POLVIND = K.kald;
+
+/** Rund sløyfe i tverrsnittet: opp fra bakken ved yOpp, mot polen eller ekvator i høyden, ned ved yNed og tilbake langs bakken. */
+function sloyfe(yOpp: number, yNed: number): P[] {
+  const s = Math.sign(yNed - yOpp);
+  const y1 = yOpp + s * 9;
+  const y2 = yNed - s * 9;
+  const x0 = PANEL_X0 + 14;
+  const x1 = PANEL_X1 - 14;
+  const r = 22;
+  return [
+    [x0 + r, y1],
+    [x1 - r, y1],
+    ...bue([x1 - r, y1], [x1, y1], [x1, y1 + s * r], 6).slice(1),
+    [x1, y2 - s * r],
+    ...bue([x1, y2 - s * r], [x1, y2], [x1 - r, y2], 6).slice(1),
+    [x0 + r, y2],
+    ...bue([x0 + r, y2], [x0, y2], [x0, y2 - s * r], 6).slice(1),
+    [x0, y1 + s * r],
+    ...bue([x0, y1 + s * r], [x0, y1], [x0 + r, y1], 6).slice(1),
+  ];
+}
+const CELLER = {
+  hadleyN: sloyfe(yB(0), yB(30)),
+  hadleyS: sloyfe(yB(0), yB(-30)),
+  ferrelN: sloyfe(yB(60), yB(30)),
+  ferrelS: sloyfe(yB(-60), yB(-30)),
+  polarN: sloyfe(yB(60), yB(90)),
+  polarS: sloyfe(yB(-60), yB(-90)),
+};
+
+/** Rette kanter i sløyfa: opp, i høyden, ned og langs bakken. Pilene deles midt på kantene. */
+const KANTER: [number, number][] = [[0, 1], [7, 8], [14, 15], [21, 22]];
+const CELLEPILER = Object.fromEntries(Object.entries(CELLER).map(([k, v]) => [k, sloyfePiler(v, KANTER)])) as Record<keyof typeof CELLER, P[][]>;
+
+/**
+ * Bakkevind i beltene. Hver pil starter ved høytrykksbeltet og går først rett mot lavtrykksbeltet (trykkforskjellen).
+ * Jordrotasjonen svinger den gradvis: mot høyre på nordlig halvkule og mot venstre på sørlig halvkule. Banen er en
+ * jevn kurve som starter langs breddegradens nord–sør-retning og ender omtrent 40° fra øst–vest-retningen, så
+ * pilspissen peker langs den siste delen av kurven. Faste vindretninger: nordøstpassat (fra NØ mot SV),
+ * sørøstpassat (fra SØ mot NV), vestavind (fra SV mot NØ nord, fra NV mot SØ sør) og polar østavind (fra NØ mot SV nord, fra SØ mot NV sør).
+ */
+type Vind = { navn: string; lat0: number; lat1: number; mot: -1 | 1; spenn: [number, number][]; farge: string };
+const VINDBELTER: Vind[] = [
+  { navn: "nordøstpassat", lat0: 24, lat1: 3, mot: -1, spenn: [[66, 124], [130, 188]], farge: PASSAT },
+  { navn: "sørøstpassat", lat0: -24, lat1: -3, mot: -1, spenn: [[66, 124], [130, 188]], farge: PASSAT },
+  { navn: "vestavind nord", lat0: 36, lat1: 53, mot: 1, spenn: [[68, 114], [120, 166]], farge: VEST },
+  { navn: "vestavind sør", lat0: -36, lat1: -53, mot: 1, spenn: [[68, 114], [120, 166]], farge: VEST },
+  { navn: "polar østavind nord", lat0: 82, lat1: 63, mot: -1, spenn: [[46, 88]], farge: POLVIND },
+  { navn: "polar østavind sør", lat0: -82, lat1: -63, mot: -1, spenn: [[46, 88]], farge: POLVIND },
+];
+const SLUTTVINKEL = Math.tan((40 * Math.PI) / 180);
+/** Kvadratisk kurve fra startpunktet (først rett i trykkretningen) til sluttpunktet. Begge sider av kloden får samme retning (vest eller øst). */
+function svingbane(v: Vind, [lo, hi]: [number, number], hoyre: boolean): { pts: P[]; rett: P[] } {
+  const y0 = yB(v.lat0);
+  const y1 = yB(v.lat1);
+  const dy = y1 - y0;
+  const w = hi - lo;
+  // spennet er avstand fra midten: venstre side ligger på CX - hi … CX - lo, høyre side på CX + lo … CX + hi
+  const xmin = hoyre ? CX + lo : CX - hi;
+  const xmax = hoyre ? CX + hi : CX - lo;
+  // vestlig retning (mot = -1) starter i øst (xmax) og ender i vest, østlig starter i vest (xmin)
+  const x0 = v.mot < 0 ? xmax : xmin;
+  const dx = v.mot * w;
+  const k = Math.min(0.6, Math.max(0.1, 1 - (w * SLUTTVINKEL) / Math.abs(dy)));
+  const p0: P = [0, y0];
+  const p1: P = [0, y0 + dy * k];
+  const p2: P = [dx, y0 + dy];
+  const n = 24;
   const pts: P[] = [];
-  const bue = (cx: number, cy: number, a0: number, a1: number) => {
-    for (let i = 0; i <= 8; i++) {
-      const a = a0 + ((a1 - a0) * i) / 8;
-      pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
-    }
-  };
-  // opp langs xOpp, bort langs taket, ned langs xNed, tilbake langs bakken
-  pts.push([xOpp, bunn - r]);
-  if (s > 0) {
-    bue(xOpp + r, topp + r, Math.PI, Math.PI * 1.5);
-    bue(xNed - r, topp + r, Math.PI * 1.5, Math.PI * 2);
-    bue(xNed - r, bunn - r, 0, Math.PI * 0.5);
-    bue(xOpp + r, bunn - r, Math.PI * 0.5, Math.PI);
-  } else {
-    bue(xOpp - r, topp + r, 0, -Math.PI * 0.5);
-    bue(xNed + r, topp + r, -Math.PI * 0.5, -Math.PI);
-    bue(xNed + r, bunn - r, Math.PI, Math.PI * 0.5);
-    bue(xOpp - r, bunn - r, Math.PI * 0.5, 0);
+  for (let i = 0; i <= n; i++) {
+    const u = i / n;
+    const a = (1 - u) * (1 - u);
+    const b = 2 * u * (1 - u);
+    const c = u * u;
+    pts.push([a * p0[0] + b * p1[0] + c * p2[0], a * p0[1] + b * p1[1] + c * p2[1]]);
   }
-  return pts;
+  return {
+    pts: pts.map(([x, y]) => [x0 + x, y] as P),
+    rett: [[x0, y0], [x0, y1]],
+  };
 }
-const HADLEY = sloyfe(X0 + 22, XS - 22, TAK + 20, BAKKE - 22);
-const FERREL = sloyfe(XM - 22, XS + 22, TAK + 50, BAKKE - 22);
-const POLAR = sloyfe(XM + 22, XP - 10, TAK + 80, BAKKE - 22);
+const VINDBANER = VINDBELTER.flatMap((v) =>
+  v.spenn.flatMap((s) => [false, true].map((hoyre) => ({ farge: v.farge, ...svingbane(v, s, hoyre) }))),
+);
 
-/** Del av en sløyfe (fra andel a til b) som pil. */
-function del(pts: P[], a: number, b: number): P[] {
-  const n = pts.length - 1;
-  return pts.slice(Math.round(a * n), Math.round(b * n) + 1);
+const BELTER: { b: number; kind: "H" | "L" }[] = [
+  { b: 0, kind: "L" },
+  { b: 30, kind: "H" },
+  { b: -30, kind: "H" },
+  { b: 60, kind: "L" },
+  { b: -60, kind: "L" },
+];
+
+function Trykk({ x, y, kind, o, r = 14 }: { x: number; y: number; kind: "H" | "L"; o: number; r?: number }) {
+  if (o <= 0.01) return null;
+  return (
+    <g aria-hidden="true" opacity={op(o)}>
+      <circle cx={x} cy={y} r={r} fill={kind === "H" ? "#1e3a5f" : "#5f1e2a"} stroke={kind === "H" ? "#93c5fd" : "#fca5a5"} strokeWidth={2.5} />
+      <text x={x} y={y + r * 0.42} textAnchor="middle" fontSize={r * 1.25} fontWeight={800} fill={kind === "H" ? "#dbeafe" : "#fee2e2"} data-nocheck="">
+        {kind}
+      </text>
+    </g>
+  );
 }
 
-const Landskap = memo(function Landskap() {
+/** Kloden, breddegradene og tverrsnittets ramme. Memo: tegnes ikke på nytt hvert bilde. */
+const Grunn = memo(function Grunn() {
+  const linjer = [90, 60, 30, 0, -30, -60, -90];
   return (
     <g aria-hidden="true">
-      <rect x={0} y={0} width={960} height={540} fill={`url(#${ID}-himmel)`} data-nocheck="" />
-      <line x1={0} y1={TAK - 10} x2={960} y2={TAK + 40} stroke="#7dd3fc" strokeOpacity={0.18} strokeWidth={2} strokeDasharray="6 8" data-nocheck="" />
-      <path d={`M0 ${BAKKE} L960 ${BAKKE} L960 540 L0 540 Z`} fill={`url(#${ID}-bakke)`} />
-      {/* sanddyner i subtropene */}
-      {[290, 330, 372, 410].map((x, i) => (
-        <path key={x} d={`M${x - 30} ${BAKKE + 2} Q ${x} ${BAKKE - 12 - (i % 2) * 5} ${x + 30} ${BAKKE + 2} Z`} fill="#d6a85c" data-nocheck="" />
+      <rect x={0} y={0} width={960} height={540} fill="#0f1c2a" data-nocheck="" />
+      {/* hjelpelinjer fra kloden til tverrsnittet */}
+      {linjer.map((b) => (
+        <line key={b} x1={CX + hb(yB(b))} y1={yB(b)} x2={PANEL_X1 + 8} y2={yB(b)} stroke={b === 0 ? K.varm : "#94a3b8"} strokeOpacity={b === 0 ? 0.45 : 0.25} strokeDasharray="4 7" strokeWidth={1.4} data-nocheck="" />
       ))}
-      <Skog pr={PROFIL} fra={8} til={210} tett={11} seed={3} h={26} farge="#1f7a3e" />
-      <Skog pr={PROFIL} fra={520} til={760} tett={12} seed={7} h={22} farge="#2f6b45" />
-      {/* is og snø mot polen */}
-      <path d={`M800 ${BAKKE + 1} Q 860 ${BAKKE - 10} 960 ${BAKKE - 8} L960 ${BAKKE + 14} L800 ${BAKKE + 14} Z`} fill="#eef6fb" data-nocheck="" />
+      {/* tverrsnittet: bakken til venstre, høyere opp i lufta mot høyre */}
+      <rect x={PANEL_X0} y={yB(90) - 4} width={PANEL_X1 - PANEL_X0 + 8} height={yB(-90) - yB(90) + 8} rx={10} fill="#16293b" stroke="#334155" data-nocheck="" />
+      <rect x={PANEL_X0 - 8} y={yB(90) - 4} width={10} height={yB(-90) - yB(90) + 8} rx={3} fill="#7c5a3a" data-nocheck="" />
+      <path d={`M${PANEL_X0 + 10} 522 L${PANEL_X1 - 6} 522`} stroke="#94a3b8" strokeWidth={1.6} data-nocheck="" />
+      <polygon points={`${PANEL_X1 - 2},522 ${PANEL_X1 - 12},517 ${PANEL_X1 - 12},527`} fill="#94a3b8" data-nocheck="" />
+      {/* kloden */}
+      <circle cx={CX} cy={CY} r={R} fill={`url(#${ID}-hav)`} />
+      <clipPath id={`${ID}-klode`}>
+        <circle cx={CX} cy={CY} r={R} />
+      </clipPath>
+      <g clipPath={`url(#${ID}-klode)`} data-nocheck="">
+        <rect x={CX - R} y={yB(90)} width={2 * R} height={yB(72) - yB(90)} fill="#e2e8f0" opacity={0.75} />
+        <rect x={CX - R} y={yB(-72)} width={2 * R} height={yB(-90) - yB(-72)} fill="#e2e8f0" opacity={0.75} />
+        <circle cx={CX - R * 0.35} cy={CY - R * 0.4} r={R * 0.9} fill={`url(#${ID}-lys)`} />
+      </g>
+      {linjer.slice(1, -1).map((b) => {
+        const y = yB(b);
+        const w = hb(y);
+        return <line key={b} x1={CX - w} y1={y} x2={CX + w} y2={y} stroke={b === 0 ? K.varm : "#cbd5e1"} strokeOpacity={b === 0 ? 0.9 : 0.55} strokeWidth={b === 0 ? 2.4 : 1.5} strokeDasharray={b === 0 ? undefined : "8 6"} data-nocheck="" />;
+      })}
+      <circle cx={CX} cy={CY} r={R} fill="none" stroke="#0b141d" strokeWidth={2} data-nocheck="" />
+      {/* breddegrader */}
+      {[
+        [90, "90° N"], [60, "60° N"], [30, "30° N"], [0, "0°"], [-30, "30° S"], [-60, "60° S"], [-90, "90° S"],
+      ].map(([b, t]) => (
+        <text key={t} x={CX - hb(yB(b as number)) - 10} y={yB(b as number) + 6} textAnchor="end" fontSize={17} fontWeight={700} fill={b === 0 ? K.varm : K.dempet}>
+          {t}
+        </text>
+      ))}
     </g>
   );
 });
 
-/** Sola: bratte stråler ved ekvator, slake mot polen. */
-function Straaler({ o }: { o: number }) {
-  if (o <= 0.01) return null;
-  const st: [P, P][] = [
-    [[90, 20], [100, BAKKE - 4]], [[150, 20], [160, BAKKE - 4]],
-    [[520, 20], [610, BAKKE - 4]],
-    [[760, 30], [930, BAKKE - 4]], [[700, 30], [870, BAKKE - 4]],
-  ];
-  return (
-    <g opacity={op(o)}>
-      {st.map(([a, b], i) => (
-        <Pil key={i} pts={[a, b]} farge={K.sol} w={3} kant={false} />
-      ))}
-      <rect x={60} y={BAKKE - 6} width={120} height={8} rx={4} fill="#ff7a45" opacity={0.75} data-nocheck="" />
-      <rect x={840} y={BAKKE - 6} width={110} height={8} rx={4} fill="#e2e8f0" opacity={0.6} data-nocheck="" />
-    </g>
-  );
-}
+type S = { sol: number; h: number; f: number; p: number; rett: number; vind: number; vaer: number; norge: number };
 
-function Trykk({ x, kind, o }: { x: number; kind: "H" | "L"; o: number }) {
-  if (o <= 0.01) return null;
-  return (
-    <g aria-hidden="true" opacity={op(o)}>
-      <circle cx={x} cy={BAKKE + 44} r={17} fill={kind === "H" ? "#1e3a5f" : "#5f1e2a"} stroke={kind === "H" ? "#7cc4ff" : "#fca5a5"} strokeWidth={2.5} />
-      <text x={x} y={BAKKE + 51} textAnchor="middle" fontSize={20} fontWeight={800} fill={kind === "H" ? "#bfdbfe" : "#fecaca"}>{kind}</text>
-    </g>
-  );
-}
+const L = (text: string, x: number, y: number, extra: Partial<Lab> = {}): Lab => ({ text, x, y, anchor: "middle", color: K.tekst, weight: 700, size: 14, halo: "#0f1c2a", ...extra });
 
-type S = { sol: number; h: number; f: number; p: number; vind: number; vaer: number };
-
-const L = (text: string, x: number, y: number, extra: Partial<Lab> = {}): Lab => ({ text, x, y, anchor: "middle", color: K.tekst, weight: 700, size: 14, ...extra });
-const EKV = L("ekvator", X0, 528, { color: K.varm, size: 13, anchor: "start", badge: [26, 520] });
-const SUB = L("subtropene", XS, 528, { color: "#fbbf24", size: 13, badge: [XS - 80, 520] });
-const MID = L("midlere breddegrader", XM - 30, 528, { color: K.gronn, size: 13, badge: [XM, 528] });
-const POL = L("polarområdene", 900, 528, { color: K.kald, size: 13, anchor: "end", badge: [920, 520] });
-const SONER = [EKV, SUB, MID, POL];
-const HAD = L("Hadleycellen", 205, 250, { color: K.varm, weight: 800, badge: [205, 250] });
-const FER = L("Ferrelcellen", 500, 270, { color: K.gronn, weight: 800, badge: [500, 270] });
-const POLC = L("polarcellen", 780, 290, { color: K.kald, weight: 800, badge: [780, 290] });
-const PASSAT = L("passatvind mot ekvator", 205, 412, { color: K.teal, size: 13, at: [205, BAKKE - 22], badge: [205, 400] });
-const VEST = L("vestavindsbeltet", 500, 412, { color: K.gronn, size: 13, at: [500, BAKKE - 22], badge: [500, 400] });
+const ITCZ = L("ekvatorialt lavtrykk (ITCZ)", CX, yB(0) - 10, { color: "#fecaca", badge: [CX, yB(0) - 12] });
+const SUBH = L("subtropisk høytrykk", CX, yB(30) - 10, { color: "#bfdbfe", badge: [CX, yB(30) - 12] });
+const SUBL = L("subpolart lavtrykk ved polarfronten", CX, yB(60) - 10, { color: "#fecaca", badge: [CX, yB(60) - 12] });
+const POLH = L("polart høytrykk", CX, yB(90) - 12, { color: "#bfdbfe", at: [CX, yB(90) + 22], badge: [CX + 60, yB(90) - 10] });
+const PX = (PANEL_X0 + PANEL_X1) / 2;
+const HAD = L("Hadleycellen", PX, (yB(0) + yB(30)) / 2 + 5, { color: K.varm, weight: 800, badge: [PX, (yB(0) + yB(30)) / 2] });
+const FER = L("Ferrelcellen", PX, (yB(30) + yB(60)) / 2 + 5, { color: K.gronn, weight: 800, badge: [PX, (yB(30) + yB(60)) / 2] });
+const POLC = L("polarcellen", PX, (yB(60) + yB(90)) / 2 + 5, { color: K.kald, weight: 800, badge: [PX, (yB(60) + yB(90)) / 2] });
+const SNITT = L("tverrsnitt: luft opp og ned", PX, 24, { color: K.dempet, size: 13, badge: [PX, 22] });
+const HOYDE = L("høyere opp i lufta", PX, 512, { color: K.dempet, size: 12, weight: 600, badge: [PX, 510] });
 
 const etiketter: Lab[][] = [
-  [...SONER, L("mer solenergi per areal nær ekvator", 230, 60, { color: K.sol, at: [128, BAKKE - 10], badge: [230, 60] }), L("mindre per areal mot polarområdene", 760, 60, { color: K.sol, at: [868, BAKKE - 10], badge: [760, 60] })],
-  [...SONER, HAD, L("varm luft stiger", 150, 140, { color: K.varm, at: [X0 + 22, 200], badge: [150, 150] }), L("luft synker i subtropene", 470, 150, { color: "#fbbf24", at: [XS - 22, 220], badge: [430, 160] }), PASSAT],
-  [...SONER, HAD, FER, POLC, PASSAT, VEST],
-  [...SONER, HAD, FER, POLC, PASSAT, VEST, L("mye nedbør", 150, 140, { color: K.regn, size: 13, at: [110, 200], badge: [150, 150] }), L("tørrere", 350, 140, { color: "#fbbf24", size: 13, at: [XS, 200], badge: [380, 150] })],
+  [
+    SNITT,
+    L("mest solenergi per areal ved ekvator", CX, yB(0) + 30, { color: K.sol, badge: [CX, yB(0) + 28] }),
+    L("lite solenergi per areal ved polene", CX, yB(80) + 26, { color: K.is, size: 13, badge: [CX, yB(80) + 22] }),
+  ],
+  [
+    SNITT, HOYDE, ITCZ, SUBH, HAD,
+    L("varm, fuktig luft stiger: skyer og kraftig regn", PX, yB(-15) + 5, { color: K.regn, size: 13, at: [IKON_X, yB(0) - 4], badge: [PX, yB(-15)] }),
+    L("lufta synker og varmes: tørt og klart", PX, yB(45) + 5, { color: "#fbbf24", size: 13, at: [IKON_X, yB(30)], badge: [PX, yB(45)] }),
+  ],
+  [SNITT, HOYDE, ITCZ, SUBH, SUBL, POLH, HAD, FER, POLC],
+  [
+    SNITT, HOYDE, HAD, FER, POLC,
+    L("stiplet: uten rotasjon", CX, yB(15) + 5, { color: "#cbd5e1", size: 13, badge: [CX, yB(15)] }),
+    L("avbøyes mot høyre", CX, yB(45) + 5, { color: K.tekst, size: 13, badge: [CX, yB(45)] }),
+    L("avbøyes mot venstre", CX, yB(-45) + 5, { color: K.tekst, size: 13, badge: [CX, yB(-45)] }),
+  ],
+  [
+    SNITT, HOYDE, HAD, FER, POLC,
+    L("nordøstpassat", CX, yB(15) + 5, { color: PASSAT, weight: 800, badge: [CX, yB(15)] }),
+    L("sørøstpassat", CX, yB(-15) + 5, { color: PASSAT, weight: 800, badge: [CX, yB(-15)] }),
+    L("vestavindsbeltet", CX, yB(45) + 5, { color: VEST, weight: 800, badge: [CX, yB(45)] }),
+    L("vestavindsbeltet", CX, yB(-45) + 5, { color: VEST, weight: 800, badge: [CX, yB(-45)] }),
+    L("polar østavind", CX, yB(74) + 5, { color: POLVIND, weight: 800, badge: [CX, yB(74)] }),
+    L("polar østavind", CX, yB(-74) + 5, { color: POLVIND, weight: 800, badge: [CX, yB(-74)] }),
+    L("Norge", CX + 104, yB(62) - 8, { color: K.tekst, size: 13, at: [CX + 104, yB(62) + 4], badge: [CX + 132, yB(62) - 8] }),
+  ],
 ];
 
 const def: Def<S> = {
   id: "klima-vindceller",
   tekst: {
-    heading: "Vindceller og dominerende vindbelter",
+    heading: "Det globale vindsystemet",
     title:
-      "Forenklet tverrsnitt av nordlig halvkule fra ekvator til polarområdene. Sola varmer mest nær ekvator. Varm luft stiger der, går mot subtropene i høyden og synker der. Langs bakken går passatvinden tilbake mot ekvator. Lenger nord ligger Ferrelcellen med vestavindsbeltet og polarcellen. Lavtrykk ved ekvator, høytrykk i subtropene. Ingen breddegrader eller tall.",
+      "Til venstre en skjematisk klode med breddegradene 0°, 30° og 60° nord og sør og polene. Ved ekvator ligger et lavtrykksbelte (ITCZ), ved 30° subtropiske høytrykk, ved 60° subpolare lavtrykk ved polarfronten og ved polene polare høytrykk. Til høyre et tverrsnitt med Hadleycellen, Ferrelcellen og polarcellen på begge halvkuler. Luft stiger ved ekvator og ved 60° og synker ved 30° og ved polene. Bakkevindene blåser fra høytrykk mot lavtrykk og avbøyes av jordrotasjonen: nordøstpassat og sørøstpassat mot ekvator, vestavindsbeltet mellom 30° og 60°, og polar østavind nærmest polene.",
     caption: "",
   },
-  faser: ["Ujevn oppvarming", "Hadleycellen", "Tre celler", "Nedbør og tørke"],
+  faser: ["Ujevn oppvarming", "Hadleycellen", "Tre celler", "Jordrotasjonen", "Vindbeltene"],
   status: [
-    "1. Solstrålene treffer jordoverflaten med ulike vinkler. Områdene rundt ekvator mottar mer solenergi per areal enn polarområdene.",
-    "2. Nær ekvator stiger varm luft. Lenger unna, i subtropene, synker lufta. Langs bakken går lufta tilbake mot ekvator som passatvind. Dette er Hadleycellen.",
-    "3. Lenger mot polene beskriver vi Ferrelcellen og polarcellen. På midlere breddegrader ligger vestavindsbeltet. Cellene er ikke lukkede rør med faste grenser.",
-    "4. Stigende, fuktig luft kan gi mye nedbør, mens synkende luft ofte gir tørrere forhold. Der lufta stiger nær ekvator, er det lavtrykk (L). Der den synker i subtropene, er det høytrykk (H).",
+    "1. Sola varmer mest der strålene treffer brattest, rundt ekvator. Mot polene fordeles den samme energien over et større areal, og det blir kaldere.",
+    "2. Ved ekvator stiger varm, fuktig luft. Det gir lavtrykk (ITCZ), skyer og mye regn. Høyt oppe strømmer lufta mot polene og synker rundt 30°. Der blir det høytrykk og tørt.",
+    "3. Rundt 60° møtes mild luft og kald polarluft ved polarfronten. Lufta stiger, og det blir lavtrykk. Ved polene synker kald luft og gir høytrykk. Slik får hver halvkule tre celler.",
+    "4. Uten rotasjon ville lufta strømmet rett fra høytrykk mot lavtrykk (stiplede piler). Jordrotasjonen svinger bevegelsen gradvis mot høyre på nordlig halvkule og mot venstre på sørlig halvkule (fargede piler).",
+    "5. Resultatet er faste vindbelter: passatvinder mot ekvator, vestavind mellom 30° og 60° og polar østavind nærmest polene. Norge ligger i vestavindsbeltet, nær polarfronten.",
   ],
   bilder: [
-    { sol: 1, h: 0, f: 0, p: 0, vind: 0, vaer: 0 },
-    { sol: 1, h: 0, f: 0, p: 0, vind: 0, vaer: 0 },
-    { sol: 0.25, h: 1, f: 0, p: 0, vind: 1, vaer: 0.5 },
-    { sol: 0, h: 1, f: 1, p: 1, vind: 1, vaer: 0.5 },
-    { sol: 0, h: 1, f: 1, p: 1, vind: 1, vaer: 1 },
+    { sol: 1, h: 0, f: 0, p: 0, rett: 0, vind: 0, vaer: 0, norge: 0 },
+    { sol: 1, h: 0, f: 0, p: 0, rett: 0, vind: 0, vaer: 0, norge: 0 },
+    { sol: 0.2, h: 1, f: 0, p: 0, rett: 0, vind: 0, vaer: 1, norge: 0 },
+    { sol: 0, h: 1, f: 1, p: 1, rett: 0, vind: 0, vaer: 1, norge: 0 },
+    { sol: 0, h: 1, f: 1, p: 1, rett: 1, vind: 1, vaer: 0.5, norge: 0 },
+    { sol: 0, h: 1, f: 1, p: 1, rett: 0, vind: 1, vaer: 0.5, norge: 1 },
   ],
   etiketter,
   keys: [
     { text: "Hadleycellen", color: K.varm, kind: "line" },
     { text: "Ferrelcellen", color: K.gronn, kind: "line" },
     { text: "polarcellen", color: K.kald, kind: "line" },
-    { text: "H høytrykk", color: "#7cc4ff", kind: "fill" },
-    { text: "L lavtrykk", color: "#fca5a5", kind: "fill" },
+    { text: "H høytrykk", color: HOY, kind: "fill" },
+    { text: "L lavtrykk", color: LAV, kind: "fill" },
   ],
-  notes: ["Forenklet tverrsnitt av nordlig halvkule, ikke i målestokk", "Pilene viser nord–sør-bevegelse og bevegelse opp og ned"],
+  notes: ["Skjematisk: like avstander mellom breddegradene, ikke i målestokk", "Beltene flytter seg nord og sør med årstidene"],
   viewBox: "0 0 960 540",
   tegn: (s, { sek }) => {
     const f = (sek * 0.05) % 1;
+    const beltO = Math.max(s.h, s.f);
     return (
       <>
         <KlimaDefs id={ID}>
-          <linearGradient id={`${ID}-himmel`} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#2c5878" />
-            <stop offset="40%" stopColor="#2a4d6b" />
-            <stop offset="100%" stopColor="#1b2d42" />
-          </linearGradient>
-          <linearGradient id={`${ID}-bakke`} x1="0" y1="0" x2="960" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#1f5a33" />
-            <stop offset="24%" stopColor="#3d6b3a" />
-            <stop offset="32%" stopColor="#c99a52" />
-            <stop offset="44%" stopColor="#c99a52" />
-            <stop offset="54%" stopColor="#4f6e42" />
-            <stop offset="80%" stopColor="#3f5a45" />
-            <stop offset="86%" stopColor="#cfdde6" />
-            <stop offset="100%" stopColor="#eef6fb" />
+          <radialGradient id={`${ID}-hav`} cx="42%" cy="40%" r="70%">
+            <stop offset="0%" stopColor="#2f6f9a" />
+            <stop offset="70%" stopColor="#1d4a6b" />
+            <stop offset="100%" stopColor="#12324a" />
+          </radialGradient>
+          <radialGradient id={`${ID}-lys`} cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+          </radialGradient>
+          <linearGradient id={`${ID}-varme`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#7cc4ff" stopOpacity="0.35" />
+            <stop offset="35%" stopColor="#ffb703" stopOpacity="0.05" />
+            <stop offset="50%" stopColor="#ff7a45" stopOpacity="0.5" />
+            <stop offset="65%" stopColor="#ffb703" stopOpacity="0.05" />
+            <stop offset="100%" stopColor="#7cc4ff" stopOpacity="0.35" />
           </linearGradient>
         </KlimaDefs>
-        <Landskap />
-        <Sol id={ID} x={XS} y={60} r={24} opacity={0.5 + 0.5 * Math.max(s.sol, s.vaer)} />
-        <Straaler o={s.sol} />
-        {/* skyer og regn der lufta stiger */}
-        <Sky id={ID} x={110} y={200} s={1.1} opacity={Math.max(s.h, 0.001)} regn={s.vaer} fase={sek} mork={0.6} />
-        <Sky id={ID} x={120} y={140} s={0.9} opacity={Math.max(s.h, 0.001)} />
-        <Sky id={ID} x={XM} y={230} s={0.8} opacity={Math.max(s.f, 0.001)} regn={s.vaer * 0.8} fase={sek + 0.4} mork={0.5} />
-        <g opacity={op(s.h)}>
-          <Pil pts={del(HADLEY, 0, 0.24)} farge={K.varm} w={5} />
-          <Pil pts={del(HADLEY, 0.24, 0.5)} farge={K.varm} w={5} />
-          <Pil pts={del(HADLEY, 0.5, 0.74)} farge="#fbbf24" w={5} />
-          <Pil pts={del(HADLEY, 0.74, 1)} farge={K.teal} w={5} />
-          <Strom pts={HADLEY} farge="#f8fafc" fase={f} antall={7} r={4} />
+        <Grunn />
+        {/* ujevn oppvarming */}
+        <g opacity={op(s.sol)}>
+          <circle cx={CX} cy={CY} r={R - 1} fill={`url(#${ID}-varme)`} data-nocheck="" />
+          {[0, 30, 60].map((b) => (
+            <Pil key={b} pts={[[18, yB(b)], [CX - hb(yB(b)) - (b ? 4 : 2), yB(b)]]} farge={K.sol} w={3} kant={false} opacity={b === 0 ? 1 : 0.7} />
+          ))}
         </g>
-        <g opacity={op(s.f)}>
-          <Pil pts={del(FERREL, 0, 0.24)} farge={K.gronn} w={4.5} />
-          <Pil pts={del(FERREL, 0.24, 0.5)} farge={K.gronn} w={4.5} />
-          <Pil pts={del(FERREL, 0.5, 0.74)} farge={K.gronn} w={4.5} />
-          <Pil pts={del(FERREL, 0.74, 1)} farge={K.gronn} w={4.5} />
-          <Strom pts={FERREL} farge="#f8fafc" fase={(f + 0.3) % 1} antall={6} r={4} />
+        {/* trykkbelter */}
+        <g opacity={op(beltO)}>
+          {BELTER.map(({ b, kind }) => {
+            const y = yB(b);
+            const w = hb(y);
+            const vis = b === 0 || Math.abs(b) === 30 ? s.h : s.f;
+            return (
+              <g key={b} opacity={op(vis)}>
+                <rect x={CX - w} y={y - 7} width={2 * w} height={14} fill={kind === "H" ? HOY : LAV} opacity={0.22} data-nocheck="" />
+                <Trykk x={CX - w + 16} y={y} kind={kind} o={1} />
+                <Trykk x={CX + w - 16} y={y} kind={kind} o={1} />
+              </g>
+            );
+          })}
+          <Trykk x={CX} y={yB(90) + 22} kind="H" o={s.p} r={12} />
+          <Trykk x={CX} y={yB(-90) - 22} kind="H" o={s.p} r={12} />
         </g>
-        <g opacity={op(s.p)}>
-          <Pil pts={del(POLAR, 0, 0.24)} farge={K.kald} w={4.5} />
-          <Pil pts={del(POLAR, 0.24, 0.5)} farge={K.kald} w={4.5} />
-          <Pil pts={del(POLAR, 0.5, 0.74)} farge={K.kald} w={4.5} />
-          <Pil pts={del(POLAR, 0.74, 1)} farge={K.kald} w={4.5} />
-          <Strom pts={POLAR} farge="#f8fafc" fase={(f + 0.6) % 1} antall={5} r={4} />
+        {/* vær der lufta stiger og synker */}
+        <g opacity={op(s.vaer)}>
+          <Sky id={ID} x={IKON_X} y={yB(0) - 18} s={0.42} regn={1} fase={sek} mork={0.7} />
+          <Sky id={ID} x={IKON_X} y={yB(60) - 18} s={0.36} regn={s.f} fase={sek + 0.3} mork={0.5} opacity={Math.max(0.001, s.f)} />
+          <Sky id={ID} x={IKON_X} y={yB(-60) - 18} s={0.36} regn={s.f} fase={sek + 0.6} mork={0.5} opacity={Math.max(0.001, s.f)} />
+          <Sol id={ID} x={IKON_X} y={yB(30)} r={10} />
+          <Sol id={ID} x={IKON_X} y={yB(-30)} r={10} />
         </g>
-        <Trykk x={X0 + 70} kind="L" o={s.vind} />
-        <Trykk x={XS} kind="H" o={s.vind} />
+        {/* cellene i tverrsnittet */}
+        {(
+          [
+            ["hadleyN", s.h, K.varm, 0],
+            ["hadleyS", s.h, K.varm, 0.5],
+            ["ferrelN", s.f, K.gronn, 0.2],
+            ["ferrelS", s.f, K.gronn, 0.7],
+            ["polarN", s.p, K.kald, 0.4],
+            ["polarS", s.p, K.kald, 0.9],
+          ] as const
+        ).map(([navn, o, farge, fo]) => {
+          const pts = CELLER[navn];
+          return (
+            <g key={navn} opacity={op(o)}>
+              {CELLEPILER[navn].map((d, i) => (
+                <Pil key={i} pts={d} farge={farge} w={4} />
+              ))}
+              <Strom pts={pts} farge="#f8fafc" fase={(f + fo) % 1} antall={5} r={3.5} />
+            </g>
+          );
+        })}
+        {/* bakkevind uten (stiplet) og med jordrotasjon (jevne sving) */}
+        <g opacity={op(s.rett)}>
+          {VINDBANER.map((b, i) => (
+            <Pil key={i} pts={b.rett} farge="#cbd5e1" w={3} dash="6 5" />
+          ))}
+        </g>
+        <g opacity={op(s.vind)}>
+          {VINDBANER.map((b, i) => (
+            <g key={i}>
+              <Pil pts={b.pts} farge={b.farge} w={5} />
+              <Strom pts={b.pts} farge="#f8fafc" fase={(f * 2 + i * 0.13) % 1} antall={2} r={3} />
+            </g>
+          ))}
+        </g>
+        <g opacity={op(s.norge)}>
+          <circle cx={CX + 104} cy={yB(62) + 4} r={6} fill="#ef4444" stroke="#fff" strokeWidth={2} />
+        </g>
       </>
     );
   },

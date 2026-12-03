@@ -15,7 +15,7 @@ export function GeografiFattigdomKart() {
   return (
     <figure aria-labelledby={id} className="geo-lys-flate my-8 space-y-3 rounded-xl border p-4">
       <h3 id={id} className="text-xl font-semibold">
-        Figur 8.1 – Andel som lever for under 3,00 dollar per dag
+        Figur 7.1 – Andel som lever for under 3,00 dollar per dag
       </h3>
       <GeografiVerdenskart
         rows={rows}
@@ -47,7 +47,7 @@ export function GeografiCo2Kart() {
   return (
     <figure aria-labelledby={id} className="geo-lys-flate my-8 space-y-3 rounded-xl border p-4">
       <h3 id={id} className="text-xl font-semibold">
-        Figur 8.6 – CO₂ per person fra fossil energi og industri, 2024
+        Figur 7.6 – CO₂ per person fra fossil energi og industri, 2024
       </h3>
       <GeografiVerdenskart
         rows={data.co2_2024}
@@ -85,7 +85,7 @@ export function GeografiCo2Serie() {
   return (
     <div className="space-y-2">
       <Diagram
-        heading="Figur 8.7 – CO₂ per person 1990–2024: Verden, Norge og Kina"
+        heading="Figur 7.7 – CO₂ per person 1990–2024: Verden, Norge og Kina"
         title="Linjediagram over CO₂ per person fra fossil energi og industri"
         caption="Global Carbon Budget (2025) via Our World in Data, CC BY 4.0. Samme definisjon og metode for alle år: territorielle utslipp fra fossil energi og industri per person. Ikke andre klimagasser, arealbruk eller forbruksbaserte utslipp. Siste år kan bli revidert i senere utgaver. Verdiene står i tabellen under (Andrew & Peters, 2025)."
         viewBox="0 0 900 400"
@@ -180,7 +180,7 @@ const GRENSER = [
 export function GeografiPlanetaereGrenser() {
   return (
     <Diagram
-      heading="Figur 8.4 – Ni planetære grenser, vurdering fra 2026"
+      heading="Figur 7.4 – Ni planetære grenser, vurdering fra 2026"
       title="Ni sektorer i en sirkel. Sju er merket som overskredet, to som innenfor grensen"
       caption="Egen forenklet tegning, ikke en kopi av PIKs grafikk. Inndelingen følger Planetary Health Check fra PIK 21. september 2026, der sju av ni grenser var overskredet. Sektorene er like store og viser ikke hvor langt hver grense er overskredet. Grensene påvirker hverandre (PIK, 2026)."
       viewBox="0 0 900 520"

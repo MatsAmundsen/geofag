@@ -1,5 +1,5 @@
 /**
- * Figur 4.11 (geografi kap. 4, «Innblikk: Østlandets leirsletter»): marin leire, ravine og jordbruk.
+ * Figur 3.11 (geografi kap. 3, «Innblikk: Østlandets leirsletter»): marin leire, ravine og jordbruk.
  * Skjematisk snitt: dyrkede flater på mulig marin leire, en ravine med bekk, og en stiplet prinsipplinje for
  * tidligere havnivå / marin grense. Ingen påvisning av kvikkleire, ingen beregnet fare, ingen stedfestet høyde
  * (figurteksten: NGU, u.å.-a, u.å.-b, u.å.-c; NIBIO, 2023). Konstruert terreng, ikke et bestemt sted.
