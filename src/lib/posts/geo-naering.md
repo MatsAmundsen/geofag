@@ -39,7 +39,7 @@ En butikkansatt og en sykepleier arbeider begge i tjenesteyting, men utfører sv
 
 ### Les tallene før vi lager forklaringen
 
-Figur 9.2 viser ekte tall fra SSBs nasjonalregnskap, med utvalgte år fra 1970 til 2023. Datagrunnlaget er tabell 09174, variabelen sysselsatte personer, med både lønnstakere og selvstendige. Vi bruker Norge samlet, ikke bare Fastlands-Norge, og enheten i grunnlaget er tusen personer. Uttrekket ble kontrollert 6. november 2026 og bygger på tabellversjonen oppdatert 28. mai 2026. År etter 2023 er foreløpige i denne versjonen og er ikke tatt med her (SSB, 2026a).
+Figur 8.2 viser ekte tall fra SSBs nasjonalregnskap, med utvalgte år fra 1970 til 2023. Datagrunnlaget er tabell 09174, variabelen sysselsatte personer, med både lønnstakere og selvstendige. Vi bruker Norge samlet, ikke bare Fastlands-Norge, og enheten i grunnlaget er tusen personer. Uttrekket ble kontrollert 6. november 2026 og bygger på tabellversjonen oppdatert 28. mai 2026. År etter 2023 er foreløpige i denne versjonen og er ikke tatt med her (SSB, 2026a).
 
 ```widget
 GeoNaeringStruktur
@@ -63,7 +63,7 @@ En **lokaliseringsfaktor** er et forhold som gjør et sted mer eller mindre aktu
 
 Transportkostnader knytter lokaliseringsvalget til avstanden mellom råvarer, produksjon og marked, altså kundene som kan kjøpe varen. Arbeidskraft handler ikke bare om lønn, men også om produktivitet og bestemte kvalifikasjoner. Nærhet til andre bedrifter kan gi tilgang på kompetanse, leverandører og infrastruktur som flere bruker. Samtidig kan slik nærhet øke konkurransen om arbeidskraft og lokaler, og dermed øke kostnadene. Den samme nærheten kan altså gi både fordeler og ulemper for en virksomhet (Isaksen, 2025).
 
-Figur 9.3 viser spørsmål vi kan bruke når vi sammenlikner mulige lokaliseringssteder for en bedrift. Modellen gir ingen universell poengsum eller sikker fasit, fordi virksomheter har forskjellige behov. Vi må begrunne hvilke faktorer vi undersøker, og skille dokumenterte opplysninger fra egne antakelser. Tilgang på en ressurs er heller ikke alene et argument for at ethvert inngrep bør godkjennes. Hensyn til arealbruk og berørte interesser må undersøkes i tillegg til bedriftsøkonomiske fordeler (Isaksen, 2025; Udir, u.å.).
+Figur 8.3 viser spørsmål vi kan bruke når vi sammenlikner mulige lokaliseringssteder for en bedrift. Modellen gir ingen universell poengsum eller sikker fasit, fordi virksomheter har forskjellige behov. Vi må begrunne hvilke faktorer vi undersøker, og skille dokumenterte opplysninger fra egne antakelser. Tilgang på en ressurs er heller ikke alene et argument for at ethvert inngrep bør godkjennes. Hensyn til arealbruk og berørte interesser må undersøkes i tillegg til bedriftsøkonomiske fordeler (Isaksen, 2025; Udir, u.å.).
 
 ```widget
 GeoNaeringLokalisering
@@ -93,7 +93,7 @@ De samme forbindelsene kan også spre en nedgang dersom virksomheten reduserer s
 
 Vi kan begynne med den direkte aktiviteten hos virksomheten som undersøkes, for eksempel produksjonen ved en fabrikk. Deretter følger vi innkjøp til leverandørene og videre bakover til deres egne innkjøp. Hvis vi også undersøker husholdningenes forbruk, legger vi til en annen type forbindelse i analysen. Vi må si tydelig fra om dette er med, ellers kan forskjellige anslag se mer sammenliknbare ut enn de er. En modell som følger leveranser, dekker ikke automatisk alle samfunnsvirkninger av virksomheten (SSB, 2026c).
 
-Figur 9.5 skiller forbindelser gjennom leveranser og inntekter fra belastninger som kan ramme andre. Pilene viser mulige sammenhenger, ikke dokumenterte pengebeløp eller et bestemt antall ekstra arbeidsplasser. Kjøp kan dessuten gå til leverandører i andre regioner eller land, framfor å bli i kommunen. Vi må derfor følge hvor leveransene faktisk kommer fra, før vi regner virkningen som lokal. Det er ikke nok at den første fabrikken har lokal adresse (SSB, 2026c).
+Figur 8.5 skiller forbindelser gjennom leveranser og inntekter fra belastninger som kan ramme andre. Pilene viser mulige sammenhenger, ikke dokumenterte pengebeløp eller et bestemt antall ekstra arbeidsplasser. Kjøp kan dessuten gå til leverandører i andre regioner eller land, framfor å bli i kommunen. Vi må derfor følge hvor leveransene faktisk kommer fra, før vi regner virkningen som lokal. Det er ikke nok at den første fabrikken har lokal adresse (SSB, 2026c).
 
 ```widget
 GeoNaeringRingvirkninger
@@ -163,7 +163,7 @@ Når vi bruker ordet verdiskaping, må vi ikke forveksle det med hele salgsinnte
 
 FNs miljøprogram omtaler blant annet kobber, gull, tinn og kobolt som materialer i mobiltelefoner og annen elektronikk. Slike materialer må hentes ut og bearbeides før de kan inngå i komponenter og ferdige produkter. Samtidig trengs arbeid med utvikling, samordning, transport og salg før telefonen blir tilgjengelig for en bruker. Etter bruk kan reparasjon, ombruk og gjenvinning bli viktige deler av produktets videre liv. En telefon knytter dermed sammen både materielle ressurser og tjenester gjennom flere aktiviteter (FNs miljøprogram [UNEP], 2019, 2023; Rolstadås, 2024).
 
-Figur 9.7 viser en forenklet verdikjede uten landnavn eller antatte ruter for en bestemt telefonmodell. Den er ikke en komplett leverandørliste, og pilene viser verken transportavstander, utslipp eller fordeling av fortjeneste. Vi kan bruke modellen til å velge spørsmål, men ikke til å slå fast opprinnelsen til egen telefon. Det ville kreve dokumentasjon fra den aktuelle modellen, leverandørene og tidsrommet vi undersøker. Når slike opplysninger mangler, lar vi leddet stå som ukjent framfor å fylle det med en gjetning (UNEP, 2019; Rolstadås, 2024).
+Figur 8.7 viser en forenklet verdikjede uten landnavn eller antatte ruter for en bestemt telefonmodell. Den er ikke en komplett leverandørliste, og pilene viser verken transportavstander, utslipp eller fordeling av fortjeneste. Vi kan bruke modellen til å velge spørsmål, men ikke til å slå fast opprinnelsen til egen telefon. Det ville kreve dokumentasjon fra den aktuelle modellen, leverandørene og tidsrommet vi undersøker. Når slike opplysninger mangler, lar vi leddet stå som ukjent framfor å fylle det med en gjetning (UNEP, 2019; Rolstadås, 2024).
 
 ```widget
 GeoNaeringVerdikjede
@@ -277,7 +277,7 @@ Definisjonene er forenklet fra fagavsnittenes kilder, særlig Langseth og Munthe
 
 ### 1. Les ekte næringsdata
 
-a. Bruk tabellen til figur 9.2. Oppgi tabellnummer, statistikkvariabel, enhet, år og geografisk avgrensning.
+a. Bruk tabellen til figur 8.2. Oppgi tabellnummer, statistikkvariabel, enhet, år og geografisk avgrensning.
 
 b. Regn ut primærnæringenes andel i 1970 fra antallet og totalen. Sammenlikn med 2023, og oppgi endringen i prosentpoeng.
 
@@ -328,7 +328,7 @@ c. Lag en kort anbefaling som skiller tiltak hos forbrukeren, virksomheten og my
 ### Fleip eller fakta?
 
 1. En nærings andel kan falle samtidig som antall sysselsatte i næringen øker.
-2. Tallene i figur 9.2 er konstruerte for å ligne utviklingen i Norge.
+2. Tallene i figur 8.2 er konstruerte for å ligne utviklingen i Norge.
 3. Utkontraktering betyr alltid at arbeidsoppgaver flyttes til et annet land.
 4. En ringvirkningsberegning viser automatisk hvor mange som ville vært arbeidsledige uten aktiviteten.
 5. Forbrukeransvar kan drøftes sammen med bedriftsbeslutninger og offentlige regler.

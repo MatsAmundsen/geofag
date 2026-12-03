@@ -7,8 +7,8 @@ import { join } from "node:path";
 // og figurnumrene i hvert kapittel skal være sammenhengende fra N.0 eller N.1.
 const ROOT = new URL("../", import.meta.url).pathname;
 const KAPITLER: Record<number, string> = {
-  1: "geo-verktoy", 2: "geo-feltarbeid", 3: "geo-indre-krefter", 4: "geo-landskap", 5: "geo-klima", 6: "geo-naturfare",
-  7: "geo-ressurser", 8: "geo-baerekraft", 9: "geo-naering", 10: "geo-befolkning", 11: "geo-migrasjon",
+  1: "geo-verktoy", 2: "geo-indre-krefter", 3: "geo-landskap", 4: "geo-klima", 5: "geo-naturfare", 6: "geo-ressurser",
+  7: "geo-baerekraft", 8: "geo-naering", 9: "geo-befolkning", 10: "geo-migrasjon", 11: "geo-feltarbeid",
 };
 const NUM = String.raw`\d{1,2}\.\d{1,2}[a-z]?`;
 const DEF = new RegExp(String.raw`Figur (${NUM})(?:\.|:| –|,) ?(?:kartdel|stedsdel|[A-ZÆØÅ0-9«{])`, "g");

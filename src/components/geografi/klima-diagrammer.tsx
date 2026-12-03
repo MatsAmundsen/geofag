@@ -6,7 +6,7 @@ export function GeografiKlimadiagram() {
   const temperatureY = (value: number) => 330 - (value + 10) * 8;
   const rainY = (value: number) => 330 - value * 2;
   return <div className="space-y-3">
-    <Diagram title="Klimanormaler 1991–2020 for Oslo – Blindern, stasjon 18700: temperatur som linje og nedbør som søyler" heading="Figur 5.1 – Klimanormaler for Oslo – Blindern"
+    <Diagram title="Klimanormaler 1991–2020 for Oslo – Blindern, stasjon 18700: temperatur som linje og nedbør som søyler" heading="Figur 4.1 – Klimanormaler for Oslo – Blindern"
       caption="Beregnede klimanormaler for 1991–2020, Oslo – Blindern, stasjon 18700, 94 meter over havet. Månedsmiddeltemperatur leses på venstre akse, normal månedsnedbør på høyre. Linje og punkter viser temperatur, søyler viser nedbør. Data fra Meteorologisk institutt (2021a, 2024). Normalene er ikke værvarsel eller enkeltårets målinger (Tveito, 2021)." viewBox="0 0 900 420" wide scroll>
       {() => <>
         <L x="85" y="40" fill={C.warm} size={17}>Temperatur (°C), linje</L>
@@ -42,7 +42,7 @@ export function GeografiKlimadiagram() {
 }
 
 export function GeografiKlimaScenario() {
-  return <Diagram title="To kvalitative utslippsscenarioer og en forsterkende tilbakekopling" heading="Figur 5.9 – Valg endrer utviklingen"
+  return <Diagram title="To kvalitative utslippsscenarioer og en forsterkende tilbakekopling" heading="Figur 4.9 – Valg endrer utviklingen"
     caption="Dette er kvalitative årsakskjeder, ikke temperaturkurver eller beregnede IPCC-baner. Lavere framtidige utslipp gir mindre oppvarming enn høyere utslipp. Tilbakekoplingen nederst viser hvordan tap av reflekterende snø og is kan forsterke oppvarming. Hvert scenario har usikkerhet, og ingen sannsynlighet for politiske valg er angitt (IPCC, 2023; Lindsey, 2009)." viewBox="0 0 900 440" wide scroll>
     {(m) => <>
       {[{ x: 35, name: "Lavere utslipp", next: "Mindre tilleggsoppvarming", color: C.teal }, { x: 465, name: "Høyere utslipp", next: "Større tilleggsoppvarming", color: C.warm }].map(({ x, name, next, color }) => <g key={name}>

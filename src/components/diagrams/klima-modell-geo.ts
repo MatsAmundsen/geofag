@@ -1,5 +1,5 @@
 /**
- * Geometri og farger for modellene i geografi kap. 5 (se klima-modell-kit.tsx for tegnedelene).
+ * Geometri og farger for modellene i geografi kap. 4 (se klima-modell-kit.tsx for tegnedelene).
  * Egen fil uten komponenter, så hurtigoppdatering i utvikling virker.
  */
 import { prng } from "./prosess-kit";

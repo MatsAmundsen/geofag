@@ -1,5 +1,5 @@
 /**
- * Breen i arbeid (geografi kap. 4, «Morener og smeltevannets avsetninger»): erosjon og transport under,
+ * Breen i arbeid (geografi kap. 3, «Morener og smeltevannets avsetninger»): erosjon og transport under,
  * i og på en dalbre, og hvor de ulike morenene avsettes.
  *
  * Øverst et lengdesnitt gjennom en tenkt dalbre (høyden overdrevet): fjellsiden over isen frostsprenges (2),

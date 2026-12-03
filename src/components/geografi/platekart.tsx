@@ -2,7 +2,7 @@ import kart from "@/lib/geografi-platekart.json";
 import { font } from "@/components/diagrams/svg-kit";
 
 /**
- * Felles vektorkart for figur 3.0 (plater) og 3.9 (varmeflekker): Millers sylindriske projeksjon,
+ * Felles vektorkart for figur 2.0 (plater) og 3.9 (varmeflekker): Millers sylindriske projeksjon,
  * sentrert på Stillehavet, tegnet for den mørke figurflaten. Data og kilder: scripts/geografi-platekart.mjs.
  */
 export const PLATEGRENSER = [

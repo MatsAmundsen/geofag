@@ -1,5 +1,5 @@
 /**
- * Figur 5.2 (geografi kap. 5, «Ujevn oppvarming setter lufta i bevegelse»): tre vindceller på nordlig halvkule.
+ * Figur 4.2 (geografi kap. 4, «Ujevn oppvarming setter lufta i bevegelse»): tre vindceller på nordlig halvkule.
  *
  * Et forenklet tverrsnitt fra ekvator til polarområdene. Bare begreper fra kapittelteksten: ujevn oppvarming,
  * varm luft som stiger nær ekvator (lavtrykk, mye nedbør), luft som synker i subtropene (høytrykk, tørrere forhold),

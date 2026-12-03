@@ -13,7 +13,7 @@ export const Route = createFileRoute("/geografi/")({
     topicHead({
       title: "Geografi",
       description:
-        "Geografi for Vg1 (GEO01-02): elleve kapitler om kart og feltarbeid, landskap, klima, naturfare, ressurser, bærekraft, næringsliv, befolkning og migrasjon.",
+        "Geografi for Vg1 (GEO01-02): elleve kapitler om kart, landskap, klima, naturfare, ressurser, bærekraft, næringsliv, befolkning, migrasjon og feltarbeid.",
       path: "/geografi",
     }),
   component: GeografiOversikt,
@@ -49,8 +49,9 @@ function GeografiOversikt() {
             <p className="mt-5 max-w-2xl text-base text-foreground/90 sm:text-lg">
               Geografi handler om hvorfor steder er som de er, og hvordan de henger sammen med resten
               av verden. Her finner du elleve kapitler for Vg1 Geografi, med fagtekst, kart, figurer og
-              oppgaver. Vi begynner med kart, kilder og feltarbeid. Så går vi videre til landskap, klima
-              og naturfare, og til slutt til ressurser, bærekraft, næringsliv, befolkning og migrasjon.
+              oppgaver. Vi begynner med kart og kilder. Så går vi videre til landskap, klima og naturfare,
+              og deretter til ressurser, bærekraft, næringsliv, befolkning og migrasjon. Til slutt
+              samler vi metodene i et eget kapittel om feltarbeid.
             </p>
           </div>
         </section>

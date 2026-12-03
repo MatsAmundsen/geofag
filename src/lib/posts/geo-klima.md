@@ -49,7 +49,7 @@ Rundt et lavtrykk strømmer luft nær bakken gjerne innover, mens luft stiger ov
 
 Et **klimadiagram** viser hvordan temperatur og nedbør fordeler seg gjennom årets måneder. Temperatur framstilles ofte som en linje, mens nedbør framstilles med søyler. Vi leser temperaturen i grader celsius og nedbøren i millimeter på hver sin akse. En høy nedbørsøyle betyr derfor ikke at temperaturen også er høy den måneden. Først når vi har lest begge variablene, kan vi beskrive årstidsmønsteret (Meteorologisk institutt, 2021b).
 
-Figur 5.1 viser klimanormaler for **Oslo – Blindern**, en virkelig målestasjon med stasjonsnummer 18700. Både temperatur og nedbør gjelder normalperioden 1991–2020, ikke været i et enkelt år. Temperaturene er månedsmidler i grader celsius, mens nedbøren er normale månedsmengder i millimeter. Verdiene er hentet fra Meteorologisk institutts publiserte normalfiler, uten at vi har endret tallene. Stasjonsnavn, periode, enheter og kilder følger derfor både figuren og tabellen (Meteorologisk institutt, 2021a, 2024).
+Figur 4.1 viser klimanormaler for **Oslo – Blindern**, en virkelig målestasjon med stasjonsnummer 18700. Både temperatur og nedbør gjelder normalperioden 1991–2020, ikke været i et enkelt år. Temperaturene er månedsmidler i grader celsius, mens nedbøren er normale månedsmengder i millimeter. Verdiene er hentet fra Meteorologisk institutts publiserte normalfiler, uten at vi har endret tallene. Stasjonsnavn, periode, enheter og kilder følger derfor både figuren og tabellen (Meteorologisk institutt, 2021a, 2024).
 
 Normalene er beregnede referanseverdier, ikke en liste over enkeltmålinger som kan leses direkte fra et instrument. Beregningene kan ta hensyn til blant annet stasjonsflytting, instrumentskifter og mangler i måleseriene. Slik forsøker meteorologene å skille klimaforhold fra andre endringer som kan påvirke registreringene. Verdiene beskriver denne stasjonens normalperiode, ikke hele Oslo eller en sikker værmelding for neste måned. Norsk klimaservicesenter opplyser også at enkelte normalverdier kan få mindre justeringer (Tveito, 2021; Norsk klimaservicesenter, 2025).
 
@@ -63,7 +63,7 @@ GeoKlimaDiagram
 
 Solstrålene treffer jordoverflaten med ulike vinkler, og derfor fordeles energien ujevnt over kloden. Områdene rundt ekvator mottar gjennom året mer solenergi per areal enn polarområdene. Luft og hav flytter energi mellom områdene og reduserer forskjellene som ellers ville oppstått. **Global sirkulasjon** er de store bevegelsesmønstrene som fordeler varme og fuktighet rundt jorda. Vi undersøker et mønster over lang tid, ikke et detaljert værkart for i dag (Lindsey, 2009; Met Office, u.å.).
 
-I en forenklet modell beskriver vi tre sirkulasjonsceller på hver halvkule, som vist i figur 5.2. Nær ekvator stiger varm luft, mens luft synker i de subtropiske områdene lenger unna. Den stigende lufta gir lavtrykk nær ekvator, og den synkende lufta gir høytrykk i subtropene (L og H i figur 5.2). Denne delen av sirkulasjonen kalles **Hadleycellen**, en stor sirkulasjon mellom ekvatorområdet og subtropene. Lenger mot polene beskriver vi Ferrelcellen og polarcellen, som inngår i det samlede mønsteret. Cellene er ikke lukkede rør med faste grenser, og virkelig vær er mer sammensatt (Met Office, u.å.).
+I en forenklet modell beskriver vi tre sirkulasjonsceller på hver halvkule, som vist i figur 4.2. Nær ekvator stiger varm luft, mens luft synker i de subtropiske områdene lenger unna. Den stigende lufta gir lavtrykk nær ekvator, og den synkende lufta gir høytrykk i subtropene (L og H i figur 4.2). Denne delen av sirkulasjonen kalles **Hadleycellen**, en stor sirkulasjon mellom ekvatorområdet og subtropene. Lenger mot polene beskriver vi Ferrelcellen og polarcellen, som inngår i det samlede mønsteret. Cellene er ikke lukkede rør med faste grenser, og virkelig vær er mer sammensatt (Met Office, u.å.).
 
 ```widget
 GeoKlimaVindceller
@@ -85,7 +85,7 @@ En **havstrøm** er en vedvarende bevegelse av sjøvann som kan transportere var
 
 **Golfstrømmen** er den varme overflatestrømmen som går fra Floridastredet og videre langs USAs østkyst. Lenger ute i Atlanterhavet fortsetter varmetransporten gjennom Den nordatlantiske strømmen og dens forgreninger. Langs Norge bruker vi navnet Den norske atlanterhavsstrømmen, ikke Golfstrømmen om selve strømmen. Varmt hav avgir energi til lufta, og vind kan føre varme og fuktighet videre mot land. Norges milde klima skyldes derfor et samspill mellom havstrømmer, vind og geografiske forhold (Barthel, u.å.; Dannevig & Harstveit, 2026).
 
-**Den atlantiske omveltningen** er sirkulasjonen som knytter nordgående overflatevann til sørovergående strømmer i dypet. Vi bruker forkortelsen AMOC etter det engelske navnet (*Atlantic Meridional Overturning Circulation*). Golfstrømmen og AMOC er ikke to navn på nøyaktig den samme havstrømmen. Figur 5.4 viser prinsippet med overflatestrøm og dyp returstrøm, ikke et fullstendig havkart. Vi skal heller ikke lese skissen som et varsel om når en framtidig endring skjer (Barthel, u.å.; NOAA, u.å.).
+**Den atlantiske omveltningen** er sirkulasjonen som knytter nordgående overflatevann til sørovergående strømmer i dypet. Vi bruker forkortelsen AMOC etter det engelske navnet (*Atlantic Meridional Overturning Circulation*). Golfstrømmen og AMOC er ikke to navn på nøyaktig den samme havstrømmen. Figur 4.4 viser prinsippet med overflatestrøm og dyp returstrøm, ikke et fullstendig havkart. Vi skal heller ikke lese skissen som et varsel om når en framtidig endring skjer (Barthel, u.å.; NOAA, u.å.).
 
 ```widget
 GeoKlimaHav
@@ -97,7 +97,7 @@ GeoKlimaHav
 
 En **klimasone** er et område som har bestemte fellestrekk i temperatur og nedbør. I Köppens klimainndeling brukes slike klimadata i sammenheng med vegetasjonens utbredelse. **Vegetasjon** er plantedekket i et område, og veksten avhenger blant annet av tilgjengelig vann. Temperatur, sollys og næringsstoffer påvirker også hvilke vekstvilkår planter møter gjennom året. Klimasoner hjelper oss derfor å se mønstre, men forklarer ikke alene alt som vokser et sted (Mamen, u.å.; Riebeek, 2011).
 
-Köppens inndeling har fem hovedgrupper: tropisk, tørt, varmtemperert, kaldtemperert og polart klima. Tropisk klima kjennetegnes av høye temperaturer gjennom året, men nedbøren kan variere mellom undertyper. I tørre klima er det lite nedbør sett i forhold til temperaturforholdene. Tempererte og polare grupper skilles blant annet gjennom temperaturene i kalde og varme måneder. Figur 5.5 viser hovedgruppene uten å late som de har rette grenser rundt hele jorda (Mamen, u.å.).
+Köppens inndeling har fem hovedgrupper: tropisk, tørt, varmtemperert, kaldtemperert og polart klima. Tropisk klima kjennetegnes av høye temperaturer gjennom året, men nedbøren kan variere mellom undertyper. I tørre klima er det lite nedbør sett i forhold til temperaturforholdene. Tempererte og polare grupper skilles blant annet gjennom temperaturene i kalde og varme måneder. Figur 4.5 viser hovedgruppene uten å late som de har rette grenser rundt hele jorda (Mamen, u.å.).
 
 ```widget
 GeoKlimaSoner
@@ -127,7 +127,7 @@ Bak fjellene ligger **lesiden**, siden som er skjermet fra den innkommende vinde
 
 **Fønvind** er forholdsvis varm og tørr vind som kommer ned på lesiden av fjell. Når luft synker, øker trykket, og sammenpressingen gjør at lufta varmes opp. Uten tilførsel av fuktighet synker den relative luftfuktigheten samtidig som temperaturen stiger. **Relativ luftfuktighet** forteller hvor nær lufta er metning ved den temperaturen den har. Varmen skyldes altså ikke at lufta kommer nærmere sola, men prosessene under nedsynkingen (Harstveit, 2024).
 
-Regn på losiden kan inngå i en fønsituasjon, men er ikke et nødvendig vilkår. Luft kan også føres ned fra høyere luftlag gjennom mer sammensatte bevegelser over fjellene. Derfor blir forklaringen feil dersom vi alltid krever at skyene først må regne fra seg. Figur 5.6 viser den enkle årsakskjeden, uten å beregne temperaturer for en bestemt norsk dal. Vi bruker modellen til å forklare retningen på endringen, ikke til å lage et værvarsel (Harstveit, 2024).
+Regn på losiden kan inngå i en fønsituasjon, men er ikke et nødvendig vilkår. Luft kan også føres ned fra høyere luftlag gjennom mer sammensatte bevegelser over fjellene. Derfor blir forklaringen feil dersom vi alltid krever at skyene først må regne fra seg. Figur 4.6 viser den enkle årsakskjeden, uten å beregne temperaturer for en bestemt norsk dal. Vi bruker modellen til å forklare retningen på endringen, ikke til å lage et værvarsel (Harstveit, 2024).
 
 ```widget
 GeoKlimaFon
@@ -155,7 +155,7 @@ Mennesker øker drivhusgassene blant annet gjennom fossil forbrenning, jordbruk 
 
 **Karbonkretsløpet** er utvekslingen av karbon mellom atmosfæren, levende organismer, jord, hav og berggrunn. **Fotosyntese** er prosessen der planter bruker solenergi til å bygge organiske stoffer fra CO₂ og vann. Karbon blir dermed tatt opp fra lufta og lagret i plantematerialet som dannes. Gjennom **celleånding**, prosessen som frigjør energi fra organiske stoffer, kan CO₂ sendes tilbake. Nedbrytning og forbrenning kan også føre karbon videre fra lagre til atmosfæren (Riebeek, 2011).
 
-Havet utveksler CO₂ med atmosfæren, og karbon kan føres mellom overflatevann og dypere vannmasser. Karbon finnes også i berggrunn og fossile brensler, der lagringen kan være langvarig. Når vi brenner fossile brensler, flytter vi karbon fra slike lagre inn i det raske kretsløpet. Naturens opptak fjerner ikke hele tilførselen, og dermed øker mengden CO₂ i atmosfæren. Figur 5.8 viser utvalgte overføringer uten å framstille pilene som et fullstendig karbonregnskap (Riebeek, 2011; IPCC, 2023).
+Havet utveksler CO₂ med atmosfæren, og karbon kan føres mellom overflatevann og dypere vannmasser. Karbon finnes også i berggrunn og fossile brensler, der lagringen kan være langvarig. Når vi brenner fossile brensler, flytter vi karbon fra slike lagre inn i det raske kretsløpet. Naturens opptak fjerner ikke hele tilførselen, og dermed øker mengden CO₂ i atmosfæren. Figur 4.8 viser utvalgte overføringer uten å framstille pilene som et fullstendig karbonregnskap (Riebeek, 2011; IPCC, 2023).
 
 ```widget
 GeoKlimaKarbon
@@ -175,7 +175,7 @@ Naturlige variasjoner påvirker fortsatt enkeltår og kan forsterke eller dempe 
 
 Et **utslippsscenario** er en beskrivelse av mulig framtidig utvikling i utslipp under bestemte forutsetninger. Forutsetningene kan handle om energibruk, teknologi, økonomi, politikk og hvordan samfunnene utvikler seg. Klimamodeller brukes deretter til å undersøke hvordan klimasystemet kan reagere på ulike påvirkninger. Et scenario er derfor ikke en fasit eller en værmelding for en bestemt framtidig dato. Vi må lese resultatene som betingede svar: Dette kan følge dersom forutsetningene blir oppfylt (IPCC, 2023).
 
-Lavere framtidige utslipp gir mindre oppvarming enn høyere utslipp, men utviklingen har også usikkerhet. Noe usikkerhet skyldes hvilke valg mennesker gjør, mens noe gjelder klimasystemets respons og naturlige variasjon. Vi må derfor skille usikkerhet om størrelsen fra spørsmålet om oppvarmingens grunnleggende årsak. Figur 5.9 sammenlikner kvalitative årsakskjeder, ikke målte temperaturer eller beregnede IPCC-kurver. Figuren angir heller ingen sannsynlighet for at land velger den ene eller andre utslippsutviklingen (IPCC, 2023).
+Lavere framtidige utslipp gir mindre oppvarming enn høyere utslipp, men utviklingen har også usikkerhet. Noe usikkerhet skyldes hvilke valg mennesker gjør, mens noe gjelder klimasystemets respons og naturlige variasjon. Vi må derfor skille usikkerhet om størrelsen fra spørsmålet om oppvarmingens grunnleggende årsak. Figur 4.9 sammenlikner kvalitative årsakskjeder, ikke målte temperaturer eller beregnede IPCC-kurver. Figuren angir heller ingen sannsynlighet for at land velger den ene eller andre utslippsutviklingen (IPCC, 2023).
 
 ### Tilbakekoplinger endrer styrken
 
@@ -345,7 +345,7 @@ Definisjonene er forenklet fra de forklarte fagavsnittene og deres kilder, særl
 
 ### 1. Les før vi forklarer
 
-a. Les klimadiagrammet for Oslo – Blindern i figur 5.1. Oppgi stasjonsnummer og normalperiode. Oppgi hvilken akse som viser temperatur, og hvilken som viser nedbør.
+a. Les klimadiagrammet for Oslo – Blindern i figur 4.1. Oppgi stasjonsnummer og normalperiode. Oppgi hvilken akse som viser temperatur, og hvilken som viser nedbør.
 
 b. Finn varmeste og kaldeste måned i normalperioden. Regn ut temperaturforskjellen, og summer de tolv månedsnormalene for nedbør.
 
@@ -353,11 +353,11 @@ c. Forklar hvorfor én stasjonsnormal ikke beskriver alle steder i Oslo eller vi
 
 ### 2. Følg lufta og vannet
 
-a. Bruk figur 5.2 og 5.3 til å forklare forskjellen mellom drivkraften bak vind og avbøyningen av vinden.
+a. Bruk figur 4.2 og 4.3 til å forklare forskjellen mellom drivkraften bak vind og avbøyningen av vinden.
 
 b. Lag en årsakskjede fra ujevn soloppvarming til store vindmønstre. Marker hvor modellen er forenklet.
 
-c. Bruk figur 5.4 og Barthel (u.å.) til å forklare hvorfor Golfstrømmen, norske atlanterhavsstrømmer og AMOC ikke er utskiftbare navn.
+c. Bruk figur 4.4 og Barthel (u.å.) til å forklare hvorfor Golfstrømmen, norske atlanterhavsstrømmer og AMOC ikke er utskiftbare navn.
 
 ### 3. Sammenlikn kyst, innland og fjell
 

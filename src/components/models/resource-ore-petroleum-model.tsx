@@ -560,7 +560,7 @@ function GeografiPetroleumSteg({ initialStep }: { initialStep: number }) {
       {PETROLEUM_STEG.map(([title], i) => <Button key={title} variant={step === i ? "default" : "secondary"} aria-pressed={step === i} onClick={() => setStep(i)}>{i + 1}. {title}</Button>)}
     </div>
     <p aria-live="polite" className="rounded-lg border border-border p-4"><strong>{step + 1}. {PETROLEUM_STEG[step][0]}: </strong>{PETROLEUM_STEG[step][1]}</p>
-    <Diagram title="Prinsippsnitt av en foldet petroleumsfelle med kildebergart, migrasjon, reservoar og takbergart" heading="Figur 7.4 – Fem trinn gjennom et petroleumssystem"
+    <Diagram title="Prinsippsnitt av en foldet petroleumsfelle med kildebergart, migrasjon, reservoar og takbergart" heading="Figur 6.4 – Fem trinn gjennom et petroleumssystem"
       caption="Forenklet geometri tilpasset fra Geofag-modellen. Forklaringstrinnene er ikke en full geologisk tidslinje. Ingen mengder, temperaturgrenser eller lekkasjeprosenter beregnes. Fargeflatene i reservoaret illustrerer væske i porer, ikke hulrom med innsjøer. Kilde: Norskpetroleum (2024)." viewBox="0 0 540 350" wide scroll>
       {(m) => <>
         <rect x="20" y="45" width="500" height="265" fill="#182732" />

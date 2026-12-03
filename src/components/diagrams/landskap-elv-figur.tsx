@@ -1,5 +1,5 @@
 /**
- * Figur 4.8 (geografi kap. 4, «Meanderen flytter seg», «Elveslette og elveterrasse», «Delta og raviner»):
+ * Figur 3.8 (geografi kap. 3, «Meanderen flytter seg», «Elveslette og elveterrasse», «Delta og raviner»):
  * fire elveprosesser i samme skråperspektiv. Valg mellom fire bilder, ikke en avspilt kjede: meander og
  * avsnøring kan henge sammen, men terrasse og delta er egne prosesser (figurteksten). Ingen tidsintervaller,
  * strømhastigheter eller målestokk. Terrenget er konstruert og viser ikke et bestemt sted.

@@ -11,7 +11,7 @@ export function GeografiNaeringsstruktur() {
   const sum = (andeler: number[], n: number) => andeler.slice(0, n).reduce((a, b) => a + b, 0);
   const siste = NAERING_STRUKTUR.at(-1)!;
   return <div className="space-y-3">
-    <Diagram title="Andel sysselsatte i tre næringsgrupper i Norge, utvalgte år 1970–2023, beregnet fra SSB tabell 09174" heading="Figur 9.2 – Næringsstruktur i Norge, 1970–2023"
+    <Diagram title="Andel sysselsatte i tre næringsgrupper i Norge, utvalgte år 1970–2023, beregnet fra SSB tabell 09174" heading="Figur 8.2 – Næringsstruktur i Norge, 1970–2023"
       caption="Data fra Statistisk sentralbyrå (2026a), tabell 09174, sysselsatte personer: lønnstakere og selvstendige. Norge samlet, ikke bare Fastlands-Norge. Egen gruppering og prosentberegning. Tjenesteyting er beregnet rest. Rette linjer forbinder sju valgte år og viser ikke observerte mellomår."
       viewBox="0 0 1000 410" wide scroll>
       {() => <>
@@ -51,13 +51,13 @@ function Boks({ x, y, tittel, tekst, farge = C.teal }: { x: number; y: number; t
 
 export function GeografiLokaliseringsfaktorer() {
   const faktorer = [["Råvarer og energi", "Hva trengs, og hvor finnes det?"], ["Arbeidskraft", "Hvilken kompetanse trengs?"], ["Marked", "Hvor finnes kundene?"], ["Transport og infrastruktur", "Hva må flyttes og samordnes?"], ["Andre virksomheter", "Hva kan nærhet bety?"], ["Rammer og berørte", "Hvilke hensyn må undersøkes?"]];
-  return <Diagram title="Seks spørsmål om lokalisering, uten poeng eller rangering av steder" heading="Figur 9.3 – Hvorfor ligger virksomheten her?" caption="Egen kvalitativ spørsmålsmodell etter Isaksen (2025), med ressurs- og arealperspektivet fra Udir (u.å.). Ingen vekter eller beregnet fasit. Rjukan viser hvorfor blant annet energitilgang må ses sammen med transport, kunnskap og historiske forhold (UNESCO, u.å.; Moe og Thorsnæs, 2026)." viewBox="0 0 900 255" wide scroll>
+  return <Diagram title="Seks spørsmål om lokalisering, uten poeng eller rangering av steder" heading="Figur 8.3 – Hvorfor ligger virksomheten her?" caption="Egen kvalitativ spørsmålsmodell etter Isaksen (2025), med ressurs- og arealperspektivet fra Udir (u.å.). Ingen vekter eller beregnet fasit. Rjukan viser hvorfor blant annet energitilgang må ses sammen med transport, kunnskap og historiske forhold (UNESCO, u.å.; Moe og Thorsnæs, 2026)." viewBox="0 0 900 255" wide scroll>
     {() => <>{faktorer.map(([tittel, tekst], i) => <Boks key={tittel} x={20 + i % 3 * 297} y={25 + Math.floor(i / 3) * 115} tittel={tittel} tekst={tekst} />)}</>}
   </Diagram>;
 }
 
 export function GeografiRingvirkninger() {
-  return <Diagram title="Leverandørvirkninger, inntektsforbindelser og eksterne belastninger må undersøkes hver for seg" heading="Figur 9.5 – Ulike forbindelser fra en virksomhet" caption="Egen kvalitativ modell etter SSB (2026c) og Onshuus og Idsø (2025). Pilene viser mulige forbindelser, ikke beløp, sikre jobbeffekter eller full samfunnsøkonomisk lønnsomhet. SSBs omtalte leverandøranalyse omfatter ikke alle inntekts- og forbruksvirkninger." viewBox="0 0 920 425" wide scroll>
+  return <Diagram title="Leverandørvirkninger, inntektsforbindelser og eksterne belastninger må undersøkes hver for seg" heading="Figur 8.5 – Ulike forbindelser fra en virksomhet" caption="Egen kvalitativ modell etter SSB (2026c) og Onshuus og Idsø (2025). Pilene viser mulige forbindelser, ikke beløp, sikre jobbeffekter eller full samfunnsøkonomisk lønnsomhet. SSBs omtalte leverandøranalyse omfatter ikke alle inntekts- og forbruksvirkninger." viewBox="0 0 920 425" wide scroll>
     {(m) => <>
       <Boks x={20} y={160} tittel="Virksomheten" tekst="Direkte aktivitet" />
       <Boks x={345} y={20} tittel="Innkjøp" tekst="Leverandører og underleverandører" />
@@ -72,7 +72,7 @@ export function GeografiRingvirkninger() {
 }
 
 export function GeografiTelefonVerdikjede() {
-  return <Diagram title="Forenklede aktiviteter fra råvare til bruk, reparasjon og gjenvinning, uten antatte leverandørland" heading="Figur 9.7 – En telefon gjennom flere aktiviteter" caption="Egen skjematisk modell etter Rolstadås (2024) og UNEP (2019, 2023). Forenklet, ikke komplett leverandørliste. Ingen telefonmodells faktiske rute, landfordeling, utslipp eller fortjeneste er lagt inn. Utvikling, innkjøp og transport kan knytte flere ledd sammen. Ombruk og gjenvinning er mulige videre veier, ikke en garanti om at alle materialer går i kretsløp." viewBox="0 0 940 390" wide scroll>
+  return <Diagram title="Forenklede aktiviteter fra råvare til bruk, reparasjon og gjenvinning, uten antatte leverandørland" heading="Figur 8.7 – En telefon gjennom flere aktiviteter" caption="Egen skjematisk modell etter Rolstadås (2024) og UNEP (2019, 2023). Forenklet, ikke komplett leverandørliste. Ingen telefonmodells faktiske rute, landfordeling, utslipp eller fortjeneste er lagt inn. Utvikling, innkjøp og transport kan knytte flere ledd sammen. Ombruk og gjenvinning er mulige videre veier, ikke en garanti om at alle materialer går i kretsløp." viewBox="0 0 940 390" wide scroll>
     {(m) => <>
       <Boks x={15} y={20} tittel="Råvarer" tekst="Materialer hentes og bearbeides" />
       <Boks x={335} y={20} tittel="Komponenter" tekst="Deler framstilles og samordnes" />

@@ -4,7 +4,7 @@ export function EarthRadiationBudgetDiagram({ geografi = false }: { geografi?: b
   return (
     <Diagram
       title={geografi ? "Sollys inn, varmestråling ut og stråling tilbake mot bakken" : "Jordas energibudsjett: 340 watt per kvadratmeter inn, 29 prosent reflektert, 23 prosent i atmosfæren og 48 prosent ved overflaten"}
-      heading={geografi ? "Figur 5.7 – Den naturlige drivhuseffekten" : "Jordas energibudsjett"}
+      heading={geografi ? "Figur 4.7 – Den naturlige drivhuseffekten" : "Jordas energibudsjett"}
       caption={geografi ? "Overflaten tar opp solenergi og sender ut varmestråling. Drivhusgasser tar opp og sender ut stråling i flere retninger, også nedover. Mer drivhusgass reduserer i utgangspunktet varmetapet til verdensrommet. Figuren viser utvalgte prosesser uten energitall. Pilbreddene er ikke mål på energimengder (Lindsey, 2009; NASA, u.å.-a)." : "Av 340 watt per kvadratmeter som treffer jorda, kastes 29 prosent tilbake. 23 prosent tas opp i atmosfæren og 48 prosent ved overflaten. Hele jordas system tar opp omtrent 240 watt per kvadratmeter (NASA, 2009)."}
       scroll={geografi}
       viewBox="0 0 900 480"

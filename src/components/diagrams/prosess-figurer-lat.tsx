@@ -308,7 +308,7 @@ export const BotnEggTindFigurLat = lat<FigurProps>(
   () => import("./botn-egg-tind-figur").then((m) => m.BotnEggTindFigur),
 );
 
-/** Breen i arbeid (geografi kap. 4): SVG med tidslinje, lastes først når figuren nærmer seg skjermen. Målene er målt i Chrome ved 390, 700 og 1280 px. */
+/** Breen i arbeid (geografi kap. 3): SVG med tidslinje, lastes først når figuren nærmer seg skjermen. Målene er målt i Chrome ved 390, 700 og 1280 px. */
 export const BreArbeidFigurLat = lat<FigurProps>(
   { ...BRE_ARBEID_TEKST, smal: [520, 738], bred: [960, 640], over: [204.5, 14], under: [320, 190] },
   () => import("./bre-arbeid-figur").then((m) => m.BreArbeidFigur),

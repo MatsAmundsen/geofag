@@ -12,7 +12,7 @@ export function GeografiTjenesteKart() {
   return (
     <figure aria-labelledby={id} className="geo-lys-flate my-8 space-y-3 rounded-xl border p-4">
       <h3 id={id} className="text-xl font-semibold">
-        Figur 9.1 – Andel sysselsatte i tjenesteyting, 2023
+        Figur 8.1 – Andel sysselsatte i tjenesteyting, 2023
       </h3>
       <GeografiVerdenskart
         rows={tjeneste.land}
@@ -43,7 +43,7 @@ export function GeografiTjenesteKart() {
 export function GeografiRjukanLokator() {
   return (
     <figure className="my-6 space-y-3">
-      <h3 className="font-semibold">Figur 9.4 – Rjukan, Vemork og Mæl i Tinn</h3>
+      <h3 className="font-semibold">Figur 8.4 – Rjukan, Vemork og Mæl i Tinn</h3>
       <GeografiDatakart
         data={rjukan as GeoJsonObject}
         center={[59.9, 8.65]}

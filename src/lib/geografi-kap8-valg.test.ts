@@ -12,7 +12,7 @@ test("lokal transportberegning bruker kontrollerte 2020-faktorer og bare CO₂",
   assert.doesNotMatch(ui, /localStorage|sessionStorage|fetch\(|https?:/);
   assert.match(ui, /ikke alle klimagasser/); assert.match(ui, /pandemiår/); assert.match(ui, /belegg/); assert.match(ui, /Nullstill/);
 });
-test("HDI og BNP gjelder samme år, og figur 8.5 bygger på NFBA under CC BY-SA 4.0", () => {
+test("HDI og BNP gjelder samme år, og figur 7.5 bygger på NFBA under CC BY-SA 4.0", () => {
   assert.equal(HDI_BNP.length, 8); assert.ok(HDI_BNP.every((d) => d.ar === 2023 && d.hdi > 0 && d.hdi <= 1 && d.bnpPPP > 0));
   assert.equal(HDI_BNP.find((d) => d.iso3 === "NOR")?.hdi, .97);
   const md = readFileSync(new URL("./posts/geo-baerekraft.md", import.meta.url), "utf8");

@@ -92,7 +92,7 @@ To land kan ha forskjellig fødselsrate selv om kvinner får barn etter ganske l
 
 **Fruktbarhet** i demografi handler om fødslene i en befolkning, ikke bare biologisk evne til å få barn. **Samlet fruktbarhetstall**, forkortet SFT, summerer et bestemt års aldersspesifikke fruktbarhetsrater for kvinner 15–49 år. Det uttrykker hvor mange barn en kvinne ville få dersom årets mønster gjaldt gjennom hele fødeperioden. Beregningen forutsetter også at dødsfall ikke forekommer i denne perioden. SFT er derfor et periodemål, ikke det endelige barnetallet til alle kvinnene som lever i landet (Solerød & Tønnessen, 2026).
 
-SSBs registrerte SFT for Norge var 1,48 barn per kvinne i 2025. I 2023 var det 1,40, og i 2024 var det 1,44. Dette viser en økning etter det lave nivået i 2023, ikke en tilbakevending til nivået i 1970. Senere i kapitlet kan vi sammenlikne utvalgte år i figur 10.8. Alle verdiene har samme nasjonale avgrensning og samme måleenhet (SSB, 2026b).
+SSBs registrerte SFT for Norge var 1,48 barn per kvinne i 2025. I 2023 var det 1,40, og i 2024 var det 1,44. Dette viser en økning etter det lave nivået i 2023, ikke en tilbakevending til nivået i 1970. Senere i kapitlet kan vi sammenlikne utvalgte år i figur 9.8. Alle verdiene har samme nasjonale avgrensning og samme måleenhet (SSB, 2026b).
 
 Et SFT på omtrent 2,1 omtales ofte som reproduksjonsnivå i befolkninger med lav dødelighet. Det innebærer omtrent at en generasjon kvinner blir erstattet av en like stor ny generasjon. Nivået er ikke en universell konstant, siden blant annet overlevelse og kjønnsfordeling ved fødsel spiller inn. Det betyr heller ikke at folketallet stopper å endre seg straks SFT når denne verdien. Aldersfordelingen og migrasjonen påvirker fortsatt hvor mange som fødes, dør og bor i landet (Solerød & Tønnessen, 2026; Tønnessen, 2024).
 
@@ -343,7 +343,7 @@ Vi kan undersøke kommunens offentlige aldersstatistikk sammen med en tur i nær
 
 ### 1. Forstå: bruk grunnformelen
 
-a. Finn tallene for fødte, døde, innflyttinger og utflyttinger i Norge i 2025 i figur 10.3. Beregn naturlig tilvekst og nettoinnflytting hver for seg.
+a. Finn tallene for fødte, døde, innflyttinger og utflyttinger i Norge i 2025 i figur 9.3. Beregn naturlig tilvekst og nettoinnflytting hver for seg.
 
 b. Summer de to resultatene, og sammenlikn med registrert folketilvekst på 33 060. Regn ut avviket og forklar hvorfor det ikke skal skjules.
 
@@ -359,7 +359,7 @@ c. Regn den naturlige tilveksten i promille og prosent. Forklar hvorfor denne ik
 
 ### 3. Bruke: les to befolkningspyramider
 
-a. Bruk figur 10.5 og tabellene under panelene. Oppgi land, år, enhet, nevner, kjønnsplassering og hvordan gruppen 80+ er avgrenset.
+a. Bruk figur 9.5 og tabellene under panelene. Oppgi land, år, enhet, nevner, kjønnsplassering og hvordan gruppen 80+ er avgrenset.
 
 b. Sammenlikn de nederste tre aldersgruppene i Japan og Niger. Summer begge kjønn og kontroller mot andelene under 15 år i teksten, med rimelig avrunding.
 
@@ -383,7 +383,7 @@ c. Drøft hvordan produksjon, fordeling og forbruk påvirker konklusjonen. Vis m
 
 ### 6. Bruke og mene: planlegg for eldre, uten en sikker fasit
 
-a. Bruk figur 10.8 og finn eldreandel og aldersforhold i 2026 og i MMM-scenarioet for 2050. Skill prosent av alle fra antall eldre per hundre i alderen 15–64.
+a. Bruk figur 9.8 og finn eldreandel og aldersforhold i 2026 og i MMM-scenarioet for 2050. Skill prosent av alle fra antall eldre per hundre i alderen 15–64.
 
 b. Finn en datert regional framskriving for egen kommune hos SSB. Noter publiseringsår, alternativ og aldersgrenser, og sammenlikn ikke direkte med en annen framskrivingsutgave uten å oppgi forskjellen.
 

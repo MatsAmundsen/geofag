@@ -98,7 +98,7 @@ Datasiden om ekstrem fattigdom hos Our World in Data bygger på Verdensbankens P
 GeoBaerekraftTre
 ```
 
-Figur 8.3 viser dimensjonene som tre overlappende sirkler, med eksempler på hensyn vi må undersøke. Sirklene er en begrepsmodell, ikke målte arealer eller en regel om at alle skader kan erstattes med penger. FN-sambandet peker på at hensyn kan komme i konflikt både mellom og innenfor dimensjonene (FN-sambandet, 2026). Vi må derfor begrunne avveiningene og undersøke rettigheter, ikke bare si at løsningen ligger «midt mellom» interessene.
+Figur 7.3 viser dimensjonene som tre overlappende sirkler, med eksempler på hensyn vi må undersøke. Sirklene er en begrepsmodell, ikke målte arealer eller en regel om at alle skader kan erstattes med penger. FN-sambandet peker på at hensyn kan komme i konflikt både mellom og innenfor dimensjonene (FN-sambandet, 2026). Vi må derfor begrunne avveiningene og undersøke rettigheter, ikke bare si at løsningen ligger «midt mellom» interessene.
 
 ### En felles plan, ikke en garanti
 

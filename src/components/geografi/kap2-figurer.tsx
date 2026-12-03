@@ -10,7 +10,7 @@ import {
 } from "@/components/geografi/figur-kit";
 
 /**
- * Figurer til Geografi kapittel 2 (feltarbeid). Lastes lazy fra poster-widget-renderer.
+ * Figurer til Geografi kapittel 11 (feltarbeid). Lastes lazy fra poster-widget-renderer.
  * Alle skoleområder er oppdiktede, og alle tall er de konstruerte øvingstallene fra
  * kapitteltekstene (A: 10,0/10,2/10,4 °C, B: 11,0/11,2/11,4 °C). Ingen eksterne kartdata.
  */
@@ -64,7 +64,7 @@ function UtvalgFigur() {
   };
   return (
     <GeoFigur
-      heading="Figur 2.0 – Mønsterkart: hvor skal vi måle?"
+      heading="Figur 11.0 – Mønsterkart: hvor skal vi måle?"
       caption="Velg utvalgsmetode og se hvilke deler av skolegården som blir med. Hvor mange og hvilke punkter trengs før vi kan si noe om et mønster?"
       kilde={EGEN}
       action={<Merkelapp>Oppdiktet skolegård</Merkelapp>}
@@ -138,7 +138,7 @@ function StegSirkel({ aktiv }: { aktiv: number }) {
 function FireSteg() {
   return (
     <GeoFigur
-      heading="Figur 2.1 – Feltarbeid i fire steg"
+      heading="Figur 11.1 – Feltarbeid i fire steg"
       caption="Kapitlets arbeidsmodell. Pilen tilbake viser at vi kan justere spørsmål og metode underveis, men da skriver vi ned hva vi endret og hvorfor."
       kilde="Egen figur av geofag.com."
     >
@@ -171,7 +171,7 @@ const PLAN = [
 function Planmal() {
   return (
     <GeoFigur
-      heading="Figur 2.2 – Planleggingsmal for feltarbeid"
+      heading="Figur 11.2 – Planleggingsmal for feltarbeid"
       caption="Åtte felt som må være fylt ut før dere går ut. Du kan skrive rett i feltene for å øve, men teksten lagres ikke. Bruk CSV-malen under for å ta vare på planen."
       kilde="Egen mal av geofag.com. Samme innhold som tabellen og CSV-filen i teksten."
     >
@@ -206,7 +206,7 @@ const METODER: { navn: string; ikon: ReactNode; gir: string; eks: string; husk: 
 function Metoder() {
   return (
     <GeoFigur
-      heading="Figur 2.3 – Seks metoder i felt"
+      heading="Figur 11.3 – Seks metoder i felt"
       caption="Hver metode gir en bestemt type data. Ofte kombinerer vi to eller flere: et tall sier hvor mange, mens et intervju kan si hvordan stedet oppleves."
       kilde="Egen oversikt av geofag.com, bygd på kapitteltekstens metodeavsnitt."
     >
@@ -240,7 +240,7 @@ function Punktkart() {
   ];
   return (
     <GeoFigur
-      heading="Figur 2.5 – Målepunkter på kartet"
+      heading="Figur 11.5 – Målepunkter på kartet"
       caption="Samme punkt-ID står på kartet, i feltloggen og i filnavnene til bildene. Et helt GPS-spor viser hvor gruppa gikk; ofte er det nok å registrere bare de avtalte målepunktene. Ingen private posisjoner tas med."
       kilde={EGEN}
       action={<Merkelapp>Oppdiktet skolegård</Merkelapp>}
@@ -328,7 +328,7 @@ function Diagram() {
   );
   return (
     <GeoFigur
-      heading="Figur 2.7 – Fra feltlogg til tabell, diagram og kart"
+      heading="Figur 11.7 – Fra feltlogg til tabell, diagram og kart"
       caption="De samme tallene i tre framstillinger. Tabellen viser alle registreringene, diagrammet sammenlikner gjennomsnittene, og kartet viser hvor de ble målt. Skriv alltid om figuren viser enkeltregistreringer eller oppsummerte verdier."
       kilde="Egen figur av geofag.com med kapitlets konstruerte øvingstall."
       action={<Merkelapp>Konstruerte tall</Merkelapp>}
@@ -374,7 +374,7 @@ function Feilkilder() {
   const kol = ["Feilkilde", "Mulig virkning", "Forbedring", "Begrensning for konklusjonen"] as const;
   return (
     <GeoFigur
-      heading="Figur 2.8 – Fra feilkilde til forbedring"
+      heading="Figur 11.8 – Fra feilkilde til forbedring"
       caption="Les hver rad fra venstre mot høyre, eller ovenfra og ned på mobil. Pålitelighet handler om like resultater under like forhold. Gyldighet handler om at vi faktisk måler det problemstillingen spør om."
       kilde="Egen figur av geofag.com, eksemplene er hentet fra kapitteltekstene."
     >
@@ -427,7 +427,7 @@ function Sikkerhet() {
   ];
   return (
     <GeoFigur
-      heading="Figur 2.6 – Sikkerhet og etikk på én side"
+      heading="Figur 11.6 – Sikkerhet og etikk på én side"
       caption="Oppsummeringen er en støtte til samtalen med læreren. Den gir ingen poengsum og er ingen sikkerhetsgodkjenning. Læreren avgjør om et arbeidssted er forsvarlig."
       kilde="Egen oppsummering av geofag.com, bygd på kapitteltekstene."
     >
@@ -461,7 +461,7 @@ function Mikroklima() {
   const y = (v: number) => 220 - (v - 9.6) * 90;
   return (
     <GeoFigur
-      heading="Figur 2.9 – Innblikk: mikroklima i en oppdiktet skolegård"
+      heading="Figur 11.9 – Innblikk: mikroklima i en oppdiktet skolegård"
       caption="Skissen viser hvor punktene A og B ligger. Grafen viser hver av de tre registreringene som en prikk og gjennomsnittet som en strek. Spredningen er 0,4 grader ved begge punkter. Tallene er konstruert til regneøving og er ikke målt i en virkelig skolegård."
       kilde="Egen figur av geofag.com med kapitlets konstruerte øvingstall."
       action={<Merkelapp>Konstruerte tall</Merkelapp>}

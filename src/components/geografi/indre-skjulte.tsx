@@ -9,9 +9,9 @@ export function GeografiVarmeflekker() {
   return (
     <figure aria-labelledby={id} className="my-8 space-y-3 rounded-xl border border-border bg-card p-4 text-card-foreground sm:p-5">
       <h3 id={id} className="text-xl font-semibold">
-        Figur 3.9 – Plategrenser og utvalgte varmeflekker
+        Figur 2.9 – Plategrenser og utvalgte varmeflekker
       </h3>
-      <ScrollFrame label="Figur 3.9 – Plategrenser og utvalgte varmeflekker" fade="var(--color-card)">
+      <ScrollFrame label="Figur 2.9 – Plategrenser og utvalgte varmeflekker" fade="var(--color-card)">
         <PlateKartSvg
           visVarmeflekker
           ariaLabel="Verdenskart sentrert på Stillehavet med plategrenser og oransje prikker for utvalgte varmeflekker. Hawaii, Yellowstone, Island, Azorene, Galápagos og Afar er navngitt. Flere prikker ligger midt på platene, mens Island, Azorene og Galápagos ligger ved eller nær spredningsrygger."
@@ -36,7 +36,7 @@ export function GeografiVarmeflekker() {
 export function GeografiSkjelvVulkan() {
   return (
     <SkjelvVerdenskart
-      heading="Figur 3.0b – Jordskjelv og vulkanutbrudd langs plategrensene"
+      heading="Figur 2.0b – Jordskjelv og vulkanutbrudd langs plategrensene"
       ekstra={vulk.vulkaner.map((v) => (
         <path
           key={v.navn}

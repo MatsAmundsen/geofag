@@ -17,7 +17,7 @@ export function GeografiNettomigrasjonKart() {
   return (
     <figure aria-labelledby={id} className="geo-lys-flate my-8 space-y-3 rounded-xl border p-4">
       <h3 id={id} className="text-xl font-semibold">
-        Figur 11.1 – Nettomigrasjon per 1000 innbyggere, 2023
+        Figur 10.1 – Nettomigrasjon per 1000 innbyggere, 2023
       </h3>
       <GeografiVerdenskart
         rows={rows}
@@ -52,9 +52,9 @@ export function GeografiMigrantkorridorer() {
   return (
     <figure aria-labelledby={id} className="geo-lys-flate my-8 space-y-3 rounded-xl border p-4">
       <h3 id={id} className="text-xl font-semibold">
-        Figur 11.6 – Ti store forbindelser mellom fødeland og bostedsland, 2024
+        Figur 10.6 – Ti store forbindelser mellom fødeland og bostedsland, 2024
       </h3>
-      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Figur 11.6 – Ti store forbindelser mellom fødeland og bostedsland, 2024, kan rulles sideveis">
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Figur 10.6 – Ti store forbindelser mellom fødeland og bostedsland, 2024, kan rulles sideveis">
         <svg
           viewBox="150 20 600 280"
           className="min-w-[560px] w-full rounded bg-sky-50"

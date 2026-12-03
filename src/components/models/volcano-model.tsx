@@ -67,7 +67,7 @@ export function VolcanoModel({ showSeismicModes = false, geografi = false }: { s
 function GeografiVolcanoModel() {
   const [scenario, setScenario] = useState<"shield" | "stratovolcano">("shield");
   return (
-    <ModelFrame kicker="Utforsk vulkantyper" title="Figur 3.8: Sammenlikn form og lag"
+    <ModelFrame kicker="Utforsk vulkantyper" title="Figur 2.8: Sammenlikn form og lag"
       lead="Velg en vulkantype og forklar hvordan den bygges opp. Modellen sammenlikner former og beregner verken VEI, utbruddstid eller faresoner."
       toolbar={<div className="flex flex-wrap gap-2" role="group" aria-label="Velg vulkantype">
         <ModelTab active={scenario === "shield"} onClick={() => setScenario("shield")}>Skjoldvulkan</ModelTab>

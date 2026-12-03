@@ -14,7 +14,7 @@ const data = JSON.parse(
   readFileSync(new URL("./geografi-migrantkorridorer-2024.json", import.meta.url), "utf8"),
 ) as { korridorer: Korridor[] };
 
-describe("figur 11.6: markører", () => {
+describe("figur 10.6: markører", () => {
   const g = data.korridorer.map((k) => ({ nr: k.nr, ...korridorGeometri(k, data.korridorer) }));
   it("ingen markører overlapper (minst 2 enheter luft)", () => {
     for (const a of g)

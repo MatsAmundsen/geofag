@@ -1,5 +1,5 @@
 /**
- * Figur 5.3 (geografi kap. 5, «Rotasjonen endrer retningen»): høyre i nord, venstre i sør, på en roterende jord.
+ * Figur 4.3 (geografi kap. 4, «Rotasjonen endrer retningen»): høyre i nord, venstre i sør, på en roterende jord.
  *
  * En globus sett fra verdensrommet over ekvator, med Natural Earth-land (world-atlas land-110m, public domain) som
  * roterer mot øst. Luft som beveger seg fra subtropene mot ekvator og mot midlere breddegrader, avbøyes mot høyre

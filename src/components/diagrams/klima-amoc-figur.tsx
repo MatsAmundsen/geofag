@@ -1,5 +1,5 @@
 /**
- * Figur 5.4 (geografi kap. 5, «Havet fordeler også varme»): prinsippet i den atlantiske omveltningen (AMOC).
+ * Figur 4.4 (geografi kap. 4, «Havet fordeler også varme»): prinsippet i den atlantiske omveltningen (AMOC).
  *
  * Et skjematisk snitt nord–sør gjennom Atlanterhavet (dybden sterkt overdrevet). Varmt overflatevann går nordover,
  * havet avgir varme til lufta, vannet avkjøles og blir tettere (avkjøling og saltholdighet påvirker tettheten),
