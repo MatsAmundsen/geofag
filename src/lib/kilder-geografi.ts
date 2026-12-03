@@ -1030,16 +1030,28 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
       href: "https://www.nve.no/naturfare/utredning-av-naturfare/om-kart-og-kartlegging-av-naturfare/om-kartlegging-av-fare-for-kvikkleireskred/",
     },
     {
-      prefix: "Norges vassdrags- og energidirektorat. (2026, 30. april). ",
+      prefix: "Norges vassdrags- og energidirektorat. (2026a, 30. april). ",
       italic: "Kva er kvikkleire og kvikkleireskred?",
       suffix: ".",
       href: "https://www.nve.no/naturfare/laer-om-naturfare/om-skred/kva-er-kvikkleire-og-kvikkleireskred/",
+    },
+    {
+      prefix: "Norges vassdrags- og energidirektorat. (2026b, 19. juni). ",
+      italic: "Kontinuerlig overvåkede fjellpartier",
+      suffix: ".",
+      href: "https://www.nve.no/naturfare/overvaking-og-varsling/fjellskredovervaaking/kontinuerlig-overvaakede-fjellpartier/",
     },
     {
       prefix: "Norges vassdrags- og energidirektorat. (u.å.-a). ",
       italic: "Historiske fjellskred i Norge",
       suffix: ". Hentet 6. november 2026.",
       href: "https://veiledere.nve.no/fjellskred/historikk/historiske-fjellskred-i-norge/",
+    },
+    {
+      prefix: "Norsk klimaservicesenter. (2025, oktober). ",
+      italic: "Klima i Norge: kunnskapsgrunnlag om klimaendringer i Norge for klimatilpasning",
+      suffix: ". Oppsummering av hovedbudskapene. Hentet 3. desember 2026.",
+      href: "https://klimaservicesenter.no/kss/rapporter/kin-2025",
     },
     {
       prefix: "United Nations Office for Disaster Risk Reduction. (2017a). ",
@@ -1130,6 +1142,18 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
       italic: "Varslingsnivåer i farger",
       suffix: ". Hentet 6. november 2026.",
       href: "https://www.varsom.no/flom-og-jordskred/varslingsnivaer-i-farger/",
+    },
+    {
+      prefix: "Varsom. (u.å.-c). ",
+      italic: "Løsneområder for snøskred",
+      suffix: ". Hentet 3. desember 2026.",
+      href: "https://www.varsom.no/snoskred/snoskredskolen/skredterreng/losneomrader-for-snoskred/",
+    },
+    {
+      prefix: "Varsom. (u.å.-d). ",
+      italic: "Vedvarende svakt lag (flakskred)",
+      suffix: ". Hentet 3. desember 2026.",
+      href: "https://www.varsom.no/snoskred/snoskredskolen/snoskredproblemer/vedvarende-svakt-lag-flakskred/",
     },
     {
       prefix: "World Meteorological Organization. (2026, 12. oktober). ",

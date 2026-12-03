@@ -331,12 +331,12 @@ describe("Geografi kapittel 5: naturfare (PR D)", () => {
     assert.ok(md.indexOf("## En bekk") < md.indexOf("## Læringsmål"));
   });
 
-  it("bevarer ti figurplasser: ti figurer og ingen skjulte markører", () => {
+  it("har tolv figurer (5.1–5.12) og ingen skjulte markører", () => {
     assert.deepEqual([...md.matchAll(/^\[figur-6-(\d+)\]: # \(FIGURPLASSHOLDER/gm)].map((m) => Number(m[1])), []);
     const parts = parsePosterMarkdown(md);
     const names = parts.filter((part) => part.type === "widget").map((part) => part.id);
-    assert.equal(names.length, 10);
-    assert.equal(new Set(names).size, 10);
+    assert.equal(names.length, 12);
+    assert.equal(new Set(names).size, 12);
     const registry = read("../components/poster-widget-renderer.tsx");
     for (const name of names) assert.ok(registry.includes(`${name}:`), name);
     const html = renderToStaticMarkup(createElement(ReactMarkdown, { children: md }));
@@ -344,8 +344,8 @@ describe("Geografi kapittel 5: naturfare (PR D)", () => {
     assert.match(html, /En aktuell farekjede i Nepal i 2026/);
   });
 
-  it("har 31 verifiserte kilder, ingen bibliotekskilder og eksplisitt usikkerhet", () => {
-    assert.equal((sources.match(/href: /g) ?? []).length, 37);
+  it("har 41 verifiserte kilder, ingen bibliotekskilder og eksplisitt usikkerhet", () => {
+    assert.equal((sources.match(/href: /g) ?? []).length, 41);
     assert.doesNotMatch(sources, /Terra Nova|bibliotek|Aunivers/);
     for (const domain of ["undrr.org", "nve.no", "varsom.no", "usgs.gov", "regjeringen.no", "wmo.int", "unep.org", "ipcc.ch", "met.no", "snl.no", "udir.no", "dsb.no", "metoffice.gov.uk", "bjerknes.uib.no"])
       assert.ok(sources.includes(domain), domain);
@@ -368,6 +368,36 @@ describe("Geografi kapittel 5: naturfare (PR D)", () => {
     assert.match(weather, /export const GeografiStormfloFigur/);
     assert.match(weather, /bryter: undefined/);
     assert.match(read("../components/diagrams/volcanoes.tsx"), /geografi \? GEOGRAFI_HAZARDS : HAZARDS/);
+  });
+
+  it("bruker lastede trinnfigurer for risiko, skredtyper, fjellskred, snøskred, kvikkleire og flom", () => {
+    const reg = read("../components/poster-widget-renderer.tsx");
+    for (const [widget, komp, fil, nr] of [
+      ["GeoNaturfareFareEksponering", "NaturfareRisikoFigur", "naturfare-risiko-figur", "5.2"],
+      ["GeoNaturfareSkredSoner", "NaturfareSkredFigur", "naturfare-skred-figur", "5.4"],
+      ["GeoNaturfareFjellskred", "NaturfareFjellskredFigur", "naturfare-fjellskred-figur", "5.5"],
+      ["GeoNaturfareSnoskred", "NaturfareSnoskredFigur", "naturfare-snoskred-figur", "5.6"],
+      ["GeoNaturfareFlomOvervann", "NaturfareFlomFigur", "naturfare-flom-figur", "5.9"],
+    ] as const) {
+      assert.ok(reg.includes(`${widget}: () => <${komp} heading="Figur ${nr} – `), widget);
+      assert.ok(reg.includes(`const ${komp} = lazy(() => import("@/components/diagrams/${fil}")`), komp);
+      assert.match(read(`../components/diagrams/${fil}.tsx`), /export const \w+ = lagFigur\(def\)/, fil);
+    }
+    assert.match(read("../components/geografi/naturfare-valg.tsx"), /NaturfareKvikkleireFigur heading="Figur 5\.7 – Fra marin leire til kvikkleireskred"/);
+    assert.match(read("../components/models/hydrograph-catchment-model.tsx"), /Figur 5\.8 – Utforsk/);
+    assert.match(read("../components/diagrams/vaerkatastrofer-figurer.tsx"), /Figur 5\.10: En tropisk orkan[\s\S]*Figur 5\.11: Vær, tidevann/);
+    assert.match(read("../components/geografi/naturfare-valg.tsx"), /Figur 5\.12 – Kartlagte kvikkleiresoner/);
+    // Faktagrunnlaget i figurene og teksten.
+    assert.match(read("../components/diagrams/naturfare-fjellskred-figur.tsx"), /61 moh\./);
+    assert.match(read("../components/diagrams/naturfare-snoskred-figur.tsx"), /30 og 45 grader/);
+    for (const ord of ["steinsprang", "jordskred", "flomskred", "løsneområde", "transportsone", "utløpsområde"])
+      assert.ok(read("../components/diagrams/naturfare-skred-figur.tsx").includes(ord), ord);
+    for (const ord of ["infiltrasjon", "overvann", "fordrøyning", "flomvei"])
+      assert.ok(read("../components/diagrams/naturfare-flom-figur.tsx").includes(ord), ord);
+    for (const term of ["korthusstruktur", "marin grense", "svakt lag"]) assert.ok(md.includes(`**${term}**`), term);
+    for (const citation of ["NVE, 2026a", "NVE, 2026b", "Varsom, u.å.-c", "Varsom, u.å.-d", "Norsk klimaservicesenter, 2025"]) assert.ok(md.includes(citation), citation);
+    assert.doesNotMatch(md, /NVE, 2026\)|lokatorkart i fire trinn/);
+    assert.match(read("copy-reseeds-b.ts"), /flag: "geo-naturfare-trinnfigurer-kap5-2026-12-03", slug: "geo-naturfare", stale: \["lokatorkart i fire trinn"\]/);
   });
 
   it("registrerer engangsreseed og tekstklar side", () => {
