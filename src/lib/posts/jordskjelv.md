@@ -34,10 +34,10 @@ Et *jordskjelv* er en plutselig bevegelse i berget som oppstår når oppbygd spe
 
 ### Elastisk tilbakefjæring
 
-Tenk på en fjær som du spenner sakte. Fjellet langs en låst *forkastning* (et brudd i berggrunnen der blokkene kan forskyve seg) bøyes på samme måte, over svært lang tid. Når friksjonen til slutt ryker, spretter fjellet tilbake. Dette kaller vi *elastisk tilbakefjæring* (elastisk = som fjærer tilbake). Bruddet kan bli stående som en forkastning på overflaten, men skjelvet kan også skje i en gammel forkastning som glir på nytt (NGU, u.å.-a). I animasjonen under kan du følge de fem trinnene.
+Tenk på en fjær som du spenner sakte. Fjellet langs en låst *forkastning* (et brudd i berggrunnen der blokkene kan forskyve seg) bøyes på samme måte, over svært lang tid. Når friksjonen til slutt ryker, spretter fjellet tilbake. Dette kaller vi *elastisk tilbakefjæring* (elastisk = som fjærer tilbake). Bruddet kan bli stående som en forkastning på overflaten, men skjelvet kan også skje i en gammel forkastning som glir på nytt (NGU, u.å.-a). I animasjonen under ser du en forkastning ovenfra, med en vei som krysser den. Følg veien gjennom de fem trinnene: Den bøyes mens forkastningen er låst, og blir stående forskjøvet når fjellet spretter tilbake. Målinger med satellittnavigasjon (GNSS) viser den samme langsomme bøyningen i dag, lenge før neste skjelv.
 
 ```widget
-ElasticRebound
+G1SkjelvSpenning
 ```
 
 ### Grunne og dype skjelv
@@ -106,10 +106,10 @@ Partikkelbolger
 
 ### Overflatebølger
 
-Når bølgene når overflaten, oppstår det *overflatebølger*, som går langs bakken. Vi skiller mellom *Rayleigh-bølger* og *Love-bølger*, oppkalt etter fysikerne som beskrev dem. Overflatebølgene kommer sist fram, men de har størst utslag. Derfor er det de som rister husene mest.
+Når bølgene når overflaten, oppstår det *overflatebølger*, som går langs bakken. Vi skiller mellom *Rayleigh-bølger* og *Love-bølger*, oppkalt etter fysikerne som beskrev dem. Love-bølgene rister bakken sidelengs, på tvers av bølgeretningen. Rayleigh-bølgene får bakken til å rulle omtrent som havbølger, slik at hver partikkel går i en ellipse, og bevegelsen avtar nedover i bakken (USGS, u.å.-a). Overflatebølgene kommer sist fram, men de har størst utslag. Derfor er det de som rister husene mest. Figuren under viser alle de fire bølgetypene i den samme blokken av berggrunnen.
 
 ```widget
-Bolgegenerering
+G1SkjelvBolger
 ```
 
 ```widget
@@ -133,7 +133,7 @@ Jo lenger bølgene har gått, desto mer kommer S-bølgen etter P-bølgen. Tiden 
 Men én stasjon gir bare avstanden, ikke retningen, så skjelvet kan ligge hvor som helst på en sirkel rundt stasjonen. Med tre stasjoner kan vi tegne tre sirkler, og der de krysser hverandre, ligger episenteret. Denne metoden kaller vi *triangulering* (tri = tre). I dag regner datamaskiner ut episenter og dybde automatisk ut fra hundrevis av stasjoner i løpet av noen minutter. Figuren under viser både seismogrammet og de tre sirklene.
 
 ```widget
-Seismogram
+G1SkjelvEpisenter
 ```
 
 ### Magnitude – hvor stort var skjelvet?
@@ -150,6 +150,12 @@ Magnitude må ikke blandes sammen med *intensitet*. Magnituden beskriver skjelve
 
 Intensitet er særlig nyttig for historiske skjelv fra tiden før det fantes seismografer. Ut fra brev, aviser og skadebeskrivelser kan seismologene tegne kart over hvor sterkt skjelvet ble merket. Ut fra hvor stort området med en viss intensitet var, anslår de så magnituden. Det er slik vi vet noe om skjelvet på Helgeland i 1819, som hadde størst virkning rundt Ranfjorden. NORSAR anslår magnituden til ca. 5,8 (NORSAR, u.å.-d). Slike anslag er naturlig nok mer usikre enn målinger med moderne instrumenter.
 
+Figuren under setter de to begrepene ved siden av hverandre. Legg merke til at intensiteten ikke bare avhenger av avstanden. Over bløte masser kan sonene bue seg utover, og det forklarer vi under «Hva avgjør hvor store skadene blir?».
+
+```widget
+G1SkjelvIntensitet
+```
+
 ## Jordskjelv som naturfare
 
 Det er sjelden selve rystelsene som tar liv. De fleste dør når bygninger raser sammen, eller av følgene av skjelvet: skred, brann og tsunami. Hvor store skadene blir, avhenger derfor like mye av samfunnet som av naturen.
@@ -159,6 +165,12 @@ Det er sjelden selve rystelsene som tar liv. De fleste dør når bygninger raser
 Magnituden er viktig, men den er bare én av flere faktorer. Avstand fra episenteret og dybde er allerede forklart under intensitet og under «Grunne og dype skjelv»: rystelsene svekkes med avstanden, og grunne skjelv gir de kraftigste rystelsene på overflaten. To forhold kommer i tillegg. Varigheten spiller inn, for et skjelv som rister i to minutter, sliter mer på bygningene enn et som varer i ti sekunder. Grunnen bygningene står på, er også avgjørende. På bløt leire, sand og oppfylte masser blir rystelsene forsterket, mens fast fjell rister mindre. Oppfylte masser, eller fyllmasser, er jord og stein som er kjørt på for å lage ny byggegrunn.
 
 Hvorfor forsterker bløte masser rystelsene? Jordskjelvbølgene går raskt gjennom fast fjell. Når de kommer over i bløte masser, går de mye saktere. Energien i bølgen forsvinner likevel ikke. Den hoper seg opp, og bakken må bevege seg mer for å bære den samme energien videre. Utslagene blir derfor større. Det ligner grunningen av en tsunami, som er forklart i kapitlet [Tsunami](/geofag-1/tsunami#fra-dypt-hav-til-grunn-kyst). Bølgene kan dessuten bli fanget i det bløte laget og kastes fram og tilbake mellom fjellet under og overflaten. Da rister bakken lenger. Lagtykkelse, frekvens og demping virker sammen. Et tykkere lag gir ikke alltid kraftigere rystelse.
+
+Figuren under viser forsterkningen trinn for trinn. De to siste trinnene viser resonans og likvefaksjon, som vi forklarer under «Rystelser og bygninger» og «Skred og likvefaksjon».
+
+```widget
+G1SkjelvGrunn
+```
 
 ### Rystelser og bygninger
 
@@ -220,6 +232,12 @@ Det finnes en tredje mulighet: å varsle *etter* at skjelvet har startet, men *f
 4. S-bølgene og overflatebølgene, som gir de kraftigste rystelsene, kommer fram etter varselet.
 
 Varslingstiden er bare fra noen sekunder til et minutt, og nærmest episenteret får folk nesten ingen varsel. Likevel rekker vi å bremse tog, stoppe heiser, stenge gassventiler og søke dekning under et bord. Japan har hatt et offentlig system siden 2007, og i California, Oregon og Washington gir systemet ShakeAlert varsler til publikum (USGS, u.å.-g).
+
+Figuren under viser de fire trinnene for en by ca. 100 km fra episenteret. Med ca. 3,5 km i sekundet bruker S-bølgen ca. 29 sekunder på 100 km. Jo lenger unna byen ligger, desto mer tid får folk. Nær episenteret er det omvendt: Der kommer rystelsene før varselet er klart. Det området kaller vi *blindsonen*.
+
+```widget
+G1SkjelvVarsling
+```
 
 ```widget
 SjekkJordskjelvVarsling
@@ -364,6 +382,12 @@ Alle modeller er forenklinger. En modell er aldri bedre enn dataene og antagelse
 
 **Overflatebølger:** Rayleigh- og Love-bølger. De går langs overflaten, kommer sist og har størst utslag.
 
+**Love-bølge:** Overflatebølge som rister bakken sidelengs, på tvers av bølgeretningen.
+
+**Rayleigh-bølge:** Overflatebølge der bakken ruller i ellipser, omtrent som i en havbølge. Bevegelsen avtar nedover.
+
+**Triangulering:** Å finne episenteret ved å tegne en avstandssirkel rundt minst tre stasjoner. Episenteret ligger der sirklene krysser.
+
 **Seismograf:** Instrument som registrerer rystelser i bakken. Registreringen kalles et seismogram.
 
 **Skyggesone:** Belte på jordoverflaten ca. 103–140 grader fra skjelvet der verken direkte P-bølger eller direkte S-bølger kommer fram.
@@ -376,6 +400,8 @@ Alle modeller er forenklinger. En modell er aldri bedre enn dataene og antagelse
 
 **Tidlig varsling:** Varsel som sendes ut etter at skjelvet har startet, men før de kraftigste bølgene når fram.
 
+**Blindsone:** Området nær episenteret der rystelsene kommer før et tidlig varsel er klart.
+
 **Gjentaksintervall:** Hvor mange år det i gjennomsnitt går mellom hvert skjelv av en viss størrelse i et område.
 
 **Fare, eksponering og sårbarhet:** Hvor sannsynlig kraftige rystelser er, hva som befinner seg der, og hvor godt det tåler rystelsene. Risiko er de tre satt sammen.
@@ -383,12 +409,13 @@ Alle modeller er forenklinger. En modell er aldri bedre enn dataene og antagelse
 ## Sammendrag
 
 - Et jordskjelv er et plutselig brudd i berget der spenning som har bygd seg opp over lang tid, blir utløst. De fleste skjelv skjer i jordskorpa, men noen skjer dypt nede i kalde plater som synker ned i mantelen. De fleste og de største skjelvene skjer ved plategrensene, særlig i subduksjonssoner.
-- Energien sprer seg som P-bølger, S-bølger og overflatebølger. P-bølgene kommer først, og overflatebølgene rister mest.
+- Energien sprer seg som P-bølger, S-bølger og overflatebølger. P-bølgene kommer først, og overflatebølgene rister mest. Love-bølger rister bakken sidelengs, mens Rayleigh-bølger får den til å rulle.
+- Tiden mellom P- og S-bølgen gir avstanden til skjelvet. Med avstanden fra minst tre stasjoner kan vi finne episenteret.
 - Magnituden beskriver hvor mye energi et skjelv frigjør, og én magnitude mer gir omtrent 32 ganger så mye energi. Intensiteten beskriver hvordan skjelvet merkes på ett bestemt sted.
 - Fordi S-bølgene stopper i den flytende ytre kjernen, vet vi at mantelen er fast og at den ytre kjernen er flytende.
 - Norge ligger inne på Den eurasiske platen, men har likevel jordskjelv, fordi spenning fra midthavsryggen og landhevingen etter istiden får gamle forkastninger til å gli. Det største kjente skjelvet på fastlandet er skjelvet på Helgeland i 1819 (magnitude ca. 5,8).
 - Det er sjelden selve rystelsene som tar liv. Skadene avhenger av varighet, grunn, bygninger og følgehendelser som skred, brann og tsunami. Resonans og likvefaksjon forklarer skader som kan ligge langt fra episenteret, eller i vannmettet sand.
-- Vi kan ikke korttidsvarsle når et skjelv kommer. Langtidsvarsling sier hvor sannsynlige kraftige rystelser er, og tidlig varsling kan gi noen sekunder etter at bruddet har startet.
+- Vi kan ikke korttidsvarsle når et skjelv kommer. Langtidsvarsling sier hvor sannsynlige kraftige rystelser er, og tidlig varsling kan gi noen sekunder etter at bruddet har startet. Nær episenteret ligger en blindsone der rystelsene kommer før varselet.
 - Risiko er fare, eksponering og sårbarhet satt sammen. Et gjentaksintervall er et gjennomsnitt, ikke en rutetabell. En poengmodell gir en relativ indeks, ikke en målt sannsynlighet. Vi kan ikke flytte forkastningen, men vi kan bygge og planlegge slik at skadene blir mindre.
 
 Les videre i kapitlet [Tsunami](/geofag-1/tsunami#hva-er-en-tsunami), om hvordan slike bølger blir til, varsles og vurderes.

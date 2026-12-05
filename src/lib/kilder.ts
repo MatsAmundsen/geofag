@@ -452,6 +452,24 @@ export const KILDER = {
       href: "https://www.usgs.gov/volcanoes/crater-lake/science/eruption-history-mount-mazama-and-crater-lake-caldera",
     },
     {
+      prefix: "U.S. Geological Survey [USGS]. (u.å.-g). ",
+      italic: "Alert level system",
+      suffix: ". Volcano Hazards Program.",
+      href: "https://www.usgs.gov/programs/VHP/alert-level-system",
+    },
+    {
+      prefix: "U.S. Geological Survey [USGS]. (u.å.-h). ",
+      italic: "Volcanic gases can be harmful to health, vegetation and infrastructure",
+      suffix: ". Volcano Hazards Program.",
+      href: "https://www.usgs.gov/programs/VHP/volcanic-gases-can-be-harmful-health-vegetation-and-infrastructure",
+    },
+    {
+      prefix: "U.S. Geological Survey [USGS]. (u.å.-i). ",
+      italic: "Ashfall is the most widespread and frequent volcanic hazard",
+      suffix: ". Volcano Hazards Program.",
+      href: "https://www.usgs.gov/programs/vhp/ashfall-most-widespread-and-frequent-volcanic-hazard",
+    },
+    {
       prefix: "Utdanningsdirektoratet [Udir]. (u.å.-a). ",
       italic: "Kjerneelementer — Geofag (GFG01-03)",
       suffix: ".",

@@ -215,10 +215,10 @@ SjekkVulkaner3
 
 ## Vulkanske farer og klima
 
-Lavastrømmer beveger seg ofte sakte nok til at folk kan komme seg unna. De største skadene kommer fra andre prosesser.
+Lavastrømmer beveger seg ofte sakte nok til at folk kan komme seg unna. De største skadene kommer fra andre prosesser. Figuren under viser farene én etter én i det samme landskapet: askesøyle og askefall, pyroklastisk strøm, lahar, gass og lava. Legg merke til hvor langt ut i landskapet hver av dem kan nå.
 
 ```widget
-VolcanicHazards
+G1VulkanFarer
 ```
 
 ### 1. Pyroklastiske strømmer
@@ -231,7 +231,15 @@ En *lahar* er en blanding av vulkansk aske, stein og vann som følger elvedaler.
 
 I Armero i Colombia i 1985 smeltet et utbrudd på Nevado del Ruiz en del av isbreen på toppen. Laharene nådde Armero, ca. 45 km fra vulkanen. Over 23 000 mennesker mistet livet. Hvorfor så mange omkom, ser vi på i delen om forebygging og tilpasning.
 
-### 3. Vulkansk vinter
+### 3. Askefall
+
+Av tefraen som skytes opp, faller de største bitene ned nær krateret, mens den fineste asken, med korn mindre enn 2 mm, kan føres med vinden over hundrevis av kilometer. Askefall er derfor den vulkanske faren som rammer størst områder og skjer oftest. Laget blir tykkest nær vulkanen og tynnere lenger unna. Vulkansk aske er ikke aske fra et bål, men skarpe biter av stein og vulkansk glass. Selv noen millimeter kan skade avlinger, tette vann- og avløpsanlegg, gi kortslutning i strømnettet og gjøre veiene glatte. Våt aske kan veie omtrent dobbelt så mye som tørr aske, og flate tak er mest utsatt for å falle sammen (USGS, u.å.-i). Det skjedde mange steder etter Pinatubo i 1991, som du kan lese om under «Forebygging og tilpasning». Hvorfor asken er farlig for fly, så du i delen om Eyjafjallajökull.
+
+### 4. Vulkanske gasser
+
+Magma inneholder oppløste gasser, og de slipper ut når trykket avtar på vei opp. Mest er det vanndamp, som er ufarlig, men vulkaner slipper også ut karbondioksid (CO₂), svoveldioksid (SO₂) og hydrogensulfid (H₂S). Kald CO₂ er tyngre enn luft og kan renne ned i forsenkninger i terrenget. Der kan gassen samle seg i dødelige mengder, uten farge og uten lukt. Ved mer enn ca. 15 prosent CO₂ i lufta blir folk raskt bevisstløse og kan dø. SO₂ irriterer øyne og luftveier og kan gi sur nedbør og vulkansk smog med vinden, slik som ved Kīlauea på Hawaii (USGS, u.å.-h). Gass kan sive ut fra bakken også i lange perioder uten utbrudd.
+
+### 5. Vulkansk vinter
 
 Grov aske faller ut av lufta i løpet av dager og uker. Svoveldioksid (SO₂) kan bli værende i stratosfæren. Der reagerer SO₂ med vanndamp og danner små dråper av svovelsyre (H₂SO₄). Dråpene sprer sollys, og mindre sol når bakken (Robock, 2000). Kjøligere klima etter store utbrudd kalles *vulkansk vinter*.
 
@@ -260,11 +268,22 @@ Vulkaner gir ofte målbare signaler før et utbrudd (Sigurdsson mfl., 2015). Obs
 
 Målingene brukes i fargekoder for luftfart: grønn, gul, oransje og rød. Kodene administreres av FNs organisasjon for sivil luftfart (International Civil Aviation Organization, ICAO). Observatoriene sender også et eget varsel til flyselskapene (Volcano Observatory Notice for Aviation, VONA). Da kan flygninger legges om før asken når luftkorridorene.
 
-Les mer om jordskjelv i [Jordskjelv og jordas indre](/geofag-1/jordskjelv) og om tsunamier i [Tsunami](/geofag-1/tsunami#hva-er-en-tsunami).
+Fargene har faste betydninger (USGS, u.å.-g):
+
+| Fargekode | Betydning |
+| --- | --- |
+| Grønn | Vulkanen er i sin vanlige, rolige tilstand. |
+| Gul | Uro over det vanlige bakgrunnsnivået. |
+| Oransje | Økende uro med større sannsynlighet for utbrudd, men tidspunktet er usikkert. Eller et utbrudd er i gang med lite eller ingen aske. |
+| Rød | Et utbrudd med mye aske er nært forestående eller i gang. |
+
+Fargekoden handler om faren for luftfarten. Faren på bakken kan derfor være stor selv om koden ikke er rød, for eksempel når en lavastrøm nærmer seg en vei. Figuren under følger en tenkt vulkan fra grønn til rød. Se hvordan signalene kommer i en bestemt rekkefølge: først heving, så jordskjelv som blir grunnere, og til slutt mer gass og varme. Ikke alle vulkaner følger denne rekkefølgen, og noen utbrudd kommer med kort varsel.
 
 ```widget
-VolcanoMonitoring
+G1VulkanVarsling
 ```
+
+Les mer om jordskjelv i [Jordskjelv og jordas indre](/geofag-1/jordskjelv) og om tsunamier i [Tsunami](/geofag-1/tsunami#hva-er-en-tsunami).
 
 ## Forebygging og tilpasning
 
@@ -314,3 +333,55 @@ Norge har én aktiv vulkan: **Beerenberg på Jan Mayen**, 2272 meter over havet.
 - Type: Stratovulkan, isdekket
 - Siste utbrudd: 1985
 - Kjente utbrudd: 1970 og 1985
+
+## Viktige faglige begreper
+
+**Viskositet:** En væskes motstand mot å flyte. Den øker med silikatinnholdet (SiO₂) og synker med temperaturen.
+
+**Skjoldvulkan:** Stor, slak vulkan bygd av tyntflytende basaltisk lava.
+
+**Stratovulkan:** Bratt, lagdelt vulkankjegle bygd opp av vekslende lag av seig lava og tefra.
+
+**Sinderkjegle (scoria cone):** Liten, bratt haug av slagg og sinder rundt åpningen.
+
+**Kaldera:** Stor, sirkulær innsynkning, ofte 5–50 km bred, som oppstår når taket over et delvis tømt magmakammer faller ned.
+
+**Hotspot:** Langvarig, varm sone under platen som leverer magma mens platen glir over.
+
+**Freatomagmatisme:** Eksplosivt utbrudd når magma møter vann eller is, som ved Eyjafjallajökull.
+
+**Paraplysky (umbrella cloud):** Askeskyen som brer seg ut til siden når søylen ikke stiger lenger.
+
+**VEI:** Vulkansk eksplosivitetsindeks (Volcanic Explosivity Index), en skala fra 0 til 8 for hvor mye tefra som kastes ut, og hvor høyt søylen når.
+
+**Pyroklastisk strøm (pyroclastic density current, PDC):** Varm strøm av gass, aske og stein (vanligvis 200–700 °C) som beveger seg raskt nedover vulkanen, vanligvis raskere enn 80 km/t.
+
+**Lahar:** Vulkansk slamstrøm av aske, stein og vann som følger elvedaler.
+
+**Tefra:** Alt fast materiale som slynges ut av en vulkan, fra fin aske til store blokker.
+
+**Askefall:** Tefra som faller ned over et område med vinden. Laget er tykkest nær vulkanen.
+
+**Vulkanske gasser:** Gasser som slipper ut av magmaen, særlig vanndamp, CO₂ og SO₂. CO₂ er tyngre enn luft og kan samle seg i forsenkninger.
+
+**Vulkansk vinter:** Kjøligere klima etter store utbrudd, fordi svovelsyredråper i stratosfæren sprer sollys.
+
+**Harmonisk tremor:** Jevn, lavfrekvent risting fra magma og gass som strømmer i sprekker.
+
+**Fargekode for luftfart:** Varsel i fire nivåer, grønn, gul, oransje og rød, som forteller hvor urolig en vulkan er og om det er aske i lufta.
+
+**Farekart:** Kart som viser hvilke områder som kan bli rammet av lava, aske, pyroklastiske strømmer og laharer.
+
+**Lavabarriere:** Voll av stein og løsmasser som skal lede en lavastrøm bort fra hus og infrastruktur.
+
+## Sammendrag
+
+```widget
+SammendragVulkaner
+```
+
+## Test deg selv
+
+```widget
+QuizVulkaner
+```
