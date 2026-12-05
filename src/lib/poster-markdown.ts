@@ -75,8 +75,9 @@ const PLATE_INJECT_RULES: InjectRule[] = [
     widgets: ["PtRift"],
     beforeImage: "/images/geo-midthavsrygg-hydrotermal.jpg",
   },
+  { widgets: ["PtSubduksjon"], beforeHeading: "Kontinent mot kontinent" },
   {
-    widgets: ["PtSubduksjon", "PtKollisjon"],
+    widgets: ["PtKollisjon"],
     beforeImage: "/images/geo-subduksjon-3d.jpg",
   },
   { widgets: ["PtTransform"], beforeHeading: "Geometrisk finesse" },
