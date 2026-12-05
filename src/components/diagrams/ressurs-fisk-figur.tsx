@@ -21,7 +21,7 @@ const MALER = { x: 900, topp: 130, bunn: 430 };
 type S = { gyte: number; larver: number; unge: number; uttak: number; raad: number; sykl: number };
 
 const L = (text: string, x: number, y: number, extra: Partial<Lab> = {}): Lab => ({ text, x, y, anchor: "middle", color: K.tekst, weight: 700, size: 14, halo: "#0f2a44", ...extra });
-const GYTE = L("gytebestand", 690, 452, { color: "#fde68a", weight: 800, badge: [690, 452] });
+const GYTE = L("kjønnsmoden fisk", 690, 452, { color: "#fde68a", weight: 800, badge: [690, 452] });
 const MAAL = L("gytebestand", MALER.x, 118, { color: "#fde68a", size: 12, badge: [MALER.x, 118] });
 const GRENSEL = L("tiltaksgrense", 874, 302, { color: "#fca5a5", size: 12, anchor: "end", badge: [850, 300] });
 

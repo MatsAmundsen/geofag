@@ -29,17 +29,17 @@ Etter kapitlet kan vi
 
 ### Naturen gir muligheter, mennesker gjør valg
 
-En **naturressurs** er materiale, energi eller areal fra naturen som mennesker kan ha nytte av. Nytte kan være mat og byggematerialer, men også opplevelser, kultur og kunnskap. Vi bør derfor ikke begrense ressursbegrepet til noe som kan selges på et marked. Den samme skogen kan gi tømmer, friluftsopplevelser og andre verdier for forskjellige mennesker. Hvilke verdier vi legger merke til, påvirker også hvilke spørsmål vi stiller (Hofstad & Seip, 2025).
+En **naturressurs** er materiale, energi eller areal fra naturen som mennesker kan ha nytte av. Nytte kan være mat og byggematerialer, men også opplevelser, kultur og kunnskap. Vi bør derfor ikke begrense ressursbegrepet til noe som kan selges på et marked. Den samme skogen kan gi tømmer, friluftsopplevelser og andre verdier for forskjellige mennesker. Hvilke verdier vi legger merke til, påvirker også hvilke spørsmål vi stiller (Hofstad og Seip, 2025).
 
-En forekomst i berggrunnen blir ikke automatisk en ressurs vi kan eller bør utvinne. Mineralene må finnes i en form og mengde som gjør utnyttelsen mulig. Teknologi, kostnader og etterspørsel påvirker om en forekomst kan gi økonomisk overskudd. Nye metoder kan derfor gjøre tidligere uaktuelle forekomster interessante, uten at berggrunnen har endret seg. Samtidig må utvinning vurderes innenfor miljøkrav, arealplaner og andre rettslige rammer (Hofstad & Seip, 2025; Kommunal- og distriktsdepartementet, 2026).
+En forekomst i berggrunnen blir ikke automatisk en ressurs vi kan eller bør utvinne. Mineralene må finnes i en form og mengde som gjør utnyttelsen mulig. Teknologi, kostnader og etterspørsel påvirker om en forekomst kan gi økonomisk overskudd. Nye metoder kan derfor gjøre tidligere uaktuelle forekomster interessante, uten at berggrunnen har endret seg. Samtidig må utvinning vurderes innenfor miljøkrav, arealplaner og andre rettslige rammer (Hofstad og Seip, 2025; Kommunal- og distriktsdepartementet, 2026).
 
 ### Fornyelse må ses i forhold til tid
 
 En **fornybar** ressurs blir fornyet gjennom naturlige prosesser innenfor tidsrom som er relevante for oss. Solinnstråling og vind er eksempler på energistrømmer vi ikke bruker opp ved vanlig utnyttelse. En **betinget fornybar** ressurs kan fornyes dersom vi bevarer grunnlaget for ny produksjon. Skog og fisk hører til her, fordi overbeskatning kan svekke muligheten for fornyelse. Ordet fornybar er altså ikke en garanti for ubegrenset uttak eller skadefri bruk (Olerud, 2025).
 
-En **ikke-fornybar** ressurs blir ikke erstattet i takt med uttaket innenfor menneskelige tidsperspektiver. Petroleum og metallforekomster er eksempler, selv om geologiske prosesser fortsatt virker i naturen. Metaller kan gjenvinnes og brukes igjen, mens brent olje ikke kan gjenvinnes som olje. Gjenvinning endrer derfor hvordan vi bruker en begrenset ressurs, ikke hvordan forekomsten ble dannet. Ressursens fornyelse sier heller ingenting om virkningene av å utnytte den (Hofstad & Seip, 2025; Olerud, 2025).
+En **ikke-fornybar** ressurs blir ikke erstattet i takt med uttaket innenfor menneskelige tidsperspektiver. Petroleum og metallforekomster er eksempler, selv om geologiske prosesser fortsatt virker i naturen. Metaller kan gjenvinnes og brukes igjen, mens brent olje ikke kan gjenvinnes som olje. Gjenvinning endrer derfor hvordan vi bruker en begrenset ressurs, ikke hvordan forekomsten ble dannet. Ressursens fornyelse sier heller ingenting om virkningene av å utnytte den (Hofstad og Seip, 2025; Olerud, 2025).
 
-Vi kan også skille ressursene etter hvordan de fornyes. Solstråling kalles en innstrømmingsressurs, fordi ny energi strømmer inn uansett hvor mye vi bruker. Petroleum og mineraler regnes som en **lagerressurs**, fordi de bare kan tas ut én gang i et menneskelig tidsperspektiv. Skog og fisk ligger mellom disse: bestanden fornyes, men bare så lenge uttaket ikke er større enn tilveksten. Figur 6.1 viser de tre typene som en strøm, en bestand og et lager (Olerud, 2025; Hofstad & Seip, 2025).
+Vi kan også skille ressursene etter hvordan de fornyes. Solstråling kalles en innstrømmingsressurs, fordi ny energi strømmer inn uansett hvor mye vi bruker. Petroleum og mineraler regnes som en **lagerressurs**, fordi de bare kan tas ut én gang i et menneskelig tidsperspektiv. Skog og fisk ligger mellom disse: bestanden fornyes, men bare så lenge uttaket ikke er større enn tilveksten. Figur 6.1 viser de tre typene som en strøm, en bestand og et lager (Olerud, 2025; Hofstad og Seip, 2025).
 
 ```widget
 GeoRessursFornyelse
@@ -47,7 +47,7 @@ GeoRessursFornyelse
 
 ### Knapphet er også et geografisk spørsmål
 
-**Ressursknapphet** betyr at tilgangen til en ressurs er begrenset i forhold til behovet. Vi må spørre hvor ressursen finnes, hvem som har tilgang, og hva utnyttelsen krever. En forekomst kan være stor globalt, men vanskelig tilgjengelig for et bestemt samfunn. Tilgang påvirkes blant annet av konsentrasjon, teknologi og økonomi, ikke bare av total mengde. Dermed kan knapphet oppstå uten at ressursen er i ferd med å forsvinne fra jorda (Hofstad & Seip, 2025).
+**Ressursknapphet** betyr at tilgangen til en ressurs er begrenset i forhold til behovet. Vi må spørre hvor ressursen finnes, hvem som har tilgang, og hva utnyttelsen krever. En forekomst kan være stor globalt, men vanskelig tilgjengelig for et bestemt samfunn. Tilgang påvirkes blant annet av konsentrasjon, teknologi og økonomi, ikke bare av total mengde. Dermed kan knapphet oppstå uten at ressursen er i ferd med å forsvinne fra jorda (Hofstad og Seip, 2025).
 
 For enkelte råvarer er utvinning eller videre bearbeiding konsentrert i få land. Leveranser kan da bli sårbare selv om flere land bruker råvaren i industrien. Vi må derfor skille mellom hvor en råvare finnes, hvor den utvinnes, og hvor den bearbeides. Et produksjonskart alene forteller heller ikke hvem som eier virksomheten eller mottar inntektene. Dette skillet er viktig når vi senere undersøker kritiske mineraler (Europakommisjonen, u.å.).
 
@@ -157,7 +157,7 @@ Oljefondet heter formelt **Statens pensjonsfond utland** og skal komme både dag
 
 ### Elektrisitet er ikke det samme som all energi
 
-Når vi snakker om en energimiks, må vi først avklare hva tallene faktisk beskriver. Elektrisitetsproduksjon er strøm som produseres, mens samlet energibruk også omfatter andre energibærere. Petroleum som brennes, og varme som brukes direkte, kan derfor ikke bare forsvinne fra regnskapet. Et land kan ha mye fornybar kraftproduksjon uten at all energibruk er fornybar. Før vi sammenlikner diagrammer, kontrollerer vi derfor avgrensning, enhet og tidsperiode (Hofstad & Seip, 2025; Hofstad, 2025).
+Når vi snakker om en energimiks, må vi først avklare hva tallene faktisk beskriver. Elektrisitetsproduksjon er strøm som produseres, mens samlet energibruk også omfatter andre energibærere. Petroleum som brennes, og varme som brukes direkte, kan derfor ikke bare forsvinne fra regnskapet. Et land kan ha mye fornybar kraftproduksjon uten at all energibruk er fornybar. Før vi sammenlikner diagrammer, kontrollerer vi derfor avgrensning, enhet og tidsperiode (Hofstad og Seip, 2025; Hofstad, 2025).
 
 Norsk kraftproduksjon har lenge vært dominert av vannkraft, men produksjonen varierer med naturgitte forhold. Nedbør, snø og tilsig påvirker hvor mye vann som er tilgjengelig for kraftverkene. Et produksjonsår kan derfor ikke uten videre brukes som en fast fasit for alle år. Vi må også skille mellom mulig produksjon og den elektrisiteten som faktisk blir produsert. Når vi senere bruker tidsserier, skal samme avgrensning følge tallene gjennom hele perioden (Norges vassdrags- og energidirektorat [NVE], 2026b; Hofstad et al., 2026).
 
@@ -169,7 +169,7 @@ GeoRessursKraftproduksjon
 
 ### Vannkraft bruker fallhøyde og vannføring
 
-**Vannkraft** er energi fra vannets fall som utnyttes til mekanisk arbeid eller elektrisitet. I et vannkraftverk inngår blant annet turbin og generator i anlegget som produserer strøm. Fallhøyde, vanntilgang og terreng bidrar til at vannkraft har fått stor betydning i Norge. Noen kraftverk bruker vannmagasiner som gjør det mulig å spare vann til senere produksjon. Andre har langt mindre mulighet til å flytte produksjonen mellom årstider (Hofstad et al., 2026; Rosvold & Halleraker, 2026).
+**Vannkraft** er energi fra vannets fall som utnyttes til mekanisk arbeid eller elektrisitet. I et vannkraftverk inngår blant annet turbin og generator i anlegget som produserer strøm. Fallhøyde, vanntilgang og terreng bidrar til at vannkraft har fått stor betydning i Norge. Noen kraftverk bruker vannmagasiner som gjør det mulig å spare vann til senere produksjon. Andre har langt mindre mulighet til å flytte produksjonen mellom årstider (Hofstad et al., 2026; Rosvold og Halleraker, 2026).
 
 Ved inngangen til 2026 var det litt over 1800 vannkraftverk i Norge, og vannkraften sto for nærmere 90 prosent av kraftproduksjonen. Den samlede magasinkapasiteten er 87 TWh, og magasinene bidrar til å sikre forsyningen i år med lite nedbør. Figur 6.7 viser veien fra nedbør til strøm i ett tenkt kraftverk. Effekten øker med både fallhøyden og vannføringen gjennom turbinen. Mange kraftverk kan også tilpasse produksjonen til variasjoner i forbruk og i produksjon fra sol og vind (NVE, 2026b).
 
@@ -177,7 +177,7 @@ Ved inngangen til 2026 var det litt over 1800 vannkraftverk i Norge, og vannkraf
 GeoRessursVannkraft
 ```
 
-Magasiner gir fleksibilitet, men de gjør ikke vannkraften uavhengig av nedbør og tilsig. Vi må ha vann tilgjengelig før det kan brukes til ny kraftproduksjon. Regulering av vassdrag kan samtidig endre vannføring, vannstand og leveområder for planter og dyr. Dammer kan hindre fiskens vandring, og raske vannstandsendringer kan gi andre belastninger enn langsomme endringer. Fornyelse av vannkretsløpet betyr derfor ikke at inngrepene automatisk er uten naturkostnader (Hofstad et al., 2026; Rosvold & Halleraker, 2026).
+Magasiner gir fleksibilitet, men de gjør ikke vannkraften uavhengig av nedbør og tilsig. Vi må ha vann tilgjengelig før det kan brukes til ny kraftproduksjon. Regulering av vassdrag kan samtidig endre vannføring, vannstand og leveområder for planter og dyr. Dammer kan hindre fiskens vandring, og raske vannstandsendringer kan gi andre belastninger enn langsomme endringer. Fornyelse av vannkretsløpet betyr derfor ikke at inngrepene automatisk er uten naturkostnader (Hofstad et al., 2026; Rosvold og Halleraker, 2026).
 
 ### Vindkraft på land og til havs
 
