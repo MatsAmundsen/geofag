@@ -47,12 +47,13 @@ describe("injectPosterWidgets", () => {
     for (const id of POSTER_WIDGET_IDS) {
       assert.equal(ids.has(id), true, `missing widget ${id}`);
     }
-    // Redaktørens tekst har «setter igang platedrift», så SmeltingUnderTynnPlate kommer i tillegg.
-    assert.equal(ids.has("SmeltingUnderTynnPlate"), true);
+    // Smeltefiguren etter «vi har dermed fått en divergerende plategrense» er nå en del av kapittelreglene.
+    assert.equal(ids.has("PtSmelting"), true);
+    assert.equal(ids.has("SmeltingUnderTynnPlate"), false);
     const maria = GEO_MARIA_VIDEOS.filter((video) =>
       chapterMarkdown.includes(mariaWidgetFence(video.widgetId)),
     ).length;
-    assert.equal(ids.size, POSTER_WIDGET_IDS.length + 1 + maria);
+    assert.equal(ids.size, POSTER_WIDGET_IDS.length + maria);
   });
 
   it("does not duplicate widgets that are already fenced", () => {
@@ -62,7 +63,7 @@ describe("injectPosterWidgets", () => {
     const maria = GEO_MARIA_VIDEOS.filter((video) =>
       chapterMarkdown.includes(mariaWidgetFence(video.widgetId)),
     ).length;
-    assert.equal(listedWidgetIds(twice).size, POSTER_WIDGET_IDS.length + 1 + maria);
+    assert.equal(listedWidgetIds(twice).size, POSTER_WIDGET_IDS.length + maria);
   });
 
   it("keeps an explicit widget where the author placed it", () => {
@@ -221,8 +222,8 @@ describe("injectPosterWidgets", () => {
       "CalderaFormation",
       "IcelandContrast",
       "VeiScale",
-      "VolcanoMonitoring",
-      "VolcanicHazards",
+      "G1VulkanVarsling",
+      "G1VulkanFarer",
       "VolcanicWinter",
       "JanMayen",
       "HotspotPlume",
@@ -239,7 +240,7 @@ describe("injectPosterWidgets", () => {
       assert.equal((vulkanInjected.match(new RegExp(`\\b${id}\\b`, "g")) ?? []).length, 1, id);
     }
     assert.equal(jordskjelv.has("JanMayen"), false);
-    for (const id of ["ElasticRebound", "BoundaryQuakes", "QuizJordskjelv"]) {
+    for (const id of ["G1SkjelvSpenning", "BoundaryQuakes", "QuizJordskjelv"]) {
       assert.equal(jordskjelv.has(id), true, `jordskjelv missing ${id}`);
     }
     for (const id of [
@@ -347,10 +348,14 @@ describe("jordskjelv poster", () => {
     const ids = listedWidgetIds(injectPosterWidgets(md));
     for (const id of [
       "HyposenterForklaring",
-      "ElasticRebound",
+      "G1SkjelvSpenning",
       "Partikkelbolger",
+      "G1SkjelvBolger",
       "JordasBolger",
-      "Seismogram",
+      "G1SkjelvEpisenter",
+      "G1SkjelvIntensitet",
+      "G1SkjelvGrunn",
+      "G1SkjelvVarsling",
       "BoundaryQuakes",
       "IntraplateForklaring",
       "NorwayEarthquakes",
@@ -1008,20 +1013,20 @@ describe("smelting under tynn plate", () => {
 
   it("places the figure once, right after «vi har dermed fått en divergerende plategrense»", () => {
     const out = injectPosterWidgets(liveSnippet);
-    assert.equal(count(out, "SmeltingUnderTynnPlate"), 1);
+    assert.equal(count(out, "PtSmelting"), 1);
     const sentence = out.indexOf("divergerende plategrense");
-    const fig = out.indexOf("```widget\nSmeltingUnderTynnPlate");
+    const fig = out.indexOf("```widget\nPtSmelting");
     const rule = out.indexOf("---", sentence);
     assert.ok(sentence > 0 && fig > sentence && fig < rule, "figure sits between the sentence and the rule");
     assert.ok(fig < out.indexOf("Hvorfor mantelberg smelter"), "not in the old melting section");
   });
 
   it("places the figure once in the chapter markdown", () => {
-    assert.equal(count(injectPosterWidgets(chapterMarkdown), "SmeltingUnderTynnPlate"), 1);
+    assert.equal(count(injectPosterWidgets(chapterMarkdown), "PtSmelting"), 1);
   });
 
   it("does not place the figure when the sentence is missing", () => {
     const withoutSentence = chapterMarkdown.replace(/vi har dermed fått en divergerende plategrense/gi, "");
-    assert.equal(count(injectPosterWidgets(withoutSentence), "SmeltingUnderTynnPlate"), 0);
+    assert.equal(count(injectPosterWidgets(withoutSentence), "PtSmelting"), 0);
   });
 });

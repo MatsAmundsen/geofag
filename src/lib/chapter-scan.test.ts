@@ -106,10 +106,10 @@ describe("prepareChapterScan", () => {
     for (const id of POSTER_WIDGET_IDS) {
       assert.equal(ids.has(id), true, `missing widget ${id}`);
     }
-    assert.match(doc.sections[0]?.markdown ?? "", /EarthLayers/);
+    assert.match(doc.sections[0]?.markdown ?? "", /PtLag/);
     assert.match(doc.sections[0]?.markdown ?? "", /geo-jordens-indre-lagdeling-3d\.jpg/);
-    const model = doc.sections.find((section) => section.markdown.includes("PlateTectonicsModel"));
-    assert.ok(model, "PlateTectonicsModel is injected with the plate chapter");
+    const model = doc.sections.find((section) => section.markdown.includes("PtModell"));
+    assert.ok(model, "PtModell is injected with the plate chapter");
     const shown = omitRelocatedPlatetektonikkSections(stripChapterEditorNotice(chapterMarkdown));
     assert.equal(
       collapseWhitespace(reconstructChapterMarkdown(doc)),
