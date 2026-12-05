@@ -106,7 +106,7 @@ export function GeografiHavsonerFelt() {
   return (
     <figure aria-labelledby={id} className="geo-lys-flate my-8 space-y-3 rounded-xl border p-4">
       <h3 id={id} className="text-xl font-semibold">
-        Figur 6.8 – Norske havområder og petroleumsfelt
+        Figur 6.11 – Norske havområder og petroleumsfelt
       </h3>
       <div className="grid gap-4 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <svg

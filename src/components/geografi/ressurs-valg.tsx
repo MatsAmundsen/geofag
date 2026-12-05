@@ -2,7 +2,7 @@ import { KRAFTPRODUKSJON, SYSS_REGION } from "@/lib/geografi-kap7-data";
 const tall = (n: number) => n.toLocaleString("nb-NO");
 const kilder = [{id:"VannKraft",navn:"Vannkraft",farge:"#0369a1"},{id:"VindKraft",navn:"Vindkraft",farge:"#a16207"},{id:"Solkraft",navn:"Solkraft",farge:"#be123c"},{id:"VarmeKraft",navn:"Varmekraft",farge:"#6d28d9"}] as const;
 export function GeografiKraftproduksjon(){
- return <figure className="my-6 space-y-3 rounded-xl border p-4"><h3 className="font-semibold">Figur 6.5. Faktisk kraftproduksjon i Norge, 2020–2025</h3>
+ return <figure className="my-6 space-y-3 rounded-xl border p-4"><h3 className="font-semibold">Figur 6.6. Faktisk kraftproduksjon i Norge, 2020–2025</h3>
  <p>Årlig elektrisitetsproduksjon i GWh. Dette er ikke samlet energibruk, installert effekt eller et normalår.</p>
  <svg viewBox="0 0 760 460" role="img" aria-label="Seks årlige søyler fordelt på vann-, vind-, sol- og varmekraft. Alle verdier følger i tabellen." className="w-full text-foreground">
  {[0,40000,80000,120000,160000].map(v=><g key={v}><line x1="75" x2="735" y1={375-v/500} y2={375-v/500} stroke="currentColor" opacity=".2"/><text x="65" y={380-v/500} fill="currentColor" textAnchor="end" fontSize="15">{tall(v)}</text></g>)}
@@ -15,7 +15,7 @@ export function GeografiKraftproduksjon(){
 const naringer = [{id:"03",navn:"Fiske, fangst og akvakultur"},{id:"06",navn:"Utvinning av råolje og naturgass"},{id:"09.1",navn:"Tjenester til olje- og gassutvinning"}];
 const syss=(r:string,n:string)=>{const d=SYSS_REGION.find(x=>x.region===r&&x.naring===n);return d?tall(d.personer):"Mangler";};
 export function GeografiSysselNord(){
- return <figure className="my-6 space-y-3 rounded-xl border p-4"><h3 className="font-semibold">Figur 6.9. Registrert sysselsetting i Nordland og Troms</h3><p>Sysselsatte personer etter arbeidssted, 4. kvartal 2025. To fylker og tre avgrensede næringer sammenliknes på samme grunnlag.</p>
+ return <figure className="my-6 space-y-3 rounded-xl border p-4"><h3 className="font-semibold">Figur 6.12. Registrert sysselsetting i Nordland og Troms</h3><p>Sysselsatte personer etter arbeidssted, 4. kvartal 2025. To fylker og tre avgrensede næringer sammenliknes på samme grunnlag.</p>
  <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Tabell: Personer, SSBs næringskoder SN2007"><table className="w-full text-sm"><caption className="text-left">Personer, SSBs næringskoder SN2007</caption><thead><tr><th scope="col" className="text-left">Næring</th><th scope="col">Nordland</th><th scope="col">Troms</th></tr></thead><tbody>{naringer.map(n=><tr key={n.id}><th scope="row" className="text-left">{n.id}: {n.navn}</th>{["18","55"].map(r=><td key={r} className="text-center">{syss(r,n.id)}</td>)}</tr>)}</tbody></table></div>
  <p>Dette er ikke LoVeSe alene, framtidige petroleumsarbeidsplasser eller verdiskaping. Fiskeforedling (10.2), ringvirkninger og andre næringer er ikke med. Arbeidssted er ikke det samme som bosted.</p><p>SSB erstatter alle ett- og to-tall med 0 eller 3 av personvernhensyn. Summer kan avvike fra andre publiserte totaler. Tallene må ikke brukes som en presis telling av hvert anlegg.</p>
  <p className="font-medium">Undersøk: Hvordan kan regionvalg og næringsavgrensning påvirke argumentene i en arealdebatt?</p><figcaption className="text-sm">SSB (2026b), tabell 13470, CC BY 4.0. Egen sammenstilling. Fylkeskoder 18 og 55. <a className="underline" href="/downloads/geografi-sysselsatte-nord-2025.csv">Last ned tallene (CSV)</a>.</figcaption></figure>;

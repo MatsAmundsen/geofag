@@ -37,7 +37,9 @@ En forekomst i berggrunnen blir ikke automatisk en ressurs vi kan eller bør utv
 
 En **fornybar** ressurs blir fornyet gjennom naturlige prosesser innenfor tidsrom som er relevante for oss. Solinnstråling og vind er eksempler på energistrømmer vi ikke bruker opp ved vanlig utnyttelse. En **betinget fornybar** ressurs kan fornyes dersom vi bevarer grunnlaget for ny produksjon. Skog og fisk hører til her, fordi overbeskatning kan svekke muligheten for fornyelse. Ordet fornybar er altså ikke en garanti for ubegrenset uttak eller skadefri bruk (Olerud, 2025).
 
-En **ikke-fornybar** ressurs blir ikke erstattet i takt med uttaket innenfor menneskelige tidsperspektiver. Petroleum og metallforekomster er eksempler, selv om geologiske prosesser fortsatt virker i naturen. Metaller kan gjenvinnes og brukes igjen, mens brent olje ikke kan gjenvinnes som olje. Gjenvinning endrer derfor hvordan vi bruker en begrenset ressurs, ikke hvordan forekomsten ble dannet. Figur 6.1 skiller ressursens fornyelse fra virkningene av å utnytte den (Hofstad & Seip, 2025; Olerud, 2025).
+En **ikke-fornybar** ressurs blir ikke erstattet i takt med uttaket innenfor menneskelige tidsperspektiver. Petroleum og metallforekomster er eksempler, selv om geologiske prosesser fortsatt virker i naturen. Metaller kan gjenvinnes og brukes igjen, mens brent olje ikke kan gjenvinnes som olje. Gjenvinning endrer derfor hvordan vi bruker en begrenset ressurs, ikke hvordan forekomsten ble dannet. Ressursens fornyelse sier heller ingenting om virkningene av å utnytte den (Hofstad & Seip, 2025; Olerud, 2025).
+
+Vi kan også skille ressursene etter hvordan de fornyes. Solstråling kalles en innstrømmingsressurs, fordi ny energi strømmer inn uansett hvor mye vi bruker. Petroleum og mineraler regnes som en **lagerressurs**, fordi de bare kan tas ut én gang i et menneskelig tidsperspektiv. Skog og fisk ligger mellom disse: bestanden fornyes, men bare så lenge uttaket ikke er større enn tilveksten. Figur 6.1 viser de tre typene som en strøm, en bestand og et lager (Olerud, 2025; Hofstad & Seip, 2025).
 
 ```widget
 GeoRessursFornyelse
@@ -73,6 +75,14 @@ Fisk kan gi nye generasjoner, men bestandens produksjonsevne setter grenser for 
 
 En **kvote** er en fastsatt grense for hvor mye som kan tas ut innenfor en bestemt ordning. Kvoter må ses sammen med andre regler, kontroll og kunnskap om økosystemet. Fiskebestander påvirkes også av mattilgang, andre arter og klima, ikke bare av fisket. Når fisk vandrer mellom staters havområder, blir internasjonalt samarbeid nødvendig for god forvaltning. Usikkerhet i bestandsvurderingene gjør det viktig å ha sikkerhetsmarginer og oppdatere kunnskapen (Nærings- og fiskeridepartementet, 2025).
 
+En viktig størrelse i forvaltningen er **gytebestand**, den delen av bestanden som er kjønnsmoden og kan gyte. Tilsiget av ny fisk til bestanden kalles rekruttering. Hvis gytebestanden blir for liten, øker risikoen for at det kommer for lite ny fisk. Forskerne beregner derfor også hvor mye som fiskes, og om bestanden høstes bærekraftig. Kvoterådet er likevel en faglig anbefaling, og myndighetene kan vedta en større eller mindre kvote enn rådet (Nagelsen, 2018).
+
+```widget
+GeoRessursFiskeforvaltning
+```
+
+Figur 6.3 viser sammenhengen i fem steg. Modellen viser ikke virkelige grenseverdier for en bestemt art. Den viser hvorfor uttaket må ses i forhold til gytebestanden, ikke bare i forhold til hvor mye fisk som finnes i dag. Prøv å forklare hva som skjer med rekrutteringen når uttaket er for stort i flere år på rad (Nagelsen, 2018; Nærings- og fiskeridepartementet, 2025).
+
 ### Felles ressurser trenger ikke ende i overbruk
 
 **Allmenningens tragedie** er en forklaringsmodell for hvordan individuelle fordeler kan føre til overbruk av en felles ressurs. Hvis hver bruker får gevinsten av et ekstra uttak, kan kostnaden bli fordelt på alle. Da kan det lønne seg for den enkelte å ta mer enn fellesskapet tåler. Resultatet kan bli at ressursgrunnlaget svekkes, selv om ingen ønsker at det skal forsvinne. Modellen viser en mulig mekanisme, ikke en naturlov om alle fellesskap («Allmenningens tragedie», 2024).
@@ -85,7 +95,9 @@ Felles regler, offentlig regulering eller samarbeid mellom brukerne kan motvirke
 
 **Malm** er en mineralforekomst med innhold av metaller eller andre nyttige stoffer som gjør utvinning økonomisk aktuell. Vi må derfor skille mellom et mineral som finnes, og en drivverdig forekomst. Innholdet av nyttige stoffer, forekomstens størrelse og kostnadene ved utvinning påvirker vurderingen. Hvis prisene eller teknologien endrer seg, kan også vurderingen av en forekomst endres. Malm er altså både et geologisk og et økonomisk begrep, ikke bare navnet på en bestemt stein (Rui, 2024).
 
-Geologiske prosesser kan samle nyttige stoffer som ellers finnes mer spredt i berggrunnen. Noen forekomster dannes gjennom prosesser knyttet til magma som avkjøles og krystalliserer. Andre dannes når varme væsker frakter stoffer gjennom sprekker og mineraler felles ut. Sedimentære prosesser kan også føre til konsentrasjoner av nyttige mineraler i avsetninger. Figur 6.3 viser eksempler på slike veier, ikke en oppskrift som gjør alle bergarter til malm (Rui, 2024).
+Geologiske prosesser kan samle nyttige stoffer som ellers finnes mer spredt i berggrunnen. Noen forekomster dannes gjennom prosesser knyttet til magma som avkjøles og krystalliserer. Andre dannes når varme væsker frakter stoffer gjennom sprekker og mineraler felles ut. Sedimentære prosesser kan også føre til konsentrasjoner av nyttige mineraler i avsetninger. Figur 6.4 viser slike veier og hva som skjer fra leting til gruve. Figuren er ikke en oppskrift som gjør alle bergarter til malm (Rui, 2024).
+
+Før noen vet om en forekomst kan bli malm, må den undersøkes, blant annet med prøveboring. Kjerneprøvene viser hvor mye nyttige stoffer bergarten inneholder. En gruve trenger i tillegg plass til avgangsmasser og veier, og den må vurderes etter plan- og bygningsloven og annet regelverk. Derfor er en lovende kjerneprøve fortsatt langt fra en vedtatt gruve (Rui, 2024; Kommunal- og distriktsdepartementet, 2026).
 
 ```widget
 GeoRessursBergartBrudd
@@ -119,11 +131,11 @@ Casen viser hvorfor vi skiller mellom en forekomst, et ressursestimat og en till
 
 ### Et langt geologisk forløp
 
-**Petroleum** er en fellesbetegnelse for olje og naturgass, dannet fra organisk materiale gjennom geologiske prosesser. Organisk materiale fra blant annet plankton ble avsatt sammen med sedimenter under oksygenfattige forhold. Da sedimentene ble begravd dypere, økte temperaturen, og materialet kunne omdannes gjennom millioner av år. Bergarten som inneholder det organiske utgangsmaterialet, kalles en **kildebergart**. Ikke alt organisk materiale som begraves, blir dermed til en utvinnbar petroleumsforekomst (Norskpetroleum, 2024).
+**Petroleum** er en fellesbetegnelse for olje og naturgass, dannet fra organisk materiale gjennom geologiske prosesser. Organisk materiale fra blant annet plankton ble avsatt sammen med sedimenter under oksygenfattige forhold. Da sedimentene ble begravd dypere, økte temperaturen, og materialet kunne omdannes gjennom millioner av år. På norsk sokkel øker temperaturen med om lag 25 grader per kilometer, og olje dannes når temperaturen er 60–120 grader. Ved høyere temperatur dannes hovedsakelig gass. Bergarten som inneholder det organiske utgangsmaterialet, kalles en **kildebergart**. Ikke alt organisk materiale som begraves, blir dermed til en utvinnbar petroleumsforekomst (Norskpetroleum, 2024).
 
 Olje og gass kan bevege seg ut av kildebergarten og gjennom gjennomtrengelige bergarter. Denne forflytningen kalles **migrasjon**, og petroleum kan samles i en porøs **reservoarbergart**. Der ligger oljen i små hulrom mellom mineralkorn eller andre porer, ikke i store underjordiske innsjøer. En tett **takbergart** og en egnet **felle** kan hindre videre bevegelse oppover. For at petroleum skal samles, må slike forhold passe sammen når petroleumen kommer fram (Norskpetroleum, 2024).
 
-Figur 6.4 deler forklaringen i fem trinn som vi kan undersøke ett om gangen. Trinnene er en leserekkefølge, ikke en påstand om at alle feller dannes etter reservoarbergarten. Modellen viser én forenklet foldet felle, mens virkelige petroleumsfeller kan ha ulike former. Den beregner verken oljemengde, lekkasjerisiko eller økonomisk verdi for et virkelig felt. Slike vurderinger krever langt mer informasjon enn det vi har i en prinsippfigur (Norskpetroleum, 2024).
+Figur 6.5 deler forklaringen i seks trinn som vi kan undersøke ett om gangen. Trinnene er en leserekkefølge, ikke en påstand om at alle feller dannes etter reservoarbergarten. Modellen viser én forenklet foldet felle, mens virkelige petroleumsfeller kan ha ulike former. Den beregner verken oljemengde, lekkasjerisiko eller økonomisk verdi for et virkelig felt. Slike vurderinger krever langt mer informasjon enn det vi har i en prinsippfigur (Norskpetroleum, 2024).
 
 ```widget
 GeoRessursPetroleum
@@ -159,6 +171,12 @@ GeoRessursKraftproduksjon
 
 **Vannkraft** er energi fra vannets fall som utnyttes til mekanisk arbeid eller elektrisitet. I et vannkraftverk inngår blant annet turbin og generator i anlegget som produserer strøm. Fallhøyde, vanntilgang og terreng bidrar til at vannkraft har fått stor betydning i Norge. Noen kraftverk bruker vannmagasiner som gjør det mulig å spare vann til senere produksjon. Andre har langt mindre mulighet til å flytte produksjonen mellom årstider (Hofstad et al., 2026; Rosvold & Halleraker, 2026).
 
+Ved inngangen til 2026 var det litt over 1800 vannkraftverk i Norge, og vannkraften sto for nærmere 90 prosent av kraftproduksjonen. Den samlede magasinkapasiteten er 87 TWh, og magasinene bidrar til å sikre forsyningen i år med lite nedbør. Figur 6.7 viser veien fra nedbør til strøm i ett tenkt kraftverk. Effekten øker med både fallhøyden og vannføringen gjennom turbinen. Mange kraftverk kan også tilpasse produksjonen til variasjoner i forbruk og i produksjon fra sol og vind (NVE, 2026b).
+
+```widget
+GeoRessursVannkraft
+```
+
 Magasiner gir fleksibilitet, men de gjør ikke vannkraften uavhengig av nedbør og tilsig. Vi må ha vann tilgjengelig før det kan brukes til ny kraftproduksjon. Regulering av vassdrag kan samtidig endre vannføring, vannstand og leveområder for planter og dyr. Dammer kan hindre fiskens vandring, og raske vannstandsendringer kan gi andre belastninger enn langsomme endringer. Fornyelse av vannkretsløpet betyr derfor ikke at inngrepene automatisk er uten naturkostnader (Hofstad et al., 2026; Rosvold & Halleraker, 2026).
 
 ### Vindkraft på land og til havs
@@ -181,6 +199,16 @@ Solkraft kan bygges på tak eller på bakken, med ulike følger for arealbruken.
 
 Tenk deg at en kommune vurderer et nytt industriområde ved en eksisterende vei. Dette er et tenkt eksempel, ikke en beskrivelse av et vedtatt lokalt prosjekt. Vi kan spørre om arbeidsplasser, jordressurser, naturhensyn og andre plasseringer er tilstrekkelig undersøkt. Vi må også spørre hvem som får nytten, og hvem som bærer ulempene. Et svar om stor samlet gevinst er ikke alene en beskrivelse av hvordan virkningene blir fordelt.
 
+### Jordvern og nedbygging
+
+Bare om lag 3 prosent av landarealet i Norge er jordbruksareal. Mye bratt terreng, steinrik jord og en kort vekstsesong er viktige årsaker (Rasmussen, 2026). Når dyrket mark blir bygd ned, er den i praksis tapt for matproduksjon. **Jordvern** betyr å verne dyrket og dyrkbar jord mot nedbygging og annen bruk som hindrer matproduksjon. Stortinget har fastsatt at den årlige omdisponeringen av dyrka jord ikke skal overstige 2000 dekar, og at målet skal være nådd innen 2030 (Landbruksdirektoratet, 2026).
+
+I 2025 vedtok kommunene å omdisponere 1793 dekar dyrka jord til andre formål enn landbruk. Det var 28,3 prosent mindre enn året før og under det nasjonale målet. Tallene viser vedtak om omdisponering, ikke hvor mye som faktisk ble bygd ned det året. Figur 6.8 viser hvordan boliger, veier, næring, vindkraft og hytter kan konkurrere om det samme arealet. Den viser også hvordan en arealplan kan styre veksten mot fortetting i stedet for nye jorder (SSB, 2026c; Kommunal- og distriktsdepartementet, 2026).
+
+```widget
+GeoRessursJordvern
+```
+
 ### Planer skal gjøre valg synlige
 
 Kommunene har et sentralt ansvar for lokal arealplanlegging etter plan- og bygningsloven. **Kommuneplanens arealdel** viser hovedtrekk i arealbruken og gir rettslige rammer gjennom arealformål og bestemmelser. En **reguleringsplan** avklarer bruken mer detaljert for et bestemt område. Planene består ikke bare av fargelagte kart, men også av bestemmelser og beskrivelser. Vi må lese disse delene sammen før vi konkluderer med hva som er tillatt (Kommunal- og distriktsdepartementet, 2026).
@@ -191,7 +219,7 @@ Kommunene har et sentralt ansvar for lokal arealplanlegging etter plan- og bygni
 
 Kommunestyret vedtar kommunale planer innenfor lovverk og nasjonale og regionale rammer. En privat utbygger kan foreslå en plan uten å overta kommunens myndighet til å avgjøre den. Enkelte myndigheter kan fremme **innsigelse**, en formell innvending som følger særskilte regler. En innsigelse er derfor noe annet enn en vanlig merknad fra en innbygger. Det er også viktig å skille kommunal arealplanlegging fra statlige ordninger for blant annet større energianlegg (Kommunal- og distriktsdepartementet, 2026).
 
-En **konsekvensutredning** undersøker mulige virkninger av en plan eller et tiltak når regelverket krever det. Vi bør se etter alternativer, usikkerhet og virkninger for både miljø og samfunn. En vedtatt arealplan betyr ikke automatisk at alle andre nødvendige tillatelser er på plass. Dessuten setter menneskerettighetene grenser som ikke kan gjøres om til vanlige plusser og minuser. Figur 6.6 viser spørsmål vi trenger å stille, ikke et poengsystem som avgjør en utbygging (Kommunal- og distriktsdepartementet, 2026; Høyesterett, 2021).
+En **konsekvensutredning** undersøker mulige virkninger av en plan eller et tiltak når regelverket krever det. Vi bør se etter alternativer, usikkerhet og virkninger for både miljø og samfunn. En vedtatt arealplan betyr ikke automatisk at alle andre nødvendige tillatelser er på plass. Dessuten setter menneskerettighetene grenser som ikke kan gjøres om til vanlige plusser og minuser. Figur 6.9 viser spørsmål vi trenger å stille, ikke et poengsystem som avgjør en utbygging (Kommunal- og distriktsdepartementet, 2026; Høyesterett, 2021).
 
 ```widget
 GeoRessursVindAvveining
@@ -284,9 +312,12 @@ Et område kan være særlig verdifullt og sårbart uten at betegnelsen i seg se
 - Naturen gir ressursgrunnlaget, mens behov, teknologi og samfunnsvalg påvirker hvordan ressursene brukes.
 - Fornybare energistrømmer og betinget fornybare bestander må skilles fra ikke-fornybare forekomster.
 - Jordas produksjonsevne, skogens funksjoner og fiskebestandenes fornyelse krever langsiktig forvaltning.
+- Energistrømmer brukes ikke opp, bestander fornyes bare når uttaket tilpasses tilveksten, og lagerressurser kan bare tas ut én gang.
+- Hvor mye fisk som kan høstes over tid, avhenger av gytebestanden og rekrutteringen.
 - Norges ressursøkonomi bygger blant annet på berggrunn, petroleum, vannkraft og levende ressurser.
 - Et ressurskart viser muligheter, ikke automatisk eierskap, lønnsomhet eller tillatelse til utvinning.
 - Arealplanlegging må undersøke alternativer, fordeling av virkninger og muligheter for medvirkning.
+- Jordvern handler om å holde nedbyggingen av dyrket mark lav, fordi bare om lag 3 prosent av landarealet er jordbruksareal.
 - Samiske rettigheter setter rettslige rammer og kan ikke reduseres til byttbare poeng i et regnskap.
 - Nordområdene krever at vi ser natur, lokalsamfunn, havrett og internasjonalt samarbeid i sammenheng.
 
@@ -298,6 +329,8 @@ Et område kan være særlig verdifullt og sårbart uten at betegnelsen i seg se
 | Fornybar | Ressurs som fornyes naturlig innenfor tidsrom som er relevante for oss. |
 | Betinget fornybar | Ressurs som kan fornyes hvis grunnlaget for ny produksjon bevares. |
 | Ikke-fornybar | Ressurs som ikke erstattes i takt med uttaket innenfor menneskelige tidsperspektiver. |
+| Lagerressurs | Ressurs som bare kan tas ut én gang i et menneskelig tidsperspektiv, for eksempel petroleum og mineraler. |
+| Gytebestand | Den kjønnsmodne delen av en fiskebestand, som kan gyte og gi nye generasjoner. |
 | Ressursknapphet | Begrenset tilgang til en ressurs i forhold til behovet. |
 | Malm | Mineralforekomst der innhold og økonomiske forhold gjør utvinning aktuell. |
 | Avgangsmasser | Finknust stein som er igjen når det verdifulle mineralet er skilt ut av malmen. |
@@ -309,6 +342,7 @@ Et område kan være særlig verdifullt og sårbart uten at betegnelsen i seg se
 | Arealbruk | Måten et område brukes på, for eksempel til jordbruk, bebyggelse eller energianlegg. |
 | Arealkonflikt | Kollisjon mellom ønsker om bruk eller vern av samme område. |
 | Interessekonflikt | Uenighet mellom ulike behov eller mål. |
+| Jordvern | Vern av dyrket og dyrkbar jord mot nedbygging og annen bruk som hindrer matproduksjon. |
 | Allmenningens tragedie | Modell som forklarer hvordan individuelle fordeler kan føre til overbruk av en felles ressurs. |
 | Reindrift | Næring som bruker tamrein og beiter gjennom ulike årstider og områder. |
 | Urfolksrettigheter | Rettigheter som blant annet beskytter urfolks språk, kultur og samfunnsliv. |
@@ -327,6 +361,8 @@ Et område kan være særlig verdifullt og sårbart uten at betegnelsen i seg se
 8. Hva betyr samlet belastning, og hvorfor trenger reindriften sammenhengende områder?
 9. Hva avgjorde Høyesterett i 2021, og hva fastsatte dommen ikke om turbinene?
 10. Hva skiller en økonomisk sone fra et område under full statlig suverenitet?
+11. Hva er forskjellen på en energistrøm, en betinget fornybar bestand og en lagerressurs?
+12. Hvorfor er jordvern viktig i Norge, og hva sier jordvernmålet?
 
 ## Hva tror du?
 
@@ -348,7 +384,7 @@ c) Sammenlikn med en annen ressurs. Begrunn hvorfor «fornybar» ikke alene avgj
 
 ### 2. Les petroleumssystemet
 
-a) Bruk figur 6.4 og forklar hvert av de fem trinnene med egne ord.
+a) Bruk figur 6.5 og forklar hvert av de seks trinnene med egne ord.
 
 b) Tegn et snitt gjennom en felle og marker porøs reservoarbergart og tett takbergart. Forklar hvorfor olje ikke ligger i en stor innsjø.
 
@@ -374,7 +410,7 @@ c) Formuler to spørsmål om senere gjennomføring. Finn nyere kilder hvis de er
 
 a) Velg vannkraft, vindkraft på land, havvind og solkraft. Lag en tabell med energikilde, variasjon og mulige arealspørsmål.
 
-b) Bruk spørsmålene i figur 6.6 til å undersøke ett tenkt prosjekt. Ikke gi menneskerettigheter en poengsum som kan kjøpes opp av kraftnytte.
+b) Bruk spørsmålene i figur 6.9 til å undersøke ett tenkt prosjekt. Ikke gi menneskerettigheter en poengsum som kan kjøpes opp av kraftnytte.
 
 c) Begrunn hvilke opplysninger du trenger om sted, natur, nettilknytning og rettigheter før du anbefaler et alternativ.
 
@@ -386,6 +422,14 @@ b) Undersøk om aktuelle SSB-tabeller gir sammenliknbare data. Hvis de ikke gjø
 
 c) Drøft hva tallene ikke måler, for eksempel naturverdier, risiko og fordeling mellom grupper. Avslutt med en betinget konklusjon.
 
+### 7. Forklar prosessene med trinnfigurene
+
+a) Bruk figur 6.3 og forklar sammenhengen mellom gytebestand, rekruttering og uttak.
+
+b) Bruk figur 6.7 og forklar hvorfor både fallhøyde og vannføring påvirker hvor mye strøm et kraftverk kan produsere.
+
+c) Bruk figur 6.8 og drøft hvordan en kommune kan få plass til nye boliger uten å bygge ned dyrket mark. Begrunn med minst to interesser.
+
 ## Quiz
 
 ### Fleip eller fakta?
@@ -395,6 +439,7 @@ c) Drøft hva tallene ikke måler, for eksempel naturverdier, risiko og fordelin
 3. Et ressurskart er også en ferdig tillatelse til utvinning.
 4. Retten til medvirkning og vernet av kulturutøvelse er nøyaktig samme rettighet.
 5. En økonomisk sone er det samme som fullt norsk territorium.
+6. Olje ligger i store hulrom, som underjordiske innsjøer.
 
 ### En skal ut
 
@@ -407,6 +452,7 @@ Kildebergart, migrasjon, takbergart, kommuneplanens arealdel. Hvilket begrep hø
 3. **Fleip.** Kartet gir kunnskap om ressursgrunnlaget, mens planer og andre nødvendige tillatelser må avklares særskilt (NGU, u.å.-c; Kommunal- og distriktsdepartementet, 2026).
 4. **Fleip.** Deltakelse gjelder prosessen, mens kulturvernet også setter grenser for hvilke virkninger et tiltak kan ha (Landbruksdirektoratet, 2025a; Høyesterett, 2021).
 5. **Fleip.** Kyststaten har bestemte ressursrettigheter i sonen, ikke full suverenitet som over landområder (Nærings- og fiskeridepartementet, 2025; Justis- og beredskapsdepartementet, 2024).
+6. **Fleip.** Olje og gass ligger i små porer mellom kornene i en porøs reservoarbergart (Norskpetroleum, 2024).
 
 **En skal ut:** Kommuneplanens arealdel hører til kommunal arealplanlegging, ikke den geologiske forklaringen av petroleum. De andre begrepene beskriver kilde, forflytning og oppsamling under en tett bergart (Kommunal- og distriktsdepartementet, 2026; Norskpetroleum, 2024).
 
