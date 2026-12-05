@@ -1,5 +1,5 @@
 /**
- * Figur 2.3 (geografi kap. 2, «Fra hverandre: spredning og rifter»): fra tøying til et mulig hav.
+ * Figur 2.4 (geografi kap. 2, «Fra hverandre: spredning og rifter»): fra tøying til et mulig hav.
  *
  * Prinsippsnitt gjennom kontinentskorpe, litosfærisk mantel og astenosfære. Strekk tynner litosfæren og gir
  * forkastninger, blokker synker ned til en riftdal, magma kan stige, havet kan trenge inn, og fortsatt

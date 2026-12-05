@@ -94,7 +94,11 @@ Kald havbunnslitosfære kan synke ned i mantelen og trekke resten av platen ette
 
 ### Fra hverandre: spredning og rifter
 
-En **spredningsrygg** er en langstrakt forhøyning på havbunnen der plater beveger seg fra hverandre og ny skorpe dannes. Materiale fra mantelen stiger, smelter delvis og tilfører magma som kan størkne til ny havbunnsskorpe (USGS, u.å.-h). Den nye skorpa beveger seg bort fra ryggen etter hvert som mer dannes ved spredningssenteret. Den midtatlantiske ryggen er et eksempel på dette, og deler av systemet ligger over havnivå på Island.
+En **spredningsrygg** er en langstrakt forhøyning på havbunnen der plater beveger seg fra hverandre og ny skorpe dannes. Materiale fra mantelen stiger, smelter delvis og tilfører magma som kan størkne til ny havbunnsskorpe (USGS, u.å.-h). Den nye skorpa beveger seg bort fra ryggen etter hvert som mer dannes ved spredningssenteret. Den midtatlantiske ryggen er et eksempel på dette, og deler av systemet ligger over havnivå på Island. Her går platene fra hverandre med om lag 2,5 cm i året, altså om lag 25 km på én million år (USGS, u.å.-h).
+
+```widget
+GeoIndreRygg
+```
 
 En **rift** er et område der litosfæren strekkes, slik at skorpa tynnes og sprekker opp. Mellom forkastninger kan blokker synke ned og danne en langstrakt forsenkning, slik USGS beskriver fra Øst-Afrika (USGS, u.å.-h). Hvis utviklingen fortsetter, kan området etter hvert bli et nytt havbasseng, men det er ikke et uunngåelig sluttpunkt. Oslofeltet viser spor etter en gammel rift, ikke en aktiv spredningsrygg gjennom dagens Oslo (NGU, u.å.-a).
 
@@ -104,15 +108,27 @@ GeoIndreRiftHav
 
 ### Mot hverandre: subduksjon eller kontinentkollisjon
 
-**Subduksjon** betyr at en plate synker ned under en annen plate og videre inn i mantelen. Det skjer blant annet der havbunnslitosfære møter en plate med kontinent, som ved Andesfjellene (USGS, u.å.-h). Langs slike grenser kan det dannes dyphavsgroper, jordskjelv og rekker av vulkaner. Havbunnslitosfære kan også synke under en annen havbunnsplate og bidra til en vulkansk øybue.
+**Subduksjon** betyr at en plate synker ned under en annen plate og videre inn i mantelen. Det skjer blant annet der havbunnslitosfære møter en plate med kontinent, som ved Andesfjellene (USGS, u.å.-h). Langs slike grenser kan det dannes **dyphavsgroper**, jordskjelv og rekker av vulkaner. Dyphavsgropene er de dypeste delene av havbunnen, ofte 8–10 km dype (USGS, u.å.-h). Havbunnslitosfære kan også synke under en annen havbunnsplate og bidra til en vulkansk øybue.
 
 Den synkende platen fører vannholdige bergarter og sedimenter nedover, noe som bidrar til dannelsen av magma. Vann som frigjøres, gjør det lettere for bergartsmateriale over platen å smelte delvis (USGS, 2020). Magma kan deretter stige og gi vulkaner på den overliggende platen, ikke nødvendigvis rett over havgropa. Forklaringen er altså mer enn at friksjon varmer opp platen til hele platen blir flytende.
 
-En **kollisjonssone** oppstår når kontinenter møtes og jordskorpa presses sammen, foldes og blir tykkere. Kontinentalskorpas lave tetthet motvirker at den synker lett ned i mantelen, slik havbunnslitosfære kan gjøre (USGS, u.å.-h). Sammenpressingen bidrar derfor til fjellkjededannelse, som i Himalaya der India møter Asia. Kollisjon og subduksjon er begge sammenpressing, men de gir ikke identiske landskap eller samme vulkanske aktivitet.
+```widget
+GeoIndreSubduksjon
+```
+
+En **kollisjonssone** oppstår når kontinenter møtes og jordskorpa presses sammen, foldes og blir tykkere. Kontinentalskorpas lave tetthet motvirker at den synker lett ned i mantelen, slik havbunnslitosfære kan gjøre (USGS, u.å.-h). Sammenpressingen bidrar derfor til fjellkjededannelse, som i Himalaya der India møter Asia. India kolliderte med Asia for om lag 50 millioner år siden, og Tibetplatået ligger i snitt om lag 4600 moh. (USGS, u.å.-h). Kollisjon og subduksjon er begge sammenpressing, men de gir ikke identiske landskap eller samme vulkanske aktivitet.
+
+```widget
+GeoIndreKollisjon
+```
 
 ### Sidelengs: transformforkastninger
 
-En **forkastning** er en bruddflate der bergblokker har beveget seg i forhold til hverandre. Langs en **transformforkastning** beveger to tektoniske plater seg hovedsakelig sidelengs forbi hverandre, uten å danne ny skorpe (USGS, u.å.-h). Bevegelsen kan være ujevn fordi deler av forkastningen låses mens spenningen bygger seg opp. San Andreas i California er et kjent eksempel på en slik plategrense.
+En **forkastning** er en bruddflate der bergblokker har beveget seg i forhold til hverandre. Langs en **transformforkastning** beveger to tektoniske plater seg hovedsakelig sidelengs forbi hverandre, uten å danne ny skorpe (USGS, u.å.-h). Bevegelsen kan være ujevn fordi deler av forkastningen låses mens spenningen bygger seg opp. San Andreas i California er et kjent eksempel på en slik plategrense. Den er om lag 1300 km lang, og platene har glidd forbi hverandre der i om lag 10 millioner år med om lag 5 cm i året (USGS, u.å.-h).
+
+```widget
+GeoIndreTransform
+```
 
 | Miljø | Relativ bevegelse | Viktige følger | Eksempel |
 |---|---|---|---|
@@ -123,15 +139,7 @@ En **forkastning** er en bruddflate der bergblokker har beveget seg i forhold ti
 
 Tabellen sammenfatter miljøene forklart av USGS, ikke fire like enkle linjer i virkelighetens terreng (USGS, u.å.-h). Plategrensene kan omfatte flere forkastninger og større områder som deformeres samtidig. Når vi bruker et kart, må vi derfor lese tegnforklaringen og undersøke hva linjene faktisk representerer. En modell med fire valg er et utgangspunkt for sammenlikning, ikke et fullstendig verdenskart.
 
-```widget
-GeoPlateGrenser
-```
-
-```widget
-GeoPlateModell
-```
-
-Modellen i figur 2.5 lar oss velge fire plategrensemiljøer og sammenlikne bevegelse med geologiske følger. Vi kan spørre hvilke miljøer som danner ny havbunn, hvilke som bygger fjell, og hvilke som gir sidelengs forskyvning. Fartskontrollen regner om en valgt, konstant fart fra centimeter per år til kilometer på én million år. Den viser ikke målte hastigheter, jordskjelvsannsynlighet eller utviklingen ved en bestemt forkastning. Bruk derfor forklaringen sammen med dokumenterte kart og kilder når dere undersøker virkelige steder (USGS, u.å.-h).
+Figurene 2.4–2.7 viser de fire miljøene steg for steg. Vi kan spørre hvilke miljøer som danner ny havbunn, hvilke som bygger fjell, og hvilke som gir sidelengs forskyvning. Pilene viser retningen på bevegelsen, ikke målte hastigheter ved en bestemt forkastning. Bruk derfor figurene sammen med dokumenterte kart og kilder når dere undersøker virkelige steder (USGS, u.å.-h).
 
 ## Jordskjelv
 
@@ -142,6 +150,12 @@ Et **jordskjelv** oppstår når bergblokker plutselig forskyves langs en forkast
 ```widget
 GeoJordskjelvBrudd
 ```
+
+### Seismiske bølger og seismogram
+
+De seismiske bølgene går ut i alle retninger fra bruddet. **P-bølger** er raskest og presser sammen og strekker bergarten i samme retning som bølgen beveger seg. **S-bølger** er langsommere og rister bergarten på tvers av bevegelsesretningen (Wald, u.å.). En **seismograf** registrerer rystelsene som et seismogram, der P-bølgen kommer før S-bølgen.
+
+Jo lenger unna skjelvet en stasjon ligger, desto lenger er tiden mellom P-bølgen og S-bølgen. Tidsforskjellen gir dermed avstanden fra stasjonen til skjelvet, og med målinger fra minst tre stasjoner kan forskerne finne episenteret. Etter et stort skjelv kommer **etterskjelv**, mindre skjelv i samme område som kan fortsette lenge (Wald, u.å.). Vi kan altså måle og lokalisere jordskjelv godt, men ikke forutsi dem.
 
 ### Magnitude er ikke det samme som skade
 
@@ -164,7 +178,7 @@ GeoIndreTyrkiaKart
 
 ### Jordskjelv i Norge
 
-Norge har jordskjelv selv om fastlandet ligger langt fra den aktive spredningsryggen i Atlanterhavet. NGU forklarer at skjelv også kan forekomme langt fra plategrenser og i gamle forkastninger (NGU, u.å.-b). Vi skal derfor ikke tegne en ny plategrense gjennom Norge bare fordi et skjelv blir registrert. Et globalt mønster kan ha unntak uten at hele forklaringsmodellen mister verdi.
+Norge har jordskjelv selv om fastlandet ligger langt fra den aktive spredningsryggen i Atlanterhavet. NGU forklarer at skjelv også kan forekomme langt fra plategrenser og i gamle forkastninger (NGU, u.å.-b). Vi skal derfor ikke tegne en ny plategrense gjennom Norge bare fordi et skjelv blir registrert. Et globalt mønster kan ha unntak uten at hele forklaringsmodellen mister verdi. NORSAR oppgir at Norge er landet nord for Alpene med flest jordskjelv, og at 10–15 skjelv merkes hvert år. De skyldes ofte spenninger fra midthavsryggen eller landhevning etter siste istid. Oslo ble rammet av et skjelv med styrke 5,4 i 1904 (NORSAR, 2025).
 
 Overvåking og kunnskap om forkastninger er ikke det samme som en presis melding om neste jordskjelv. USGS understreker at vi ikke kan forutsi nøyaktig størrelse, sted og tidspunkt for individuelle skjelv (USGS, 2023b). Det er likevel mulig å undersøke utsatte områder, registrere hendelser og planlegge for sterke rystelser. Vi må skille mellom langsiktig kunnskap om fare og en sikker spådom om en bestemt hendelse.
 
@@ -174,7 +188,7 @@ En **vulkan** er et sted der magma og gasser kan nå overflaten, og landformer k
 
 ### Magma, gass og utbrudd
 
-**Viskositet** er motstand mot å flyte, slik vi merker forskjell på vann og en seig væske. Magmaens sammensetning, temperatur og innhold av gass påvirker hvordan et utbrudd utvikler seg (USGS, u.å.-i). Seig magma kan holde på gass slik at trykk bygger seg opp, mens mer lettflytende lava kan bre seg utover. Men lavakilder og lavastrømmer er ikke ufarlige, og vulkanens form alene avgjør ikke risikoen.
+**Viskositet** er motstand mot å flyte, slik vi merker forskjell på vann og en seig væske. Magmaens sammensetning, temperatur og innhold av gass påvirker hvordan et utbrudd utvikler seg (USGS, u.å.-i). Seig magma kan holde på gass slik at trykk bygger seg opp, mens mer lettflytende lava kan bre seg utover. Mye av forskjellen skyldes **silika**, som danner kjeder i magmaen og gjør den seigere. Basalten på Kīlauea har om lag 52 prosent silika og om lag 0,5 prosent vann, mens dacitten fra Mount St. Helens i 1980 hadde om lag 64 prosent silika og om lag 4 prosent vann. I den seige magmaen blir gassboblene fanget, og når de utvider seg brått, rives magmaen i stykker til aske (U.S. Geological Survey Hawaiian Volcano Observatory [USGS HVO], 2003). Ved eksplosive utbrudd kan det dannes en **pyroklastisk strøm**, en tett blanding av varm gass, aske og steinblokker som raser nedover vulkansidene. Den går vanligvis raskere enn 80 km i timen og er mellom 200 og 700 °C varm (U.S. Geological Survey Volcano Hazards Program [USGS VHP], u.å.). Men lavakilder og lavastrømmer er ikke ufarlige, og vulkanens form alene avgjør ikke risikoen.
 
 **Vulkansk aske** består av små fragmenter av bergart og vulkansk materiale, ikke aske fra vanlig forbrenning. Ved eksplosive utbrudd kan materiale slynges ut og bygge lag sammen med størknet lava (USGS, u.å.-f). Utbrudd kan også skje gjennom lange sprekker, slik det daterte eksemplet fra Reykjanes viser (Veðurstofa Íslands, 2023). Vi må altså undersøke både åpningene i bakken, materialet som kommer ut, og området det kan påvirke.
 
@@ -186,11 +200,15 @@ En **skjoldvulkan** er en bred vulkan med slake sider, bygd opp av mange lag rel
 GeoVulkanModell
 ```
 
-I figur 2.8 kan vi velge mellom de to formene og lese hva som bygger dem opp. Skissene er prinsippmodeller uten målestokk, ikke beregninger av utbruddets størrelse eller faregrense for besøkende. Vi kan sammenlikne form og lag, men ikke beregne neste utbrudd ved å velge en vulkantype. Modellens begrensninger er like viktige som forskjellene den gjør tydelige (USGS, u.å.-f).
+I figur 2.10 kan vi følge magmaen i begge vulkantypene steg for steg, fra magmakammeret til et rolig eller et eksplosivt utbrudd. Figuren er en prinsippmodell uten målestokk, ikke en beregning av utbruddets størrelse eller faregrense for besøkende. Vi kan sammenlikne magma, utbrudd og lag, men ikke beregne neste utbrudd ved å velge en vulkantype. Modellens begrensninger er like viktige som forskjellene den gjør tydelige (USGS, u.å.-f).
 
 ### Varmeflekker utenfor plategrensene
 
-En **varmeflekk (hotspot)** er et område med langvarig vulkansk aktivitet knyttet til en varm kilde under platen. Hawaii er et eksempel der vulkanisme har bygd øyer langt fra en aktiv plategrense (USGS, u.å.-c). Når platen beveger seg i forhold til magmakilden, kan nye vulkaner dannes mens eldre fraktes bort. Slik kan en øyrekke gi informasjon om platebevegelse gjennom geologisk tid.
+En **varmeflekk (hotspot)** er et område med langvarig vulkansk aktivitet knyttet til en varm kilde under platen. Hawaii er et eksempel der vulkanisme har bygd øyer mer enn 3200 km fra nærmeste plategrense (USGS, u.å.-c). Når platen beveger seg i forhold til magmakilden, kan nye vulkaner dannes mens eldre fraktes bort. Slik kan en øyrekke gi informasjon om platebevegelse gjennom geologisk tid. De eldste bergartene på Kauai er om lag 5,5 millioner år og sterkt erodert, mens bergartene på Big Island er under 0,7 millioner år (USGS, u.å.-c).
+
+```widget
+GeoIndreHotspot
+```
 
 Den enkle varmeflekkmodellen antar ofte en stillestående kilde, men røttenes dybde og stabilitet er omdiskutert. USGS påpeker dette i en merknad til sin framstilling av varmeflekker (USGS, u.å.-c). Noen ligger dessuten nær spredningsrygger, og Island må forstås som mer enn bare én av disse mekanismene. Vi skal derfor skille et nyttig prinsipp fra påstanden om at alle varmeflekker er helt like.
 
@@ -200,7 +218,7 @@ GeoIndreVarmeflekker
 
 ### Innblikk: Reykjanes i desember 2023
 
-Veðurstofa Íslands oppgir at utbruddet ved Sundhnúkagígar startet 18. desember og sluttet 21. desember 2023. Etterpå ble ny landheving registrert ved Svartsengi, mens jordskjelvaktivitet fortsatte rundt magmagangen (Veðurstofa Íslands, 2023). En avsluttet utbruddsfase betyr dermed ikke at alle prosesser under overflaten har stanset. Eksemplet knytter sammen inntrenging av magma, jordskjelv, deformasjon og vulkanutbrudd innenfor et avgrenset tidsrom.
+Veðurstofa Íslands oppgir at utbruddet ved Sundhnúkagígar startet 18. desember og sluttet 21. desember 2023. Etterpå ble ny landhevning registrert ved Svartsengi, mens jordskjelvaktivitet fortsatte rundt magmagangen (Veðurstofa Íslands, 2023). En avsluttet utbruddsfase betyr dermed ikke at alle prosesser under overflaten har stanset. Eksemplet knytter sammen inntrenging av magma, jordskjelv, deformasjon og vulkanutbrudd innenfor et avgrenset tidsrom.
 
 Dette er en historisk undersøkelse, ikke informasjon om hvilke områder som er trygge eller åpne i dag. Ved en aktuell hendelse må vi bruke ferske meldinger fra islandske fagmyndigheter og sivil beredskap. En artikkel fra desember 2023 dokumenterer ikke tilstanden på Reykjanes i november 2026 eller senere. I skolearbeidet oppgir vi derfor både hendelsesdato og datoen den aktuelle kilden ble lest.
 
@@ -259,7 +277,7 @@ En **metamorf bergart** dannes når en eksisterende bergart omdannes under endre
 GeoBergartssyklus
 ```
 
-I figur 2.12 kan vi følge prosesspilene og trykke på stasjoner for å lese hva de betyr. Prøv å forklare en overgang før du leser modellens forklaring, og kontroller deretter om prosessen passer. Figuren er et forenklet snitt uten fast dybdeskala, og den viser ikke hvor raskt hver prosess går. Vi trenger observasjoner og kilder for å avgjøre hvilke av pilene som beskriver en virkelig bergarts historie (USGS, u.å.-i).
+I figur 2.15 kan vi følge prosesspilene og trykke på stasjoner for å lese hva de betyr. Prøv å forklare en overgang før du leser modellens forklaring, og kontroller deretter om prosessen passer. Figuren er et forenklet snitt uten fast dybdeskala, og den viser ikke hvor raskt hver prosess går. Vi trenger observasjoner og kilder for å avgjøre hvilke av pilene som beskriver en virkelig bergarts historie (USGS, u.å.-i).
 
 ## Norges berggrunn
 
@@ -280,6 +298,16 @@ GeoIndreBerggrunn
 **Oslofeltet** er et geologisk område med blant annet spor etter gammel riftdannelse og vulkansk aktivitet. NGU daterer starten på Osloriften til omtrent 310 millioner år siden og beskriver videre utvikling i permtiden (NGU, u.å.-a). Strekk, forkastninger og magma endret jordskorpa og etterlot bergarter som kan undersøkes på land i dag. Sporene dokumenterer gammel aktivitet, ikke at Oslo ligger ved en aktiv spredningsgrense i vår tid.
 
 Vi kan nå sammenlikne to ulike historier innenfor det samme landet uten å blande prosessene. I den kaledonske historien var sammenpressing og overskyvning sentralt, mens Osloriften handler om strekk og vulkanisme (NGU, u.å.-a). Senere forvitring og erosjon har endret landskapet og gjort deler av berggrunnen tilgjengelig for observasjon. Indre og ytre krefter virker altså sammen gjennom tid, selv om vi lærer mekanismene hver for seg.
+
+### Atlanterhavet, istider og landhevning
+
+I trias, jura og kritt, fram til for 66 millioner år siden, begynte kontinentene å sprekke opp, og åpningen av Atlanterhavet tok til. Forkastningssonene fra denne tiden er om lag 200 millioner år gamle, og mange av de største fjordene og dalene følger dem fordi fjellet er svakest der (NGU, u.å.-a). Fra om lag 2,6 millioner år siden eroderte isbreene videre i fjellene under istidene.
+
+Innlandsisen var tykkest for om lag 20 000 år siden, med opptil om lag 3000 m is, og presset jordskorpa ned. Etter at isen smeltet, har landet hevet seg. **Landhevning** er at jordskorpa langsomt hever seg, i dag fra om lag 7 mm i året i noen østlige områder til nesten null på Sørvestlandet (Kartverket, 2021). Landhevningen er også en av årsakene til jordskjelv i Norge (NORSAR, 2025).
+
+```widget
+GeoIndreNorge
+```
 
 ### Sokkelen: avsetninger og ressurser
 
@@ -316,12 +344,16 @@ Tabellen er en arbeidsmal for geografisk undersøkelse, ikke en ferdig vurdering
 - Jordas historie omfatter milliarder av år, men geologiske hendelser virker på svært ulike tidsskalaer.
 - Jorda består av skorpe, mantel og kjerne. Mantelen er ikke et sammenhengende hav av magma.
 - Litosfæren omfatter skorpa og den stive øverste mantelen, og er delt i bevegelige plater.
+- Varme fra dypet driver langsomme konveksjonsstrømmer i mantelen, der varmt materiale stiger og kaldere synker.
 - Spredning, subduksjon, kontinentkollisjon og transformbevegelse gir forskjellige landskap og geologiske prosesser.
-- Jordskjelv frigjør oppbygd energi. Magnitude beskriver skjelvets størrelse, ikke skadene på hvert sted.
-- Vulkaner varierer i form og utbrudd. Varmeflekker viser at vulkanisme også finnes utenfor plategrensene.
+- Jordskjelv frigjør oppbygd energi. P-bølger kommer før S-bølger, og tidsforskjellen gir avstanden til skjelvet.
+- Magnitude beskriver skjelvets størrelse, ikke skadene på hvert sted.
+- Seig magma med mye silika og gass gir eksplosive utbrudd, mens lettflytende basalt gir rolige utbrudd.
+- Varmeflekker viser at vulkanisme også finnes utenfor plategrensene.
 - Tsunamier krever rask forskyvning av vann og er ikke en automatisk følge av ethvert undersjøisk jordskjelv.
 - Magmatiske, sedimentære og metamorfe bergarter kan endres gjennom flere ulike veier i bergartenes kretsløp.
-- Norsk berggrunn viser spor etter grunnfjell, fjellkjededannelse, rifter og avsetning på sokkelen.
+- Norsk berggrunn viser spor etter grunnfjell, kaledonsk fjellkjededannelse, Osloriften, åpningen av Atlanterhavet og avsetning på sokkelen.
+- Norge hever seg fortsatt etter istiden og har små jordskjelv, selv om landet ikke ligger ved en plategrense.
 - Jordvarme, jordbruk og opplevelser kan gi ressurser, men må vurderes sammen med naturfare og samfunnsforhold.
 
 Punktene sammenfatter de kildebelagte forklaringene i underkapitlene.
@@ -340,12 +372,19 @@ Punktene sammenfatter de kildebelagte forklaringene i underkapitlene.
 | Rift | Område der litosfæren strekkes og skorpa tynnes og sprekker opp. |
 | Subduksjon | En plate synker under en annen og ned i mantelen. |
 | Kollisjonssone | Område der kontinenter møtes og skorpa presses sammen. |
+| Dyphavsgrop | Dyp renne i havbunnen der en plate synker ned ved en subduksjonssone. |
 | Transformforkastning | Plategrense med hovedsakelig sidelengs bevegelse. |
 | Hyposenter | Stedet inne i jorda der jordskjelvbruddet starter. |
 | Episenter | Punktet på overflaten rett over hyposenteret. |
+| P-bølge | Rask seismisk bølge som presser sammen og strekker bergarten i bevegelsesretningen. |
+| S-bølge | Langsommere seismisk bølge som rister bergarten på tvers av bevegelsesretningen. |
+| Seismograf | Instrument som registrerer rystelser fra jordskjelv som et seismogram. |
+| Etterskjelv | Mindre jordskjelv i samme område etter et større skjelv. |
 | Magnitude | Mål på størrelsen til et jordskjelv, ikke en direkte skadeskala. |
 | Intensitet | Rystelser og virkninger ved et bestemt sted. |
 | Magma og lava | Smeltet bergartsmateriale under overflaten, og når det kommer ut på overflaten. |
+| Silika | Stoff i magma som danner kjeder og gjør magmaen seigere. |
+| Pyroklastisk strøm | Rask, varm strøm av gass, aske og steinblokker nedover en vulkanside. |
 | Skjoldvulkan | Bred vulkan med slake sider, bygd av relativt lettflytende lava. |
 | Stratovulkan | Vanligvis bratt vulkan med lag av lava og oppstykket vulkansk materiale. |
 | Varmeflekk (hotspot) | Langvarig vulkansk område knyttet til en varm kilde under platen. |
@@ -357,6 +396,7 @@ Punktene sammenfatter de kildebelagte forklaringene i underkapitlene.
 | Berggrunn | Fast fjell som kan være dekket av løsmasser. |
 | Grunnfjell | Gammel, hovedsakelig magmatisk og metamorf berggrunn fra før kambrium. |
 | Skyvedekke | Stort bergflak skjøvet over annet berg ved sammenpressing. |
+| Landhevning | Heving av landet, her særlig etter at vekten av innlandsisen forsvant. |
 | Jordvarme | Varme fra jordas indre som mennesker kan utnytte. |
 
 Begrepene er forklart og kildebelagt i underkapitlene.
@@ -369,12 +409,15 @@ Begrepene er forklart og kildebelagt i underkapitlene.
 4. Hva skjer ved spredningsrygger, subduksjonssoner, kontinentkollisjoner og transformforkastninger?
 5. Hvordan kan en låst forkastning bidra til jordskjelv når platene beveger seg langsomt?
 6. Hva skiller hyposenter fra episenter og magnitude fra intensitet?
-7. Hvordan skiller skjoldvulkaner og stratovulkaner seg fra hverandre?
-8. Hvorfor viser varmeflekker at ikke alle vulkaner ligger ved plategrenser?
-9. Hva må skje med vannet for at et jordskjelv skal utløse en tsunami?
-10. Hva skiller magmatisk, sedimentær og metamorf bergart?
-11. Hvilke forskjellige geologiske historier finner vi spor etter i Norges berggrunn?
-12. Hvordan kan indre krefter gi grunnlag for ressursutnyttelse og samtidig naturfare?
+7. Hvordan kan tiden mellom P-bølgen og S-bølgen på et seismogram brukes til å finne et jordskjelv?
+8. Hvorfor gir seig magma med mye silika oftere eksplosive utbrudd enn lettflytende basalt?
+9. Hvordan skiller skjoldvulkaner og stratovulkaner seg fra hverandre?
+10. Hvorfor blir øyene i Hawaii-kjeden eldre jo lenger mot nordvest de ligger?
+11. Hva må skje med vannet for at et jordskjelv skal utløse en tsunami?
+12. Hva skiller magmatisk, sedimentær og metamorf bergart?
+13. Hvilke forskjellige geologiske historier finner vi spor etter i Norges berggrunn?
+14. Hvorfor har Norge jordskjelv og landhevning selv om landet ikke ligger ved en plategrense?
+15. Hvordan kan indre krefter gi grunnlag for ressursutnyttelse og samtidig naturfare?
 
 ## Hva tror du?
 
@@ -396,7 +439,7 @@ c. Sammenlikn med et annet plategrensemiljø. Forklar én likhet, to forskjeller
 
 ### 2. Prøv modellene kritisk
 
-a. Velg to miljøer i plategrensemodellen og begge vulkantypene i vulkanmodellen. Noter hvilke valg du gjorde og hva som ble vist.
+a. Gå gjennom stegene i én av plategrensefigurene (figur 2.4–2.7) og i vulkanfiguren (figur 2.10). Noter hva som endrer seg fra steg til steg.
 
 b. Forklar hvorfor figurene ikke gir sikre platehastigheter, utbruddsstyrker eller faresoner. Skill det du observerer i modellen, fra påstander som trenger eksterne data.
 
@@ -408,7 +451,7 @@ a. Bruk det uttrykkelig tenkte eksemplet med konstant avstandsøking på to cent
 
 b. Forklar hvorfor slike regneeksempler ikke dokumenterer den faktiske bevegelsen ved en navngitt plategrense. Hva måtte vi målt eller hentet fra en kilde?
 
-c. Lag en tidslinje med jordas omtrentlige dannelse, kaledonsk fjellkjededannelse og starten på Osloriften. Merk kildene og forklar eventuelle brudd eller forstørrelser i tidsskalaen.
+c. Lag en tidslinje med jordas omtrentlige dannelse, kaledonsk fjellkjededannelse, starten på Osloriften, åpningen av Atlanterhavet og slutten på siste istid. Bruk figur 2.17. Merk kildene og forklar eventuelle brudd eller forstørrelser i tidsskalaen.
 
 ### 4. Jordskjelvene i 2023
 
@@ -442,6 +485,14 @@ b. Forklar hvorfor en gammel rift og en aktiv spredningssone ikke beskriver dage
 
 c. Drøft én mulighet for ressursutnyttelse på Island og hvilke hensyn som må undersøkes. Bruk kilder til naturgrunnlaget, og marker hvilke lokale økonomiske eller samfunnsmessige opplysninger du fortsatt mangler.
 
+### 8. Finn jordskjelvet
+
+a. Bruk figur 2.8. Forklar med egne ord hva som skjer i hyposenteret, og hvorfor P-bølgen når seismografen før S-bølgen.
+
+b. Tre stasjoner har registrert det samme skjelvet. Stasjon A har kortest tid mellom P og S, stasjon C lengst. Forklar hvilken stasjon som ligger nærmest skjelvet, og hvordan avstandene fra alle tre stasjonene kan brukes til å finne episenteret.
+
+c. Les NORSARs omtale av jordskjelv i Norge. Forklar hvorfor Norge har jordskjelv selv om landet ikke ligger ved en plategrense, og hvorfor skjelvene likevel ikke kan forutsis.
+
 ## Quiz
 
 ### Fleip eller fakta?
@@ -466,4 +517,16 @@ B. Magnitude beskriver skjelvets størrelse, mens rystelser, grunnforhold og så
 
 C. Ingen jordskjelv kan forekomme langt fra en plategrense.
 
-**Svar:** B. Vi må undersøke både naturprosessen og forholdene der mennesker og bygninger blir rammet (USGS, u.å.-b, 2023).
+**Svar:** B. Vi må undersøke både naturprosessen og forholdene der mennesker og bygninger blir rammet (USGS, u.å.-b, 2023b).
+
+### Flervalg
+
+Hvorfor eksploderte Mount St. Helens i 1980, mens Kīlauea vanligvis har rolige utbrudd?
+
+A. Magmaen i Mount St. Helens hadde mer silika og mer gass, så den var seig og holdt på gassboblene.
+
+B. Mount St. Helens ligger over en varmeflekk, mens Kīlauea ligger ved en subduksjonssone.
+
+C. Lava blir alltid seigere jo høyere vulkanen er.
+
+**Svar:** A. Dacitten fra Mount St. Helens hadde om lag 64 prosent silika og om lag 4 prosent vann, mens basalten på Kīlauea har om lag 52 prosent silika og om lag 0,5 prosent vann (USGS HVO, 2003).

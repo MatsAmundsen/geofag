@@ -337,6 +337,15 @@ const NaturfareRisikoFigur = lazy(() => import("@/components/diagrams/naturfare-
 const NaturfareSkredFigur = lazy(() => import("@/components/diagrams/naturfare-skred-figur").then((m) => ({ default: m.NaturfareSkredFigur })));
 const NaturfareFjellskredFigur = lazy(() => import("@/components/diagrams/naturfare-fjellskred-figur").then((m) => ({ default: m.NaturfareFjellskredFigur })));
 const NaturfareSnoskredFigur = lazy(() => import("@/components/diagrams/naturfare-snoskred-figur").then((m) => ({ default: m.NaturfareSnoskredFigur })));
+const IndreLagFigur = lazy(() => import("@/components/diagrams/indre-lag-figur").then((m) => ({ default: m.IndreLagFigur })));
+const IndreRyggFigur = lazy(() => import("@/components/diagrams/indre-rygg-figur").then((m) => ({ default: m.IndreRyggFigur })));
+const IndreSubduksjonFigur = lazy(() => import("@/components/diagrams/indre-subduksjon-figur").then((m) => ({ default: m.IndreSubduksjonFigur })));
+const IndreKollisjonFigur = lazy(() => import("@/components/diagrams/indre-kollisjon-figur").then((m) => ({ default: m.IndreKollisjonFigur })));
+const IndreTransformFigur = lazy(() => import("@/components/diagrams/indre-transform-figur").then((m) => ({ default: m.IndreTransformFigur })));
+const IndreSkjelvFigur = lazy(() => import("@/components/diagrams/indre-skjelv-figur").then((m) => ({ default: m.IndreSkjelvFigur })));
+const IndreVulkanFigur = lazy(() => import("@/components/diagrams/indre-vulkan-figur").then((m) => ({ default: m.IndreVulkanFigur })));
+const IndreHotspotFigur = lazy(() => import("@/components/diagrams/indre-hotspot-figur").then((m) => ({ default: m.IndreHotspotFigur })));
+const IndreNorgeFigur = lazy(() => import("@/components/diagrams/indre-norge-figur").then((m) => ({ default: m.IndreNorgeFigur })));
 const NaturfareFlomFigur = lazy(() => import("@/components/diagrams/naturfare-flom-figur").then((m) => ({ default: m.NaturfareFlomFigur })));
 const KlimaSjobrisFigur = lazy(() => import("@/components/diagrams/klima-sjobris-figur").then((m) => ({ default: m.KlimaSjobrisFigur })));
 const KlimaOrografiskFigur = lazy(() => import("@/components/diagrams/klima-orografisk-figur").then((m) => ({ default: m.KlimaOrografiskFigur })));
@@ -492,6 +501,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   GeoKlimaTemperaturserie: () => <Suspense fallback={<p>Laster figur.</p>}><GeografiTemperaturserieSkjultLat /></Suspense>,
   GeoLandskapGeirangerFoto: () => <Suspense fallback={<p>Laster figur.</p>}><GeografiGeirangerFotoSkjultLat /></Suspense>,
   GeoIndreSkjelvVulkan: () => <Suspense fallback={<p>Laster figur.</p>}><GeografiSkjelvVulkanSkjultLat /></Suspense>,
+  GeoIndreHotspot: () => <IndreHotspotFigur heading="Figur 2.11 – En varmeflekk bygger en øykjede" caption="Varmt materiale stiger fra dypet av mantelen under Hawaii, langt fra plategrensene. Stillehavsplaten flytter seg mot nordvest, så nye vulkaner dannes over kilden mens eldre fraktes bort og eroderes. Kildens dybde og stabilitet er omdiskutert. Konstruert snitt, ikke i målestokk (USGS, u.å.-c)." />,
   GeoIndreVarmeflekker: () => <Suspense fallback={<p>Laster figur.</p>}><GeografiVarmeflekkerSkjultLat /></Suspense>,
   GeoBaerekraftCo2Serie: () => <Suspense fallback={<p>Laster figur.</p>}><GeografiCo2SerieSkjultLat /></Suspense>,
   GeoBaerekraftCo2Kart: () => <Suspense fallback={<p>Laster figur.</p>}><GeografiCo2KartSkjultLat /></Suspense>,
@@ -518,11 +528,16 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   GeoLandskapKyst: () => <GeografiVegaKart />,
   GeoLandskapElv: () => <GeografiElvelandskap />,
   GeoIndreTidsskala: () => <GeografiTidsskala />,
+  GeoIndreNorge: () => <IndreNorgeFigur heading="Figur 2.17 – Norge og platetektonikken" caption="Fem tidsbilder fra Grønland til Norge: kaledonsk kollisjon og skyvedekker for 400–500 millioner år siden, Osloriften for om lag 310 millioner år siden, oppsprekking og åpning av Atlanterhavet i trias, jura og kritt, istidene og landhevning og små jordskjelv i dag. Konstruert snitt, ikke i målestokk (NGU, u.å.-a; Kartverket, 2021; NORSAR, 2025)." />,
   GeoIndreBerggrunn: () => <GeografiBerggrunnSkisse />,
   GeoIndreReykjanes: () => <GeografiReykjanes />,
   GeoIndreTyrkiaKart: () => <GeografiTyrkiaKart />,
   GeoIndreTsunami: () => <GeografiTsunamiSteg />,
+  GeoIndreRygg: () => <IndreRyggFigur heading="Figur 2.3 – Havbunnsspredning ved en midthavsrygg" caption="Varm mantel stiger under ryggen og smelter delvis. Magmaen størkner til ny havbunnsskorpe, og platene glir fra hverandre. Havbunnen blir eldre, kaldere og dypere utover fra ryggen. I Atlanterhavet er farten i snitt om lag 2,5 cm i året. Konstruert snitt, ikke i målestokk (USGS, u.å.-h)." />,
   GeoIndreRiftHav: () => <GeografiRiftHav />,
+  GeoIndreKollisjon: () => <IndreKollisjonFigur heading="Figur 2.6 – Kontinent mot kontinent: en fjellkjede vokser" caption="Havet mellom to kontinenter lukkes. Kontinentalskorpa er for lett til å synke, så skorpa foldes, skyves sammen i skyvedekker og blir tykkere. India kolliderte med Asia for om lag 50 millioner år siden, og Himalaya og Tibetplatået ble presset opp. Konstruert snitt, ikke i målestokk (USGS, u.å.-h; NGU, u.å.-a)." />,
+  GeoIndreTransform: () => <IndreTransformFigur heading="Figur 2.7 – Transformforkastning: platene glir forbi hverandre" caption="Platen i vest beveger seg mot nordvest i forhold til platen i øst. Forkastningen er låst, så veien bøyes til et brudd forskyver den brått. Over lang tid summeres forskyvningene. De fleste transformforkastninger ligger på havbunnen mellom deler av en spredningsrygg. Konstruert kart, ikke i målestokk (USGS, u.å.-h; Wald, u.å.)." />,
+  GeoIndreSubduksjon: () => <IndreSubduksjonFigur heading="Figur 2.5 – Hav mot kontinent: subduksjonssone" caption="Havbunnsplaten synker under kontinentet ved en dyphavsgrop. Vann som frigjøres fra den synkende platen, gjør at mantelen over smelter delvis, og magmaen gir vulkaner på kontinentet, som i Andesfjellene. Jordskjelvene er grunne ved gropa og dypere innover. Konstruert snitt, ikke i målestokk (USGS, 2020, u.å.-h)." />,
   GeoIndrePlateKart: () => <GeografiPlateKart />,
   GeoLokalFotavtrykk: () => <GeografiLokalFotavtrykk />,
   GeoHdiBnp: () => <GeografiHdiBnp />,
@@ -1708,12 +1723,10 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   GeoLandskapMassebalanse: () => <GlacierMassBalanceModel geografi />,
   GeoLandskapMarinGrense: () => <IsostasiSnitt geografi heading="Figur 3.6 – Havbunn på land" caption="Isens vekt, avsetning i sjø og senere landheving kan forklare leire på land. Marin grense er lokal, og under grensen er marin leire mulig, ikke påvist kvikkleire. Skjematisk tverrsnitt uten stedfesting eller beregnet høyde (NGU, u.å.-a, u.å.-b, u.å.-c; Fossen & Mæhlum, 2026)." />,
   GeoLandskapKvikkleire: () => <KvikkleireDiagram geografi />,
-  GeoJordasLag: () => <EarthLayersDiagram geografi />,
-  GeoPlateGrenser: () => <BoundaryOverviewDiagram geografi />,
-  GeoPlateModell: () => <PlateTectonicsModel geografi />,
-  GeoJordskjelvBrudd: () => <ElasticReboundDiagram geografi />,
-  GeoVulkanModell: () => <VolcanoModel geografi />,
-  GeoBergartssyklus: () => <BergartssyklusFigurLat geografi heading="Figur 2.12: Bergartenes kretsløp" caption="Flere mulige veier mellom magma, sediment og bergarter. Omdanning skjer uten smelting. Heving endrer plasseringen, ikke automatisk bergartsgruppen. Ingen bergart må gjennom alle stasjonene (NGU, u.å.-c; USGS, u.å.-i)." />,
+  GeoJordasLag: () => <IndreLagFigur heading="Figur 2.2 – Jordas indre og konveksjon i mantelen" caption="Kjerne og mantel er tegnet i riktig forhold, mens skorpa er tegnet mye tykkere enn den er. Mantelen er i hovedsak fast, men varmt materiale stiger og kaldere materiale synker svært langsomt. Strømmene er en prinsippmodell, ikke et kart over virkelige strømmer (USGS, u.å.-d, u.å.-g; NGU, u.å.-e)." />,
+  GeoJordskjelvBrudd: () => <IndreSkjelvFigur heading="Figur 2.8 – Slik utløses et jordskjelv" caption="Lagene bøyes ved en låst forkastning til et brudd starter i hyposenteret. Episenteret ligger rett over på overflaten. P-bølgene kommer først og S-bølgene etter, og tiden mellom dem på seismogrammet gir avstanden til skjelvet. Etterskjelv følger hovedskjelvet. Konstruert snitt, ikke i målestokk (Wald, u.å.)." />,
+  GeoVulkanModell: () => <IndreVulkanFigur heading="Figur 2.10 – Rolige og eksplosive vulkanutbrudd" caption="Lettflytende basalt med lite silika og lite gass gir rolige utbrudd og slake skjoldvulkaner, som Kīlauea. Seig dacitt med mer silika og mer gass fanger boblene, og trykket kan gi eksplosjoner, askesky og pyroklastiske strømmer, som i Mount St. Helens i 1980. Konstruert snitt, ikke i målestokk (USGS HVO, 2003; USGS VHP, u.å.; USGS, u.å.-f)." />,
+  GeoBergartssyklus: () => <BergartssyklusFigurLat geografi heading="Figur 2.15: Bergartenes kretsløp" caption="Flere mulige veier mellom magma, sediment og bergarter. Omdanning skjer uten smelting. Heving endrer plasseringen, ikke automatisk bergartsgruppen. Ingen bergart må gjennom alle stasjonene (NGU, u.å.-c; USGS, u.å.-i)." />,
   GeoBaerekraftTre: () => <BaerekraftTreFigur geografi />,
   GeoNaturfareSkredSoner: () => <NaturfareSkredFigur heading="Figur 5.4 – Der skredet løsner, går og stopper" caption="Massene løsner i et bratt løsneområde, får fart gjennom transportsonen og stopper i utløpsområdet. Steinsprang, jordskred og flomskred beveger seg ulikt: blokker spretter og ruller, vannmettet jord glir ut på åpen skråning, og flomskred følger bekkeløpet og bygger en vifte. Konstruert fjellside, ikke en farevurdering av en bestemt skråning (NVE, 2024b)." />,
   GeoNaturfareFjellskred: () => <NaturfareFjellskredFigur heading="Figur 5.5 – Fjellskred i fjord blir flodbølge" caption="Tallene gjelder Tafjord-skredet 7. april 1934: om lag 3 millioner kubikkmeter stein, en sprekk som var kjent i 60 år, og oppskylling på det meste 61 moh. I bygdene Tafjord og Fjørå nådde vannet 17 og 10–12 moh. Tegningen er konstruert og ikke en prognose for andre fjorder (NVE, u.å.-a)." />,

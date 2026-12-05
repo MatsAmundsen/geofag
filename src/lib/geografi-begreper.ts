@@ -5,6 +5,8 @@
  * vindsystemet, nedbørtyper og albedo. Bør gjennomgås av Pedagog etter merge.
  * Tillegg 3.12.2026 (naturfare, PR feat/geografi-naturfare-oppgradering): Korthusstruktur og Svakt lag,
  * og Marin grense også i kapittel 5. Bør gjennomgås av Pedagog.
+ * Tillegg 5.12.2026 (indre krefter, PR feat/geografi-indre-krefter-oppgradering): sju begreper for dyphavsgrop,
+ * seismiske bølger, etterskjelv, silika og pyroklastisk strøm, og Landhevning også i kapittel 2. Bør gjennomgås av Pedagog.
  * Rediger bare etter avtale med Pedagog. Testen geografi-seksjon.test.ts krever at hver forklaring
  * står ordrett i Begreper-tabellen i kapitlet.
  */
@@ -52,6 +54,7 @@ export const GEOGRAFI_BEGREPSREGISTER: readonly GeografiRegisterBegrep[] = [
   { begrep: "Den intertropiske konvergenssonen", forklaring: "Lavtrykksbeltet nær ekvator der passatvindene møtes og lufta stiger (ITCZ).", kapitler: ["klima"] },
   { begrep: "Drivhuseffekt", forklaring: "Oppvarming knyttet til drivhusgassers opptak og utsending av varmestråling.", kapitler: ["klima"] },
   { begrep: "Drivhusgass", forklaring: "Gass som tar opp og sender ut varmestråling.", kapitler: ["klima"] },
+  { begrep: "Dyphavsgrop", forklaring: "Dyp renne i havbunnen der en plate synker ned ved en subduksjonssone.", kapitler: ["indre-krefter"] },
   { begrep: "Dødsrate", forklaring: "Antall døde per tusen innbyggere i en periode, vanligvis ett år.", kapitler: ["befolkning"] },
   { begrep: "Eksponering", forklaring: "Mennesker og verdier som befinner seg der faren kan ramme.", kapitler: ["naturfare"] },
   { begrep: "Eksterne virkninger", forklaring: "Virkninger for utenforstående som beslutningstakeren ikke tar tilstrekkelig hensyn til.", kapitler: ["naering"] },
@@ -62,6 +65,7 @@ export const GEOGRAFI_BEGREPSREGISTER: readonly GeografiRegisterBegrep[] = [
   { begrep: "Episenter", forklaring: "Punktet på overflaten rett over hyposenteret.", kapitler: ["indre-krefter"] },
   { begrep: "Erosjon", forklaring: "Nedsliting og fjerning av materiale ved blant annet vann, is og vind.", kapitler: ["landskap"] },
   { begrep: "Esker", forklaring: "Rygg av sand og grus avsatt av smeltevann under en bre.", kapitler: ["landskap"] },
+  { begrep: "Etterskjelv", forklaring: "Mindre jordskjelv i samme område etter et større skjelv.", kapitler: ["indre-krefter"] },
   { begrep: "Feilkilde", forklaring: "Et forhold som kan gjøre registreringer eller tolkninger misvisende.", kapitler: ["feltarbeid"] },
   { begrep: "Feltarbeid", forklaring: "Innsamling av data som inngår i en undersøkelse av virkelige forhold.", kapitler: ["feltarbeid"] },
   { begrep: "Feltlogg", forklaring: "Systematiske notater og registreringer fra arbeidet på undersøkelsesstedet.", kapitler: ["feltarbeid"] },
@@ -135,7 +139,7 @@ export const GEOGRAFI_BEGREPSREGISTER: readonly GeografiRegisterBegrep[] = [
   { begrep: "Kvantitativ metode", forklaring: "Innsamling og analyse av opplysninger uttrykt som tall eller mengder.", kapitler: ["feltarbeid"] },
   { begrep: "Kvikkleire", forklaring: "Marin leire som kan miste styrken og bli flytende når strukturen kollapser, for eksempel ved omrøring eller overbelastning.", kapitler: ["landskap", "naturfare"] },
   { begrep: "Lagerressurs", forklaring: "Ressurs som bare kan tas ut én gang i et menneskelig tidsperspektiv, for eksempel petroleum og mineraler.", kapitler: ["ressurser"] },
-  { begrep: "Landhevning", forklaring: "Heving av landet, her særlig etter at vekten av innlandsisen forsvant.", kapitler: ["landskap"] },
+  { begrep: "Landhevning", forklaring: "Heving av landet, her særlig etter at vekten av innlandsisen forsvant.", kapitler: ["landskap", "indre-krefter"] },
   { begrep: "Lavtrykk", forklaring: "Område med lavere lufttrykk enn omgivelsene.", kapitler: ["klima"] },
   { begrep: "Lengdegrad", forklaring: "En vinkel som angir plassering øst eller vest for nullmeridianen.", kapitler: ["verktoy"] },
   { begrep: "Levekår", forklaring: "Livsbetingelser og muligheter som påvirker hvordan mennesker lever, blant annet helse, utdanning, inntekt og trygghet.", kapitler: ["baerekraft", "befolkning"] },
@@ -170,6 +174,7 @@ export const GEOGRAFI_BEGREPSREGISTER: readonly GeografiRegisterBegrep[] = [
   { begrep: "Orografisk nedbør", forklaring: "Nedbør som dannes når fjell eller annet terreng tvinger fuktig luft til å stige.", kapitler: ["klima"] },
   { begrep: "Overforbruksdag", forklaring: "Kalenderuttrykk for når beregnet etterspørsel tilsvarer et helt års biokapasitet. Jordas overforbruksdag gjelder hele menneskehetens forbruk. En nasjonal overforbruksdag viser når dette ville skjedd dersom alle forbrukte som landets innbyggere, målt mot verdens biokapasitet per person.", kapitler: ["baerekraft"] },
   { begrep: "Overvann", forklaring: "Regn- eller smeltevann som renner av på overflaten utenfor vassdrag og avløpsnett.", kapitler: ["naturfare"] },
+  { begrep: "P-bølge", forklaring: "Rask seismisk bølge som presser sammen og strekker bergarten i bevegelsesretningen.", kapitler: ["indre-krefter"] },
   { begrep: "Passatvind", forklaring: "Dominerende vind mot ekvator med en østlig komponent.", kapitler: ["klima"] },
   { begrep: "Pengeoverføring", forklaring: "Privat internasjonal overføring fra en migrant til familie eller andre forbindelser.", kapitler: ["migrasjon"] },
   { begrep: "Petroleum", forklaring: "Olje og naturgass dannet fra organisk materiale gjennom geologiske prosesser.", kapitler: ["ressurser"] },
@@ -177,6 +182,7 @@ export const GEOGRAFI_BEGREPSREGISTER: readonly GeografiRegisterBegrep[] = [
   { begrep: "Polarfronten", forklaring: "Grensen mellom kald polarluft og mildere luft på midlere breddegrader, der lavtrykk ofte dannes.", kapitler: ["klima"] },
   { begrep: "Primærnæring", forklaring: "Her jordbruk, skogbruk og fiske, med akvakultur inkludert i datagruppen.", kapitler: ["naering"] },
   { begrep: "Problemstilling", forklaring: "Spørsmålet vi avgrenser undersøkelsen rundt og vil belyse med data.", kapitler: ["feltarbeid"] },
+  { begrep: "Pyroklastisk strøm", forklaring: "Rask, varm strøm av gass, aske og steinblokker nedover en vulkanside.", kapitler: ["indre-krefter"] },
   { begrep: "Pålandsvind", forklaring: "Vind som blåser fra havet inn mot land, for eksempel sjøbris en solrik dag.", kapitler: ["klima"] },
   { begrep: "Region", forklaring: "Et område avgrenset med utgangspunkt i valgte fellestrekk.", kapitler: ["verktoy"] },
   { begrep: "Regnskygge", forklaring: "Område på lesiden av fjell som får lite nedbør.", kapitler: ["klima"] },
@@ -189,10 +195,13 @@ export const GEOGRAFI_BEGREPSREGISTER: readonly GeografiRegisterBegrep[] = [
   { begrep: "Risiko", forklaring: "Mulige tap og skader, vurdert i sammenheng med fare og samfunnsforhold.", kapitler: ["naturfare"] },
   { begrep: "Romlig oppløsning", forklaring: "Størrelsen på bakkeområdet som én bildecelle representerer i framstillingen.", kapitler: ["verktoy"] },
   { begrep: "Rådata", forklaring: "De opprinnelige registreringene før bearbeiding og oppsummering.", kapitler: ["feltarbeid"] },
+  { begrep: "S-bølge", forklaring: "Langsommere seismisk bølge som rister bergarten på tvers av bevegelsesretningen.", kapitler: ["indre-krefter"] },
   { begrep: "Samlet fruktbarhetstall (SFT)", forklaring: "Beregnet barnetall ved et bestemt års fruktbarhetsmønster gjennom hele fødeperioden, uten dødsfall.", kapitler: ["befolkning"] },
   { begrep: "Sedimentær bergart", forklaring: "Bergart dannet av avsetninger, blant annet sammenpresset og sammenkittet sediment.", kapitler: ["indre-krefter"] },
+  { begrep: "Seismograf", forklaring: "Instrument som registrerer rystelser fra jordskjelv som et seismogram.", kapitler: ["indre-krefter"] },
   { begrep: "Sekundærnæring", forklaring: "Her bergverk og oljeutvinning, industri, forsyning, renovasjon og byggevirksomhet.", kapitler: ["naering"] },
   { begrep: "Sentralisering", forklaring: "Konsentrasjon av bosetting eller aktiviteter i et begrenset antall sentre.", kapitler: ["migrasjon"] },
+  { begrep: "Silika", forklaring: "Stoff i magma som danner kjeder og gjør magmaen seigere.", kapitler: ["indre-krefter"] },
   { begrep: "Sirkulær økonomi", forklaring: "Lengre bruk av produkter og materialer for å redusere uttak og ressurstap.", kapitler: ["baerekraft"] },
   { begrep: "Sjødeponi", forklaring: "Deponi i sjøen der avgangsmasser fra gruvedrift føres ut gjennom rør og legges på bunnen.", kapitler: ["ressurser"] },
   { begrep: "Skjoldvulkan", forklaring: "Bred vulkan med slake sider, bygd av relativt lettflytende lava.", kapitler: ["indre-krefter"] },
