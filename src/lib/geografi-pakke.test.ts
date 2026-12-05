@@ -756,7 +756,7 @@ describe("Geografi kapittel 4: vær, klima og klimaendringer", () => {
 describe("Geografi kapittel 6: naturressurser og arealbruk", () => {
   const md = read("posts/geo-ressurser.md");
   const sources = read("kilder-geografi.ts").split('"geo-ressurser": [')[1].split('"geo-baerekraft"')[0];
-  const widgets = ["GeoRessursFornyelse", "GeoRessursKobber", "GeoRessursBergartBrudd", "GeoRessursPetroleum", "GeoRessursKraftproduksjon", "GeoRessursVindAvveining", "GeoRessursFosenKart", "GeoRessursHavsoner", "GeoRessursSysselNord"];
+  const widgets = ["GeoRessursFornyelse", "GeoRessursKobber", "GeoRessursFiskeforvaltning", "GeoRessursBergartBrudd", "GeoRessursPetroleum", "GeoRessursKraftproduksjon", "GeoRessursVannkraft", "GeoRessursJordvern", "GeoRessursVindAvveining", "GeoRessursFosenKart", "GeoRessursHavsoner", "GeoRessursSysselNord"];
 
   it("dekker åtte underkapitler og lærings- og oppgavemalen", () => {
     for (const title of ["Hva er ressurser", "Fornybare ressurser", "Ressurser i berggrunnen", "Olje og gass", "Energi", "Arealbruk og konflikter", "Sápmi og reindrift", "Nordområdene", "Læringsmål", "Oppsummering", "Begreper", "Spørsmål", "Hva tror du?", "Oppgaver", "Quiz", "KILDER"])
@@ -764,12 +764,12 @@ describe("Geografi kapittel 6: naturressurser og arealbruk", () => {
     assert.ok(md.indexOf("Kompetansemål") < md.indexOf("## En vindpark og et vinterbeite"));
     assert.match(md, /Hovedmål, KM481/);assert.match(md, /KM480/);assert.match(md, /KM485/);
     assert.ok(md.indexOf("I dette kapitlet skal vi") < md.indexOf("## Læringsmål"));
-    assert.equal((md.match(/^### \d\. /gm) ?? []).length, 6);
-    assert.equal((md.match(/^c\) /gm) ?? []).length, 6);
+    assert.equal((md.match(/^### \d\. /gm) ?? []).length, 7);
+    assert.equal((md.match(/^c\) /gm) ?? []).length, 7);
     assert.doesNotMatch(md, /under arbeid|Planlagte underkapitler|[!<]/i);
   });
 
-  it("fordeler ni figurposisjoner på ni figurer uten skjulte markører", () => {
+  it("fordeler tolv figurposisjoner på tolv figurer uten skjulte markører", () => {
     assert.deepEqual([...md.matchAll(/^\[figur-7-(\d+)\]: # \(FIGURPLASSHOLDER/gm)].map((m) => Number(m[1])).sort((a, b) => a - b), []);
     for (const id of widgets) assert.ok(read("../components/poster-widget-renderer.tsx").includes(`${id}: () =>`), id);
     assert.deepEqual(parsePosterMarkdown(md).filter((part) => part.type === "widget").map((part) => part.id), widgets);
@@ -778,15 +778,15 @@ describe("Geografi kapittel 6: naturressurser og arealbruk", () => {
     assert.doesNotMatch(md, /[Ss]e figur 7\.(?:2|5|7|8|9)\b/);
   });
 
-  it("registrerer 48 eksterne kilder uten bibliotek eller lærebok", () => {
-    assert.equal((sources.match(/href: /g) ?? []).length, 48);
-    for (const domain of ["snl.no", "ngu.no", "nibio.no", "nve.no", "domstol.no", "regjeringen.no", "landbruksdirektoratet.no", "sametinget.no", "norskpetroleum.no", "nbim.no", "ec.europa.eu", "ipcc.ch", "udir.no"])
+  it("registrerer 52 eksterne kilder uten bibliotek eller lærebok", () => {
+    assert.equal((sources.match(/href: /g) ?? []).length, 52);
+    for (const domain of ["snl.no", "ngu.no", "nibio.no", "nve.no", "domstol.no", "regjeringen.no", "landbruksdirektoratet.no", "sametinget.no", "norskpetroleum.no", "nbim.no", "ec.europa.eu", "ipcc.ch", "udir.no", "hi.no", "ssb.no"])
       assert.ok(sources.includes(domain), domain);
     assert.doesNotMatch(sources + md, /Terra Nova|bibliotek|Aunivers/);
   });
 
-  it("definerer alle de 17 avtalte begrepene og gjentar dem i begrepslisten", () => {
-    for (const term of ["Naturressurs", "Fornybar", "Betinget fornybar", "Ikke-fornybar", "Ressursknapphet", "Malm", "Kritiske mineraler", "Petroleum", "Vannkraft", "Arealbruk", "Arealkonflikt", "Interessekonflikt", "Allmenningens tragedie", "Reindrift", "Urfolksrettigheter", "Nordområdene", "Forvaltning"]) {
+  it("definerer alle de 20 avtalte begrepene og gjentar dem i begrepslisten", () => {
+    for (const term of ["Naturressurs", "Fornybar", "Betinget fornybar", "Ikke-fornybar", "Lagerressurs", "Gytebestand", "Jordvern", "Ressursknapphet", "Malm", "Kritiske mineraler", "Petroleum", "Vannkraft", "Arealbruk", "Arealkonflikt", "Interessekonflikt", "Allmenningens tragedie", "Reindrift", "Urfolksrettigheter", "Nordområdene", "Forvaltning"]) {
       assert.ok(md.includes(`| ${term} |`), term);
       assert.ok(md.toLowerCase().includes(`**${term.toLowerCase()}**`), term);
     }
@@ -804,14 +804,37 @@ describe("Geografi kapittel 6: naturressurser og arealbruk", () => {
     assert.match(md, /god tro/);
   });
 
-  it("gjenbruker tre modeller gjennom et uttrykkelig vg1-valg uten nye kvantitative påstander", () => {
-    const registry = read("../components/poster-widget-renderer.tsx");
-    for (const name of ["FraBergartTilBruddDiagram", "PetroleumTrapModel", "WindPowerTradeoffDiagram"])
-      assert.ok(registry.includes(`<${name} geografi />`), name);
-    const petroleum = read("../components/models/resource-ore-petroleum-model.tsx").split("const PETROLEUM_STEG =")[1];
-    for (const phrase of ["aria-pressed", "aria-live", "Les alle fem trinn", "ikke en full geologisk tidslinje", "ingen mengder"])
-      assert.ok(petroleum.toLowerCase().includes(phrase.toLowerCase()), phrase);
-    assert.doesNotMatch(petroleum, /type="range"|sealIntegrity|oilColumnMeters|gasFraction/);
+  it("bruker lastede trinnfigurer for fornyelse, fisk, mineraler, petroleum, vannkraft og jordvern", () => {
+    const reg = read("../components/poster-widget-renderer.tsx");
+    for (const [widget, komp, fil, nr] of [
+      ["GeoRessursFornyelse", "RessursFornyelseFigur", "ressurs-fornyelse-figur", "6.1"],
+      ["GeoRessursFiskeforvaltning", "RessursFiskFigur", "ressurs-fisk-figur", "6.3"],
+      ["GeoRessursBergartBrudd", "RessursMalmFigur", "ressurs-malm-figur", "6.4"],
+      ["GeoRessursPetroleum", "RessursPetroleumFigur", "ressurs-petroleum-figur", "6.5"],
+      ["GeoRessursVannkraft", "RessursVannkraftFigur", "ressurs-vannkraft-figur", "6.7"],
+      ["GeoRessursJordvern", "RessursArealFigur", "ressurs-areal-figur", "6.8"],
+    ] as const) {
+      assert.ok(reg.includes(`${widget}: () => <${komp} heading="Figur ${nr} – `), widget);
+      assert.ok(reg.includes(`const ${komp} = lazy(() => import("@/components/diagrams/${fil}")`), komp);
+      assert.match(read(`../components/diagrams/${fil}.tsx`), /export const \w+ = lagFigur\(def\)/, fil);
+    }
+    assert.doesNotMatch(reg, /<FraBergartTilBruddDiagram geografi|<PetroleumTrapModel geografi|GeografiRessursFornyelse/);
+    assert.match(read("../components/geografi/ressurs-valg.tsx"), /Figur 6\.6\. Faktisk kraftproduksjon[\s\S]*Figur 6\.12\. Registrert sysselsetting/);
+    assert.match(read("../components/diagrams/energy.tsx"), /Figur 6\.9 – Undersøk før vi veier hensyn/);
+    assert.match(read("../components/geografi/ressurs-fosen.tsx"), /Figur 6\.10\. Fosen/);
+    assert.match(read("../components/geografi/ressurs-skjulte.tsx"), /Figur 6\.11 – Norske havområder/);
+    // Faktagrunnlaget i figurene og teksten.
+    for (const ord of ["kildebergart", "migrasjon", "takbergart", "felle", "60 og 120 grader"])
+      assert.ok(read("../components/diagrams/ressurs-petroleum-figur.tsx").includes(ord), ord);
+    for (const ord of ["gytebestand", "rekruttering", "tiltaksgrense", "kvoteråd"])
+      assert.ok(read("../components/diagrams/ressurs-fisk-figur.tsx").toLowerCase().includes(ord), ord);
+    for (const ord of ["magasin", "trykksjakt", "fallhøyde", "vannføring", "reguleringssone"])
+      assert.ok(read("../components/diagrams/ressurs-vannkraft-figur.tsx").includes(ord), ord);
+    for (const fakta of ["om lag 25 grader per kilometer", "60–120 grader", "nærmere 90 prosent", "87 TWh", "om lag 3 prosent", "2000 dekar", "1793 dekar", "28,3 prosent"])
+      assert.ok(md.includes(fakta), fakta);
+    for (const citation of ["Nagelsen, 2018", "SSB, 2026c", "Rasmussen, 2026", "Landbruksdirektoratet, 2026)", "NVE, 2026b"]) assert.ok(md.includes(citation), citation);
+    assert.doesNotMatch(md, /fem trinn/);
+    assert.match(read("copy-reseeds-b.ts"), /flag: "geo-ressurser-trinnfigurer-kap6-2026-12-05", slug: "geo-ressurser", stale: \["deler forklaringen i fem trinn"\]/);
   });
 
   it("gir nøktern nordområdeavgrensning, havrett og et datert LoVeSe-case", () => {

@@ -1218,6 +1218,12 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
       href: "https://www.ssb.no/statbank/table/08307/",
     },
     {
+      prefix: "Statistisk sentralbyrå [SSB]. (2026c, 15. juni). ",
+      italic: "Kommunal forvaltning av landbruksarealer",
+      suffix: ". Omdisponering av dyrka og dyrkbar jord 2020–2025.",
+      href: "https://www.ssb.no/jord-skog-jakt-og-fiskeri/landbrukseiendommer/statistikk/kommunal-forvaltning-av-landbruksarealer",
+    },
+    {
       prefix: "",
       italic: "Allmenningens tragedie",
       suffix: ". (2024, 26. november). I Store norske leksikon.",
@@ -1332,6 +1338,12 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
       href: "https://www.landbruksdirektoratet.no/nb/forvaltning/fagomrader/reindrift/hensyn-til-reindriftens-arealer-i-planlegging/viktige-vurderingspunkter",
     },
     {
+      prefix: "Landbruksdirektoratet. (2026, 8. april). ",
+      italic: "Nasjonale mål og føringer for jordvern",
+      suffix: ".",
+      href: "https://www.landbruksdirektoratet.no/nb/forvaltning/fagomrader/eiendom/jordvern/nasjonale-mal-og-foringer",
+    },
+    {
       prefix: "NIBIO. (u.å.). ",
       italic: "JordVAAK – nasjonalt jordovervåkingsprogram på jordbruksjord",
       suffix: ". Hentet 6. november 2026.",
@@ -1404,6 +1416,12 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
       href: "https://www.miljodirektoratet.no/globalassets/dokumenter/vann-hav-og-kyst/sjodeponering-gruver-notat240119.pdf",
     },
     {
+      prefix: "Nagelsen, V. (2018, 26. september). ",
+      italic: "Slik blir et kvoteråd til",
+      suffix: ". Havforskningsinstituttet.",
+      href: "https://www.hi.no/hi/nyheter/2018/september/slik-blir-et-kvoterad-til",
+    },
+    {
       prefix: "Nærings- og fiskeridepartementet. (2019, 29. november). ",
       italic: "Klage over Nærings- og fiskeridepartementets vedtak 14. februar 2019 om tildeling av driftskonsesjon til Nussir ASA for utvinning av Repparfjord kobberforekomst",
       suffix: " [Kongelig resolusjon]. Regjeringen.",
@@ -1426,6 +1444,12 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
       italic: "Europas største forekomst av sjeldne jordarter finnes på Fen",
       suffix: " [Pressemelding]. NTB Kommunikasjon.",
       href: "https://kommunikasjon.ntb.no/pressemelding/18122627/europas-storste-forekomst-av-sjeldne-jordarter-finnes-pa-fen?lang=no&publisherId=17848716",
+    },
+    {
+      prefix: "Rasmussen, L. (2026, 2. juli). ",
+      italic: "Stabilt jordbruksareal trass færre jordbruksbedrifter",
+      suffix: ". Statistisk sentralbyrå.",
+      href: "https://www.ssb.no/jord-skog-jakt-og-fiskeri/jordbruk/artikler/stabilt-jordbruksareal-trass-faerre-jordbruksbedrifter",
     },
     {
       prefix: "Rosvold, K. A., & Halleraker, J. H. (2026, 16. mars). ",

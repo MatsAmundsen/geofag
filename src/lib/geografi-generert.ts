@@ -108,7 +108,7 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
       {
         "kapittel": "ressurser",
         "kapittelNr": 6,
-        "under": "arealbruk-og-konflikter"
+        "under": "ressurser-i-berggrunnen"
       }
     ]
   },
@@ -839,6 +839,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     ]
   },
   {
+    "begrep": "Gytebestand",
+    "forklaring": "Den kjønnsmodne delen av en fiskebestand, som kan gyte og gi nye generasjoner.",
+    "steder": [
+      {
+        "kapittel": "ressurser",
+        "kapittelNr": 6,
+        "under": "fornybare-ressurser"
+      }
+    ]
+  },
+  {
     "begrep": "Havstrøm",
     "forklaring": "Vedvarende bevegelse av sjøvann som kan transportere varme.",
     "steder": [
@@ -1027,6 +1038,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
         "kapittel": "indre-krefter",
         "kapittelNr": 2,
         "under": "ressurser-i-aktive-omrader"
+      }
+    ]
+  },
+  {
+    "begrep": "Jordvern",
+    "forklaring": "Vern av dyrket og dyrkbar jord mot nedbygging og annen bruk som hindrer matproduksjon.",
+    "steder": [
+      {
+        "kapittel": "ressurser",
+        "kapittelNr": 6,
+        "under": "arealbruk-og-konflikter"
       }
     ]
   },
@@ -1274,6 +1296,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
         "kapittel": "naturfare",
         "kapittelNr": 5,
         "under": "skred-i-norge"
+      }
+    ]
+  },
+  {
+    "begrep": "Lagerressurs",
+    "forklaring": "Ressurs som bare kan tas ut én gang i et menneskelig tidsperspektiv, for eksempel petroleum og mineraler.",
+    "steder": [
+      {
+        "kapittel": "ressurser",
+        "kapittelNr": 6,
+        "under": "hva-er-ressurser"
       }
     ]
   },
