@@ -949,6 +949,22 @@ const COPY_RESEEDS: CopyReseed[] = [
     stale: ["dannet av mikroskopiske kiselalger", "For ca. 310 millioner år siden"],
   },
   {
+    // Nye trinnfigurer (figur 2.1–2.16): skyggesone, Afar, superkontinent, Norskehavet og kilder for Hawaii.
+    // Overskriver lagret tekst som fortsatt har de gamle Hawaii-linjene uten kildehenvisning.
+    flag: "g1-platetektonikk-modeller-2026-12-05",
+    slug: "platetektonikk",
+    stale: ["Kauai ca. 5,5 millioner år og Midway", "- Knekken for ca. 47 millioner år siden: Da"],
+  },
+  {
+    // Figurhenvisninger i brødteksten (figur 2.1–2.16) og justert plassering av subduksjons- og kollisjonsfigurene.
+    flag: "g1-platetektonikk-figurhenvisning-2026-12-05",
+    slug: "platetektonikk",
+    stale: [
+      "Siste gang var for om lag 780 000 år siden",
+      "Bruk simulatoren under til å sammenligne plategrensene",
+    ],
+  },
+  {
     // Geo F1/F2 + tilbakemelding: malen, kjerneelementer, menneskelig aktivitet (isbreer-mal).
     flag: "g1-isbreer-mal-2026-10-11",
     slug: "isbreer-og-landformer",
