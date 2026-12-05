@@ -76,3 +76,42 @@ it("nye begreper og reseed-flagg er på plass", () => {
   assert.match(r, /g1-jordskjelv-trinnfigurer-2026-12-05/);
   assert.match(r, /g1-vulkaner-trinnfigurer-2026-12-05/);
 });
+
+it("figurene i Jordskjelv og Vulkaner har kapittelnummer i overskriften", () => {
+  const r = les("../components/poster-widget-renderer.tsx");
+  const jord = [
+    ["G1SkjelvSpenning", "Figur 4.1"],
+    ["BoundaryQuakes", "Figur 4.2"],
+    ["Partikkelbolger", "Figur 4.3"],
+    ["G1SkjelvBolger", "Figur 4.4"],
+    ["G1SkjelvEpisenter", "Figur 4.5"],
+    ["G1SkjelvIntensitet", "Figur 4.6"],
+    ["G1SkjelvGrunn", "Figur 4.7"],
+    ["G1SkjelvVarsling", "Figur 4.8"],
+    ["JordasBolger", "Figur 4.9"],
+    ["NorwayEarthquakes", "Figur 4.10"],
+  ];
+  const vulk = [
+    ["MagmaViscosity", "Figur 3.1"],
+    ["VolcanoTypes", "Figur 3.2"],
+    ["CalderaFormation", "Figur 3.3"],
+    ["HotspotPlume", "Figur 3.4"],
+    ["VolcanoEruptionAnatomy", "Figur 3.5"],
+    ["IcelandContrast", "Figur 3.6"],
+    ["VeiScale", "Figur 3.7"],
+    ["G1VulkanFarer", "Figur 3.8"],
+    ["VolcanicWinter", "Figur 3.9"],
+    ["G1VulkanVarsling", "Figur 3.10"],
+    ["VolcanoModel", "Figur 3.11"],
+    ["JanMayen", "Figur 3.12"],
+  ];
+  for (const [widget, nr] of [...jord, ...vulk]) {
+    assert.match(r, new RegExp(`${widget}[\\s\\S]{0,280}${nr}`), `${widget} skal ha ${nr}`);
+  }
+  const jd = les("./posts/jordskjelv.md");
+  const vd = les("./posts/vulkaner.md");
+  for (const [, nr] of jord) assert.match(jd, new RegExp(nr.replace(".", "\\."), "i"), nr);
+  for (const [, nr] of vulk) assert.match(vd, new RegExp(nr.replace(".", "\\."), "i"), nr);
+  assert.doesNotMatch(jd, /[Ff]igur(?:en)? under/);
+  assert.doesNotMatch(vd, /[Ff]igur(?:en)? under(?! figuren)/);
+});

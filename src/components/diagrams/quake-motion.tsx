@@ -308,7 +308,7 @@ function partX(index: number) {
 }
 
 /** P- og S-bølger, og bølger langs overflaten, som partikkelbevegelse. */
-export function PartikkelbolgerDiagram() {
+export function PartikkelbolgerDiagram({ heading = "Hvordan P- og S-bølger beveger seg" }: { heading?: string } = {}) {
   const motion = useAnimationPlaying();
   const playing = motion.playing;
   const [tempo, setTempo] = useState(1);
@@ -349,7 +349,7 @@ export function PartikkelbolgerDiagram() {
   return (
     <Diagram
       title="Partikkelbevegelse i P-bølge, S-bølge og bølger langs overflaten"
-      heading="Hvordan P- og S-bølger beveger seg"
+      heading={heading}
       caption="P-bølgen skyver og trekker stoffet i bølgeretningen og går gjennom både fast berg og væske. S-bølgen beveger stoffet på tvers og stopper i væske. Overflatebølgene kommer sist og rister mest. Med skyveren kan du endre tempoet."
       viewBox="0 0 760 510"
       scroll
@@ -649,7 +649,7 @@ function refract(
 }
 
 /** P- og S-bølger gjennom jordas lag, med seismogram styrt av tiden. */
-export function JordasBolgerDiagram() {
+export function JordasBolgerDiagram({ heading = "P- og S-bølger gjennom jorda" }: { heading?: string } = {}) {
   const motion = useAnimationPlaying();
   const playing = motion.playing;
   const [time, setTime] = useState(0);
@@ -727,7 +727,7 @@ export function JordasBolgerDiagram() {
   return (
     <Diagram
       title="P- og S-bølger gjennom jordas lag, skyggesoner og seismogram"
-      heading="P- og S-bølger gjennom jorda"
+      heading={heading}
       caption="S-bølgene stopper i den flytende ytre kjernen og kommer ikke fram lenger ut enn ca. 103 grader. P-bølgene bøyes av ved grensen mot kjernen, så direkte P-bølger mangler mellom ca. 103 og 140 grader. P-farten faller med ca. 40 % ved grensen mot kjernen. Seismogrammene viser at tidsforskjellen mellom P og S øker med avstanden, og at stasjonen i skyggesonen ikke får direkte P- eller S-bølger. Skorpa er tegnet tykkere enn den er, slik at Moho synes."
       viewBox="0 0 800 540"
       scroll

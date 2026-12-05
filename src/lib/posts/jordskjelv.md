@@ -34,7 +34,7 @@ Et *jordskjelv* er en plutselig bevegelse i berget som oppstår når oppbygd spe
 
 ### Elastisk tilbakefjæring
 
-Tenk på en fjær som du spenner sakte. Fjellet langs en låst *forkastning* (et brudd i berggrunnen der blokkene kan forskyve seg) bøyes på samme måte, over svært lang tid. Når friksjonen til slutt ryker, spretter fjellet tilbake. Dette kaller vi *elastisk tilbakefjæring* (elastisk = som fjærer tilbake). Bruddet kan bli stående som en forkastning på overflaten, men skjelvet kan også skje i en gammel forkastning som glir på nytt (NGU, u.å.-a). I animasjonen under ser du en forkastning ovenfra, med en vei som krysser den. Følg veien gjennom de fem trinnene: Den bøyes mens forkastningen er låst, og blir stående forskjøvet når fjellet spretter tilbake. Målinger med satellittnavigasjon (GNSS) viser den samme langsomme bøyningen i dag, lenge før neste skjelv.
+Tenk på en fjær som du spenner sakte. Fjellet langs en låst *forkastning* (et brudd i berggrunnen der blokkene kan forskyve seg) bøyes på samme måte, over svært lang tid. Når friksjonen til slutt ryker, spretter fjellet tilbake. Dette kaller vi *elastisk tilbakefjæring* (elastisk = som fjærer tilbake). Bruddet kan bli stående som en forkastning på overflaten, men skjelvet kan også skje i en gammel forkastning som glir på nytt (NGU, u.å.-a). I figur 4.1 ser du en forkastning ovenfra, med en vei som krysser den. Følg veien gjennom de fem trinnene: Den bøyes mens forkastningen er låst, og blir stående forskjøvet når fjellet spretter tilbake. Målinger med satellittnavigasjon (GNSS) viser den samme langsomme bøyningen i dag, lenge før neste skjelv.
 
 ```widget
 G1SkjelvSpenning
@@ -52,7 +52,7 @@ SjekkJordskjelv1
 
 ## Hvor skjer de store skjelvene?
 
-De fleste jordskjelv skjer i smale soner mellom platene (USGS, u.å.-b). Det er altså bevegelsene langs plategrensene som bygger opp mest spenning. Men hvordan skjelvene blir, avhenger av hva slags plategrense det er, slik figuren under viser.
+De fleste jordskjelv skjer i smale soner mellom platene (USGS, u.å.-b). Det er altså bevegelsene langs plategrensene som bygger opp mest spenning. Men hvordan skjelvene blir, avhenger av hva slags plategrense det er, slik figur 4.2 viser.
 
 ```widget
 BoundaryQuakes
@@ -92,7 +92,7 @@ Når bruddet skjer, sendes det ut bølger i alle retninger. Noen går gjennom jo
 
 ### Bølger gjennom jorda
 
-*P-bølger* er *kompresjonsbølger*: stoffet skyves sammen og trekkes ut i samme retning som bølgen går. P-en kommer fra det engelske ordet primary (= den første), fordi P-bølgen kommer først fram. P-bølger går gjennom både fast berg og væske. *S-bølger* er *skjærbølger*: stoffet beveger seg på tvers av bølgeretningen. S-en kommer fra secondary (= den andre), fordi de kommer etter P-bølgene. S-bølger går bare gjennom fast stoff (USGS, u.å.-a). I jordskorpa går P-bølgene ca. 6 km i sekundet og S-bølgene ca. 3,5 km i sekundet. I animasjonen under ser du hvordan en markert partikkel beveger seg i de to bølgetypene.
+*P-bølger* er *kompresjonsbølger*: stoffet skyves sammen og trekkes ut i samme retning som bølgen går. P-en kommer fra det engelske ordet primary (= den første), fordi P-bølgen kommer først fram. P-bølger går gjennom både fast berg og væske. *S-bølger* er *skjærbølger*: stoffet beveger seg på tvers av bølgeretningen. S-en kommer fra secondary (= den andre), fordi de kommer etter P-bølgene. S-bølger går bare gjennom fast stoff (USGS, u.å.-a). I jordskorpa går P-bølgene ca. 6 km i sekundet og S-bølgene ca. 3,5 km i sekundet. I figur 4.3 ser du hvordan en markert partikkel beveger seg i de to bølgetypene.
 
 | | P-bølge | S-bølge |
 | --- | --- | --- |
@@ -106,7 +106,7 @@ Partikkelbolger
 
 ### Overflatebølger
 
-Når bølgene når overflaten, oppstår det *overflatebølger*, som går langs bakken. Vi skiller mellom *Rayleigh-bølger* og *Love-bølger*, oppkalt etter fysikerne som beskrev dem. Love-bølgene rister bakken sidelengs, på tvers av bølgeretningen. Rayleigh-bølgene får bakken til å rulle omtrent som havbølger, slik at hver partikkel går i en ellipse, og bevegelsen avtar nedover i bakken (USGS, u.å.-a). Overflatebølgene kommer sist fram, men de har størst utslag. Derfor er det de som rister husene mest. Figuren under viser alle de fire bølgetypene i den samme blokken av berggrunnen.
+Når bølgene når overflaten, oppstår det *overflatebølger*, som går langs bakken. Vi skiller mellom *Rayleigh-bølger* og *Love-bølger*, oppkalt etter fysikerne som beskrev dem. Love-bølgene rister bakken sidelengs, på tvers av bølgeretningen. Rayleigh-bølgene får bakken til å rulle omtrent som havbølger, slik at hver partikkel går i en ellipse, og bevegelsen avtar nedover i bakken (USGS, u.å.-a). Overflatebølgene kommer sist fram, men de har størst utslag. Derfor er det de som rister husene mest. Figur 4.4 viser alle de fire bølgetypene i den samme blokken av berggrunnen.
 
 ```widget
 G1SkjelvBolger
@@ -130,7 +130,7 @@ Det seismografen registrerer, kaller vi et *seismogram*. Et seismogram er altså
 
 Jo lenger bølgene har gått, desto mer kommer S-bølgen etter P-bølgen. Tiden mellom dem kaller vi *S–P-tiden*, og den forteller oss hvor langt unna skjelvet var. For skjelv i nærheten kan vi bruke en enkel tommelfingerregel: Hvert sekund S–P-tid tilsvarer omtrent 8 km avstand. Kommer S-bølgen 10 sekunder etter P-bølgen, var skjelvet altså ca. 80 km unna. For fjerne skjelv bruker seismologene tabeller over gangtid, fordi bølgene da går gjennom dypere lag der farten er en annen.
 
-Men én stasjon gir bare avstanden, ikke retningen, så skjelvet kan ligge hvor som helst på en sirkel rundt stasjonen. Med tre stasjoner kan vi tegne tre sirkler, og der de krysser hverandre, ligger episenteret. Denne metoden kaller vi *triangulering* (tri = tre). I dag regner datamaskiner ut episenter og dybde automatisk ut fra hundrevis av stasjoner i løpet av noen minutter. Figuren under viser både seismogrammet og de tre sirklene.
+Men én stasjon gir bare avstanden, ikke retningen, så skjelvet kan ligge hvor som helst på en sirkel rundt stasjonen. Med tre stasjoner kan vi tegne tre sirkler, og der de krysser hverandre, ligger episenteret. Denne metoden kaller vi *triangulering* (tri = tre). I dag regner datamaskiner ut episenter og dybde automatisk ut fra hundrevis av stasjoner i løpet av noen minutter. Figur 4.5 viser både seismogrammet og de tre sirklene.
 
 ```widget
 G1SkjelvEpisenter
@@ -150,7 +150,7 @@ Magnitude må ikke blandes sammen med *intensitet*. Magnituden beskriver skjelve
 
 Intensitet er særlig nyttig for historiske skjelv fra tiden før det fantes seismografer. Ut fra brev, aviser og skadebeskrivelser kan seismologene tegne kart over hvor sterkt skjelvet ble merket. Ut fra hvor stort området med en viss intensitet var, anslår de så magnituden. Det er slik vi vet noe om skjelvet på Helgeland i 1819, som hadde størst virkning rundt Ranfjorden. NORSAR anslår magnituden til ca. 5,8 (NORSAR, u.å.-d). Slike anslag er naturlig nok mer usikre enn målinger med moderne instrumenter.
 
-Figuren under setter de to begrepene ved siden av hverandre. Legg merke til at intensiteten ikke bare avhenger av avstanden. Over bløte masser kan sonene bue seg utover, og det forklarer vi under «Hva avgjør hvor store skadene blir?».
+Figur 4.6 setter de to begrepene ved siden av hverandre. Legg merke til at intensiteten ikke bare avhenger av avstanden. Over bløte masser kan sonene bue seg utover, og det forklarer vi under «Hva avgjør hvor store skadene blir?».
 
 ```widget
 G1SkjelvIntensitet
@@ -166,7 +166,7 @@ Magnituden er viktig, men den er bare én av flere faktorer. Avstand fra episent
 
 Hvorfor forsterker bløte masser rystelsene? Jordskjelvbølgene går raskt gjennom fast fjell. Når de kommer over i bløte masser, går de mye saktere. Energien i bølgen forsvinner likevel ikke. Den hoper seg opp, og bakken må bevege seg mer for å bære den samme energien videre. Utslagene blir derfor større. Det ligner grunningen av en tsunami, som er forklart i kapitlet [Tsunami](/geofag-1/tsunami#fra-dypt-hav-til-grunn-kyst). Bølgene kan dessuten bli fanget i det bløte laget og kastes fram og tilbake mellom fjellet under og overflaten. Da rister bakken lenger. Lagtykkelse, frekvens og demping virker sammen. Et tykkere lag gir ikke alltid kraftigere rystelse.
 
-Figuren under viser forsterkningen trinn for trinn. De to siste trinnene viser resonans og likvefaksjon, som vi forklarer under «Rystelser og bygninger» og «Skred og likvefaksjon».
+Figur 4.7 viser forsterkningen trinn for trinn. De to siste trinnene viser resonans og likvefaksjon, som vi forklarer under «Rystelser og bygninger» og «Skred og likvefaksjon».
 
 ```widget
 G1SkjelvGrunn
@@ -233,7 +233,7 @@ Det finnes en tredje mulighet: å varsle *etter* at skjelvet har startet, men *f
 
 Varslingstiden er bare fra noen sekunder til et minutt, og nærmest episenteret får folk nesten ingen varsel. Likevel rekker vi å bremse tog, stoppe heiser, stenge gassventiler og søke dekning under et bord. Japan har hatt et offentlig system siden 2007, og i California, Oregon og Washington gir systemet ShakeAlert varsler til publikum (USGS, u.å.-g).
 
-Figuren under viser de fire trinnene for en by ca. 100 km fra episenteret. Med ca. 3,5 km i sekundet bruker S-bølgen ca. 29 sekunder på 100 km. Jo lenger unna byen ligger, desto mer tid får folk. Nær episenteret er det omvendt: Der kommer rystelsene før varselet er klart. Det området kaller vi *blindsonen*.
+Figur 4.8 viser de fire trinnene for en by ca. 100 km fra episenteret. Med ca. 3,5 km i sekundet bruker S-bølgen ca. 29 sekunder på 100 km. Jo lenger unna byen ligger, desto mer tid får folk. Nær episenteret er det omvendt: Der kommer rystelsene før varselet er klart. Det området kaller vi *blindsonen*.
 
 ```widget
 G1SkjelvVarsling
@@ -269,7 +269,7 @@ Vi regner den ytre kjernen som flytende av to grunner. For det første slipper d
 
 Hva skjer så med bølgene på den andre siden av jorda? Fordi den flytende ytre kjernen stopper S-bølgene, kommer de ikke fram lenger ut enn ca. 103 grader fra skjelvet. Direkte P-bølger mangler mellom ca. 103 og 140 grader, fordi de bøyes av ved grensen mot kjernen (Incorporated Research Institutions for Seismology [IRIS], u.å.). Dette området kaller vi *skyggesonen*.
 
-Helt tom er likevel ikke skyggesonen. Den danske seismologen Inge Lehmann la merke til at det kom svake P-bølger fram der. I artikkelen «P′» fra 1936 forklarte hun dem med at jorda har en fast *indre kjerne* som bøyer av bølgene (Lehmann, 1936; USGS, u.å.-a). Oldham påviste altså kjernen, mens Lehmann påviste den indre kjernen.
+Helt tom er likevel ikke skyggesonen. Den danske seismologen Inge Lehmann la merke til at det kom svake P-bølger fram der. I artikkelen «P′» fra 1936 forklarte hun dem med at jorda har en fast *indre kjerne* som bøyer av bølgene (Lehmann, 1936; USGS, u.å.-a). Oldham påviste altså kjernen, mens Lehmann påviste den indre kjernen. Figur 4.9 følger P- og S-bølgene gjennom jorda. Se hvor S-bølgene stopper, og hvor P-bølgene bøyes av slik at skyggesonen oppstår.
 
 ```widget
 JordasBolger
@@ -295,7 +295,7 @@ Det første sporet er trykket fra ryggen. Ved Den midtatlantiske ryggen dannes d
 
 Det andre sporet er landhevingen. Under siste istid lå et tykt isdekke over Skandinavia, og tyngden presset jordskorpa ned. Da isen smeltet, forsvant tyngden. Skorpa begynte derfor å heve seg sakte tilbake, og den hever seg fortsatt. Nordland stiger med opp mot fire millimeter i året (NORSAR, u.å.-d). Hevingen går likevel ikke like fort overalt. Når nabodeler av skorpa hever seg ulikt, blir berget bøyd og strukket. Dermed bygger det seg opp spenning, og gamle forkastninger kan gli. Isen og elvene har i tillegg flyttet store mengder løsmasser fra land og ut på havbunnen utenfor kysten. Vekten på skorpa er dermed flyttet fra land og ut mot sokkelen, og også det endrer spenningen. NORSAR mener at strekk i skorpa på grunn av landhevingen og denne omfordelingen av løsmasser forklarer skjelvene i Nordland (NORSAR, u.å.-b).
 
-Det tredje sporet gjelder Nordsjøen. Der ligger gamle rifter, det vil si områder der skorpa sprakk opp og ble trukket fra hverandre for lenge siden. Spenningen der kan komme enten fra trykket fra ryggen eller fra landhevingen (NORSAR, u.å.-b). Kartet under samler de tre sporene.
+Det tredje sporet gjelder Nordsjøen. Der ligger gamle rifter, det vil si områder der skorpa sprakk opp og ble trukket fra hverandre for lenge siden. Spenningen der kan komme enten fra trykket fra ryggen eller fra landhevingen (NORSAR, u.å.-b). Figur 4.10 samler de tre sporene.
 
 ```widget
 NorwayEarthquakes

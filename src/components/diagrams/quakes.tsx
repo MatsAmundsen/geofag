@@ -11,11 +11,11 @@ function Star({ x, y, r = 7 }: { x: number; y: number; r?: number }) {
   return <path d={`${d} Z`} fill={C.low} />;
 }
 
-export function BoundaryQuakesDiagram() {
+export function BoundaryQuakesDiagram({ heading = "Skjelv ved plategrenser" }: { heading?: string } = {}) {
   return (
     <Diagram
       title="Skjelv ved rygg, transform og der en plate synker."
-      heading="Skjelv ved plategrenser"
+      heading={heading}
       caption="Jordskjelv ved de tre typene plategrenser. Ved midthavsryggen og transformforkastningen er skjelvene grunne. Der en plate synker, kan skjelvene ligge helt ned mot ca. 700 km dybde og bli svært store."
       viewBox="0 0 820 400"
     >
@@ -273,11 +273,11 @@ export {
   PartikkelbolgerDiagram,
 } from "./quake-motion";
 
-export function NorwayEarthquakesDiagram() {
+export function NorwayEarthquakesDiagram({ heading = "Hvorfor skjelver Norge når vi ikke er på en plategrense?" }: { heading?: string } = {}) {
   return (
     <Diagram
       title="Norges seismiske risikobilde og historiske jordskjelv"
-      heading="Hvorfor skjelver Norge når vi ikke er på en plategrense?"
+      heading={heading}
       caption="Ifølge NORSAR skyldes skjelvene i Norge spenning fra spredningen langs Den midtatlantiske ryggen, gamle rifter i Nordsjøen og landhevingen etter siste istid. Kartet viser også de to mest kjente historiske skjelvene på fastlandet: Helgeland/Lurøy 1819 (magnitude ca. 5,8) og Oslofjordskjelvet 1904 (magnitude 5,4)."
       viewBox="0 0 880 430"
     >
