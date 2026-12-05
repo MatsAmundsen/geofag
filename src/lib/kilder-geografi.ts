@@ -304,6 +304,12 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
       href: "https://www.usgs.gov/media/images/simplified-plate-tectonic-map",
     },
     {
+      prefix: "Kartverket. (2021, 26. mai). ",
+      italic: "Ikke bare istiden som er årsak til landheving",
+      suffix: ".",
+      href: "https://www.kartverket.no/om-kartverket/nyheter/til-lands/2021/mai/ikke-bare-istiden-som-erarsaktillandheving",
+    },
+    {
       prefix: "National Oceanic and Atmospheric Administration. (u.å.-a). ",
       italic: "Detection, Warning, and Forecasting",
       suffix: ". Hentet 6. november 2026.",
@@ -344,6 +350,12 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
       italic: "Skorpe, mantel og kjerne",
       suffix: ". Hentet 6. november 2026.",
       href: "https://www.ngu.no/om-geologi/skorpe-mantel-og-kjerne",
+    },
+    {
+      prefix: "NORSAR. (2025, 15. januar). ",
+      italic: "Fra Vestlandet til Andøya: Når jordskjelv merkes i Norge",
+      suffix: ".",
+      href: "https://www.norsar.no/nyheter/fra-vestlandet-til-andoya-nar-jordskjelv-merkes-i-norge",
     },
     {
       prefix: "Norskpetroleum.no. (2024, 5. mars). ",
@@ -416,6 +428,18 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
       italic: "What’s New? Weeks 9–12",
       suffix: ". Hentet 6. november 2026.",
       href: "https://www.usgs.gov/educational-resources/whats-new-weeks-9-12",
+    },
+    {
+      prefix: "U.S. Geological Survey Hawaiian Volcano Observatory. (2003, 20. mars). ",
+      italic: "Volcano Watch — Why are Mount St. Helens' eruptions generally more explosive than those of Kīlauea?",
+      suffix: ".",
+      href: "https://www.usgs.gov/news/volcano-watch-why-are-mount-st-helens-eruptions-generally-more-explosive-those-kilauea",
+    },
+    {
+      prefix: "U.S. Geological Survey Volcano Hazards Program. (u.å.). ",
+      italic: "Pyroclastic flows move fast and destroy everything in their path",
+      suffix: ". Hentet 5. desember 2026.",
+      href: "https://www.usgs.gov/programs/VHP/pyroclastic-flows-move-fast-and-destroy-everything-their-path",
     },
     {
       prefix: "Utdanningsdirektoratet. (u.å.). ",

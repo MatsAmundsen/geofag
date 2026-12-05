@@ -1,5 +1,5 @@
 /**
- * Figur 2.11 (geografi kap. 2, «Fra havbunn til kyst»): fra vannforskyvning til kyst.
+ * Figur 2.14 (geografi kap. 2, «Fra havbunn til kyst»): fra vannforskyvning til kyst.
  *
  * Skjematisk snitt fra dypt hav over sokkelen til en kyst med bebyggelse. Havbunnen forskyves brått og
  * vannmassen over settes i bevegelse; en bølgeserie sprer seg med liten høyde over dypt hav; i grunnere vann

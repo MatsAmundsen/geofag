@@ -472,33 +472,33 @@ describe("Geografi kapittel 7: bærekraftig utvikling (PR E)", () => {
 describe("Geografi kapittel 2: indre krefter (PR F)", () => {
   const md = read("posts/geo-indre-krefter.md");
   const sources = read("kilder-geografi.ts").split('"geo-indre-krefter": [')[1].split('"geo-landskap"')[0];
-  const widgets = ["GeoJordasLag", "GeoPlateGrenser", "GeoPlateModell", "GeoJordskjelvBrudd", "GeoVulkanModell", "GeoBergartssyklus"];
+  const widgets = ["GeoJordasLag", "GeoIndreRygg", "GeoIndreSubduksjon", "GeoIndreKollisjon", "GeoIndreTransform", "GeoJordskjelvBrudd", "GeoVulkanModell", "GeoIndreHotspot", "GeoBergartssyklus", "GeoIndreNorge"];
   it("dekker ni underkapitler, kompetansemål og hele kapittelmalen", () => {
     for (const title of ["Geologisk tid", "Jordas oppbygning", "Platetektonikk", "Jordskjelv", "Vulkaner", "Tsunamier", "Bergarter", "Norges berggrunn", "Ressurser i aktive områder", "Læringsmål", "Oppsummering", "Begreper", "Spørsmål", "Hva tror du?", "Oppgaver", "Quiz"])
       assert.ok(md.includes(`## ${title}\n`), title);
     assert.match(md, /Hovedmål, KM480/);assert.match(md, /KM483/);
     assert.ok(md.indexOf("Kompetansemål") < md.indexOf("## Da bakken åpnet seg"));
     assert.ok(md.indexOf("I dette kapitlet skal vi") < md.indexOf("## Læringsmål"));
-    assert.equal((md.match(/^### \d\. /gm) ?? []).length, 7);assert.equal((md.match(/^c\. /gm) ?? []).length, 7);
+    assert.equal((md.match(/^### \d\. /gm) ?? []).length, 8);assert.equal((md.match(/^c\. /gm) ?? []).length, 8);
     assert.doesNotMatch(md, /## Status|## Planlagte underkapitler|under arbeid/i);
   });
-  it("har ingen skjulte markører og femten registrerte Vg1-figurer", () => {
+  it("har ingen skjulte markører og nitten registrerte Vg1-figurer", () => {
     assert.deepEqual([...md.matchAll(/^\[figur-3-(\d+)\]: # \(FIGURPLASSHOLDER/gm)].map((m) => Number(m[1])).sort((a, b) => a - b), []);
     for (const widget of widgets) {
       assert.ok(md.includes(`\`\`\`widget\n${widget}\n\`\`\``), widget);
-      assert.match(read("../components/poster-widget-renderer.tsx"), new RegExp(`${widget}: \\(\\) => <[^\\n]+geografi`));
+      assert.match(read("../components/poster-widget-renderer.tsx"), new RegExp(`${widget}: \\(\\) => <[^\\n]+(?:geografi|heading="Figur 2\\.)`));
     }
-    assert.deepEqual(parsePosterMarkdown(md).filter((part) => part.type === "widget").map((part) => part.id), ["GeoIndrePlateKart", "GeoIndreSkjelvVulkan", "GeoIndreTidsskala", "GeoJordasLag", "GeoIndreRiftHav", "GeoPlateGrenser", "GeoPlateModell", "GeoJordskjelvBrudd", "GeoIndreTyrkiaKart", "GeoVulkanModell", "GeoIndreVarmeflekker", "GeoIndreReykjanes", "GeoIndreTsunami", "GeoBergartssyklus", "GeoIndreBerggrunn"]);
+    assert.deepEqual(parsePosterMarkdown(md).filter((part) => part.type === "widget").map((part) => part.id), ["GeoIndrePlateKart", "GeoIndreSkjelvVulkan", "GeoIndreTidsskala", "GeoJordasLag", "GeoIndreRygg", "GeoIndreRiftHav", "GeoIndreSubduksjon", "GeoIndreKollisjon", "GeoIndreTransform", "GeoJordskjelvBrudd", "GeoIndreTyrkiaKart", "GeoVulkanModell", "GeoIndreHotspot", "GeoIndreVarmeflekker", "GeoIndreReykjanes", "GeoIndreTsunami", "GeoBergartssyklus", "GeoIndreBerggrunn", "GeoIndreNorge"]);
     const html = renderToStaticMarkup(createElement(ReactMarkdown, { children: md }));
     assert.doesNotMatch(html, /FIGURPLASSHOLDER|geografi-kap3-redaksjon|figur-3-/);
     assert.doesNotMatch(md, /[Ss]e figur 3\.(?:0|1|3|7|9|10|11|13)\b/);
   });
-  it("har 32 verifiserte kilder uten lærebok- eller bibliotekhenvisninger", () => {
-    assert.equal((sources.match(/href: /g) ?? []).length, 32);
-    for (const domain of ["ngu.no", "usgs.gov", "noaa.gov", "norskpetroleum.no", "udir.no", "vedur.is"]) assert.ok(sources.includes(domain), domain);
+  it("har 36 verifiserte kilder uten lærebok- eller bibliotekhenvisninger", () => {
+    assert.equal((sources.match(/href: /g) ?? []).length, 36);
+    for (const domain of ["ngu.no", "usgs.gov", "noaa.gov", "norskpetroleum.no", "udir.no", "vedur.is", "norsar.no", "kartverket.no"]) assert.ok(sources.includes(domain), domain);
     assert.doesNotMatch(sources + md, /Terra Nova|bibliotek|Aunivers/);
     for (const suffix of ["a", "b", "c", "d", "e", "f", "g", "h", "i"]) assert.ok(md.includes(`u.å.-${suffix}`), suffix);
-    for (const citation of ["Wald, u.å.", "USGS, 2020", "USGS, 2023", "Veðurstofa Íslands, 2023", "Norskpetroleum.no, 2024", "NOAA, u.å.-a", "NOAA, u.å.-b"]) assert.ok(md.includes(citation), citation);
+    for (const citation of ["Wald, u.å.", "USGS, 2020", "USGS, 2023", "Veðurstofa Íslands, 2023", "Norskpetroleum.no, 2024", "NOAA, u.å.-a", "NOAA, u.å.-b", "USGS HVO], 2003", "USGS VHP], u.å.", "NORSAR, 2025", "Kartverket, 2021"]) assert.ok(md.includes(citation), citation);
   });
   it("daterer caser og skiller prinsipper fra målinger, skade og varsling", () => {
     for (const phrase of ["4,54 milliarder", "6. februar 2023", "magnitude 7,8 og 7,5", "18. desember og sluttet 21. desember 2023", "ikke informasjon om hvilke områder som er trygge", "ikke 32 ganger større skade", "øvingstall, ikke en måling", "Omdanningen skjer i fast tilstand", "alle bergarter følger ikke samme rute"]) assert.ok(md.includes(phrase), phrase);
@@ -513,6 +513,42 @@ describe("Geografi kapittel 2: indre krefter (PR F)", () => {
     assert.match(read("../components/diagrams/bergartssyklus-figur.tsx"), /geografi \? RUTER.slice\(0, 1\) : RUTER/);
     assert.match(read("../components/poster-widget-renderer.tsx"), /RockCycle: \(\) => <BergartssyklusFigurLat \/>/);
     assert.match(read("../components/poster-widget-renderer.tsx"), /GeoBergartssyklus: \(\) => <BergartssyklusFigurLat geografi/);
+  });
+  it("bruker lastede trinnfigurer for jordas indre, plategrensene, jordskjelv, vulkaner, varmeflekker og Norge", () => {
+    const reg = read("../components/poster-widget-renderer.tsx");
+    for (const [widget, komp, fil, nr] of [
+      ["GeoJordasLag", "IndreLagFigur", "indre-lag-figur", "2.2"],
+      ["GeoIndreRygg", "IndreRyggFigur", "indre-rygg-figur", "2.3"],
+      ["GeoIndreSubduksjon", "IndreSubduksjonFigur", "indre-subduksjon-figur", "2.5"],
+      ["GeoIndreKollisjon", "IndreKollisjonFigur", "indre-kollisjon-figur", "2.6"],
+      ["GeoIndreTransform", "IndreTransformFigur", "indre-transform-figur", "2.7"],
+      ["GeoJordskjelvBrudd", "IndreSkjelvFigur", "indre-skjelv-figur", "2.8"],
+      ["GeoVulkanModell", "IndreVulkanFigur", "indre-vulkan-figur", "2.10"],
+      ["GeoIndreHotspot", "IndreHotspotFigur", "indre-hotspot-figur", "2.11"],
+      ["GeoIndreNorge", "IndreNorgeFigur", "indre-norge-figur", "2.17"],
+    ] as const) {
+      assert.ok(reg.includes(`${widget}: () => <${komp} heading="Figur ${nr} – `), widget);
+      assert.ok(reg.includes(`const ${komp} = lazy(() => import("@/components/diagrams/${fil}")`), komp);
+      assert.match(read(`../components/diagrams/${fil}.tsx`), /export const \w+ = lagFigur\(def\)/, fil);
+    }
+    assert.doesNotMatch(reg, /GeoPlateGrenser|GeoPlateModell|<ElasticReboundDiagram geografi|<VolcanoModel geografi|<EarthLayersDiagram geografi/);
+    assert.match(read("../components/geografi/indre-valg.tsx"), /Figur 2\.4\. Fra tøying[\s\S]*Figur 2\.14\. Fra vannforskyvning[\s\S]*Figur 2\.9\. To episentre[\s\S]*Figur 2\.13\. Reykjanes[\s\S]*Figur 2\.16\. Byggeklosser/);
+    assert.match(read("../components/geografi/indre-skjulte.tsx"), /Figur 2\.12 – Plategrenser/);
+    assert.match(reg, /GeoBergartssyklus: \(\) => <BergartssyklusFigurLat geografi heading="Figur 2\.15: /);
+    // Faktagrunnlaget i figurene og teksten.
+    for (const ord of ["P-bølge", "S-bølge", "hyposenter", "episenter", "seismograf", "etterskjelv"])
+      assert.ok(read("../components/diagrams/indre-skjelv-figur.tsx").includes(ord), ord);
+    for (const ord of ["52 prosent silika", "64 prosent silika", "pyroklastisk strøm", "askesky"])
+      assert.ok(read("../components/diagrams/indre-vulkan-figur.tsx").includes(ord), ord);
+    for (const ord of ["5,5 millioner år", "0,7 millioner år", "3200 km", "omdiskutert"])
+      assert.ok(read("../components/diagrams/indre-hotspot-figur.tsx").includes(ord), ord);
+    for (const ord of ["400–500 millioner år", "310 millioner år", "3000 m", "7 mm i året", "10–15 jordskjelv"])
+      assert.ok(read("../components/diagrams/indre-norge-figur.tsx").includes(ord), ord);
+    for (const fakta of ["2,5 cm i året", "8–10 km dype", "50 millioner år", "4600 moh.", "1300 km lang", "om lag 52 prosent silika", "om lag 64 prosent silika", "landet nord for Alpene med flest jordskjelv", "10–15 skjelv merkes hvert år", "7 mm i året", "3000 m is", "mer enn 3200 km"])
+      assert.ok(md.includes(fakta), fakta);
+    for (const begrep of ["P-bølge", "S-bølge", "Seismograf", "Etterskjelv", "Dyphavsgrop", "Silika", "Pyroklastisk strøm", "Landhevning"]) assert.match(md, new RegExp(`^\\| ${begrep} \\|`, "m"), begrep);
+    assert.doesNotMatch(md, /Fartskontrollen|GeoPlateGrenser|GeoPlateModell|!/);
+    assert.match(read("copy-reseeds-b.ts"), /flag: "geo-indre-krefter-trinnfigurer-kap2-2026-12-05", slug: "geo-indre-krefter", stale: \["Fartskontrollen regner om"\]/);
   });
   it("har eget reseed og tekststatus for kapittel 3", () => {
     assert.match(read("copy-reseeds-b.ts"), /flag: "geo-indre-krefter-kap3-2026-11-06",\s+slug: "geo-indre-krefter"/);

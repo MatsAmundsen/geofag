@@ -388,6 +388,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     ]
   },
   {
+    "begrep": "Dyphavsgrop",
+    "forklaring": "Dyp renne i havbunnen der en plate synker ned ved en subduksjonssone.",
+    "steder": [
+      {
+        "kapittel": "indre-krefter",
+        "kapittelNr": 2,
+        "under": "platetektonikk"
+      }
+    ]
+  },
+  {
     "begrep": "Dødsrate",
     "forklaring": "Antall døde per tusen innbyggere i en periode, vanligvis ett år.",
     "steder": [
@@ -494,6 +505,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
         "kapittel": "landskap",
         "kapittelNr": 3,
         "under": "landformer-fra-is"
+      }
+    ]
+  },
+  {
+    "begrep": "Etterskjelv",
+    "forklaring": "Mindre jordskjelv i samme område etter et større skjelv.",
+    "steder": [
+      {
+        "kapittel": "indre-krefter",
+        "kapittelNr": 2,
+        "under": "jordskjelv"
       }
     ]
   },
@@ -1318,6 +1340,11 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
         "kapittel": "landskap",
         "kapittelNr": 3,
         "under": "landhevning-og-marin-grense"
+      },
+      {
+        "kapittel": "indre-krefter",
+        "kapittelNr": 2,
+        "under": "norges-berggrunn"
       }
     ]
   },
@@ -1706,6 +1733,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     ]
   },
   {
+    "begrep": "P-bølge",
+    "forklaring": "Rask seismisk bølge som presser sammen og strekker bergarten i bevegelsesretningen.",
+    "steder": [
+      {
+        "kapittel": "indre-krefter",
+        "kapittelNr": 2,
+        "under": "jordskjelv"
+      }
+    ]
+  },
+  {
     "begrep": "Passatvind",
     "forklaring": "Dominerende vind mot ekvator med en østlig komponent.",
     "steder": [
@@ -1779,6 +1817,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
         "kapittel": "feltarbeid",
         "kapittelNr": 11,
         "under": "problemstilling-og-plan"
+      }
+    ]
+  },
+  {
+    "begrep": "Pyroklastisk strøm",
+    "forklaring": "Rask, varm strøm av gass, aske og steinblokker nedover en vulkanside.",
+    "steder": [
+      {
+        "kapittel": "indre-krefter",
+        "kapittelNr": 2,
+        "under": "vulkaner"
       }
     ]
   },
@@ -1915,6 +1964,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     ]
   },
   {
+    "begrep": "S-bølge",
+    "forklaring": "Langsommere seismisk bølge som rister bergarten på tvers av bevegelsesretningen.",
+    "steder": [
+      {
+        "kapittel": "indre-krefter",
+        "kapittelNr": 2,
+        "under": "jordskjelv"
+      }
+    ]
+  },
+  {
     "begrep": "Samlet fruktbarhetstall (SFT)",
     "forklaring": "Beregnet barnetall ved et bestemt års fruktbarhetsmønster gjennom hele fødeperioden, uten dødsfall.",
     "steder": [
@@ -1937,6 +1997,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     ]
   },
   {
+    "begrep": "Seismograf",
+    "forklaring": "Instrument som registrerer rystelser fra jordskjelv som et seismogram.",
+    "steder": [
+      {
+        "kapittel": "indre-krefter",
+        "kapittelNr": 2,
+        "under": "jordskjelv"
+      }
+    ]
+  },
+  {
     "begrep": "Sekundærnæring",
     "forklaring": "Her bergverk og oljeutvinning, industri, forsyning, renovasjon og byggevirksomhet.",
     "steder": [
@@ -1955,6 +2026,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
         "kapittel": "migrasjon",
         "kapittelNr": 10,
         "under": "flytting-i-norge"
+      }
+    ]
+  },
+  {
+    "begrep": "Silika",
+    "forklaring": "Stoff i magma som danner kjeder og gjør magmaen seigere.",
+    "steder": [
+      {
+        "kapittel": "indre-krefter",
+        "kapittelNr": 2,
+        "under": "vulkaner"
       }
     ]
   },
