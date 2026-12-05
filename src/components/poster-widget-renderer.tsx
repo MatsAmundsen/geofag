@@ -135,6 +135,7 @@ import {
   LedefossilFigur,
   VinkeldiskordansFigur,
 } from "@/components/diagrams/geotid-figurer";
+import { POSTER_WIDGETS_GT } from "@/components/poster-widgets-gt";
 import {
   KaledonideneFigur,
   NorskehavetFigur,
@@ -1515,6 +1516,8 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   Halveringstid: () => <HalveringstidFigur />,
   Ledefossiler: () => <LedefossilFigur />,
   Vinkeldiskordans: () => <VinkeldiskordansFigur />,
+  // Geologisk tid: trinnfigurene 7.1–7.7 (poster-widgets-gt.tsx).
+  ...POSTER_WIDGETS_GT,
   ForvitringForklaring: () => (
     <Callout title="Hva betyr «forvitring»?">
       <p>

@@ -382,8 +382,9 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
   ],
   GeologiskTid: [
     "Jorda er ca. 4,54 milliarder år gammel. Tiden er delt i eon, æra, periode og epoke, og ICS bestemmer grensene, for eksempel kambrium 538,8 millioner år og kvartær 2,58 millioner år.",
+    "Fem store masseutryddelser har rammet livet i fanerozoikum. Den største var ved perm–trias for 251,9 millioner år siden, og den ved kritt–paleogen for 66,0 millioner år siden skyldtes et asteroidenedslag. Begge markerer grenser mellom æraer.",
     "Relativ datering setter hendelser i rekkefølge. Det nederste laget er eldst, det som skjærer gjennom en bergart, er yngre, og inneslutninger er eldre enn bergarten de sitter i.",
-    "Ledefossiler, som trilobitter, viser at lag på ulike steder har samme relative alder, og en diskordans viser at det mangler tid i lagrekken.",
+    "Ledefossiler, som trilobitter, brukes til korrelasjon: lag med samme ledefossiler er like gamle. En diskordans viser at det mangler tid i lagrekken.",
     "Radiometrisk datering bygger på at radioaktive isotoper brytes ned med en fast halveringstid. Uran–bly på zirkon passer for gamle bergarter, mens C-14 bare passer for organisk materiale yngre enn ca. 50 000 år.",
     "Varv, årringer, vulkansk aske, luminescens og eksponeringsdatering brukes for å datere hendelser i kvartær, som isavsmeltingen og gamle fjellskred.",
     "Geologene kombinerer relativ og absolutt datering for å lage en tidslinje for et område.",

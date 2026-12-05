@@ -1,0 +1,151 @@
+/**
+ * Figur 7.6 (Geofag 1, «Geologisk tid og datering», «Halveringstid»): 64 radioaktive atomkjerner brytes ned
+ * halveringstid for halveringstid, med kurven for andelen som er igjen og et regneeksempel med C-14.
+ *
+ * Kurven er N/N₀ = (1/2)^n, der n er antall halveringstider (Hofstad, 2026). Halveringstiden for C-14 er 5730 år
+ * (Mangerud, 2025a). Hvilke kjerner som brytes ned, er tilfeldig; rekkefølgen her er bare valgt for tegningen.
+ * Regneeksemplet er et konstruert eksempel og gir en ukalibrert C-14-alder.
+ */
+import { type Def, type Lab } from "./steg-figur";
+import { lagFigur, r1 } from "./steg-kit";
+import { op } from "./klima-modell-geo";
+import { GT, L } from "./gt-geo";
+
+/** Rutenettet: 8 × 8 kjerner. */
+const GX = 60;
+const GY = 110;
+const STEG = 40;
+/** Fast «tilfeldig» rekkefølge for når hver kjerne brytes ned (0–63), slik at halvparten går hver halveringstid. */
+const REKKE = Array.from({ length: 64 }, (_, i) => (i * 37 + 11) % 64);
+/** Kjerne nr. k (i rekkefølgen) brytes ned ved n = -log2(1 - (k + 1) / 64)… men vi vil ha nøyaktig halvering per trinn. */
+function nedbrytTid(rang: number): number {
+  // rang 0–31 går i 1. halveringstid, 32–47 i 2., 48–55 i 3., 56–59 i 4.; 60–63 er igjen etter fire.
+  if (rang < 32) return (rang + 1) / 32;
+  if (rang < 48) return 1 + (rang - 31) / 16;
+  if (rang < 56) return 2 + (rang - 47) / 8;
+  if (rang < 60) return 3 + (rang - 55) / 4;
+  return 99;
+}
+
+/** Grafen. */
+const AX = 470;
+const AY = 440;
+const AW = 440;
+const AH = 300;
+const ax = (n: number) => AX + (AW * n) / 4;
+const ay = (andel: number) => AY - AH * andel;
+
+type S = { n: number; eks: number };
+
+const etiketter: Lab[][] = [
+  [
+    L("morisotop: 64 kjerner", 220, 80, { color: GT.mor, size: 14, badge: [220, 80] }),
+    L("etter 1 halveringstid: 32 igjen", ax(1) + 14, ay(0.5) - 18, { color: GT.tekst, size: 13, anchor: "start", at: [ax(1), ay(0.5)], badge: [ax(1) + 40, ay(0.5) - 30] }),
+    L("datterisotop", 220, 470, { color: GT.datter, size: 14, badge: [220, 470] }),
+  ],
+  [L("etter 2: 16 igjen, en fjerdedel", ax(2) + 14, ay(0.25) - 18, { color: GT.tekst, size: 13, anchor: "start", at: [ax(2), ay(0.25)], badge: [ax(2) + 40, ay(0.25) - 30] })],
+  [L("etter 3: 8 igjen, en åttendedel", ax(3) + 12, ay(0.125) - 26, { color: GT.tekst, size: 13, anchor: "start", at: [ax(3), ay(0.125)], badge: [ax(3) + 30, ay(0.125) - 40] })],
+  [
+    L("etter 4: 4 igjen", ax(4) - 6, ay(0.0625) - 40, { color: GT.tekst, size: 13, anchor: "end", at: [ax(4), ay(0.0625)], badge: [ax(4) - 10, ay(0.0625) - 50] }),
+    L("kurven flater ut, men når aldri null", 690, 100, { color: GT.dempet, size: 13, weight: 600, badge: [690, 100] }),
+  ],
+  [
+    L("Regneeksempel: 25 prosent C-14 igjen", 940, 290, { color: GT.gul, size: 14, anchor: "end", at: [ax(2) + 8, ay(0.25) - 8], badge: [760, 290] }),
+    L("2 × 5730 år = 11 460 C-14-år", 940, 316, { color: GT.gul, size: 14, anchor: "end", badge: [820, 316] }),
+  ],
+];
+
+const def: Def<S> = {
+  id: "gt-halvering",
+  tekst: {
+    heading: "Halveringstid: hvor mye er igjen?",
+    title:
+      "Til venstre står 64 runde atomkjerner i et rutenett. Alle er oransje morisotoper i starten. For hver halveringstid blir halvparten av de oransje til blå datterisotoper: 32, så 16, 8 og 4 er oransje igjen. Til høyre viser en kurve andelen morisotop som er igjen, fra 100 prosent ved null halveringstider til 50, 25, 12,5 og 6,25 prosent. Under x-aksen står tilsvarende alder for C-14: 5730, 11 460, 17 190 og 22 920 år. I siste trinn er det tegnet et regneeksempel: 25 prosent C-14 igjen gir to halveringstider, altså 11 460 C-14-år.",
+    caption: "",
+  },
+  faser: ["1 halveringstid", "2 halveringstider", "3 halveringstider", "4 halveringstider", "Regneeksempel"],
+  status: [
+    "1. Etter én halveringstid er halvparten av morisotopene blitt til datterisotoper. Vi kan ikke si hvilke kjerner som brytes ned, bare hvor mange.",
+    "2. Etter to halveringstider er en fjerdedel igjen. Det er halvparten av det som var igjen, ikke resten.",
+    "3. Etter tre halveringstider er en åttendedel igjen. Jo flere datterisotoper, desto eldre er mineralet.",
+    "4. Etter fire halveringstider er 1/16 igjen. Mengden avtar stadig langsommere.",
+    "5. Regneeksempel: Et bein har 25 prosent igjen av sitt C-14. Det er to halveringstider: 2 × 5730 år = 11 460 C-14-år, før kalibrering.",
+  ],
+  bilder: [
+    { n: 0, eks: 0 },
+    { n: 1, eks: 0 },
+    { n: 2, eks: 0 },
+    { n: 3, eks: 0 },
+    { n: 4, eks: 0 },
+    { n: 4, eks: 1 },
+  ],
+  etiketter,
+  keys: [
+    { text: "morisotop", color: GT.mor, kind: "fill" },
+    { text: "datterisotop", color: GT.datter, kind: "fill" },
+  ],
+  notes: ["Regneeksemplet er konstruert", "Hvilke kjerner som brytes ned, er tilfeldig"],
+  viewBox: "0 0 960 540",
+  tegn: (s) => {
+    const kurve = Array.from({ length: 81 }, (_, i) => i / 20)
+      .filter((n) => n <= s.n + 0.001)
+      .map((n) => `${r1(ax(n))} ${r1(ay(Math.pow(0.5, n)))}`);
+    const igjen = Math.round(64 * Math.pow(0.5, Math.floor(s.n + 0.001)));
+    return (
+      <>
+        <rect x={0} y={0} width={960} height={540} fill={GT.bakgrunn} data-nocheck="" />
+        {/* kjernene */}
+        {REKKE.map((rang, i) => {
+          const x = GX + (i % 8) * STEG + STEG / 2;
+          const y = GY + Math.floor(i / 8) * STEG + STEG / 2;
+          const t = Math.max(0, Math.min(1, (s.n - nedbrytTid(rang)) * 12 + 1));
+          const farge = t >= 0.5 ? GT.datter : GT.mor;
+          return <circle key={i} cx={x} cy={y} r={14 - 3 * Math.min(t, 1) * (t >= 0.5 ? 1 : 0)} fill={farge} stroke="#0b1620" strokeWidth={1.5} />;
+        })}
+        <text x={GX + 4 * STEG} y={GY + 8 * STEG + 38} textAnchor="middle" fontSize={22} fontWeight={800} fill={GT.mor}>
+          {igjen} av 64 igjen
+        </text>
+        {/* aksene */}
+        <path d={`M${AX} ${AY - AH - 10} L${AX} ${AY} L${AX + AW + 10} ${AY}`} stroke={GT.skala} strokeWidth={2} fill="none" />
+        {[1, 0.5, 0.25, 0.125].map((a) => (
+          <g key={a}>
+            <line x1={AX - 6} x2={AX + AW} y1={r1(ay(a))} y2={r1(ay(a))} stroke={GT.skala} strokeWidth={a === 1 ? 1 : 0.8} strokeDasharray="3 5" opacity={0.5} />
+            <text x={AX - 10} y={r1(ay(a) + 6)} textAnchor="end" fontSize={17} fontWeight={700} fill={GT.skala}>
+              {String(a * 100).replace(".", ",")}
+            </text>
+          </g>
+        ))}
+        <text x={AX - 10} y={AY - AH - 22} textAnchor="end" fontSize={15} fontWeight={700} fill={GT.skala}>
+          prosent igjen
+        </text>
+        {[0, 1, 2, 3, 4].map((n) => (
+          <g key={n}>
+            <line x1={r1(ax(n))} x2={r1(ax(n))} y1={AY} y2={AY + 8} stroke={GT.skala} strokeWidth={2} />
+            <text x={r1(ax(n))} y={AY + 28} textAnchor="middle" fontSize={18} fontWeight={800} fill={GT.tekst}>
+              {n}
+            </text>
+            <text x={r1(ax(n))} y={AY + 50} textAnchor="middle" fontSize={14} fontWeight={600} fill={GT.dempet}>
+              {n === 0 ? "C-14: 0" : (n * 5730).toLocaleString("nb-NO").replace(/\u00a0/g, " ")}
+            </text>
+          </g>
+        ))}
+        <text x={AX + AW / 2} y={AY + 76} textAnchor="middle" fontSize={15} fontWeight={700} fill={GT.skala}>
+          antall halveringstider (og år for C-14)
+        </text>
+        {kurve.length > 1 ? <path d={`M${kurve.join(" L")}`} fill="none" stroke={GT.mor} strokeWidth={4.5} strokeLinecap="round" /> : null}
+        {[0, 1, 2, 3, 4]
+          .filter((n) => n <= s.n + 0.001)
+          .map((n) => (
+            <circle key={n} cx={r1(ax(n))} cy={r1(ay(Math.pow(0.5, n)))} r={6} fill={GT.oransjeLys} stroke="#7c2d12" strokeWidth={1.5} />
+          ))}
+        {/* regneeksemplet */}
+        <g opacity={op(s.eks)}>
+          <path d={`M${AX} ${r1(ay(0.25))} L${r1(ax(2))} ${r1(ay(0.25))} L${r1(ax(2))} ${AY}`} fill="none" stroke={GT.gul} strokeWidth={3} strokeDasharray="8 5" />
+          <circle cx={r1(ax(2))} cy={r1(ay(0.25))} r={10} fill="none" stroke={GT.gul} strokeWidth={3} />
+        </g>
+      </>
+    );
+  },
+};
+
+export const GtHalveringFigur = lagFigur(def);
