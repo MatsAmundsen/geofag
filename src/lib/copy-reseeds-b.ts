@@ -7,6 +7,10 @@ import type { CopyReseed } from "@/lib/copy-reseed";
 export const COPY_RESEEDS_B: CopyReseed[] = [
   // Geofag 1 kapittel 7 Geologisk tid: nye trinnfigurer 7.1–7.7 (tidsskala, døgn, korrelasjon, diskordans, snitt, halveringstid, relativ og absolutt), figurnumre i teksten, masseutryddelser, lateral kontinuitet, bakt kant, faunasuksesjon og korrelasjon.
   { flag: "g1-geologisk-tid-trinnfigurer-kap7-2026-12-05", slug: "geologisk-tid", stale: ["prinsippene brukes sammen (figur 1)"] },
+  // Geofag 1 Jordskjelv: nye trinnfigurer (spenning og tilbakefjæring, seismiske bølger, episenter, magnitude og intensitet, grunnforhold, tidlig varsling) og tekst om grunnforhold og varsling.
+  { flag: "g1-jordskjelv-trinnfigurer-2026-12-05", slug: "jordskjelv", stale: ["\nElasticRebound\n"] },
+  // Geofag 1 Vulkaner: nye trinnfigurer (vulkanske farer og overvåking med fargekoder) og tekst om askefall, gass og varslingsnivåer.
+  { flag: "g1-vulkaner-trinnfigurer-2026-12-05", slug: "vulkaner", stale: ["\nVolcanicHazards\n"] },
   // Geografi kapittel 2: nye trinnfigurer (jordas indre og konveksjon, rygg, subduksjon, kollisjon, transform, jordskjelv, vulkan, varmeflekk og Norge), figurnumre 2.1–2.17 og tekst om P- og S-bølger, silika, landhevning og jordskjelv i Norge.
   { flag: "geo-indre-krefter-trinnfigurer-kap2-2026-12-05", slug: "geo-indre-krefter", stale: ["Fartskontrollen regner om"] },
   // Geografi kapittel 6: nye trinnfigurer (strøm, bestand og lager, fiskeforvaltning, mineraler, petroleum, vannkraft, jordvern), figurnumre 6.1–6.12 og tekst om jordvern og vannkraft.
@@ -210,4 +214,6 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
     slug: "tilpasning",
     stale: ["og hvordan lover og arealplanlegging brukes i klimatilpasning."],
   },
+  // Geofag 1 Bergartenes kretsløp: nye trinnfigurer (krystallisasjon, sediment og diagenese, metamorfose med trykk og temperatur, kretsløpet, platetektonikk), figurnumre 6.1–6.13 og tekst om kornstørrelse, sortering, metamorfe facies, eklogitt og migmatitt.
+  { flag: "g1-bergarter-trinnfigurer-2026-12-05", slug: "bergarter", stale: ["\nRockCycle\n"] },
 ];

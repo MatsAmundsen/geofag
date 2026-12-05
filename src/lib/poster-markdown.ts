@@ -57,36 +57,41 @@ type InjectRule = {
 );
 
 const PLATE_INJECT_RULES: InjectRule[] = [
-  { widgets: ["EarthLayers"], beforeHeading: "Oppdagelsen og bevisene" },
-  { widgets: ["Spreading"], beforeImage: "/images/fig-spredring.jpg" },
+  { widgets: ["PtLag"], beforeHeading: "Oppdagelsen og bevisene" },
+  { widgets: ["PtRygg"], beforeImage: "/images/fig-spredring.jpg" },
+  // Etter «… vi har dermed fått en divergerende plategrense» i «Hvordan startet platedriften?».
+  { widgets: ["PtSmelting"], afterParagraph: /vi har dermed fått en divergerende plategrense/i },
   {
-    widgets: ["Convection"],
+    widgets: ["PtDrivkrefter"],
     beforeLine: "I dag kan vi måle disse bevegelsene direkte",
   },
-  { widgets: ["PlatesMap"], beforeHeading: "Hvorfor mantelberg smelter" },
+  { widgets: ["PtPlatekart"], beforeHeading: "Hvorfor mantelberg smelter" },
   {
-    widgets: ["Solidus", "DecompressionMelting", "SjekkPlatetektonikk1"],
+    widgets: ["PtSolidus", "PtDekompresjon", "SjekkPlatetektonikk1"],
     beforeHeading: "Plategrensene: Tre relative bevegelser",
   },
-  { widgets: ["BoundaryOverview"], beforeHeading: "1. Divergerende" },
+  { widgets: ["PtGrenser"], beforeHeading: "1. Divergerende" },
   {
-    widgets: ["ContinentalRift"],
+    widgets: ["PtRift"],
     beforeImage: "/images/geo-midthavsrygg-hydrotermal.jpg",
   },
+  { widgets: ["PtSubduksjon"], beforeHeading: "Kontinent mot kontinent" },
   {
-    widgets: ["Subduction", "OceanOceanSubduction", "Collision"],
+    widgets: ["PtKollisjon"],
     beforeImage: "/images/geo-subduksjon-3d.jpg",
   },
-  { widgets: ["Transform"], beforeHeading: "Geometrisk finesse" },
+  { widgets: ["PtTransform"], beforeHeading: "Geometrisk finesse" },
   {
     widgets: ["SjekkPlatetektonikk2"],
     beforeHeading: "Interaktiv geodynamisk modell",
   },
   {
-    widgets: ["PlateTectonicsModel"],
-    beforeHeading: "Wilsonsyklusen",
+    widgets: ["PtModell"],
+    beforeHeading: "Hotspots og Wilsonsyklusen",
   },
-  { widgets: ["WilsonCycle"], beforeImage: "/images/geo-wilsonsyklus-3d.jpg" },
+  { widgets: ["PtHotspot"], beforeHeading: "Wilsonsyklusen: Havbassengenes" },
+  { widgets: ["PtWilson"], beforeImage: "/images/geo-wilsonsyklus-3d.jpg" },
+  { widgets: ["PtNorge"], beforeHeading: "Sentralt fagvokabular" },
   {
     widgets: ["SjekkPlatetektonikk3"],
     beforeHeading: "Sentralt fagvokabular",
@@ -99,11 +104,6 @@ const PLATE_INJECT_RULES: InjectRule[] = [
 ];
 
 const CHAPTER_INJECT_RULES: InjectRule[] = [
-  {
-    // Etter «… vi har dermed fått en divergerende plategrense» i «Hvordan startet platedriften?» (Platetektonikk).
-    widgets: ["SmeltingUnderTynnPlate"],
-    afterParagraph: /vi har dermed fått en divergerende plategrense/i,
-  },
   {
     widgets: ["MagmaViscosity"],
     beforeLine: "**Magmatyper**",
@@ -131,7 +131,7 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     require: "Eyjafjallajökull",
   },
   {
-    widgets: ["VolcanoMonitoring"],
+    widgets: ["G1VulkanVarsling"],
     beforeHeading: "Vulkanske farer og klima",
     require: "Eyjafjallajökull",
   },
@@ -140,7 +140,7 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     beforeImage: "/images/geo-pliniansk-anatomi.jpg",
   },
   {
-    widgets: ["VolcanicHazards"],
+    widgets: ["G1VulkanFarer"],
     beforeHeading: "1. Pyroklastiske strømmer",
     require: "Eyjafjallajökull",
   },
@@ -188,13 +188,13 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     beforeHeading: "Viktige begreper",
     require: "bakkeinversjon",
   },
-  { widgets: ["ElasticRebound"], beforeHeading: "Den seismiske syklusen" },
+  { widgets: ["G1SkjelvSpenning"], beforeHeading: "Den seismiske syklusen" },
   {
     widgets: ["JordasBolger"],
     beforeHeading: "Hvor skjer de store skjelvene",
     require: "om lag 103",
   },
-  { widgets: ["Seismogram"], beforeHeading: "Lokalisering via sirkeltriangulering" },
+  { widgets: ["G1SkjelvEpisenter"], beforeHeading: "Lokalisering via sirkeltriangulering" },
   {
     widgets: ["BoundaryQuakes"],
     beforeHeading: "Spredningsrygger og transformforkastninger",
@@ -268,22 +268,17 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     require: "nesten usynlig bølge ute på havet",
   },
   {
-    widgets: ["Silikatgrupper"],
+    widgets: ["BgSilikat"],
     beforeHeading: "Hva er en bergart?",
     require: "Silikatmineraler bygges av silisium",
   },
   {
-    widgets: ["AvkjolingKorn", "OsloriftBergarter"],
+    widgets: ["BgKrystall", "BgOsloriften"],
     beforeHeading: "Hva er sedimentære bergarter?",
     require: "Avkjølingen styrer kornstørrelsen",
   },
   {
-    widgets: ["Metamorfose"],
-    beforeHeading: "Hva er bergartssyklusen?",
-    require: "lavgrads regional metamorfose",
-  },
-  {
-    widgets: ["Steinlab"],
+    widgets: ["BgSteinlab"],
     beforeHeading: "Hva er forvitring?",
     require: "Fortynnet saltsyre brukes",
   },
@@ -297,7 +292,7 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     require: "Hva er forvitring?",
   },
   {
-    widgets: ["RockCycle"],
+    widgets: ["BgKretslop"],
     afterHeading: "Hva er bergartssyklusen?",
   },
   {

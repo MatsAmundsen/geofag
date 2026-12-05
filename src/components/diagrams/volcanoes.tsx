@@ -230,10 +230,10 @@ function CinderProfileSvg() {
   );
 }
 
-export function VolcanoTypesDiagram({ geografi = false, selected }: { geografi?: boolean; selected?: "shield" | "stratovolcano" } = {}) {
+export function VolcanoTypesDiagram({ geografi = false, selected, heading }: { geografi?: boolean; selected?: "shield" | "stratovolcano"; heading?: string } = {}) {
   return (
     <FigureFrame
-      heading={geografi ? "To vulkantyper: form og oppbygning" : "Magmakjemi avgjør form og eksplosivitet"}
+      heading={heading ?? (geografi ? "To vulkantyper: form og oppbygning" : "Magmakjemi avgjør form og eksplosivitet")}
       caption={geografi ? "Forenklede skisser uten målestokk. Skjoldvulkaner bygges hovedsakelig av lettflytende lava; stratovulkaner har lag av lava og oppstykket materiale. Form alene avgjør ikke neste utbrudd eller sikker avstand (USGS, u.å.-f)." : "Tre hovedtyper: skjoldvulkan, stratovulkan og sinderkjegle. Skjoldvulkanen bygges av tynne lavadekker. Stratovulkanen er lagdelt, med vekslende lava og aske/tefra. Sinderkjeglen er en mindre haug av slagg og sinder. Profilene er tegnet uten overhøyde, men de tre vulkanene er ikke i samme målestokk."}
     >
       <div data-figure="vulkantyper" className={`grid grid-cols-1 gap-4 ${selected ? "" : geografi ? "lg:grid-cols-2" : "lg:grid-cols-3"}`}>
@@ -353,7 +353,7 @@ function CalderaCrust({ id, clipKey = id, amp }: { id: string; clipKey?: string;
   );
 }
 
-export function CalderaFormationDiagram() {
+export function CalderaFormationDiagram({ heading = "Kaldera i fire trinn" }: { heading?: string } = {}) {
   const motion = useAnimationPlaying();
   const playing = motion.playing;
   const [step, setStep] = useStepCycle(4, playing, 3200);
@@ -367,7 +367,7 @@ export function CalderaFormationDiagram() {
   return (
     <Diagram
       title="Dannelse av en kaldera i fire trinn"
-      heading="Kaldera i fire trinn"
+      heading={heading}
       caption="En kaldera er en innsynkning, ikke bare et krater. Den oppstår når et magmakammer tømmes så raskt at taket over kammeret faller ned. Kalderaer er ofte 5–50 km brede. Crater Lake og Santorini er noen kilometer brede. Toba og Yellowstone er titalls kilometer. Vulkaner som har hatt et superutbrudd (VEI 8), kalles ofte supervulkaner. Tverrsnittet er skjematisk og ikke i målestokk."
       viewBox="0 0 760 420"
       scroll
@@ -543,7 +543,7 @@ export function CalderaFormationDiagram() {
 
 const PLIN_CONE: ProfileSpec = { kind: "strato", cx: 470, baseY: 372, height: 122, crater: 20, craterDepth: 6, halfWidth: 20 + 122 / 0.4 };
 
-export function VolcanoEruptionAnatomyDiagram() {
+export function VolcanoEruptionAnatomyDiagram({ heading = "Pliniansk søyle" }: { heading?: string } = {}) {
   const motion = useAnimationPlaying();
   const playing = motion.playing;
   const id = useId().replace(/:/g, "");
@@ -557,7 +557,7 @@ export function VolcanoEruptionAnatomyDiagram() {
   return (
     <Diagram
       title="Pliniansk utbrudd med paraplysky og pyroklastisk tetthetsstrøm"
-      heading="Pliniansk søyle"
+      heading={heading}
       caption="Fragmenteringsnivået ligger i tilførselsrøret, der trykket i gassboblene river smelten i stykker. Like over krateret skyver gassen blandingen ut. Søylen suger inn luft og stiger. Når den ikke stiger lenger, brer asken seg ut som en paraplysky. Blir søylen for tung, faller den ned som en pyroklastisk tetthetsstrøm. En lahar er aske, stein og vann i en dal. Skjematisk, ikke i målestokk."
       viewBox="0 0 900 500"
       wide
@@ -917,7 +917,7 @@ function BubbleConduit({
   );
 }
 
-export function MagmaViscosityDiagram() {
+export function MagmaViscosityDiagram({ heading = "Magmatyper, viskositet og gassbobler" }: { heading?: string } = {}) {
   const motion = useAnimationPlaying();
   const playing = motion.playing;
   const [level, setLevel] = useState(72);
@@ -932,7 +932,7 @@ export function MagmaViscosityDiagram() {
 
   return (
     <FigureFrame
-      heading="Magmatyper, viskositet og gassbobler"
+      heading={heading}
       caption="Mer SiO₂ gir seigere magma, og seig magma holder på gassen. Dypt nede er H₂O, CO₂ og SO₂ oppløst. Når magmaen stiger, faller trykket, og det dannes bobler (eksolusjon). I basalt slipper boblene ut. I ryolitt gjør de ikke det, og smelten kan sprekke opp."
       action={<PlayPauseToggle isPlaying={playing} onToggle={motion.toggle} />}
     >
@@ -1018,12 +1018,12 @@ const VEI_STEPS = [
   { vei: 8, volume: "> 1000 km³", height: "> 45 km", klass: "Superutbrudd", freq: "Ingen i historisk tid", examples: "Toba (74 000 år siden), Yellowstone", bar: 100 },
 ];
 
-export function VeiScaleDiagram() {
+export function VeiScaleDiagram({ heading = "Vulkansk eksplosivitetsindeks" }: { heading?: string } = {}) {
   const [vei, setVei] = useState(4);
   const row = VEI_STEPS[vei] ?? VEI_STEPS[0];
   return (
     <FigureFrame
-      heading="Vulkansk eksplosivitetsindeks"
+      heading={heading}
       caption="Chris Newhall og Steve Self innførte skalaen i 1982. Fra VEI 2 og oppover betyr hvert trinn ca. ti ganger mer tefra. Fra VEI 1 til VEI 2 er spranget ca. hundre ganger. Søylehøyden i stolpene følger intervallene i tabellen, ikke en påfunnet nøyaktig verdi. Hvor ofte: VEI 3–4 etter Global Volcanism Program, VEI 5 etter Newhall og Hoblitt (2002) og VEI 6–7 etter USGS (ett VEI 7- og fire VEI 6-utbrudd siden år 1500)."
     >
       <div data-figure="vei">
@@ -1153,10 +1153,10 @@ function FagradalsfjallSvg() {
   );
 }
 
-export function IcelandContrastDiagram() {
+export function IcelandContrastDiagram({ heading = "Eyjafjallajökull og Fagradalsfjall" }: { heading?: string } = {}) {
   return (
     <FigureFrame
-      heading="Eyjafjallajökull og Fagradalsfjall"
+      heading={heading}
       caption="Eyjafjallajökull hadde intermediær magma under en isbre, og møtet med vannet gjorde utbruddet eksplosivt. Fagradalsfjall har basalt på tørt land, og lavaen renner ut."
     >
       <div data-figure="island" className="grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -1187,10 +1187,10 @@ export function IcelandContrastDiagram() {
   );
 }
 
-export function JanMayenDiagram() {
+export function JanMayenDiagram({ heading = "Jan Mayen og Beerenberg" }: { heading?: string } = {}) {
   return (
     <FigureFrame
-      heading="Jan Mayen og Beerenberg"
+      heading={heading}
       caption="Skjematisk, ikke i målestokk. Fastlandet har ingen aktive vulkaner i dag. Jan Mayen ligger på et mikrokontinent som ble skilt fra Norge langs Aegirryggen, og øya ligger ved Mohnsryggen og Kolbeinseyryggen."
     >
       <div data-figure="jan-mayen" className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -1251,13 +1251,13 @@ export function JanMayenDiagram() {
 
 const WINTER_CONE: ProfileSpec = { kind: "strato", cx: 86, baseY: 236, height: 64, crater: 6, craterDepth: 2, halfWidth: 6 + 64 / 0.4 };
 
-export function VolcanicWinterDiagram() {
+export function VolcanicWinterDiagram({ heading = "Vulkansk vinter" }: { heading?: string } = {}) {
   const wid = useId().replace(/:/g, "");
   const motion = useAnimationPlaying();
   const playing = motion.playing;
   return (
     <FigureFrame
-      heading="Vulkansk vinter"
+      heading={heading}
       caption="Grov aske faller ut i løpet av dager og uker. SO₂ kan bli værende i stratosfæren, der den reagerer med vanndamp og danner dråper av svovelsyre. Dråpene sprer sollys, og mindre sol når bakken."
       action={<PlayPauseToggle isPlaying={playing} onToggle={motion.toggle} />}
     >

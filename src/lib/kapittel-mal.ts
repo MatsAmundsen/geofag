@@ -395,10 +395,13 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
     "Du utforsker et håndstykke med lupe, ripetest etter Mohs, fortynnet saltsyre og struktur: korn peker på magmatisk, lagdeling på sedimentær og striper på metamorf bergart.",
     "Forvitring bryter ned berget på stedet, mekanisk, kjemisk eller biologisk. Erosjon flytter materialet bort.",
     "Magmatiske bergarter størkner fra magma, som gabbro, larvikitt og rombeporfyr. Sedimentære bergarter er forsteinet sediment, som sandstein og kalkstein. Metamorfe bergarter er omdannet i fast tilstand, som fyllitt, gneis og grønnstein.",
+    "Klastiske sedimenter deles inn etter kornstørrelse: grus, sand, silt og leire. Under transporten blir kornene rundere og bedre sortert, og når strømmen avtar, faller de største kornene først.",
     "Magma dannes ved delvis smelting når trykket synker, når det kommer til vann eller når det blir tilført varme, og smelten blir rikere på SiO₂. Langsom avkjøling gir store korn, og to trinn gir porfyrisk tekstur, som i rombeporfyr. Ved magmatisk differensiering tar de første mineralene i Bowens reaksjonsrekke, olivin og pyroksen, jern og magnesium ut av smelten, og restsmelten blir rikere på silisium.",
     "Ved diagenese blir sand til sandstein. Kompaksjon presser ut vann og minsker porøsiteten, men porene er fortsatt fulle av væske. Den varme porevæsken løser ioner, og kvarts, kalsitt eller jernforbindelser felles ut som sement. Ved ca. 200 °C går diagenesen gradvis over i metamorfose.",
     "Ved metamorfose rekrystalliserer mineralene i fast fase: bindinger brytes, ionene diffunderer, og nye mineraler blir stabile. Ved metasomatose fører varm væske ioner inn og ut, så sammensetningen endres uten smelting. Regional metamorfose gir foliasjon og rekka leirskifer, fyllitt, glimmerskifer og gneis. Kontaktmetamorfose rundt dypbergartene i Oslofeltet ga hornfels og marmor.",
+    "Metamorfe facies viser trykket og temperaturen da bergarten ble omdannet. Eklogitt på Vestlandet ble dannet på opp til 130 km dyp i den kaledonske kollisjonen, og migmatitt markerer grensen mot smelting.",
     "Bergartssyklusen er en modell med flere veier. Gneisen i grunnfjellet har vært metamorf i over 900 millioner år og har aldri gått hele runden.",
+    "Platetektonikken driver kretsløpet: Ved midthavsrygger og rifter dannes magmatiske bergarter, på havbunnen samles sedimenter, og i subduksjonssoner og fjellkjeder omdannes bergartene. Osloriften er et norsk eksempel på en rift.",
   ],
   Vulkaner: [
     "Magma dannes når mantelberg smelter delvis, ved dekompresjon under midthavsrygger og ved flukssmelting over subduksjonssoner. Mer SiO₂ gir seigere magma som holder på gassen og gir mer eksplosive utbrudd.",

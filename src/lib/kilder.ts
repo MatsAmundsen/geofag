@@ -158,6 +158,24 @@ export const KILDER = {
   ],
   platetektonikk: [
     {
+      prefix: "Askheim, S. (2025, 22. februar). ",
+      italic: "Pangea",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/Pangea",
+    },
+    {
+      prefix: "Askheim, S. (2026, 25. juni). ",
+      italic: "Rodinia",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/Rodinia",
+    },
+    {
+      prefix: "Clague, D. A., & Dalrymple, G. B. (1987). The Hawaiian-Emperor volcanic chain: Part I. Geologic evolution. I R. W. Decker, T. L. Wright, & P. H. Stauffer (Red.), ",
+      italic: "Volcanism in Hawaii",
+      suffix: " (U.S. Geological Survey Professional Paper 1350, s. 5–54). U.S. Geological Survey.",
+      href: "https://pubs.usgs.gov/publication/pp1350",
+    },
+    {
       prefix:
         "Dunning, G. R., & Pedersen, R. B. (1988). U/Pb ages of ophiolites and arc-related plutons of the Norwegian Caledonides: Implications for the development of Iapetus. ",
       italic: "Contributions to Mineralogy and Petrology, 98",
@@ -169,6 +187,12 @@ export const KILDER = {
       italic: "Geophysical Journal International, 43",
       suffix: "(1), 163–200.",
       href: "https://doi.org/10.1111/j.1365-246X.1975.tb00631.x",
+    },
+    {
+      prefix: "Fossen, H. (2025, 17. november). ",
+      italic: "Wilson-syklus",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/Wilson-syklus",
     },
     {
       prefix: "Fowler, C. M. R. (2005). ",
@@ -187,6 +211,12 @@ export const KILDER = {
       italic: "Petrologic Studies: A Volume to Honor A. F. Buddington",
       suffix: " (s. 599–620). Geological Society of America.",
       href: "https://doi.org/10.1130/Petrologic.1962.599",
+    },
+    {
+      prefix: "Kious, W. J., & Tilling, R. I. (1996). ",
+      italic: "This dynamic Earth: The story of plate tectonics",
+      suffix: ". U.S. Geological Survey.",
+      href: "https://pubs.usgs.gov/gip/dynamic/dynamic.html",
     },
     {
       prefix: "Lowrie, W., & Fichtner, A. (2020). ",
@@ -235,6 +265,12 @@ export const KILDER = {
       href: "https://www.npolar.no/tema/jan-mayen/",
     },
     {
+      prefix: "O'Connor, J. M., Steinberger, B., Regelous, M., Koppers, A. A. P., Wijbrans, J. R., Haase, K. M., Stoffers, P., Jokat, W., & Garbe-Schönberg, D. (2013). Constraints on past plate and mantle motion from new ages for the Hawaiian-Emperor Seamount Chain. ",
+      italic: "Geochemistry, Geophysics, Geosystems, 14",
+      suffix: "(10), 4564–4584.",
+      href: "https://doi.org/10.1002/ggge.20267",
+    },
+    {
       prefix:
         "Ramberg, I. B., Bryhni, I., Nøttvedt, A., & Rangnes, K. (Red.). (2008). ",
       italic: "Landet blir til: Norges geologi",
@@ -252,10 +288,28 @@ export const KILDER = {
       suffix: " (13. utg.). Pearson.",
     },
     {
-      prefix: "U.S. Geological Survey [USGS]. (u.å.). ",
+      prefix: "U.S. Geological Survey [USGS]. (u.å.-a). ",
       italic: "Volcanoes: Plate-Tectonics Theory",
       suffix: ".",
       href: "https://pubs.usgs.gov/gip/volc/tectonics.html",
+    },
+    {
+      prefix: "U.S. Geological Survey [USGS]. (u.å.-b). ",
+      italic: "Is it true that Earth's magnetic field occasionally reverses its polarity?",
+      suffix: ".",
+      href: "https://www.usgs.gov/faqs/it-true-earths-magnetic-field-occasionally-reverses-its-polarity",
+    },
+    {
+      prefix: "U.S. Geological Survey [USGS]. (u.å.-c). ",
+      italic: "At what depth do earthquakes occur? What is the significance of the depth?",
+      suffix: ".",
+      href: "https://www.usgs.gov/faqs/what-depth-do-earthquakes-occur-what-significance-depth",
+    },
+    {
+      prefix: "U.S. Geological Survey [USGS]. (u.å.-d). ",
+      italic: "Shadow zone",
+      suffix: ".",
+      href: "https://www.usgs.gov/media/images/shadowzonegif",
     },
     {
       prefix: "Utdanningsdirektoratet [Udir]. (u.å.). ",
@@ -274,6 +328,12 @@ export const KILDER = {
       italic: "Geologische Rundschau, 3",
       suffix: "(4), 276–292.",
       href: "https://doi.org/10.1007/BF02202896",
+    },
+    {
+      prefix: "Wilson, J. T. (1965). A new class of faults and their bearing on continental drift. ",
+      italic: "Nature, 207",
+      suffix: "(4995), 343–347.",
+      href: "https://doi.org/10.1038/207343a0",
     },
     {
       prefix: "Wilson, J. T. (1966). Did the Atlantic close and then re-open? ",
@@ -450,6 +510,24 @@ export const KILDER = {
       italic: "Eruption history for Mount Mazama and Crater Lake caldera",
       suffix: ".",
       href: "https://www.usgs.gov/volcanoes/crater-lake/science/eruption-history-mount-mazama-and-crater-lake-caldera",
+    },
+    {
+      prefix: "U.S. Geological Survey [USGS]. (u.å.-g). ",
+      italic: "Alert level system",
+      suffix: ". Volcano Hazards Program.",
+      href: "https://www.usgs.gov/programs/VHP/alert-level-system",
+    },
+    {
+      prefix: "U.S. Geological Survey [USGS]. (u.å.-h). ",
+      italic: "Volcanic gases can be harmful to health, vegetation and infrastructure",
+      suffix: ". Volcano Hazards Program.",
+      href: "https://www.usgs.gov/programs/VHP/volcanic-gases-can-be-harmful-health-vegetation-and-infrastructure",
+    },
+    {
+      prefix: "U.S. Geological Survey [USGS]. (u.å.-i). ",
+      italic: "Ashfall is the most widespread and frequent volcanic hazard",
+      suffix: ". Volcano Hazards Program.",
+      href: "https://www.usgs.gov/programs/vhp/ashfall-most-widespread-and-frequent-volcanic-hazard",
     },
     {
       prefix: "Utdanningsdirektoratet [Udir]. (u.å.-a). ",
@@ -843,6 +921,12 @@ export const KILDER = {
       href: "https://snl.no/fjellkjededannelse",
     },
     {
+      prefix: "Fossen, H. (2025, 30. august). ",
+      italic: "Migmatitt",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/migmatitt",
+    },
+    {
       prefix: "Fossen, H., & Selbekk, R. S. (u.å.). ",
       italic: "Brudd – mineralogi",
       suffix: ". I Store norske leksikon.",
@@ -859,6 +943,12 @@ export const KILDER = {
       italic: "Sandstein",
       suffix: ". I Store norske leksikon.",
       href: "https://snl.no/sandstein",
+    },
+    {
+      prefix: "Johansen, R. R., & Henriksen, M. (2025, 22. februar). ",
+      italic: "Konglomerat – geologi",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/konglomerat_-_geologi",
     },
     {
       prefix: "National Aeronautics and Space Administration [NASA]. (2011). ",
@@ -969,10 +1059,22 @@ export const KILDER = {
       href: "https://snl.no/rombeporfyr",
     },
     {
+      prefix: "Raade, G., Bryhni, I., & Fossen, H. (2025, 21. mars). ",
+      italic: "Eklogitt",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/eklogitt",
+    },
+    {
       prefix: "Raade, G., Christensen, N., Ryum, N., & Pedersen, B. (2025, 21. august). ",
       italic: "Gips",
       suffix: ". I Store norske leksikon.",
       href: "https://snl.no/gips",
+    },
+    {
+      prefix: "Raade, G., & Fossen, H. (2024, 26. november). ",
+      italic: "Metamorfe facies",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/metamorfe_facies",
     },
     {
       prefix: "Raade, G., & Fossen, H. (2025a, 24. februar). ",
@@ -1005,6 +1107,12 @@ export const KILDER = {
       href: "https://snl.no/sediment%C3%A6re_bergarter",
     },
     {
+      prefix: "Rüther, D. C., & Henriksen, M. (2026, 21. april). ",
+      italic: "Sediment",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/sediment",
+    },
+    {
       prefix: "Selbekk, R. S. (2025a, 28. august). ",
       italic: "Kyanitt",
       suffix: ". I Store norske leksikon.",
@@ -1015,6 +1123,18 @@ export const KILDER = {
       italic: "Porfyr",
       suffix: ". I Store norske leksikon.",
       href: "https://snl.no/porfyr",
+    },
+    {
+      prefix: "Spjeldnæs, N. (2024a, 26. november). ",
+      italic: "Leire",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/leire",
+    },
+    {
+      prefix: "Spjeldnæs, N. (2024b, 26. november). ",
+      italic: "Sand",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/sand",
     },
     {
       prefix: "Spjeldnæs, N., & Askheim, S. (2024, 26. november). ",
@@ -1030,9 +1150,27 @@ export const KILDER = {
     },
     {
       prefix: "Store norske leksikon [SNL]. (2024b, 25. november). ",
+      italic: "Grus",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/grus",
+    },
+    {
+      prefix: "Store norske leksikon [SNL]. (2024c, 26. november). ",
+      italic: "Grønnskifer",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/gr%C3%B8nnskifer",
+    },
+    {
+      prefix: "Store norske leksikon [SNL]. (2024d, 25. november). ",
       italic: "Indeksmineral",
       suffix: ". I Store norske leksikon.",
       href: "https://snl.no/indeksmineral",
+    },
+    {
+      prefix: "Store norske leksikon [SNL]. (2024e, 25. november). ",
+      italic: "Silt",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/silt",
     },
     {
       prefix: "Store norske leksikon [SNL]. (2025a, 17. august). ",
@@ -1057,6 +1195,12 @@ export const KILDER = {
       italic: "Ilmenitt",
       suffix: ".",
       href: "https://snl.no/ilmenitt",
+    },
+    {
+      prefix: "Store norske leksikon [SNL]. (2025e, 22. februar). ",
+      italic: "Regionalmetamorfose",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/regionalmetamorfose",
     },
     {
       prefix: "Store norske leksikon [SNL]. (2026, 29. juli). ",
@@ -1100,10 +1244,16 @@ export const KILDER = {
       suffix: " (2. utg., Pearson New International Edition). Pearson Education.",
     },
     {
-      prefix: "Øien, B. (2025, 10. november). ",
+      prefix: "Øien, B. (2025a, 10. november). ",
       italic: "Litifisering",
       suffix: ". I Store norske leksikon.",
       href: "https://snl.no/litifisering",
+    },
+    {
+      prefix: "Øien, B. (2025b, 10. november). ",
+      italic: "Sortering – geologi",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/sortering_-_geologi",
     },
     {
       prefix: "Årtun, T., & Nesse, N. (2025, 22. februar). ",

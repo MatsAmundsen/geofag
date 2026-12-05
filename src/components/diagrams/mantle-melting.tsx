@@ -345,7 +345,7 @@ function StepPicker({ step, onStep }: { step: number; onStep: (step: number) => 
  * Dekompresjonssmelting under en tynn plate: varme fra kjernen, fast men plastisk mantel,
  * konveksjon, tykk og tynn plate, solidus krysses, magmakammer og vulkan.
  */
-export function SmeltingUnderTynnPlateDiagram() {
+export function SmeltingUnderTynnPlateDiagram({ heading = "Hvorfor mantelen smelter under en tynn plate" }: { heading?: string } = {}) {
   const motion = useAnimationPlaying();
   const playing = motion.playing;
   const uid = useId().replace(/:/g, "");
@@ -457,7 +457,7 @@ export function SmeltingUnderTynnPlateDiagram() {
 
   return (
     <FigureFrame
-      heading="Hvorfor mantelen smelter under en tynn plate"
+      heading={heading}
       action={<PlayPauseToggle isPlaying={playing} onToggle={motion.toggle} />}
       caption={
         <>
