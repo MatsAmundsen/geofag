@@ -1253,7 +1253,7 @@ export const QUIZ_MELTING: QuizQuestion[] = [
     ],
     answer: 1,
     explain:
-      "Riktig! Når overliggende litosfære trekkes fra hverandre, synker det litostatiske trykket. Fordi mantelens oppstigning skjer uten vesentlig varmetap (adiabatisk), faller solidus raskere enn mantelens temperatur, og det oppstår delvis smelte.",
+      "Riktig. Når overliggende litosfære trekkes fra hverandre, synker det litostatiske trykket. Fordi mantelens oppstigning skjer uten vesentlig varmetap (adiabatisk), faller solidus raskere enn mantelens temperatur, og det oppstår delvis smelte.",
   },
   {
     prompt: "Hvilken smeltemekanisme er ansvarlig for vulkanene i Andesfjellene og Japan?",
@@ -1265,7 +1265,19 @@ export const QUIZ_MELTING: QuizQuestion[] = [
     ],
     answer: 2,
     explain:
-      "Riktig! Subduksjonsvulkaner drives av flukssmelting: Den synkende havbunnsplaten avgir vann og flyktige stoffer ved 80–150 km dyp, noe som senker peridotittens smeltepunkt i mantelkilen over.",
+      "Riktig. Subduksjonsvulkaner drives av flukssmelting: Den synkende havbunnsplaten avgir vann og flyktige stoffer ved 80–150 km dyp, noe som senker peridotittens smeltepunkt i mantelkilen over.",
+  },
+  {
+    prompt: "Hvorfor finnes det en skyggesone 104–140° fra et jordskjelv der direkte P-bølger ikke kommer fram?",
+    options: [
+      "Fordi P-bølgene brytes når de går inn i og ut av den flytende ytre kjernen.",
+      "Fordi P-bølgene stoppes helt av astenosfæren.",
+      "Fordi den indre kjernen er flytende og sluker alle bølger.",
+      "Fordi havet over skjelvet demper bølgene.",
+    ],
+    answer: 0,
+    explain:
+      "Riktig. P-bølger går gjennom væske, men farten endrer seg brått ved kjernen, så de brytes. Da blir det et belte uten direkte P-bølger 104–140° fra skjelvet. S-bølger går ikke gjennom væske og når ikke fram lenger enn 104°.",
   },
 ];
 
@@ -1281,7 +1293,7 @@ export const QUIZ_BOUNDARIES: QuizQuestion[] = [
     ],
     answer: 1,
     explain:
-      "Riktig! J. Tuzo Wilson viste i 1965 at transformbevegelse kun foregår mellom de to forskjøvede ryggaksene der platene gnisser mot hverandre. Utenfor ryggene beveger havbunnen på begge sider seg i samme retning med samme fart – dermed oppstår det ingen jordskjelv langs bruddsonen.",
+      "Riktig. J. Tuzo Wilson viste i 1965 at transformbevegelse kun foregår mellom de to forskjøvede ryggaksene der platene gnisser mot hverandre. Utenfor ryggene beveger havbunnen på begge sider seg i samme retning med samme fart – dermed oppstår det ingen jordskjelv langs bruddsonen.",
   },
   {
     prompt: "Hva kjennetegner soneringen foran en subduksjonssone (fra havet og inn mot kontinentet)?",
@@ -1293,7 +1305,31 @@ export const QUIZ_BOUNDARIES: QuizQuestion[] = [
     ],
     answer: 0,
     explain:
-      "Riktig! Denne karakteristiske soneringen skyldes subduksjonens geometri: Platen bøyes ned i dyphavsgropen, sedimenter skrapes av i akkresjonskilen, forbuebassenget dannes foran vulkanbuen som mates av flukssmelting, og slab rollback kan åpne et bakbuebasseng bakerst.",
+      "Riktig. Denne karakteristiske soneringen skyldes subduksjonens geometri: Platen bøyes ned i dyphavsgropen, sedimenter skrapes av i akkresjonskilen, forbuebassenget dannes foran vulkanbuen som mates av flukssmelting, og slab rollback kan åpne et bakbuebasseng bakerst.",
+  },
+  {
+    prompt: "Hva er et trippelpunkt, slik vi finner det i Afar?",
+    options: [
+      "Et sted der tre riftarmer eller plategrenser møtes, her Rødehavet, Adenbukta og Den østafrikanske riftdalen.",
+      "Et sted der tre vulkaner har utbrudd samtidig.",
+      "Et punkt der tre subduksjonssoner krysser hverandre under et kontinent.",
+      "Et punkt der havbunnen er tre ganger eldre enn rundt.",
+    ],
+    answer: 0,
+    explain:
+      "Riktig. I Afar møtes tre riftarmer. Den arabiske, Den nubiske og Den somaliske platen glir fra hverandre, og Rødehavet og Adenbukta har allerede havbunnsspredning.",
+  },
+  {
+    prompt: "Hvorfor ligger vulkanbuen et godt stykke innenfor dyphavsgropen ved en subduksjonssone?",
+    options: [
+      "Fordi magmaen dannes der platen har nådd om lag 100–120 km dyp og gir fra seg vann til mantelkilen.",
+      "Fordi friksjonen er størst rett ved gropa.",
+      "Fordi akkresjonskilen smelter og renner innover land.",
+      "Fordi vulkaner bare kan dannes på kontinentalskorpe.",
+    ],
+    answer: 0,
+    explain:
+      "Riktig. Platen avgir vann ved 80–150 km dyp. Vannet senker smeltepunktet i mantelkilen over, og magmaen stiger opp der platen ligger på om lag 100–120 km dyp.",
   },
 ];
 
@@ -1308,7 +1344,7 @@ export const QUIZ_OFIOLITT_WILSON: QuizQuestion[] = [
     ],
     answer: 1,
     explain:
-      "Riktig! I suturstadiet (som i dagens Himalaya og oldtidens Kaledonider) har havbassenget lukket seg helt. Den lette kontinentale skorpen kan ikke subdueres, og kollisjonen folder og stabler jordskorpa i mektige skyvedekker og fjellkjeder langs suturlinjen.",
+      "Riktig. I suturstadiet (som i dagens Himalaya og oldtidens Kaledonider) har havbassenget lukket seg helt. Den lette kontinentale skorpen kan ikke subdueres, og kollisjonen folder og stabler jordskorpa i mektige skyvedekker og fjellkjeder langs suturlinjen.",
   },
   {
     prompt:
@@ -1321,7 +1357,31 @@ export const QUIZ_OFIOLITT_WILSON: QuizQuestion[] = [
     ],
     answer: 1,
     explain:
-      "Riktig! I Wilsonsyklusen er Atlanterhavet et voksende hav med passive kontinentalmarginer, mens Stillehavet er et krympende hav dominert av subduksjonssoner som trekker havbunnsskorpen ned i mantelen.",
+      "Riktig. I Wilsonsyklusen er Atlanterhavet et voksende hav med passive kontinentalmarginer, mens Stillehavet er et krympende hav dominert av subduksjonssoner som trekker havbunnsskorpen ned i mantelen.",
+  },
+  {
+    prompt: "Hvorfor blir Hawaii-øyene eldre jo lenger mot nordvest de ligger?",
+    options: [
+      "Fordi Stillehavsplaten glir mot nordvest over en mantelplym som står nesten stille.",
+      "Fordi mantelplymen flytter seg raskt mot sørøst mens platen står stille.",
+      "Fordi de eldste øyene ble dannet ved en midthavsrygg.",
+      "Fordi erosjon gjør øyene eldre.",
+    ],
+    answer: 0,
+    explain:
+      "Riktig. Platen tar med seg vulkanene bort fra hotspoten. Kauai er ca. 5,5 millioner år og Midway ca. 28 millioner år, mens vulkanene på Hawaii er aktive i dag.",
+  },
+  {
+    prompt: "Hva er et superkontinent?",
+    options: [
+      "Et kontinent som samler nesten all kontinentalskorpe, som Pangea for 300–200 millioner år siden.",
+      "Et kontinent som er større enn Asia.",
+      "Et kontinent som ligger over en mantelplym.",
+      "Et kontinent som består av havbunnsskorpe.",
+    ],
+    answer: 0,
+    explain:
+      "Riktig. Rodinia og Pangea er eksempler. Wilsonsyklusen beskriver hvordan hav åpnes og lukkes, og over tid samles og brytes superkontinenter opp.",
   },
 ];
 
@@ -1348,7 +1408,7 @@ export const QUIZ_TEST_DEG_SELV: QuizQuestion[] = [
     ],
     answer: 2,
     explain:
-      "Riktig! Platetrekk (slab pull) er den viktigste drivkraften. Tetthetsøkningen ved faseovergang til eklogitt trekker hele platen etter seg.",
+      "Riktig. Platetrekk (slab pull) er den viktigste drivkraften. Tetthetsøkningen ved faseovergang til eklogitt trekker hele platen etter seg.",
   },
   {
     prompt: "Hva er den grunnleggende forskjellen mellom dekompresjonssmelting og flukssmelting?",
@@ -1360,7 +1420,7 @@ export const QUIZ_TEST_DEG_SELV: QuizQuestion[] = [
     ],
     answer: 3,
     explain:
-      "Riktig! Dekompresjonssmelting drives av trykkavlastning under midthavsrygger og rifter uten tilførsel av ny varme. Flukssmelting drives av vann og flyktige stoffer som frigjøres fra den synkende havbunnsplaten og senker peridotittens solidus.",
+      "Riktig. Dekompresjonssmelting drives av trykkavlastning under midthavsrygger og rifter uten tilførsel av ny varme. Flukssmelting drives av vann og flyktige stoffer som frigjøres fra den synkende havbunnsplaten og senker peridotittens solidus.",
   },
   {
     prompt:
@@ -1373,7 +1433,7 @@ export const QUIZ_TEST_DEG_SELV: QuizQuestion[] = [
     ],
     answer: 1,
     explain:
-      "Riktig! Som J. Tuzo Wilson viste i 1965: Kun mellom ryggsegmentene glir platene i motsatt retning. Utenfor ryggene beveger skorpen seg unisont i samme retning; bruddsonene er derfor aseismiske arr.",
+      "Riktig. Som J. Tuzo Wilson viste i 1965: Kun mellom ryggsegmentene glir platene i motsatt retning. Utenfor ryggene beveger skorpen seg unisont i samme retning; bruddsonene er derfor aseismiske arr.",
   },
   {
     prompt: "Hvilken hypotese la Vine og Matthews fram i 1963?",
@@ -1385,7 +1445,7 @@ export const QUIZ_TEST_DEG_SELV: QuizQuestion[] = [
     ],
     answer: 2,
     explain:
-      "Riktig! Hypotesen kunne testes, og den ble bekreftet i 1966. Da havbunnen spredte seg og størknet, frøs magnetittmineralene inn jordas vekslende magnetfelt som et gigantisk symmetrisk båndopptak.",
+      "Riktig. Hypotesen kunne testes, og den ble bekreftet i 1966. Da havbunnen spredte seg og størknet, frøs magnetittmineralene inn jordas vekslende magnetfelt som et gigantisk symmetrisk båndopptak.",
   },
   {
     prompt: "Hva oppstår når to oseaniske plater konvergerer (kolliderer)?",
@@ -1397,7 +1457,7 @@ export const QUIZ_TEST_DEG_SELV: QuizQuestion[] = [
     ],
     answer: 0,
     explain:
-      "Riktig! Ved oseanisk-oseanisk konvergens vil den eldste, kaldeste og dermed tetteste litosfæreplaten presses ned i subduksjon. Resultatet er en dyp grop og en buet kjede av vulkanske øyer (øybue).",
+      "Riktig. Ved oseanisk-oseanisk konvergens vil den eldste, kaldeste og dermed tetteste litosfæreplaten presses ned i subduksjon. Resultatet er en dyp grop og en buet kjede av vulkanske øyer (øybue).",
   },
   {
     prompt: "Hvorfor begynner gammel havbunnsskorpe til slutt å subduere av seg selv i Wilsonsyklusen?",
@@ -1409,7 +1469,7 @@ export const QUIZ_TEST_DEG_SELV: QuizQuestion[] = [
     ],
     answer: 3,
     explain:
-      "Riktig! Mens litosfæren beveger seg bort fra midthavsryggen, avkjøles den fra toppen og underfra. Litosfæren tykner og tettheten øker. Etter ca. 20–30 millioner år er oseanisk litosfære tettere enn astenosfæren den hviler på, og blir ustabil overfor subduksjon.",
+      "Riktig. Mens litosfæren beveger seg bort fra midthavsryggen, avkjøles den fra toppen og underfra. Litosfæren tykner og tettheten øker. Etter ca. 20–30 millioner år er oseanisk litosfære tettere enn astenosfæren den hviler på, og blir ustabil overfor subduksjon.",
   },
   {
     prompt: "Hvordan virker drivkraften ryggskyv (ridge push)?",
@@ -1421,7 +1481,19 @@ export const QUIZ_TEST_DEG_SELV: QuizQuestion[] = [
     ],
     answer: 1,
     explain:
-      "Riktig! Midthavsryggene rager 2–3 km høyere enn dyphavsslettene på grunn av termisk oppdrift. Tyngdekraften skaper en horisontal kraftkomponent som får litosfæren til å skli nedover skråningen bort fra ryggen.",
+      "Riktig. Midthavsryggene rager 2–3 km høyere enn dyphavsslettene på grunn av termisk oppdrift. Tyngdekraften skaper en horisontal kraftkomponent som får litosfæren til å skli nedover skråningen bort fra ryggen.",
+  },
+  {
+    prompt: "Når begynte Norskehavet å åpne seg mellom Grønland og Norge?",
+    options: [
+      "For om lag 55 millioner år siden.",
+      "For om lag 425 millioner år siden.",
+      "For om lag 10 000 år siden.",
+      "For om lag 2 milliarder år siden.",
+    ],
+    answer: 0,
+    explain:
+      "Riktig. For om lag 55 millioner år siden åpnet Norskehavet seg. Siden da har Norge ligget på en passiv kontinentmargin, mens Den midtatlantiske ryggen ligger i vest.",
   },
 ];
 

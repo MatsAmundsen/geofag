@@ -158,6 +158,24 @@ export const KILDER = {
   ],
   platetektonikk: [
     {
+      prefix: "Askheim, S. (2025, 22. februar). ",
+      italic: "Pangea",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/Pangea",
+    },
+    {
+      prefix: "Askheim, S. (2026, 25. juni). ",
+      italic: "Rodinia",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/Rodinia",
+    },
+    {
+      prefix: "Clague, D. A., & Dalrymple, G. B. (1987). The Hawaiian-Emperor volcanic chain: Part I. Geologic evolution. I R. W. Decker, T. L. Wright, & P. H. Stauffer (Red.), ",
+      italic: "Volcanism in Hawaii",
+      suffix: " (U.S. Geological Survey Professional Paper 1350, s. 5–54). U.S. Geological Survey.",
+      href: "https://pubs.usgs.gov/publication/pp1350",
+    },
+    {
       prefix:
         "Dunning, G. R., & Pedersen, R. B. (1988). U/Pb ages of ophiolites and arc-related plutons of the Norwegian Caledonides: Implications for the development of Iapetus. ",
       italic: "Contributions to Mineralogy and Petrology, 98",
@@ -169,6 +187,12 @@ export const KILDER = {
       italic: "Geophysical Journal International, 43",
       suffix: "(1), 163–200.",
       href: "https://doi.org/10.1111/j.1365-246X.1975.tb00631.x",
+    },
+    {
+      prefix: "Fossen, H. (2025, 17. november). ",
+      italic: "Wilson-syklus",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/Wilson-syklus",
     },
     {
       prefix: "Fowler, C. M. R. (2005). ",
@@ -187,6 +211,12 @@ export const KILDER = {
       italic: "Petrologic Studies: A Volume to Honor A. F. Buddington",
       suffix: " (s. 599–620). Geological Society of America.",
       href: "https://doi.org/10.1130/Petrologic.1962.599",
+    },
+    {
+      prefix: "Kious, W. J., & Tilling, R. I. (1996). ",
+      italic: "This dynamic Earth: The story of plate tectonics",
+      suffix: ". U.S. Geological Survey.",
+      href: "https://pubs.usgs.gov/gip/dynamic/dynamic.html",
     },
     {
       prefix: "Lowrie, W., & Fichtner, A. (2020). ",
@@ -235,6 +265,12 @@ export const KILDER = {
       href: "https://www.npolar.no/tema/jan-mayen/",
     },
     {
+      prefix: "O'Connor, J. M., Steinberger, B., Regelous, M., Koppers, A. A. P., Wijbrans, J. R., Haase, K. M., Stoffers, P., Jokat, W., & Garbe-Schönberg, D. (2013). Constraints on past plate and mantle motion from new ages for the Hawaiian-Emperor Seamount Chain. ",
+      italic: "Geochemistry, Geophysics, Geosystems, 14",
+      suffix: "(10), 4564–4584.",
+      href: "https://doi.org/10.1002/ggge.20267",
+    },
+    {
       prefix:
         "Ramberg, I. B., Bryhni, I., Nøttvedt, A., & Rangnes, K. (Red.). (2008). ",
       italic: "Landet blir til: Norges geologi",
@@ -252,10 +288,28 @@ export const KILDER = {
       suffix: " (13. utg.). Pearson.",
     },
     {
-      prefix: "U.S. Geological Survey [USGS]. (u.å.). ",
+      prefix: "U.S. Geological Survey [USGS]. (u.å.-a). ",
       italic: "Volcanoes: Plate-Tectonics Theory",
       suffix: ".",
       href: "https://pubs.usgs.gov/gip/volc/tectonics.html",
+    },
+    {
+      prefix: "U.S. Geological Survey [USGS]. (u.å.-b). ",
+      italic: "Is it true that Earth's magnetic field occasionally reverses its polarity?",
+      suffix: ".",
+      href: "https://www.usgs.gov/faqs/it-true-earths-magnetic-field-occasionally-reverses-its-polarity",
+    },
+    {
+      prefix: "U.S. Geological Survey [USGS]. (u.å.-c). ",
+      italic: "At what depth do earthquakes occur? What is the significance of the depth?",
+      suffix: ".",
+      href: "https://www.usgs.gov/faqs/what-depth-do-earthquakes-occur-what-significance-depth",
+    },
+    {
+      prefix: "U.S. Geological Survey [USGS]. (u.å.-d). ",
+      italic: "Shadow zone",
+      suffix: ".",
+      href: "https://www.usgs.gov/media/images/shadowzonegif",
     },
     {
       prefix: "Utdanningsdirektoratet [Udir]. (u.å.). ",
@@ -274,6 +328,12 @@ export const KILDER = {
       italic: "Geologische Rundschau, 3",
       suffix: "(4), 276–292.",
       href: "https://doi.org/10.1007/BF02202896",
+    },
+    {
+      prefix: "Wilson, J. T. (1965). A new class of faults and their bearing on continental drift. ",
+      italic: "Nature, 207",
+      suffix: "(4995), 343–347.",
+      href: "https://doi.org/10.1038/207343a0",
     },
     {
       prefix: "Wilson, J. T. (1966). Did the Atlantic close and then re-open? ",
