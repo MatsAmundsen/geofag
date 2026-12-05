@@ -3956,6 +3956,34 @@ export const QUIZ_GEOLOGISK_TID: QuizQuestion[] = [
     answer: 1,
     explain: "Tidsskalaen revideres når det kommer nye dateringer. Grensen til kambrium er for eksempel justert fra 542 og 541 til 538,8 millioner år.",
   },
+  {
+    prompt: "Hvorfor faller mange grenser i tidsskalaen sammen med masseutryddelser?",
+    options: [
+      "Geologene har satt grensene der fossilene i lagene endrer seg mye",
+      "Masseutryddelsene skjer med fast mellomrom",
+      "Radiometrisk datering virker bare ved masseutryddelser",
+      "Det er en tilfeldighet",
+    ],
+    answer: 0,
+    explain: "Grensene er satt der fossilinnholdet endrer seg mye. Perm–trias skiller paleozoikum fra mesozoikum, og kritt–paleogen skiller mesozoikum fra kenozoikum.",
+  },
+  {
+    prompt: "Et lag ligger mellom to lavalag som er datert til 300 og 290 millioner år. En gang som skjærer gjennom laget, er 280 millioner år. Hva kan du si om laget?",
+    options: [
+      "Det er yngre enn 280 millioner år",
+      "Det er eldre enn 300 millioner år",
+      "Det er mellom 300 og 290 millioner år gammelt",
+      "Alderen kan ikke avgrenses",
+    ],
+    answer: 2,
+    explain: "Laget er yngre enn lavaen under og eldre enn lavaen over. Gangen skjærer gjennom laget og er yngre, men den gir her ingen strammere grense enn lava 2.",
+  },
+  {
+    prompt: "Hvis hele jordas historie var ett døgn, omtrent når begynte kambrium?",
+    options: ["Ca. klokka 06.00", "Ca. klokka 21.10", "Ca. klokka 12.00", "Ett minutt før midnatt"],
+    answer: 1,
+    explain: "Kambrium begynte for 538,8 millioner år siden. Det er ca. 12 prosent av 4567 millioner år, altså snaue tre timer før midnatt.",
+  },
 ];
 
 export const QUIZ_SJEKK_GEOLOGISK_TID_1: QuizQuestion[] = [
@@ -3978,6 +4006,12 @@ export const QUIZ_SJEKK_GEOLOGISK_TID_1: QuizQuestion[] = [
     ],
     answer: 1,
     explain: "ICS reviderer tidsskalaen. Grensen for kvartær ble flyttet til 2,58 millioner år, og grensen for kambrium er i dag 538,8 millioner år.",
+  },
+  {
+    prompt: "Hvilken masseutryddelse var den største?",
+    options: ["Kritt–paleogen", "Trias–jura", "Perm–trias"],
+    answer: 2,
+    explain: "Ved perm–trias, for 251,9 millioner år siden, forsvant over 90 prosent av artene i havet, og trilobittene døde helt ut.",
   },
 ];
 
@@ -4021,6 +4055,26 @@ export const QUIZ_SJEKK_GEOLOGISK_TID_2: QuizQuestion[] = [
     ],
     answer: 1,
     explain: "Et godt ledefossil har kort tidsmessig og stor geografisk utbredelse. Da kan det vise at lag på ulike steder har samme alder.",
+  },
+  {
+    prompt: "To lagrekker har ulike bergarter, men samme ledefossil i ett av lagene. Hva kan du slutte?",
+    options: [
+      "Lagene med ledefossilet er omtrent like gamle",
+      "Lagene kan ikke sammenlignes fordi bergartene er ulike",
+      "Laget med ledefossilet er eldst i begge rekkene",
+    ],
+    answer: 0,
+    explain: "Det er korrelasjon. Bergarten avhenger av forholdene der laget ble avsatt, men ledefossilet viser tiden.",
+  },
+  {
+    prompt: "En gang har en mørk, finkornet og omdannet sone i bergarten rundt seg. Hva viser det?",
+    options: [
+      "Gangen er eldre enn bergarten rundt",
+      "Gangen er yngre enn bergarten rundt, for varmen bakte sidebergarten",
+      "Gangen og bergarten er like gamle",
+    ],
+    answer: 1,
+    explain: "En bakt kant dannes når varm magma trenger inn i en bergart som allerede finnes. Gangen må derfor være yngst.",
   },
 ];
 

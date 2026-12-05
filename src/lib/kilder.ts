@@ -1294,16 +1294,28 @@ export const KILDER = {
       href: "https://snl.no/ledefossiler",
     },
     {
+      prefix: "Delsett, L. L., Nakrem, H., & Giæver, J. (2022, 24. oktober). ",
+      italic: "Masseutryddelser",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/masseutryddelser",
+    },
+    {
       prefix: "Dunning, G. R., & Pedersen, R. B. (1988). U/Pb ages of ophiolites and arc-related plutons of the Norwegian Caledonides: Implications for the development of Iapetus. ",
       italic: "Contributions to Mineralogy and Petrology, 98",
       suffix: "(1), 13–23.",
       href: "https://doi.org/10.1007/BF00371904",
     },
     {
-      prefix: "Earle, S. (2019). ",
+      prefix: "Earle, S. (2019a). ",
       italic: "8.2 Relative dating methods",
       suffix: ". I Physical geology (2. utg.). BCcampus.",
       href: "https://opentextbc.ca/physicalgeology2ed/chapter/8-2-relative-dating-methods/",
+    },
+    {
+      prefix: "Earle, S. (2019b). ",
+      italic: "8.3 Dating rocks using fossils",
+      suffix: ". I Physical geology (2. utg.). BCcampus.",
+      href: "https://opentextbc.ca/physicalgeology2ed/chapter/8-3-dating-rocks-using-fossils/",
     },
     {
       prefix: "Fossen, H. (2026, 6. februar). ",
