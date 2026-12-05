@@ -227,6 +227,7 @@ import { YouTubeVideo } from "@/components/youtube-video";
 import { G2_PAKKE_A_WIDGETS } from "@/components/g2-pakke-a-widgets";
 import { QUIZ_ENERGI_A } from "@/lib/poster-quizzes-pakke-a";
 import { POSTER_WIDGETS_B } from "@/components/poster-widgets-b";
+import { POSTER_WIDGETS_BG } from "@/components/poster-widgets-bg";
 import { POSTER_WIDGETS_PT } from "@/components/poster-widgets-pt";
 import {
   IodFaseFigur,
@@ -582,6 +583,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     ]),
   ),
   ...POSTER_WIDGETS_B,
+  ...POSTER_WIDGETS_BG,
   ...POSTER_WIDGETS_PT,
   EarthLayers: () => <EarthLayersDiagram />,
   Spreading: () => <SpreadingDiagram />,

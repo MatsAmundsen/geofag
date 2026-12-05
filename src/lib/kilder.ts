@@ -921,6 +921,12 @@ export const KILDER = {
       href: "https://snl.no/fjellkjededannelse",
     },
     {
+      prefix: "Fossen, H. (2025, 30. august). ",
+      italic: "Migmatitt",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/migmatitt",
+    },
+    {
       prefix: "Fossen, H., & Selbekk, R. S. (u.å.). ",
       italic: "Brudd – mineralogi",
       suffix: ". I Store norske leksikon.",
@@ -937,6 +943,12 @@ export const KILDER = {
       italic: "Sandstein",
       suffix: ". I Store norske leksikon.",
       href: "https://snl.no/sandstein",
+    },
+    {
+      prefix: "Johansen, R. R., & Henriksen, M. (2025, 22. februar). ",
+      italic: "Konglomerat – geologi",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/konglomerat_-_geologi",
     },
     {
       prefix: "National Aeronautics and Space Administration [NASA]. (2011). ",
@@ -1047,10 +1059,22 @@ export const KILDER = {
       href: "https://snl.no/rombeporfyr",
     },
     {
+      prefix: "Raade, G., Bryhni, I., & Fossen, H. (2025, 21. mars). ",
+      italic: "Eklogitt",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/eklogitt",
+    },
+    {
       prefix: "Raade, G., Christensen, N., Ryum, N., & Pedersen, B. (2025, 21. august). ",
       italic: "Gips",
       suffix: ". I Store norske leksikon.",
       href: "https://snl.no/gips",
+    },
+    {
+      prefix: "Raade, G., & Fossen, H. (2024, 26. november). ",
+      italic: "Metamorfe facies",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/metamorfe_facies",
     },
     {
       prefix: "Raade, G., & Fossen, H. (2025a, 24. februar). ",
@@ -1083,6 +1107,12 @@ export const KILDER = {
       href: "https://snl.no/sediment%C3%A6re_bergarter",
     },
     {
+      prefix: "Rüther, D. C., & Henriksen, M. (2026, 21. april). ",
+      italic: "Sediment",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/sediment",
+    },
+    {
       prefix: "Selbekk, R. S. (2025a, 28. august). ",
       italic: "Kyanitt",
       suffix: ". I Store norske leksikon.",
@@ -1093,6 +1123,18 @@ export const KILDER = {
       italic: "Porfyr",
       suffix: ". I Store norske leksikon.",
       href: "https://snl.no/porfyr",
+    },
+    {
+      prefix: "Spjeldnæs, N. (2024a, 26. november). ",
+      italic: "Leire",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/leire",
+    },
+    {
+      prefix: "Spjeldnæs, N. (2024b, 26. november). ",
+      italic: "Sand",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/sand",
     },
     {
       prefix: "Spjeldnæs, N., & Askheim, S. (2024, 26. november). ",
@@ -1108,9 +1150,27 @@ export const KILDER = {
     },
     {
       prefix: "Store norske leksikon [SNL]. (2024b, 25. november). ",
+      italic: "Grus",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/grus",
+    },
+    {
+      prefix: "Store norske leksikon [SNL]. (2024c, 26. november). ",
+      italic: "Grønnskifer",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/gr%C3%B8nnskifer",
+    },
+    {
+      prefix: "Store norske leksikon [SNL]. (2024d, 25. november). ",
       italic: "Indeksmineral",
       suffix: ". I Store norske leksikon.",
       href: "https://snl.no/indeksmineral",
+    },
+    {
+      prefix: "Store norske leksikon [SNL]. (2024e, 25. november). ",
+      italic: "Silt",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/silt",
     },
     {
       prefix: "Store norske leksikon [SNL]. (2025a, 17. august). ",
@@ -1135,6 +1195,12 @@ export const KILDER = {
       italic: "Ilmenitt",
       suffix: ".",
       href: "https://snl.no/ilmenitt",
+    },
+    {
+      prefix: "Store norske leksikon [SNL]. (2025e, 22. februar). ",
+      italic: "Regionalmetamorfose",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/regionalmetamorfose",
     },
     {
       prefix: "Store norske leksikon [SNL]. (2026, 29. juli). ",
@@ -1178,10 +1244,16 @@ export const KILDER = {
       suffix: " (2. utg., Pearson New International Edition). Pearson Education.",
     },
     {
-      prefix: "Øien, B. (2025, 10. november). ",
+      prefix: "Øien, B. (2025a, 10. november). ",
       italic: "Litifisering",
       suffix: ". I Store norske leksikon.",
       href: "https://snl.no/litifisering",
+    },
+    {
+      prefix: "Øien, B. (2025b, 10. november). ",
+      italic: "Sortering – geologi",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/sortering_-_geologi",
     },
     {
       prefix: "Årtun, T., & Nesse, N. (2025, 22. februar). ",

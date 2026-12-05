@@ -2156,6 +2156,39 @@ export const QUIZ_TSUNAMI: QuizQuestion[] = [
 
 export const QUIZ_BERGARTER: QuizQuestion[] = [
   {
+    prompt: "Hvilken kornstørrelse har sand etter inndelingen i Store norske leksikon?",
+    options: [
+      "Mindre enn 0,002 mm",
+      "0,002–0,06 mm",
+      "0,06–2 mm",
+      "2–60 mm",
+    ],
+    answer: 2,
+    explain: "Sand er 0,06–2 mm. Leire er mindre enn 0,002 mm, silt er 0,002–0,06 mm, og grus er 2–60 mm.",
+  },
+  {
+    prompt: "Hva forteller eklogitt på Vestlandet om historien til berggrunnen?",
+    options: [
+      "At området har vært en midthavsrygg",
+      "At bergarten har vært presset ned til svært høyt trykk i en subduksjons- eller kollisjonssone",
+      "At bergarten er avsatt i stille vann",
+      "At bergarten har størknet raskt på overflaten",
+    ],
+    answer: 1,
+    explain: "Eklogitt dannes ved svært høyt trykk. Eklogitten i Nordfjord og Møre og Romsdal ble dannet på opp til 130 km dyp i den kaledonske kollisjonen for 415–400 millioner år siden.",
+  },
+  {
+    prompt: "Hvorfor blir basalt finkornet, mens gabbro med samme sammensetning blir grovkornet?",
+    options: [
+      "Basalt har mer kvarts",
+      "Basalt kjøles raskt på overflaten, så det dannes mange små krystaller",
+      "Gabbro er omdannet av trykk",
+      "Gabbro er avsatt i vann",
+    ],
+    answer: 1,
+    explain: "Rask avkjøling gir mange kim som ikke rekker å vokse. Langsom avkjøling i dypet gir få kim som vokser lenge, og store krystaller.",
+  },
+  {
     prompt: "Hvorfor tester du Mohs på ett mineralkorn, ikke på hele bergarten?",
     options: [
       "En bergart er like hard overalt, så ett tall holder",
@@ -4128,6 +4161,16 @@ export const QUIZ_SJEKK_BERGARTER_3: QuizQuestion[] = [
 
 export const QUIZ_SJEKK_BERGARTER_4: QuizQuestion[] = [
   {
+    prompt: "Hvilken bergart dannes typisk ved en midthavsrygg?",
+    options: [
+      "Basalt, fordi mantelen smelter når trykket synker",
+      "Gneis, fordi trykket er rettet",
+      "Kalkstein, fordi skall hoper seg opp ved ryggen",
+    ],
+    answer: 0,
+    explain: "Ved midthavsryggen stiger varm mantel, trykket synker, og mantelen smelter delvis. Magmaen størkner til basalt og gabbro i ny havbunn.",
+  },
+  {
     prompt: "En sandstein blir varmet opp og presset dypt nede i en fjellkjede, uten å smelte. Hvilken vei i syklusen tar den?",
     options: [
       "Størkning",
@@ -4173,6 +4216,16 @@ export const QUIZ_SJEKK_BERGARTER_5: QuizQuestion[] = [
 ];
 
 export const QUIZ_SJEKK_BERGARTER_6: QuizQuestion[] = [
+  {
+    prompt: "Hvor blir leire avsatt når en elv renner ut i havet?",
+    options: [
+      "Rett ved elvemunningen, sammen med grusen",
+      "Langt ute i stille vann, fordi de små kornene synker langsomt",
+      "Oppe på fjellet der forvitringen skjer",
+    ],
+    answer: 1,
+    explain: "Når strømmen avtar, faller de største kornene først. Leire er minst og legger seg ikke før vannet er stille. Sedimentet blir sortert etter kornstørrelse.",
+  },
   {
     prompt: "Hvorfor blir det nesten ikke sement mellom kornene hvis porene er tomme for væske?",
     options: [

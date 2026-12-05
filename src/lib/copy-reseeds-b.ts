@@ -212,4 +212,6 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
     slug: "tilpasning",
     stale: ["og hvordan lover og arealplanlegging brukes i klimatilpasning."],
   },
+  // Geofag 1 Bergartenes kretsløp: nye trinnfigurer (krystallisasjon, sediment og diagenese, metamorfose med trykk og temperatur, kretsløpet, platetektonikk), figurnumre 6.1–6.13 og tekst om kornstørrelse, sortering, metamorfe facies, eklogitt og migmatitt.
+  { flag: "g1-bergarter-trinnfigurer-2026-12-05", slug: "bergarter", stale: ["\nRockCycle\n"] },
 ];

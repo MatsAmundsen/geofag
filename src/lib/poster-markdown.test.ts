@@ -246,7 +246,13 @@ describe("injectPosterWidgets", () => {
     for (const id of [
       "ForvitringForklaring",
       "ForvitringFoto",
-      "RockCycle",
+      "BgKretslop",
+      "BgPlater",
+      "BgSilikat",
+      "BgSteinlab",
+      "BgKrystall",
+      "BgOsloriften",
+      "BgSediment",
       "QuizBergarter",
       "SjekkBergarter1",
       "SjekkBergarter2",
@@ -255,15 +261,18 @@ describe("injectPosterWidgets", () => {
       "SjekkBergarter5",
       "SjekkBergarter6",
       "SjekkBergarter7",
-      "Differensiering",
-      "DiagenesePore",
-      "KontaktRegional",
-      "IonBytte",
-      "Metamorfose",
-      "Rekrystallisasjon",
+      "BgDifferensiering",
+      "BgDiagenesePore",
+      "BgKontaktRegional",
+      "BgIonBytte",
+      "BgMetamorfose",
+      "BgRekrystallisasjon",
       "SammendragBergarter",
     ]) {
       assert.equal(bergarter.has(id), true, `bergarter missing ${id}`);
+    }
+    for (const id of ["RockCycle", "Metamorfose", "AvkjolingKorn", "Silikatgrupper", "Steinlab"]) {
+      assert.equal(bergarter.has(id), false, `bergarter skal ikke ha gammel ${id}`);
     }
     const ressurser = listedWidgetIds(
       injectPosterWidgets(readFileSync(join(lib, "posts/geologiske-ressurser.md"), "utf8")),
