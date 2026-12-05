@@ -268,22 +268,17 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     require: "nesten usynlig bølge ute på havet",
   },
   {
-    widgets: ["Silikatgrupper"],
+    widgets: ["BgSilikat"],
     beforeHeading: "Hva er en bergart?",
     require: "Silikatmineraler bygges av silisium",
   },
   {
-    widgets: ["AvkjolingKorn", "OsloriftBergarter"],
+    widgets: ["BgKrystall", "BgOsloriften"],
     beforeHeading: "Hva er sedimentære bergarter?",
     require: "Avkjølingen styrer kornstørrelsen",
   },
   {
-    widgets: ["Metamorfose"],
-    beforeHeading: "Hva er bergartssyklusen?",
-    require: "lavgrads regional metamorfose",
-  },
-  {
-    widgets: ["Steinlab"],
+    widgets: ["BgSteinlab"],
     beforeHeading: "Hva er forvitring?",
     require: "Fortynnet saltsyre brukes",
   },
@@ -297,7 +292,7 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     require: "Hva er forvitring?",
   },
   {
-    widgets: ["RockCycle"],
+    widgets: ["BgKretslop"],
     afterHeading: "Hva er bergartssyklusen?",
   },
   {

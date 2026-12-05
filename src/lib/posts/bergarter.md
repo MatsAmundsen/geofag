@@ -16,7 +16,7 @@
 >
 > **I dette kapitlet lærer du om**
 >
-> mineraler og mineralgrupper, bergarter og sediment, hvordan du undersøker et håndstykke, forvitring, magmatiske bergarter, hvordan magma dannes og krystalliserer, sedimentære bergarter og diagenese, metamorfe bergarter, metamorfose i fast fase og metasomatose, og bergartssyklusen som modell.
+> mineraler og mineralgrupper, bergarter og sediment, hvordan du undersøker et håndstykke, forvitring, magmatiske bergarter, hvordan magma dannes og krystalliserer, sedimenter og kornstørrelse, sedimentære bergarter og diagenese, metamorfe bergarter, trykk, temperatur og metamorf grad, metamorfose i fast fase og metasomatose, bergartssyklusen som modell og hvordan bergartene henger sammen med platetektonikken.
 
 > **Hva tror du?**
 >
@@ -28,7 +28,7 @@ Et mineral er et naturlig, uorganisk fast stoff med en bestemt kjemisk sammenset
 
 ### Silikater
 
-Silikatmineraler bygges av silisium–oksygen-tetraeder. Et tetraeder er en pyramide med fire sideflater. I hvert tetraeder sitter ett silisiumatom i midten og fire oksygenatomer i hjørnene. Vi skiller silikatgruppene etter hvordan tetraedrene deler oksygen med hverandre. Når du undersøker et mineral, holder det å kjenne igjen hovedgruppen det hører til.
+Silikatmineraler bygges av silisium–oksygen-tetraeder. Et tetraeder er en pyramide med fire sideflater. I hvert tetraeder sitter ett silisiumatom i midten og fire oksygenatomer i hjørnene. Vi skiller silikatgruppene etter hvordan tetraedrene deler oksygen med hverandre. Figur 6.1 viser de fire gruppene trinn for trinn. Når du undersøker et mineral, holder det å kjenne igjen hovedgruppen det hører til.
 
 | Gruppe | Tetraedrene | Eksempel du møter |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ Silikatene er de vanligste mineralene, og feltspat og kvarts er de to vanligste 
 Kalsitt bruser i kald, fortynnet saltsyre, og det bruker vi når vi tester kalkstein (SNL, 2026). Halitt og gips dannes særlig når sjøvann dampes inn (SNL, 2025b; Raade, Christensen mfl., 2025). Hvordan malmene med oksider og sulfider ble dannet, og hva de brukes til, kan du lese om i [Geologiske ressurser](/geofag-1/geologiske-ressurser).
 
 ```widget
-Silikatgrupper
+BgSilikat
 ```
 
 ## Hva er en bergart?
@@ -85,7 +85,7 @@ YtMaria11
 
 ## Hvordan undersøker du et håndstykke?
 
-Verbet i kompetansemålet er utforske. Du velger en test, noterer det du ser, og tolker hvilken stasjon i syklusen prøven sitter på. Noterer du også hvor prøven er tatt, er det geofaglig feltarbeid.
+Verbet i kompetansemålet er utforske. Du velger en test, noterer det du ser, og tolker hvilken stasjon i syklusen prøven sitter på. Noterer du også hvor prøven er tatt, er det geofaglig feltarbeid. I figur 6.2 kan du prøve testene nedenfor på ulike håndprøver.
 
 **Lupe.** En lupe med 6–10 ganger forstørrelse brukes til å se mineralkorn (USAs geologiske undersøkelse (USGS), u.å.). Er kornene synlige? Like store? Lyse eller mørke?
 
@@ -96,7 +96,7 @@ Verbet i kompetansemålet er utforske. Du velger en test, noterer det du ser, og
 **Struktur.** Lagdeling, korn, fossiler og kittede steiner peker på sedimentær bergart. Korn og prikker peker på magmatisk bergart. Striper og folder peker på metamorf bergart (NGU, u.å.-k). Lagdeling er sedimentære lag. Striper i en gneis er noe annet: berget er omdannet.
 
 ```widget
-Steinlab
+BgSteinlab
 ```
 
 ## Hva er forvitring?
@@ -153,12 +153,12 @@ Som nevnt er magma smeltet berg under jordoverflaten. Magmaen inneholder ofte og
 
 Magmatisk bergart dannes når magma størkner. Det skjer i jordskorpa (dypbergart), i sprekker (gangbergart) eller på overflaten (dagbergart). Kjennetegn er korn og prikker (NGU, u.å.-k).
 
-Avkjølingen styrer kornstørrelsen. Når magma kjøles langsomt, vanligvis på dypet, vokser krystallene, og bergarten blir grovkornet. Når magma kjøles raskt, ved eller nær overflaten, blir krystallene svært små, og bergarten blir finkornet. Obsidian er vulkansk glass (USGS, u.å.). Glasset har ingen ordnet krystallstruktur, og derfor er obsidian ikke et mineral, selv om det er en bergart (USGS, u.å.).
+Avkjølingen styrer kornstørrelsen. Når magma kjøles langsomt, vanligvis på dypet, vokser krystallene, og bergarten blir grovkornet. Når magma kjøles raskt, ved eller nær overflaten, blir krystallene svært små, og bergarten blir finkornet. Figur 6.3 viser forskjellen i en linse som forstørrer kornene. Obsidian er vulkansk glass (USGS, u.å.). Glasset har ingen ordnet krystallstruktur, og derfor er obsidian ikke et mineral, selv om det er en bergart (USGS, u.å.).
 
 **Gabbro og basalt** har samme sammensetning. Gabbro er dypbergarten og består hovedsakelig av plagioklas og pyroksen. I Norge finnes store mengder i Lyngen og Jotunheimen (NGU, u.å.-b). Basalt er dagbergarten med samme kjemi og raskere avkjøling. Grønnstein er gabbro eller basalt som er omdannet, med kloritt, epidot og amfibol (NGU, u.å.-e). Da har den magmatiske bergarten flyttet seg til den metamorfe stasjonen i bergartssyklusen.
 
 ```widget
-AvkjolingKorn
+BgKrystall
 ```
 
 **Larvikitt og rombeporfyr** hører til Osloriften. For cirka 300 millioner år siden, i sen karbon, ble skorpa strukket og sprakk opp, og riften var aktiv gjennom perm (Bryhni og Fossen, 2024). På land strekker Oslofeltet seg fra Langesund til Mjøsa. Riftsystemet fortsetter ut i Skagerrak. Det ble dannet en riftdal (NGU, u.å.-c). Hele historien om Osloriften står i [Norges geologiske historie](/geofag-1/norges-geologi).
@@ -167,10 +167,10 @@ Larvikitt er en dypbergart med to typer feltspat, som kan gi fargespill. Den er 
 
 Rombeporfyr er en dagbergart og en av Oslofeltets signaturbergarter. Den er vanlig i Oslofeltet, og lignende bergarter finnes bare noen få andre steder, i Øst-Afrika og Antarktis (Raade, 2025c). Store rombeformede lyse feltspatkrystaller ligger i en grålig til rødbrun grunnmasse. Rombene viser at smelten ikke var ferdig krystallisert da magmaen nådde overflaten. NGU kaller den tvillingbroren til larvikitt, som størknet ferdig under overflaten (NGU, u.å.-l).
 
-Larvikitt og rombeporfyr kommer altså fra samme slags smelte, men størknet på to steder: i dypet og på overflaten.
+Larvikitt og rombeporfyr kommer altså fra samme slags smelte, men størknet på to steder: i dypet og på overflaten. Figur 6.4 viser hvordan det skjedde i Osloriften.
 
 ```widget
-OsloriftBergarter
+BgOsloriften
 ```
 
 ```widget
@@ -197,7 +197,7 @@ Smelten blir rikere på SiO₂ enn berget den kom fra. Mantelberget har ca. 45 p
 
 Når magma kjøles, begynner mineraler å krystallisere. Det skjer i to trinn: først *kimdannelse*, så *kornvekst* (Årtun og Nesse, 2025). En kim er en liten klynge av ioner. Svært små klynger har mange ioner i overflaten og er ustabile. Først når klyngen er stor nok, holder den seg. Deretter vokser krystallen ved at nye ioner legger seg på overflaten. Ionene må vandre gjennom smelten for å komme dit. Det kalles *diffusjon* (Winter, 2014, s. 39).
 
-Over så du at avkjølingen styrer kornstørrelsen. Nå kan vi forklare hvorfor. Når magma kjøles langsomt, dannes det få kim, men de vokser lenge. Det gir få og store krystaller, som i dypbergarter. Når magma kjøles raskt, dannes det mange kim som ikke rekker å vokse. Det gir mange små krystaller, som i dagbergarter. Kjøles smelten svært raskt, blir det nesten ingen kim, og smelten størkner til glass (Winter, 2014, s. 40).
+Over så du at avkjølingen styrer kornstørrelsen. Nå kan vi forklare hvorfor, og du kan følge forklaringen trinn for trinn i figur 6.3. Når magma kjøles langsomt, dannes det få kim, men de vokser lenge. Det gir få og store krystaller, som i dypbergarter. Når magma kjøles raskt, dannes det mange kim som ikke rekker å vokse. Det gir mange små krystaller, som i dagbergarter. Kjøles smelten svært raskt, blir det nesten ingen kim, og smelten størkner til glass (Winter, 2014, s. 40).
 
 Noen bergarter har store krystaller i en finkornet grunnmasse. Det kalles *porfyrisk tekstur*. De store krystallene kalles *fenokrystaller* eller strøkorn (Selbekk, 2025b). Fenokrystallene vokste langsomt i dypet. Grunnmassen størknet raskt etter at magmaen var presset opp i en sprekk eller kom ut på overflaten (Selbekk, 2025b; Winter, 2014, s. 40). Rombeporfyr er et norsk eksempel. NGU kaller teksturen med store rombeformede feltspatkrystaller i en finkornet grunnmasse «såkalt porfyrisk tekstur» (NGU, u.å.-l).
 
@@ -221,10 +221,10 @@ Nederst kan det bli et mørkt lag av tunge krystaller av olivin og pyroksen. Et 
 
 Vi har sett at gabbro og basalt har samme sammensetning. De har likevel ulik kornstørrelse, fordi gabbro størknet i dypet og basalt på overflaten. Larvikitt og rombeporfyr er et tilsvarende par fra Osloriften. Det som skiller bergartene i hvert par, er altså ulik avkjøling. Differensiering gir derimot ulik sammensetning, som det mørke kumulatet og den lysere bergarten over.
 
-Smelten blir altså rikere på SiO₂ på to måter: når berget smelter delvis, og når de første krystallene skilles ut.
+Smelten blir altså rikere på SiO₂ på to måter: når berget smelter delvis, og når de første krystallene skilles ut. I figur 6.5 kan du følge hvordan krystallene synker og restsmelten endrer seg.
 
 ```widget
-Differensiering
+BgDifferensiering
 ```
 
 ```widget
@@ -237,7 +237,40 @@ YtMaria13
 
 ## Hva er sedimentære bergarter?
 
-Tre lesemåter holder: fragmenter som er kittet, slam som er presset, og karbonat fra organismer.
+Hvordan blir et fjell til sandstein? Før en sedimentær bergart kan dannes, må det finnes sediment. Vi har sett at forvitring bryter ned berget på stedet. Deretter tar erosjonen over.
+
+### Fra fjell til sediment
+
+Sediment er løse masser som er avsatt på jordoverflaten eller under vann. Vi skiller mellom tre typer etter hva sedimentet består av (Rüther og Henriksen, 2026):
+
+- *Klastisk sediment* er bruddstykker av berg og mineralkorn (klast betyr «bruddstykke» på gresk). Eksempler er grus, sand og leire.
+- *Biogent sediment* er rester av organismer, for eksempel kalkslam av skall.
+- *Kjemisk sediment* er mineraler som felles ut fra vann, for eksempel gips og steinsalt når sjøvann dampes inn.
+
+Klastiske sedimenter deler vi inn etter kornstørrelse. Det finnes flere skalaer. Tabellen viser grensene som Store norske leksikon bruker:
+
+| Sediment | Kornstørrelse |
+| --- | --- |
+| grus | 2–60 mm (SNL, 2024b) |
+| sand | 0,06–2 mm (Spjeldnæs, 2024b) |
+| silt | 0,002–0,06 mm (SNL, 2024e) |
+| leire | mindre enn 0,002 mm (Spjeldnæs, 2024a) |
+
+Et sandkorn er altså opptil tusen ganger større enn et leirkorn.
+
+Under transporten endrer kornene seg. Elva og bølgene sliter av hjørnene, og kornene blir rundere. Lite motstandsdyktige mineraler som feltspat brytes ned, og til slutt blir de mest motstandsdyktige mineralene igjen, først og fremst kvarts (Spjeldnæs, 2024b). Jo lenger transporten er, desto bedre blir *sorteringen*. Med sortering mener vi hvor like store kornene er. God sortering betyr at kornene er omtrent like store (Øien, 2025b).
+
+Når strømmen avtar, faller de største kornene først. Grus blir liggende nær land, sand avsettes der det er bølger og strøm, og leire legger seg ikke før vannet er stille (Spjeldnæs, 2024a, 2024b). Leire er det mest utbredte sedimentet på jorda, og store deler av dyphavet er dekket av leire (Spjeldnæs, 2024a). Figur 6.6 viser hele veien fra fjellet til sedimentær bergart.
+
+```widget
+BgSediment
+```
+
+### Tre typer sedimentære bergarter
+
+Tre lesemåter holder for sedimentære bergarter: fragmenter som er kittet, slam som er presset, og karbonat fra organismer.
+
+**Konglomerat** er grovkornet og består av avrundede steiner, kalt boller, i en finere masse av sand, silt eller leire. Er bitene spisse og kantete, kalles bergarten breksje. Konglomerat kan avsettes i elver, på strender, i havet og foran isbreer (Johansen og Henriksen, 2025). De runde bollene viser at steinene har vært transportert av vann.
 
 **Sandstein** består hovedsakelig av kvarts og feltspat, kittet av kvarts, kalsitt eller jernforbindelser. Fargen går ofte fra gråhvit til rødbrun. Den er ikke svært vanlig på land i Norge, men finnes i Oslofeltet, på Vestlandet og i Trøndelag (NGU, u.å.-m).
 
@@ -247,7 +280,7 @@ Tre lesemåter holder: fragmenter som er kittet, slam som er presset, og karbona
 
 ## Hvordan blir sand til sandstein?
 
-Løs sand blir ikke fast stein over natta. Prosessene som gjør løst sediment til fast sedimentær bergart, kalles *diagenese*. Da blir sand til sandstein, leire til leirstein og kalkslam til kalkstein. Diagenesen skjer ved lav temperatur, under ca. 200 °C (Askheim, 2025). Trykk, temperatur og væsken i porene virker sammen.
+Løs sand blir ikke fast stein over natta. Prosessene som gjør løst sediment til fast sedimentær bergart, kalles *diagenese*. Det siste trinnet i figur 6.6 viser diagenesen i stor skala. Da blir sand til sandstein, leire til leirstein og kalkslam til kalkstein. Diagenesen skjer ved lav temperatur, under ca. 200 °C (Askheim, 2025). Trykk, temperatur og væsken i porene virker sammen.
 
 ### Trykk og kompaksjon
 
@@ -263,12 +296,12 @@ Ved høyere temperatur skjer det kjemiske endringer i sedimentene og i porene. L
 
 ### Vann i porene og sementering
 
-Væsken som er igjen i porene, er nøkkelen. Den blir varmere med dypet og sirkulerer gjennom porene og langs sprekker (Winter, 2014, s. 688). På veien løser den ioner fra kornene. Når trykket øker, felles de oppløste stoffene ut igjen og *sementerer* kornene sammen (Øien, 2025). Mineralene som felles ut i hulrommene, kalles *sement* eller bindemiddel. De binder kornene sammen omtrent som sement i betong (Rüther, 2025).
+Væsken som er igjen i porene, er nøkkelen. Den blir varmere med dypet og sirkulerer gjennom porene og langs sprekker (Winter, 2014, s. 688). På veien løser den ioner fra kornene. Når trykket øker, felles de oppløste stoffene ut igjen og *sementerer* kornene sammen (Øien, 2025a). Mineralene som felles ut i hulrommene, kalles *sement* eller bindemiddel. De binder kornene sammen omtrent som sement i betong (Rüther, 2025).
 
-*Sementering* skjer altså når ionene felles ut som kitt av kvarts, kalsitt eller jernforbindelser mellom kornene (NGU, u.å.-m). De vanligste sandsteinene har kvarts som sement (Gunnarsjaa og Eide, 2025). Uten porevæske blir det nesten ikke kitt. Trykk alene pakker bare kornene.
+*Sementering* skjer altså når ionene felles ut som kitt av kvarts, kalsitt eller jernforbindelser mellom kornene (NGU, u.å.-m). De vanligste sandsteinene har kvarts som sement (Gunnarsjaa og Eide, 2025). Uten porevæske blir det nesten ikke kitt. Trykk alene pakker bare kornene. Figur 6.7 viser hva som skjer i porene, og du kan sammenligne med et tankeeksperiment uten porevæske.
 
 ```widget
-DiagenesePore
+BgDiagenesePore
 ```
 
 ### Eksempel: fra sand til sandstein
@@ -305,12 +338,10 @@ Mange av de metamorfe bergartene i fjellene våre ble omdannet i den kaledonske 
 
 **Grønnstein** er omdannet gabbro eller basalt (NGU, u.å.-e). Protolitten er altså magmatisk, men bergarten står nå på den metamorfe stasjonen.
 
-```widget
-KontaktRegional
-```
+Figur 6.8 sammenligner kontaktmetamorfose og regional metamorfose.
 
 ```widget
-Metamorfose
+BgKontaktRegional
 ```
 
 ```widget
@@ -325,20 +356,20 @@ Metamorfose skjer fordi mineraler blir ustabile når temperaturen og trykket end
 
 Metamorfose skjer for det meste i fast fase, uten smelte (Winter, 2014, s. 467). Ionene i et mineral sitter i et krystallgitter. Ved høyere temperatur går diffusjon og kjemiske reaksjoner raskere (Winter, 2014, s. 469). Ionene kan da vandre gjennom gitteret og langs grensene mellom kornene (Winter, 2014, s. 689). For at et mineral skal endre seg varig, må kjemiske bindinger brytes (Winter, 2014, s. 500).
 
-Når et mineral ikke lenger er stabilt ved den nye temperaturen og det nye trykket, reagerer det. Det ustabile mineralet brytes ned, og det dannes nye mineraler som er stabile under de nye forholdene (Winter, 2014, s. 469). Ionene binder seg da på nytt i et nytt gitter. Nye korn vokser på samme måte som i en smelte, ved kimdannelse, vekst og diffusjon (Winter, 2014, s. 39). Små korn vokser også sammen til større, så kornstørrelsen øker ofte (Winter, 2014, s. 468). Kjemien i bergarten som helhet endrer seg lite. Unntaket er vann og CO₂, som ofte forsvinner (Winter, 2014, s. 473).
+Når et mineral ikke lenger er stabilt ved den nye temperaturen og det nye trykket, reagerer det. Det ustabile mineralet brytes ned, og det dannes nye mineraler som er stabile under de nye forholdene (Winter, 2014, s. 469). Ionene binder seg da på nytt i et nytt gitter. Nye korn vokser på samme måte som i en smelte, ved kimdannelse, vekst og diffusjon (Winter, 2014, s. 39). Små korn vokser også sammen til større, så kornstørrelsen øker ofte (Winter, 2014, s. 468). Kjemien i bergarten som helhet endrer seg lite. Unntaket er vann og CO₂, som ofte forsvinner (Winter, 2014, s. 473). I figur 6.9 kan du følge hvordan nye korn vokser fram mens berget er fast.
 
 ```widget
-Rekrystallisasjon
+BgRekrystallisasjon
 ```
 
 ### Metasomatose
 
 Noen ganger endrer kjemien seg likevel. I metamorfe bergarter kan varm væske føre ioner inn og ut av mineralene mens berget er fast. Et ion hopper ut av gitteret, og et annet tar plassen. Bergarten kan skifte sammensetning uten å smelte. Det kalles metasomatose.
 
-Væsken er transportbåndet. Den ligger som en tynn film langs korngrensene. Uten den flytter ionene seg nesten ikke. Dette er ikke smelting. Berget er fortsatt fast. Forskjellen fra rekrystallisasjon er at ioner kommer utenfra og forsvinner ut, så sammensetningen av bergarten endres.
+Væsken er transportbåndet. Den ligger som en tynn film langs korngrensene. Uten den flytter ionene seg nesten ikke. Dette er ikke smelting. Berget er fortsatt fast. Forskjellen fra rekrystallisasjon er at ioner kommer utenfra og forsvinner ut, så sammensetningen av bergarten endres. Figur 6.10 viser hvordan ionene byttes ut.
 
 ```widget
-IonBytte
+BgIonBytte
 ```
 
 ### Regional metamorfose
@@ -356,9 +387,23 @@ Når berget presses sammen, vokser glimmer og andre plateformede mineraler paral
 | Middels | glimmerskifer | grove korn av glimmer og kvarts, ofte granat (SNL, 2024a) |
 | Høy | gneis | mellom- til grovkornet og stripet (NGU, u.å.-d) |
 
-Et *indeksmineral* er et mineral som er typisk for en bestemt metamorf grad (SNL, 2024b). George Barrow kartla slike soner i omdannet leirskifer i den kaledonske fjellkjeden i Skottland. Med økende grad kom mineralene i denne rekkefølgen: kloritt, biotitt, granat, staurolitt, kyanitt og sillimanitt (Winter, 2014, s. 479).
+Et *indeksmineral* er et mineral som er typisk for en bestemt metamorf grad (SNL, 2024d). George Barrow kartla slike soner i omdannet leirskifer i den kaledonske fjellkjeden i Skottland. Med økende grad kom mineralene i denne rekkefølgen: kloritt, biotitt, granat, staurolitt, kyanitt og sillimanitt (Winter, 2014, s. 479).
 
 Andalusitt, kyanitt og sillimanitt har samme kjemi, Al₂SiO₅, men ulikt krystallgitter (Winter, 2014, s. 479). Hvilket av dem som dannes, avhenger av trykk og temperatur. Andalusitt dannes ved lavt trykk, grunnere enn ca. 10 km (Winter, 2014, s. 480). Kyanitt dannes ved høyere trykk, og sillimanitt ved høy grad (Winter, 2014, s. 480, 655). Finner geologene ett av disse mineralene, vet de noe om trykket og temperaturen da berget ble omdannet (Winter, 2014, s. 585). Kyanitt finnes i regionalt omdannede bergarter og er ganske utbredt i Norge (Selbekk, 2025a). Sillimanitt finnes blant annet i Bamble og i området Søndeled–Songe på Sørlandet (Danielsen, 2025).
+
+### Trykk, temperatur og metamorfe facies
+
+Geologene bruker indeksmineralene til å sortere metamorfe bergarter etter trykk og temperatur. En gruppe bergarter som er dannet innenfor samme område av trykk og temperatur, kaller vi en *metamorf facies*. Begrepet ble innført av den finske geologen Pentti Eskola i 1915 (Raade og Fossen, 2024). To bergarter kan ha samme kjemi, men høre til ulike facies. Grønnskifer er dannet ved 300–500 °C og har grønne mineraler som kloritt og epidot (SNL, 2024c). Amfibolitt er dannet ved ca. 600 °C og består av hornblende og plagioklas (Raade og Fossen, 2024).
+
+Facies forteller altså noe om hvor bergarten har vært. Regional metamorfose skjer når bergartene tvinges nedover i jordskorpa ved overskyvninger og fjellkjededannelse (SNL, 2025e). Da øker trykket og temperaturen omtrent i takt, slik den geotermiske gradienten tilsier. I en subduksjonssone synker kald havbunnsplate raskt. Trykket øker da mye fortere enn temperaturen, fordi gradienten er minst ved subduksjonssoner (Bryhni, 2025a).
+
+Under slike forhold dannes *eklogitt*. Eklogitt er en tung metamorf bergart av rød granat og grønn pyroksen, og den har ofte samme kjemi som basalt. Den dannes ved over 600 °C og på opp til 150 km dyp. På Vestlandet, i Nordfjord og Møre og Romsdal, finnes eklogitt som ble dannet på opp til 130 km dyp for 415–400 millioner år siden. Den baltiske kontinentkanten ble da presset ned under Grønland i den kaledonske kollisjonen (Raade, Bryhni mfl., 2025). Eklogitt viser derfor at det en gang var en subduksjons- eller kollisjonssone der (Raade og Fossen, 2024).
+
+Blir det enda varmere, begynner berget å smelte delvis. Da dannes *migmatitt*, en blanding av lyse bånd av smelte og mørkere bånd av restberg. Migmatitt finnes i de dypere delene av fjellkjeder og markerer overgangen mellom metamorfe og magmatiske bergarter (Fossen, 2025). Figur 6.11 samler de tre veiene i ett diagram med trykk og temperatur.
+
+```widget
+BgMetamorfose
+```
 
 ### Kontaktmetamorfose
 
@@ -380,17 +425,32 @@ YtMaria15
 
 ## Hva er bergartssyklusen?
 
-Med bergartssyklusen mener vi, som nevnt, en modell for hvordan bergartene går over i hverandre. Modellen viser stasjonene og veiene mellom dem.
+Med bergartssyklusen mener vi, som nevnt, en modell for hvordan bergartene går over i hverandre. Modellen viser stasjonene og veiene mellom dem. Et annet navn er bergartenes kretsløp. Figur 6.12 viser prosessene én etter én, med norske eksempler.
 
 ```widget
-RockCycle
+BgKretslop
 ```
 
 Syklusen er en modell du bruker for å undersøke og forklare (Udir, u.å.-a). En bergart kan bli en annen. Ingen bergart må innom alle stasjonene.
 
-Forvitring og erosjon er overflateleddet, fra fast berg mot sediment. Forsteining (diagenese) er veien fra sediment til sedimentær bergart. Omdanning i fast tilstand er veien til metamorf bergart. Smelter en bergart, blir den til magma, og størkning er veien fra magma til magmatisk bergart. Heving er veien tilbake til overflaten: Når jordskorpa løftes og lagene over eroderes bort, kommer dypbergart og metamorf bergart fram i dagen, der de kan forvitre (Corner, u.å.; Fossen, 2024).
+Forvitring og erosjon er overflateleddet, fra fast berg mot sediment. Forsteining (diagenese) er veien fra sediment til sedimentær bergart. Omdanning i fast tilstand er veien til metamorf bergart. Smelter en bergart, blir den til magma, og størkning er veien fra magma til magmatisk bergart. Migmatitt viser at smeltingen ofte begynner som delvis smelting (Fossen, 2025). Heving er veien tilbake til overflaten: Når jordskorpa løftes og lagene over eroderes bort, kommer dypbergart og metamorf bergart fram i dagen, der de kan forvitre (Corner, u.å.; Fossen, 2024).
 
 Gneis i grunnfjellet i Sør-Norge ble dannet for mer enn 900 millioner år siden og er fortsatt metamorf (NGU, u.å.-d). Larvikitt har vært dypbergart siden den størknet for cirka 295–290 millioner år siden (NGU, u.å.-i). Kalkstein i Oslo-området kan være bare svakt omdannet, ikke marmor (NGU, u.å.-f). Å tolke inn i syklusen er å peke på stasjonen og på hvilken vei som er tatt, og hvilken som ikke er det.
+
+### Kretsløpet og platetektonikken
+
+Hva driver kretsløpet? Svaret er platetektonikken, som du lærte om i kapitlet [Platetektonikk](/geofag-1/platetektonikk). Hver plategrense har sine typiske bergarter:
+
+1. *Midthavsrygger og rifter.* Når platene glir fra hverandre, stiger varm mantel, trykket synker, og mantelen smelter delvis. Det gir basalt og gabbro i havbunnen (Bryhni og Fossen, 2025).
+2. *Havbunnen.* Leire og kalkslam legger seg på havbunnen. Leire dekker store deler av dyphavet (Spjeldnæs, 2024a).
+3. *Subduksjonssoner.* Der en plate synker, blir basalt og gabbro til eklogitt. Vann som frigjøres fra platen, får mantelen over til å smelte, og smelten stiger og danner vulkaner og dypbergarter (Bryhni og Fossen, 2025; Raade og Fossen, 2024).
+4. *Fjellkjeder.* Når plater kolliderer, blir sedimentene presset sammen og foldet. Jordskorpa blir tykk, og bergartene omdannes ved regional metamorfose (Fossen, 2024).
+
+Osloriften er et norsk eksempel på en rift. Der strakk jordskorpa seg, og smelten størknet til larvikitt i dypet og rombeporfyr på overflaten, mens berget rundt ble til hornfels (NGU, u.å.-i, u.å.-l; Bryhni, 2025b). Figur 6.13 viser alle stedene i ett snitt. Platetektonikken flytter altså bergartene mellom stasjonene i kretsløpet.
+
+```widget
+BgPlater
+```
 
 Hvordan geologene vet at gneisen er over 900 millioner år og larvikitten ca. 295–290 millioner år, lærer du i neste kapittel, [Geologisk tid og datering](/geofag-1/geologisk-tid).
 
@@ -449,6 +509,12 @@ YtMaria16
 
 **Fraksjonert krystallisasjon:** De første krystallene skilles fra smelten, for eksempel ved at de synker, slik at sammensetningen av smelten endrer seg.
 
+**Klastisk sediment:** Bruddstykker av berg og mineralkorn, som grus, sand, silt og leire. Deles inn etter kornstørrelse.
+
+**Sortering:** Hvor like store kornene i et sediment er. Lang transport gir bedre sortering og rundere korn.
+
+**Konglomerat:** Sedimentær bergart av avrundede steiner (boller) i en finere masse. Med kantete biter heter den breksje.
+
 **Diagenese:** Prosessene som gjør løst sediment til fast sedimentær bergart ved lav temperatur, under ca. 200 °C: kompaksjon, rekrystallisasjon og sementering. Sementering krever porevæske.
 
 **Kompaksjon:** Sammenpressing av sedimenter under vekten av lagene over. Vann presses ut, og porøsiteten avtar.
@@ -482,6 +548,12 @@ YtMaria16
 **Marmor:** Omkrystallisert kalkstein, oftest av kalsitt.
 
 **Protolitt:** Bergarten som ble omdannet. For fyllitt er det leirskifer eller leirstein. For grønnstein er det gabbro eller basalt.
+
+**Metamorf facies:** Gruppe av metamorfe bergarter som er dannet innenfor samme område av trykk og temperatur, som grønnskifer, amfibolitt og eklogitt.
+
+**Eklogitt:** Tung metamorf bergart av granat og pyroksen, dannet ved svært høyt trykk i subduksjons- og kollisjonssoner. Finnes på Vestlandet.
+
+**Migmatitt:** Delvis smeltet bergart med lyse og mørke bånd. Markerer overgangen mellom metamorfe og magmatiske bergarter.
 
 **Bergartssyklus:** Modell for hvordan magma, sediment og de tre bergartsgruppene kan gå over i hverandre. Ingen bergart må innom alle stasjonene.
 
