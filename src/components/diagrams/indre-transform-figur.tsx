@@ -57,6 +57,16 @@ function deler(pts: P[]): [P[], P[]] {
   return [vest, ost];
 }
 
+/** Innfelling nede til høyre: rygg–transform–rygg. Etikettene er Lab-er, så de blir nummermerker på smal skjerm. */
+const INN = { x: 552, y: 262, w: 392, h: 260 };
+const INN_Y = INN.y + 132;
+const INN_RYGG: [number, number] = [INN.x + 138, INN.x + 254];
+const INN_PKT = {
+  brudd: [INN.x + 70, INN_Y] as P,
+  aktiv: [INN.x + 196, INN_Y] as P,
+  rygg: [INN_RYGG[1], INN.y + 200] as P,
+};
+
 const L = (text: string, x: number, y: number, extra: Partial<Lab> = {}): Lab => ({ text, x, y, anchor: "middle", color: IK.tekst, weight: 700, size: 14, halo: "#0b1620", ...extra });
 const VEST = L("platen i vest (Stillehavsplaten)", 150, 400, { color: "#e0f2fe", badge: [150, 400] });
 const OST = L("platen i øst (Den nordamerikanske platen)", 760, 300, { color: "#fef3c7", badge: [760, 300] });
@@ -67,39 +77,41 @@ const etiketter: Lab[][] = [
   [VEST, OST, FORK, L("forkastningen er låst: veien bøyes", 760, 160, { color: "#fde68a", weight: 800, at: sted(0.45, 30, 8), badge: [760, 160] }), L("spenning bygges opp i bergartene", 760, 184, { color: IK.dempet, size: 13 })],
   [VEST, OST, FORK, L("brudd: veien forskyves brått", 760, 160, { color: "#fde68a", weight: 800, at: sted(0.45, 10, 18), badge: [760, 160] }), L("jordskjelv", 560, 220, { color: IK.skjelv, at: sted(0.45, 0, 0), badge: [560, 220] })],
   [VEST, OST, FORK, L("mange jordskjelv: elven er forskjøvet langt", 760, 110, { color: "#bae6fd", weight: 800, at: sted(0.24, 40, 60), badge: [760, 110] }), L("i snitt ca. 5 cm i året", 760, 134, { color: IK.dempet, size: 13 })],
-  [VEST, OST, FORK],
+  [
+    VEST,
+    L("platen i øst (Den nordamerikanske platen)", 800, 70, { color: "#fef3c7", badge: [800, 70] }),
+    FORK,
+    L("På havbunnen: rygg, transform, rygg", INN.x + INN.w / 2, INN.y + 28, { color: "#e0f2fe", weight: 800, size: 16, badge: [INN.x + 36, INN.y + 28] }),
+    L("bruddsone", INN.x + 70, INN_Y + 36, { color: "#cbd5e1", size: 16, at: INN_PKT.brudd, badge: [INN.x + 36, INN_Y + 36] }),
+    L("aktiv del", INN.x + INN.w / 2, INN_Y + 44, { color: "#fecaca", weight: 800, size: 16, at: INN_PKT.aktiv, badge: [INN.x + INN.w / 2, INN_Y + 78] }),
+    L("rygg", INN_RYGG[1] + 40, INN.y + 214, { color: "#fdba74", weight: 800, size: 16, at: INN_PKT.rygg, badge: [INN_RYGG[1] + 48, INN.y + 214] }),
+  ],
 ];
 
 function Innfelling({ opacity }: { opacity: number }) {
   if (opacity <= 0.01) return null;
-  const x0 = 640;
-  const y0 = 330;
+  const { x, y, w, h } = INN;
+  const [v, hø] = INN_RYGG;
   return (
     <g aria-hidden="true" opacity={op(opacity)}>
-      <rect x={x0} y={y0} width={300} height={196} rx={10} fill="#123a59" stroke="#cbd5e1" strokeWidth={2} />
-      <text x={x0 + 150} y={y0 + 24} textAnchor="middle" fontSize={14} fontWeight={700} fill="#e0f2fe" data-nocheck="">
-        På havbunnen: rygg, transform, rygg
-      </text>
+      <rect x={x} y={y} width={w} height={h} rx={12} fill="#123a59" stroke="#cbd5e1" strokeWidth={2.5} />
       {/* bruddsoner */}
-      <line x1={x0 + 20} y1={y0 + 110} x2={x0 + 110} y2={y0 + 110} stroke="#94a3b8" strokeWidth={2} strokeDasharray="6 5" />
-      <line x1={x0 + 190} y1={y0 + 110} x2={x0 + 280} y2={y0 + 110} stroke="#94a3b8" strokeWidth={2} strokeDasharray="6 5" />
+      <line x1={x + 22} y1={INN_Y} x2={v} y2={INN_Y} stroke="#94a3b8" strokeWidth={3} strokeDasharray="8 6" />
+      <line x1={hø} y1={INN_Y} x2={x + w - 22} y2={INN_Y} stroke="#94a3b8" strokeWidth={3} strokeDasharray="8 6" />
       {/* rygger */}
-      {[x0 + 110, x0 + 190].map((x, i) => (
-        <g key={x}>
-          <line x1={x - 4} y1={i ? y0 + 110 : y0 + 44} x2={x - 4} y2={i ? y0 + 180 : y0 + 110} stroke={IK.varm} strokeWidth={3} />
-          <line x1={x + 4} y1={i ? y0 + 110 : y0 + 44} x2={x + 4} y2={i ? y0 + 180 : y0 + 110} stroke={IK.varm} strokeWidth={3} />
+      {INN_RYGG.map((rx, i) => (
+        <g key={rx}>
+          <line x1={rx - 5} y1={i ? INN_Y : y + 52} x2={rx - 5} y2={i ? y + h - 22 : INN_Y} stroke={IK.varm} strokeWidth={5} />
+          <line x1={rx + 5} y1={i ? INN_Y : y + 52} x2={rx + 5} y2={i ? y + h - 22 : INN_Y} stroke={IK.varm} strokeWidth={5} />
         </g>
       ))}
       {/* aktiv transform */}
-      <line x1={x0 + 110} y1={y0 + 110} x2={x0 + 190} y2={y0 + 110} stroke="#fecaca" strokeWidth={4} />
-      <Pil pts={[[x0 + 170, y0 + 96], [x0 + 128, y0 + 96]]} farge={IK.bevegelse} w={2.5} />
-      <Pil pts={[[x0 + 130, y0 + 124], [x0 + 172, y0 + 124]]} farge={IK.bevegelse} w={2.5} />
-      <Pil pts={[[x0 + 90, y0 + 70], [x0 + 50, y0 + 70]]} farge={IK.bevegelse} w={2.5} />
-      <Pil pts={[[x0 + 210, y0 + 150], [x0 + 250, y0 + 150]]} farge={IK.bevegelse} w={2.5} />
-      <Stjerne x={x0 + 150} y={y0 + 110} r={7} />
-      <text x={x0 + 52} y={y0 + 132} textAnchor="middle" fontSize={12} fill="#cbd5e1" data-nocheck="">bruddsone</text>
-      <text x={x0 + 150} y={y0 + 150} textAnchor="middle" fontSize={12} fontWeight={700} fill="#fecaca" data-nocheck="">aktiv del</text>
-      <text x={x0 + 150} y={y0 + 186} textAnchor="middle" fontSize={12} fill="#fca5a5" data-nocheck="">rygg</text>
+      <line x1={v} y1={INN_Y} x2={hø} y2={INN_Y} stroke="#fecaca" strokeWidth={6} />
+      <Pil pts={[[hø - 18, INN_Y - 22], [v + 18, INN_Y - 22]]} farge={IK.bevegelse} w={3.5} />
+      <Pil pts={[[v + 18, INN_Y + 22], [hø - 18, INN_Y + 22]]} farge={IK.bevegelse} w={3.5} />
+      <Pil pts={[[v - 16, y + 86], [x + 36, y + 86]]} farge={IK.bevegelse} w={3.5} />
+      <Pil pts={[[hø + 16, y + 196], [x + w - 36, y + 196]]} farge={IK.bevegelse} w={3.5} />
+      <Stjerne x={(v + hø) / 2} y={INN_Y} r={9} />
     </g>
   );
 }
