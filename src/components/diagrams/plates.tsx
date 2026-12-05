@@ -547,12 +547,12 @@ export function ConvectionDiagram() {
  * Pedagogisk illustrasjon av jordens litosfæreplater, med platenavn,
  * relative bevegelsesretninger (cm/år) og Ring of Fire.
  */
-export function PlatesMapDiagram() {
+export function PlatesMapDiagram({ heading = "Jordas tektoniske puslespill: De store platene og Ring of Fire" }: { heading?: string } = {}) {
   return (
     <Diagram
       title="Verdenskart over litosfæreplater og relative bevegelsesvektorer"
-      heading="Jordas tektoniske puslespill: De store platene og Ring of Fire"
-      caption="Litosfæren er delt i et dusin store og en rekke mindre plater. Kartet viser de største litosfæreplater med deres relative bevegelsesretninger og hastigheter (cm/år). Legg merke til Stillehavsplaten, som beveger seg hurtig (7–11 cm/år) nordvestover mot subduksjonssonene i Asia og Nord-Amerika. Dette omkranser Stillehavet med jordas mest seismisk og vulkansk aktive belte: «Ildringen» (Ring of Fire), der over 75 % av verdens aktive vulkaner og 90 % av alle jordskjelv finner sted. Norge ligger trygt plassert inne på Den eurasiske kontinentalplaten, langt fra de aktive grensene."
+      heading={heading}
+      caption="Litosfæren er delt i et dusin store og en rekke mindre plater. Kartet viser de største litosfæreplater med deres relative bevegelsesretninger og hastigheter (cm/år). Legg merke til Stillehavsplaten, som beveger seg hurtig (7–11 cm/år) nordvestover mot subduksjonssonene i Asia og Nord-Amerika. Dette omkranser Stillehavet med jordas mest seismisk og vulkansk aktive belte: «Ildringen» (Ring of Fire), der over 75 prosent av verdens aktive vulkaner og 90 prosent av alle jordskjelv finner sted. Norge ligger trygt plassert inne på Den eurasiske kontinentalplaten, langt fra de aktive grensene."
       viewBox="0 0 940 500"
       wide
     >
@@ -651,7 +651,7 @@ export function PlatesMapDiagram() {
           <g transform="translate(48, 198)">
             <rect x="0" y="0" width="125" height="38" rx="4" fill="#080f14" stroke="#ef4444" strokeWidth="1.2" opacity="0.9" />
             <L x="62" y="16" fill="#ef4444" size={11} weight={800} anchor="middle">RING OF FIRE</L>
-            <L x="62" y="30" fill="#fca5a5" size={9} anchor="middle">75 % av verdens vulkaner</L>
+            <L x="62" y="30" fill="#fca5a5" size={9} anchor="middle">75 prosent av verdens vulkaner</L>
           </g>
 
           {/* San Andreas transformgrense */}
@@ -737,11 +737,11 @@ export function PlatesMapDiagram() {
  * Viser smeltefysikk, geotermer, tørr peridotittsolidus, flukssmelting (våt solidus)
  * og adiabatisk dekompresjonssmelting.
  */
-export function SolidusDiagram() {
+export function SolidusDiagram({ heading = "Smeltefysikk i mantelen: Hvorfor fast bergart smelter på tre ulike måter" }: { heading?: string } = {}) {
   return (
     <Diagram
       title="Trykk-temperatur-diagram: Dekompresjonssmelting, flukssmelting og geoterm"
-      heading="Smeltefysikk i mantelen: Hvorfor fast bergart smelter på tre ulike måter"
+      heading={heading}
       caption="Bergarter smelter ikke ved én fast temperatur slik som rent isvann, men over et temperaturintervall. Solidus er kurven der den aller første dråpen smelte dannes; liquidus er kurven der alt er flytende. Fordi trykket øker innover i jorda (ca. 300 bar/km), stiger solidustemperaturen bratt med dypet. Normalt ligger jordas geoterm godt til venstre for solidus (mantelen er fast). Magma kan oppstå på tre måter: 1) Dekompresjonssmelting: mantel stiger adiabatisk (uten varmetap) under tynn skorpe og krysser tørr solidus. 2) Flukssmelting: vann fra en synkende plate forskyver solidus til venstre slik at den krysser den normale geotermen. 3) Mantelplym (hotspot): ekstraordinær varme fra dypet løfter geotermen over solidus."
       viewBox="0 0 880 470"
       wide
@@ -865,12 +865,12 @@ export function SolidusDiagram() {
  * 5. DecompressionMeltingDiagram:
  * Tverrsnitt av litosfære-fortynning, trykkfall og ekstraksjon av basaltisk smelte.
  */
-export function DecompressionMeltingDiagram() {
+export function DecompressionMeltingDiagram({ heading = "Trykkfall som drivstoff: Hvorfor skorpetynning smelter mantelen" }: { heading?: string } = {}) {
   return (
     <Diagram
       title="Dekompresjonssmelting ved tynning av jordskorpe og litosfære"
-      heading="Trykkfall som drivstoff: Hvorfor skorpetynning smelter mantelen"
-      caption="Under et stabilt kontinent kan litosfæren være opptil ca. 200 km tykk, og trykket på mantelen under er høyt. Selv om astenosfæren er 1300–1400 °C varm, hindrer trykket peridotitten i å smelte. Når jordskorpa og litosfæren strekkes og tynnes ved en rift eller midthavsrygg, minker vekten over brått. Astenosfæren stiger opp i tomrommet. Stein leder varme dårlig, så bergartene rekker ikke å avkjøles nevneverdig mens de stiger. Banen er nær adiabatisk. Ved rundt 60 kilometers dyp krysses solidus, og 10–20 % av mantelen smelter delvis. Den nydannede basaltiske magmaen har lavere tetthet og stiger til overflaten."
+      heading={heading}
+      caption="Under et stabilt kontinent kan litosfæren være opptil ca. 200 km tykk, og trykket på mantelen under er høyt. Selv om astenosfæren er 1300–1400 °C varm, hindrer trykket peridotitten i å smelte. Når jordskorpa og litosfæren strekkes og tynnes ved en rift eller midthavsrygg, minker vekten over brått. Astenosfæren stiger opp i tomrommet. Stein leder varme dårlig, så bergartene rekker ikke å avkjøles nevneverdig mens de stiger. Banen er nær adiabatisk. Ved rundt 60 kilometers dyp krysses solidus, og 10–20 prosent av mantelen smelter delvis. Den nydannede basaltiske magmaen har lavere tetthet og stiger til overflaten."
       viewBox="0 0 880 400"
       wide
     >
@@ -963,7 +963,7 @@ export function DecompressionMeltingDiagram() {
  * 6. BoundaryOverviewDiagram:
  * Visuell og pedagogisk oversikt over de tre hovedklassene plategrenser.
  */
-export function BoundaryOverviewDiagram({ geografi = false, selected }: { geografi?: boolean; selected?: GeografiPlategrense } = {}) {
+export function BoundaryOverviewDiagram({ geografi = false, selected, heading }: { geografi?: boolean; selected?: GeografiPlategrense; heading?: string } = {}) {
   if (geografi) return (
     <FigureFrame heading={selected ? "Se bevegelse og følger sammen" : "Figur 2.4: Fire plategrensemiljøer"}
       caption="Tre hovedbevegelser, med subduksjon og kontinentkollisjon vist hver for seg. De tre første er skjematiske snitt; transformgrensen er sett ovenfra. Pilene viser relative retninger, ikke fart. Figurene har ingen felles målestokk (USGS, u.å.-h).">
@@ -1001,7 +1001,7 @@ export function BoundaryOverviewDiagram({ geografi = false, selected }: { geogra
   );
   return (
     <FigureFrame
-      heading="Tre relative bevegelser, seks distinkte geologiske miljøer"
+      heading={heading ?? "Tre relative bevegelser, seks distinkte geologiske miljøer"}
       caption="Alt som foregår ved en plategrense er en direkte konsekvens av den relative bevegelsen mellom platene: fra hverandre (divergens), mot hverandre (konvergens), eller sidelengs (transform). Hvilke bergarter som dannes, jordskjelvdybden og om det oppstår vulkaner, avgjøres av om det er havbunn eller kontinent som møtes."
     >
       <div className="grid gap-4 sm:grid-cols-3">
@@ -1818,7 +1818,7 @@ export function SubductionDiagram() {
               FLUKSSMELTING
             </L>
             <L x="560" y="255" fill="#fef08a" size={9} weight={700} anchor="middle">
-              Solidus senket av vann!
+              Solidus senket av vann
             </L>
           </g>
 

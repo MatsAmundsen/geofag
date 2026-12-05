@@ -1210,7 +1210,8 @@ const boundaryData: Record<
   },
 };
 
-export function PlateTectonicsModel({ geografi = false }: { geografi?: boolean } = {}) {
+export function PlateTectonicsModel({ geografi = false, title }: { geografi?: boolean; title?: string } = {}) {
+  if (!geografi && title) return <AdvancedPlateTectonicsModel title={title} />;
   return geografi ? <GeografiPlateTectonicsModel /> : <AdvancedPlateTectonicsModel />;
 }
 function GeografiPlateTectonicsModel() {
@@ -1240,7 +1241,7 @@ function GeografiPlateTectonicsModel() {
     </ModelFrame>
   );
 }
-function AdvancedPlateTectonicsModel() {
+function AdvancedPlateTectonicsModel({ title }: { title?: string } = {}) {
   const [boundary, setBoundary] = useState<BoundaryType>("subduction_continent");
   const [polarity, setPolarity] = useState<"normal" | "reversed">("normal");
   const [rate, setRate] = useState(6);
@@ -1278,7 +1279,7 @@ function AdvancedPlateTectonicsModel() {
     <ModelFrame
       stackHeader
       kicker="Interaktiv geodynamisk simulator"
-      title="Platetektonisk bevegelses- og grensemodell"
+      title={title ?? "Platetektonisk bevegelses- og grensemodell"}
       lead="Juster platehastigheten. Platene glir på hver fane, og riftdal, litosfæretykkelse og magnetstripebredde følger med. Slå av og på jordskjelv, smelting og drivkrefter der grensen har dem."
       toolbar={
         <div className="flex flex-wrap gap-1.5">

@@ -54,7 +54,7 @@ Tettheten øker gradvis med trykket, fra 4,4 g/cm³ til om lag 5,5 g/cm³ (Fowle
 
 Den ytre kjernen starter på 2900 km dyp og går ned til 5150 km. Ved 2900 km skifter materialet fra fast silikatbergart til flytende metall (Fowler, 2005, s. 112). Smelten består av ca. 85 prosent jern, fem prosent nikkel og ti prosent lettere grunnstoffer (svovel, silisium og oksygen) (Marshak, 2019, s. 49). Tettheten hopper fra 5,5 til 10–11,5 g/cm³, og temperaturen stiger fra ca. 3370 °C til rundt 5000 °C.
 
-Den ytre kjernen er flytende. Det vet vi fordi seismiske S-bølger (skjærbølger) går gjennom fast stoff, men ikke gjennom væske. S-bølgene stopper i denne delen av kjernen.
+Den ytre kjernen er flytende. Det vet vi fordi seismiske S-bølger (skjærbølger) går gjennom fast stoff, men ikke gjennom væske. S-bølgene stopper i denne delen av kjernen. Derfor registrerer ikke seismografer direkte S-bølger lenger enn 104° fra skjelvet, målt som vinkel fra jordas sentrum. P-bølgene går gjennom væsken, men brytes når de kommer inn i kjernen. Da blir det en skyggesone 104–140° fra skjelvet der direkte P-bølger ikke kommer fram (USGS, u.å.-d).
 
 #### Indre fast kjerne
 
@@ -129,7 +129,7 @@ I 1962 koblet geologiprofessor og marineoffiser Harry Hess observasjonene i arti
 
 Året etter la Fred Vine og Drummond Matthews (1963) fram en hypotese som kunne testes (Vine og Matthews, 1963).
 
-Når basaltisk lava kommer opp i midthavsryggen og størkner under Curie-temperaturen (ca. 580 °C for jernoksidet magnetitt), magnetiseres mineralene parallelt med jordas magnetfelt slik det er da. Magnetfeltet er ikke fast. Med ujevne mellomrom, fra noen hundre tusen år til millioner av år, bytter magnetpolene plass (geomagnetisk reversering).
+Når basaltisk lava kommer opp i midthavsryggen og størkner under Curie-temperaturen (ca. 580 °C for jernoksidet magnetitt), magnetiseres mineralene parallelt med jordas magnetfelt slik det er da. Magnetfeltet er ikke fast. Med ujevne mellomrom, fra noen hundre tusen år til millioner av år, bytter magnetpolene plass (geomagnetisk reversering). Siste gang var for om lag 780 000 år siden (USGS, u.å.-b).
 
 Når havbunnen sprer seg til begge sider, fryser havbunnsskorpen inn et symmetrisk mønster av striper med normal magnetisering (feltet peker nordover, som i dag) og reversert magnetisering (feltet pekte sørover). Da forskerne seilte over Atlanteren med magnetometre, var mønsteret på østsiden av Den midtatlantiske ryggen et speilbilde av mønsteret på vestsiden. Ny havbunn lages altså symmetrisk i aksen og skyves utover.
 
@@ -145,7 +145,7 @@ Vi skiller mellom tre forslag. Ingen av dem er bevist, og flere av dem kan ha vi
 
 Litosfæren er ikke like tykk overalt. Der den er tynn, er det mindre bergart som presser på mantelen under. Trykket er derfor lavere der. Lavere trykk gir lavere smeltepunkt, og en liten del av mantelen kan smelte (dekompresjonssmelting, se under). Smelten er lettere enn bergarten rundt og stiger. Platen buler opp og strekkes ut.
 
-Den øverste delen av skorpa, de øverste 10–20 km, er kald, stiv og sprø. Stein tåler strekk dårlig, så den revner. Det dannes skrå bruddflater der den ene blokka sklir ned – såkalte normalforkastninger. En blokk som synker ned mellom to slike forkastninger, danner en riftdal (graben). Dypere ned er platen varm og bøyer seg i stedet for å sprekke.
+Den øverste delen av skorpen, de øverste 10–20 km, er kald, stiv og sprø. Stein tåler strekk dårlig, så den revner. Det dannes skrå bruddflater der den ene blokken sklir ned – såkalte normalforkastninger. En blokk som synker ned mellom to slike forkastninger, danner en riftdal (graben). Dypere ned er platen varm og bøyer seg i stedet for å sprekke.
 
 Magmaen samler seg først i et magmakammer under platen. Så stiger den gjennom sprekker og ganger opp til overflaten. På veien kan magmaen smelte litt av bergarten rundt seg (assimilasjon). Slik sprekker platen opp, og **vi har dermed fått en divergerende plategrense.**
 
@@ -263,6 +263,8 @@ Havbunnsspredning skjer på havbunnen. Når platene trekkes fra hverandre, blir 
 **Kontinental rifting**
 
 Kontinental rifting starter inne på et kontinent. Skorpen strekkes og tynnes. Store blokker synker langs normalforkastninger og danner en langstrakt innsynkningsdal, en graben. Den østafrikanske riftdalen, med Tanganyikasjøen og Malawisjøen, er et eksempel. Hvis riftingen fortsetter i millioner av år, kan riftdalen bli et smalt havbasseng, som Rødehavet, og deretter en midthavsrygg. Slik åpnet Atlanterhavet seg da superkontinentet Pangea revnet for ca. 180 millioner år siden.
+
+I Afar, nordøst i Afrika, ser vi flere stadier på samme sted. Her møtes tre riftarmer i et trippelpunkt: Rødehavet, Adenbukta og Den østafrikanske riftdalen. Den arabiske platen glir bort fra Afrika, og i Rødehavet og Adenbukta har det allerede startet havbunnsspredning. Den østafrikanske riftdalen er fortsatt en kontinental rift, der Den nubiske og Den somaliske platen langsomt glir fra hverandre (Kious og Tilling, 1996).
 
 ![Midthavsryggens anatomi: Dekompresjonssmelting og hydrotermale skorsteiner](/images/geo-midthavsrygg-hydrotermal.jpg)
 
@@ -388,9 +390,9 @@ I 1963 foreslo den kanadiske geofysikeren J. Tuzo Wilson at disse vulkanene skyl
 
 Fordi søylen er forankret så dypt, står den nesten stille over geologisk tid. Mens litosfæren glir over den, dannes en kjede av vulkanske øyer.
 
-- Hawaii-Emperor-ryggen: De aktive vulkanene Kilauea og Mauna Loa ligger over hotspoten i dag. Lenger nordvest er øyene eldre og mer erodert. Maui er ca. 1 million år gammel, Oahu ca. 3 millioner år, Kauai ca. 5,5 millioner år og Midway ca. 28 millioner år.
+- Hawaii-Emperor-ryggen: De aktive vulkanene Kilauea og Mauna Loa ligger over hotspoten i dag. Lenger nordvest er øyene eldre og mer erodert. Maui er ca. 1 million år gammel, Oahu ca. 3 millioner år (Clague og Dalrymple, 1987), Kauai ca. 5,5 millioner år (Kious og Tilling, 1996) og Midway ca. 28 millioner år.
 
-- Knekken for ca. 47 millioner år siden: Da gjør vulkankjeden en skarp knekk på 60 grader, fra nord-nordvest til vest-nordvest. Det tolkes ofte som at Stillehavsplaten endret retning, muligens i kombinasjon med at hotspoten også flyttet seg.
+- Knekken for ca. 47 millioner år siden (O'Connor mfl., 2013): Da gjør vulkankjeden en skarp knekk på 60 grader, fra nord-nordvest til vest-nordvest. Det tolkes ofte som at Stillehavsplaten endret retning, muligens i kombinasjon med at hotspoten også flyttet seg.
 
 - Island: En kraftig mantelplym ligger rett under Den midtatlantiske ryggen. Dekompresjonssmelting fra spredningen og ekstra varme fra plymen har gitt så mye basalt at skorpen her er ca. 35–40 km tykk (lokalt tykkere), og ryggen står over havet.
 
@@ -399,6 +401,8 @@ Fordi søylen er forankret så dypt, står den nesten stille over geologisk tid.
 I 1966 stilte Tuzo Wilson et spørsmål i Nature: «Did the Atlantic close and then re-open?» (Wilson, 1966). Svaret var ja.
 
 Jordas overflate gjennomgår en syklus på 400 til 600 millioner år, Wilsonsyklusen. Et superkontinent samler kontinental skorpe. Skorpen isolerer varmen i mantelen under, slik at overskuddsvarme samler seg. Mantelen buler opp, kontinentet sprekker i en riftdal, og et nytt havbasseng åpner seg. Etter hvert avkjøles havbunnen, blir tung og begynner å subduseres. Havet lukkes til kontinentene kolliderer i et nytt superkontinent.
+
+En full Wilsonsyklus går fra kontinental rifting via havbasseng, subduksjon og fjellkjededannelse tilbake til rifting (Fossen, 2025). Når nesten all kontinentalskorpe samles i ett kontinent, kaller vi det et superkontinent. Rodinia fantes for 1300–700 millioner år siden (Askheim, 2026), og Pangea fantes for 300–200 millioner år siden (Askheim, 2025). Slik gjentar syklusen seg i en superkontinentsyklus.
 
 #### Atlanterhavet: Modent vekststadium
 
@@ -414,7 +418,7 @@ Stillehavet er i et avtagende stadium. Subduksjonssoner langs randen tar opp hav
 
 ## Norge i et platetektonisk lys: Kaledonidene, Oslofeltet og isostasi
 
-Norge ligger i dag midt inne på den eurasiske platen, tusenvis av kilometer fra aktive subduksjonssoner og plategrenser. Grensen i vest er Den midtatlantiske ryggen i Norskehavet. Likevel er landskapet formet av tidligere platebevegelser (Ramberg mfl., 2008).
+Norge ligger i dag midt inne på den eurasiske platen, tusenvis av kilometer fra aktive subduksjonssoner og plategrenser. Grensen i vest er Den midtatlantiske ryggen i Norskehavet. Norskehavet begynte å åpne seg mellom Grønland og Norge for om lag 55 millioner år siden. Siden da har Norge ligget på en passiv kontinentmargin. Likevel er landskapet formet av tidligere platebevegelser (Ramberg mfl., 2008).
 
 Kaledonidene ble til da Baltika kolliderte med Laurentia (Nord-Amerika og Grønland). Fjellkjededannelsen pågikk gjennom ordovicium, silur og devon, for 400–500 millioner år siden (NGU, u.å.-a). Selve kollisjonen mellom Baltika og Laurentia skjedde for ca. 425–405 millioner år siden. Store bergflak ble skjøvet som skyvedekker gjennom det som i dag er Skandinavia. Bergartene ble omdannet, blant annet til gneis. Fjellene vi går i, er den eroderte roten av den kjeden, ikke fjell som istiden har bygd.
 
@@ -452,6 +456,12 @@ Litosfæren ligger i likevekt på astenosfæren. Det kalles isostasi. Innlandsis
 
 - **bruddsone:** inaktiv, aseismisk fortsettelse av en transformforkastning utenfor spredningsryggene.
 
+- **trippelpunkt:** sted der tre plategrenser eller riftarmer møtes, for eksempel Afar, der Rødehavet, Adenbukta og Den østafrikanske riftdalen møtes.
+
+- **skyggesone:** område 104–140° fra et jordskjelv der direkte P-bølger ikke kommer fram, fordi de brytes i den flytende ytre kjernen.
+
+- **Curie-temperatur:** temperaturen der et mineral kan låse fast magnetfeltet når det avkjøles. For magnetitt er den ca. 580 °C.
+
 - **Wadati-Benioff:** skrått plan av jordskjelv (0–700 km dyp) som følger den synkende platen.
 
 - **ofiolitt:** tverrsnitt av havbunnsskorpe og øvre mantel som er skjøvet opp på land (for eksempel Leka).
@@ -463,6 +473,8 @@ Litosfæren ligger i likevekt på astenosfæren. Det kalles isostasi. Innlandsis
 - **hotspot:** mantelplym fra kjerne-mantel-grensen som lager vulkankjeder (for eksempel Hawaii).
 
 - **Wilsonsyklus:** syklisk åpning og lukking av verdenshav over 400–600 millioner år.
+
+- **superkontinent:** kontinent som samler nesten all kontinentalskorpe, for eksempel Rodinia og Pangea.
 
 - **skyvedekke:** store bergflak som er skjøvet hundrevis av kilometer under en kontinentkollisjon (Kaledonidene).
 
@@ -478,8 +490,16 @@ Litosfæren ligger i likevekt på astenosfæren. Det kalles isostasi. Innlandsis
 
 - Smelting krever en utløser. Trykkfall (dekompresjon) ved midthavsrygger, vann (flukssmelting) ved subduksjonssoner, eller ekstra varme ved mantelplymer (hotspots).
 
+- Jordas lag er kartlagt med seismiske bølger. S-bølger stopper i den flytende ytre kjernen, og P-bølgene gir en skyggesone 104–140° fra skjelvet.
+
+- Plategrensene har tre relative bevegelser. Rifter kan bli nye hav, som i Afar og Rødehavet. Subduksjon gir dyphavsgroper, vulkanbuer og øybuer. Kontinentkollisjon gir høye fjellkjeder med dype røtter, og transformforkastninger gir jordskjelv uten vulkaner.
+
+- Hotspots og magnetstriper viser at platene flytter seg. Øyene på Hawaii blir eldre mot nordvest, og havbunnen er yngst ved ryggen.
+
+- Wilsonsyklusen og superkontinentsyklusen beskriver hvordan hav åpnes og lukkes, og hvordan superkontinenter som Rodinia og Pangea samles og brytes opp.
+
 - Ofiolitter er havbunn på land. På Leka i Trøndelag kan du gå gjennom havbunnsskorpen og krysse Moho.
 
-- Norges geologi er formet av platetektonikk: den kaledonske kollisjonen og Leka-ofiolitten, permisk rift i Oslofeltet, åpningen av Nord-Atlanteren, og landheving etter siste istid.
+- Norges geologi er formet av platetektonikk: den kaledonske kollisjonen og Leka-ofiolitten, permisk rift i Oslofeltet, åpningen av Norskehavet for om lag 55 millioner år siden og landheving etter siste istid.
 
 ## Test deg selv

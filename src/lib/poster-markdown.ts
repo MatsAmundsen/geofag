@@ -57,36 +57,40 @@ type InjectRule = {
 );
 
 const PLATE_INJECT_RULES: InjectRule[] = [
-  { widgets: ["EarthLayers"], beforeHeading: "Oppdagelsen og bevisene" },
-  { widgets: ["Spreading"], beforeImage: "/images/fig-spredring.jpg" },
+  { widgets: ["PtLag"], beforeHeading: "Oppdagelsen og bevisene" },
+  { widgets: ["PtRygg"], beforeImage: "/images/fig-spredring.jpg" },
+  // Etter «… vi har dermed fått en divergerende plategrense» i «Hvordan startet platedriften?».
+  { widgets: ["PtSmelting"], afterParagraph: /vi har dermed fått en divergerende plategrense/i },
   {
-    widgets: ["Convection"],
+    widgets: ["PtDrivkrefter"],
     beforeLine: "I dag kan vi måle disse bevegelsene direkte",
   },
-  { widgets: ["PlatesMap"], beforeHeading: "Hvorfor mantelberg smelter" },
+  { widgets: ["PtPlatekart"], beforeHeading: "Hvorfor mantelberg smelter" },
   {
-    widgets: ["Solidus", "DecompressionMelting", "SjekkPlatetektonikk1"],
+    widgets: ["PtSolidus", "PtDekompresjon", "SjekkPlatetektonikk1"],
     beforeHeading: "Plategrensene: Tre relative bevegelser",
   },
-  { widgets: ["BoundaryOverview"], beforeHeading: "1. Divergerende" },
+  { widgets: ["PtGrenser"], beforeHeading: "1. Divergerende" },
   {
-    widgets: ["ContinentalRift"],
+    widgets: ["PtRift"],
     beforeImage: "/images/geo-midthavsrygg-hydrotermal.jpg",
   },
   {
-    widgets: ["Subduction", "OceanOceanSubduction", "Collision"],
+    widgets: ["PtSubduksjon", "PtKollisjon"],
     beforeImage: "/images/geo-subduksjon-3d.jpg",
   },
-  { widgets: ["Transform"], beforeHeading: "Geometrisk finesse" },
+  { widgets: ["PtTransform"], beforeHeading: "Geometrisk finesse" },
   {
     widgets: ["SjekkPlatetektonikk2"],
     beforeHeading: "Interaktiv geodynamisk modell",
   },
   {
-    widgets: ["PlateTectonicsModel"],
-    beforeHeading: "Wilsonsyklusen",
+    widgets: ["PtModell"],
+    beforeHeading: "Hotspots og Wilsonsyklusen",
   },
-  { widgets: ["WilsonCycle"], beforeImage: "/images/geo-wilsonsyklus-3d.jpg" },
+  { widgets: ["PtHotspot"], beforeHeading: "Wilsonsyklusen: Havbassengenes" },
+  { widgets: ["PtWilson"], beforeImage: "/images/geo-wilsonsyklus-3d.jpg" },
+  { widgets: ["PtNorge"], beforeHeading: "Sentralt fagvokabular" },
   {
     widgets: ["SjekkPlatetektonikk3"],
     beforeHeading: "Sentralt fagvokabular",
@@ -99,11 +103,6 @@ const PLATE_INJECT_RULES: InjectRule[] = [
 ];
 
 const CHAPTER_INJECT_RULES: InjectRule[] = [
-  {
-    // Etter «… vi har dermed fått en divergerende plategrense» i «Hvordan startet platedriften?» (Platetektonikk).
-    widgets: ["SmeltingUnderTynnPlate"],
-    afterParagraph: /vi har dermed fått en divergerende plategrense/i,
-  },
   {
     widgets: ["MagmaViscosity"],
     beforeLine: "**Magmatyper**",
