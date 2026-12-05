@@ -131,7 +131,7 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     require: "Eyjafjallajökull",
   },
   {
-    widgets: ["VolcanoMonitoring"],
+    widgets: ["G1VulkanVarsling"],
     beforeHeading: "Vulkanske farer og klima",
     require: "Eyjafjallajökull",
   },
@@ -140,7 +140,7 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     beforeImage: "/images/geo-pliniansk-anatomi.jpg",
   },
   {
-    widgets: ["VolcanicHazards"],
+    widgets: ["G1VulkanFarer"],
     beforeHeading: "1. Pyroklastiske strømmer",
     require: "Eyjafjallajökull",
   },
@@ -188,13 +188,13 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     beforeHeading: "Viktige begreper",
     require: "bakkeinversjon",
   },
-  { widgets: ["ElasticRebound"], beforeHeading: "Den seismiske syklusen" },
+  { widgets: ["G1SkjelvSpenning"], beforeHeading: "Den seismiske syklusen" },
   {
     widgets: ["JordasBolger"],
     beforeHeading: "Hvor skjer de store skjelvene",
     require: "om lag 103",
   },
-  { widgets: ["Seismogram"], beforeHeading: "Lokalisering via sirkeltriangulering" },
+  { widgets: ["G1SkjelvEpisenter"], beforeHeading: "Lokalisering via sirkeltriangulering" },
   {
     widgets: ["BoundaryQuakes"],
     beforeHeading: "Spredningsrygger og transformforkastninger",

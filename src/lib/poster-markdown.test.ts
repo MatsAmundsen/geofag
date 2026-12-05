@@ -222,8 +222,8 @@ describe("injectPosterWidgets", () => {
       "CalderaFormation",
       "IcelandContrast",
       "VeiScale",
-      "VolcanoMonitoring",
-      "VolcanicHazards",
+      "G1VulkanVarsling",
+      "G1VulkanFarer",
       "VolcanicWinter",
       "JanMayen",
       "HotspotPlume",
@@ -240,7 +240,7 @@ describe("injectPosterWidgets", () => {
       assert.equal((vulkanInjected.match(new RegExp(`\\b${id}\\b`, "g")) ?? []).length, 1, id);
     }
     assert.equal(jordskjelv.has("JanMayen"), false);
-    for (const id of ["ElasticRebound", "BoundaryQuakes", "QuizJordskjelv"]) {
+    for (const id of ["G1SkjelvSpenning", "BoundaryQuakes", "QuizJordskjelv"]) {
       assert.equal(jordskjelv.has(id), true, `jordskjelv missing ${id}`);
     }
     for (const id of [
@@ -339,10 +339,14 @@ describe("jordskjelv poster", () => {
     const ids = listedWidgetIds(injectPosterWidgets(md));
     for (const id of [
       "HyposenterForklaring",
-      "ElasticRebound",
+      "G1SkjelvSpenning",
       "Partikkelbolger",
+      "G1SkjelvBolger",
       "JordasBolger",
-      "Seismogram",
+      "G1SkjelvEpisenter",
+      "G1SkjelvIntensitet",
+      "G1SkjelvGrunn",
+      "G1SkjelvVarsling",
       "BoundaryQuakes",
       "IntraplateForklaring",
       "NorwayEarthquakes",

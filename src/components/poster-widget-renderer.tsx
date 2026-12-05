@@ -337,6 +337,7 @@ const KlimaTrykkFigur = lazy(() => import("@/components/diagrams/klima-trykk-fig
 const NaturfareRisikoFigur = lazy(() => import("@/components/diagrams/naturfare-risiko-figur").then((m) => ({ default: m.NaturfareRisikoFigur })));
 const NaturfareSkredFigur = lazy(() => import("@/components/diagrams/naturfare-skred-figur").then((m) => ({ default: m.NaturfareSkredFigur })));
 const NaturfareFjellskredFigur = lazy(() => import("@/components/diagrams/naturfare-fjellskred-figur").then((m) => ({ default: m.NaturfareFjellskredFigur })));
+// Geofag 1 naturfarer: trinnfigurer for jordskjelv og vulkaner
 const NaturfareSnoskredFigur = lazy(() => import("@/components/diagrams/naturfare-snoskred-figur").then((m) => ({ default: m.NaturfareSnoskredFigur })));
 const IndreLagFigur = lazy(() => import("@/components/diagrams/indre-lag-figur").then((m) => ({ default: m.IndreLagFigur })));
 const IndreRyggFigur = lazy(() => import("@/components/diagrams/indre-rygg-figur").then((m) => ({ default: m.IndreRyggFigur })));
@@ -360,6 +361,14 @@ const KlimaDrivhusFigur = lazy(() => import("@/components/diagrams/klima-drivhus
 const KlimaKarbonFigur = lazy(() => import("@/components/diagrams/klima-karbon-figur").then((m) => ({ default: m.KlimaKarbonFigur })));
 const KlimaScenarioFigur = lazy(() => import("@/components/diagrams/klima-scenario-figur").then((m) => ({ default: m.KlimaScenarioFigur })));
 const KlimaFonFigur = lazy(() => import("@/components/diagrams/klima-fon-figur").then((m) => ({ default: m.KlimaFonFigur })));
+const G1SkjelvSpenningFigur = lazy(() => import("@/components/diagrams/g1-skjelv-spenning-figur").then((m) => ({ default: m.G1SkjelvSpenningFigur })));
+const G1SkjelvBolgerFigur = lazy(() => import("@/components/diagrams/g1-skjelv-bolger-figur").then((m) => ({ default: m.G1SkjelvBolgerFigur })));
+const G1SkjelvEpisenterFigur = lazy(() => import("@/components/diagrams/g1-skjelv-episenter-figur").then((m) => ({ default: m.G1SkjelvEpisenterFigur })));
+const G1SkjelvIntensitetFigur = lazy(() => import("@/components/diagrams/g1-skjelv-intensitet-figur").then((m) => ({ default: m.G1SkjelvIntensitetFigur })));
+const G1SkjelvGrunnFigur = lazy(() => import("@/components/diagrams/g1-skjelv-grunn-figur").then((m) => ({ default: m.G1SkjelvGrunnFigur })));
+const G1SkjelvVarslingFigur = lazy(() => import("@/components/diagrams/g1-skjelv-varsling-figur").then((m) => ({ default: m.G1SkjelvVarslingFigur })));
+const G1VulkanFarerFigur = lazy(() => import("@/components/diagrams/g1-vulkan-farer-figur").then((m) => ({ default: m.G1VulkanFarerFigur })));
+const G1VulkanVarslingFigur = lazy(() => import("@/components/diagrams/g1-vulkan-varsling-figur").then((m) => ({ default: m.G1VulkanVarslingFigur })));
 
 const GeografiBrelandskapFoto = lazy(() => import("@/components/geografi/landskap-valg").then((m) => ({ default: m.GeografiBrelandskapFoto })));
 const GeografiFjordLokator = lazy(() => import("@/components/geografi/landskap-valg").then((m) => ({ default: m.GeografiFjordLokator })));
@@ -590,7 +599,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   Transform: () => <TransformDiagram />,
   QuizBoundaries: () => <Quiz questions={QUIZ_BOUNDARIES} intro={PLATE_QUIZ_INTRO} />,
   PlateTectonicsModel: () => <PlateTectonicsModel />,
-  HotspotPlume: () => <HotspotPlumeDiagram />,
+  HotspotPlume: () => <HotspotPlumeDiagram heading="Figur 3.4 – En varm sone under platen" />,
   WilsonCycle: () => <WilsonCycleDiagram />,
   QuizOfiolittWilson: () => <Quiz questions={QUIZ_OFIOLITT_WILSON} intro={PLATE_QUIZ_INTRO} />,
   NorwayTectonics: () => <NorwayTectonicsHistoryDiagram />,
@@ -627,17 +636,17 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   QuizTestDegSelv: () => (
     <Quiz questions={QUIZ_TEST_DEG_SELV} heading={null} intro={PLATE_QUIZ_INTRO} />
   ),
-  VolcanoTypes: () => <VolcanoTypesDiagram />,
-  MagmaViscosity: () => <MagmaViscosityDiagram />,
-  CalderaFormation: () => <CalderaFormationDiagram />,
-  IcelandContrast: () => <IcelandContrastDiagram />,
-  VeiScale: () => <VeiScaleDiagram />,
+  VolcanoTypes: () => <VolcanoTypesDiagram heading="Figur 3.2 – Magmakjemi avgjør form og eksplosivitet" />,
+  MagmaViscosity: () => <MagmaViscosityDiagram heading="Figur 3.1 – Magmatyper, viskositet og gassbobler" />,
+  CalderaFormation: () => <CalderaFormationDiagram heading="Figur 3.3 – Kaldera i fire trinn" />,
+  IcelandContrast: () => <IcelandContrastDiagram heading="Figur 3.6 – Eyjafjallajökull og Fagradalsfjall" />,
+  VeiScale: () => <VeiScaleDiagram heading="Figur 3.7 – Vulkansk eksplosivitetsindeks" />,
   VolcanoMonitoring: () => <VolcanoMonitoringDiagram />,
-  VolcanicWinter: () => <VolcanicWinterDiagram />,
-  JanMayen: () => <JanMayenDiagram />,
-  VolcanoEruptionAnatomy: () => <VolcanoEruptionAnatomyDiagram />,
+  VolcanicWinter: () => <VolcanicWinterDiagram heading="Figur 3.9 – Vulkansk vinter" />,
+  JanMayen: () => <JanMayenDiagram heading="Figur 3.12 – Jan Mayen og Beerenberg" />,
+  VolcanoEruptionAnatomy: () => <VolcanoEruptionAnatomyDiagram heading="Figur 3.5 – Pliniansk søyle" />,
   VolcanicHazards: () => <VolcanicHazardsDiagram />,
-  VolcanoModel: () => <VolcanoModel showSeismicModes={false} />,
+  VolcanoModel: () => <VolcanoModel showSeismicModes={false} title="Figur 3.11 – Magmakjemi, utbruddsdynamikk og geofarer" />,
   QuizVulkaner: () => (
     <Quiz questions={QUIZ_VULKANER} heading={null} intro="Velg ett svar per spørsmål." />
   ),
@@ -1399,12 +1408,12 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     </Callout>
   ),
   ElasticRebound: () => <ElasticReboundDiagram />,
-  Partikkelbolger: () => <PartikkelbolgerDiagram />,
+  Partikkelbolger: () => <PartikkelbolgerDiagram heading="Figur 4.3 – Hvordan P- og S-bølger beveger seg" />,
   Bolgegenerering: () => <BolgegenereringDiagram />,
-  JordasBolger: () => <JordasBolgerDiagram />,
+  JordasBolger: () => <JordasBolgerDiagram heading="Figur 4.9 – P- og S-bølger gjennom jorda" />,
   Seismogram: () => <SeismogramDiagram />,
-  BoundaryQuakes: () => <BoundaryQuakesDiagram />,
-  NorwayEarthquakes: () => <NorwayEarthquakesDiagram />,
+  BoundaryQuakes: () => <BoundaryQuakesDiagram heading="Figur 4.2 – Skjelv ved plategrenser" />,
+  NorwayEarthquakes: () => <NorwayEarthquakesDiagram heading="Figur 4.10 – Hvorfor skjelver Norge når vi ikke er på en plategrense?" />,
   HyposenterForklaring: () => (
     <Callout title="Hva betyr «hyposenter»?">
       <p>
@@ -1731,6 +1740,15 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   GeoBergartssyklus: () => <BergartssyklusFigurLat geografi heading="Figur 2.15: Bergartenes kretsløp" caption="Flere mulige veier mellom magma, sediment og bergarter. Omdanning skjer uten smelting. Heving endrer plasseringen, ikke automatisk bergartsgruppen. Ingen bergart må gjennom alle stasjonene (NGU, u.å.-c; USGS, u.å.-i)." />,
   GeoBaerekraftTre: () => <BaerekraftTreFigur geografi />,
   GeoNaturfareSkredSoner: () => <NaturfareSkredFigur heading="Figur 5.4 – Der skredet løsner, går og stopper" caption="Massene løsner i et bratt løsneområde, får fart gjennom transportsonen og stopper i utløpsområdet. Steinsprang, jordskred og flomskred beveger seg ulikt: blokker spretter og ruller, vannmettet jord glir ut på åpen skråning, og flomskred følger bekkeløpet og bygger en vifte. Konstruert fjellside, ikke en farevurdering av en bestemt skråning (NVE, 2024b)." />,
+  // Geofag 1 naturfarer: jordskjelv og vulkaner
+  G1SkjelvSpenning: () => <G1SkjelvSpenningFigur heading="Figur 4.1 – Fra låst forkastning til elastisk tilbakefjæring" caption="Kartet er sett ovenfra. Veien og gjerdet viser hvordan berget bøyes mens forkastningen er låst, og hvordan det spretter tilbake i bruddet. Prinsippet kalles elastisk tilbakefjæring. Forskyvningen er overdrevet, og tegningen er ikke i målestokk (NGU, u.å.-a)." />,
+  G1SkjelvBolger: () => <G1SkjelvBolgerFigur heading="Figur 4.4 – Fire bølgetyper i berggrunnen" caption="P- og S-bølger går gjennom jorda, mens Love- og Rayleigh-bølger går langs overflaten. Den markerte partikkelen viser hvordan berget beveger seg i hver bølgetype. Bevegelsene er sterkt overdrevet (USGS, u.å.-a)." />,
+  G1SkjelvEpisenter: () => <G1SkjelvEpisenterFigur heading="Figur 4.5 – Slik finner vi episenteret" caption="Hver stasjon gir en avstand ut fra S–P-tiden, og avstanden blir en sirkel på kartet. Episenteret ligger der de tre sirklene krysser. Tallene er et konstruert regneeksempel med tommelfingerregelen ca. 8 km per sekund S–P-tid, som bare gjelder skjelv i nærheten." />,
+  G1SkjelvIntensitet: () => <G1SkjelvIntensitetFigur heading="Figur 4.6 – Magnitude og intensitet" caption="Magnituden beskriver skjelvet, mens intensiteten beskriver virkningen på hvert sted. Kvadratene har areal i riktig forhold til energien (USGS, u.å.-c). Intensitetssonene følger EMS-98 (Grünthal, 1998). Kartet er konstruert og viser ikke en bestemt hendelse." />,
+  G1SkjelvGrunn: () => <G1SkjelvGrunnFigur heading="Figur 4.7 – Grunnen avgjør hvor mye det rister" caption="Bløte masser forsterker rystelsene, kan holde på dem lenger og kan gi resonans og likvefaksjon. Eksemplene er Mexico by 1985 (EERI, 1986) og Christchurch 2011 (GeoNet, u.å.). Tegningen er konstruert, og utslagene er overdrevet." />,
+  G1SkjelvVarsling: () => <G1SkjelvVarslingFigur heading="Figur 4.8 – Tidlig varsling: noen sekunder kan redde liv" caption="Varselet går fortere enn jordskjelvbølgene, så folk et stykke unna kan få noen sekunder til å handle. Nær episenteret kommer rystelsene før varselet. Bølgefartene er de samme som i teksten, og tidslinjen er skjematisk (USGS, u.å.-g)." />,
+  G1VulkanFarer: () => <G1VulkanFarerFigur heading="Figur 3.8 – Vulkanske farer i landskapet" caption="De største skadene kommer sjelden fra lavaen. Aske, pyroklastiske strømmer, laharer og gass når lenger og går fortere. Tallene er fra USGS (u.å.-e) og Wright og Pierson (1992), og om aske og gass fra USGS (u.å.-h, u.å.-i). Landskapet er konstruert og ikke i målestokk." />,
+  G1VulkanVarsling: () => <G1VulkanVarslingFigur heading="Figur 3.10 – Fra uro til utbrudd: overvåking og fargekoder" caption="Observatoriene følger jordskjelv, bakkeheving, gass og varme. Fargekoden for luftfart er grønn, gul, oransje eller rød etter definisjonene til USGS (u.å.-g) og ICAO. Forløpet er konstruert og viser ikke en bestemt vulkan." />,
   GeoNaturfareFjellskred: () => <NaturfareFjellskredFigur heading="Figur 5.5 – Fjellskred i fjord blir flodbølge" caption="Tallene gjelder Tafjord-skredet 7. april 1934: om lag 3 millioner kubikkmeter stein, en sprekk som var kjent i 60 år, og oppskylling på det meste 61 moh. I bygdene Tafjord og Fjørå nådde vannet 17 og 10–12 moh. Tegningen er konstruert og ikke en prognose for andre fjorder (NVE, u.å.-a)." />,
   GeoNaturfareSnoskred: () => <NaturfareSnoskredFigur heading="Figur 5.6 – Slik løsner et flakskred" caption="Et flakskred løsner når et svakt lag i snødekket kollapser under et fast flak. De fleste snøskred løsner i heng mellom 30 og 45 grader, men skredet kan nå langt ut i slakt terreng. Konstruert fjellside, ikke en veiledning for ferdsel i skredterreng (Varsom, u.å.-c, u.å.-d; NVE, 2024b)." />,
   GeoNaturfareFlomOvervann: () => <NaturfareFlomFigur heading="Figur 5.9 – Fra regn til flom og overvann" caption="Åpen bakke slipper vannet ned, mens tette, mettede eller frosne flater gir overflateavrenning og overvann. Elven kan samtidig gå over breddene. Regnbed, fordrøyning og flomveier gir vannet plass. Figuren er kvalitativ og viser ingen nedbør- eller vannmengder (NVE, 2024a; Varsom, u.å.-a)." />,

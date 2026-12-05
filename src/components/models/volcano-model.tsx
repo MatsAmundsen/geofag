@@ -61,8 +61,8 @@ function viscosityShort(label: string): string {
 }
 
 /** Jordskjelv- og tsunamimoduser beholdes i koden, men skjules på Vulkaner-siden. */
-export function VolcanoModel({ showSeismicModes = false, geografi = false }: { showSeismicModes?: boolean; geografi?: boolean } = {}) {
-  return geografi ? <GeografiVolcanoModel /> : <AdvancedVolcanoModel showSeismicModes={showSeismicModes} />;
+export function VolcanoModel({ showSeismicModes = false, geografi = false, title }: { showSeismicModes?: boolean; geografi?: boolean; title?: string } = {}) {
+  return geografi ? <GeografiVolcanoModel /> : <AdvancedVolcanoModel showSeismicModes={showSeismicModes} title={title} />;
 }
 function GeografiVolcanoModel() {
   const [scenario, setScenario] = useState<"shield" | "stratovolcano">("shield");
@@ -78,7 +78,7 @@ function GeografiVolcanoModel() {
     </ModelFrame>
   );
 }
-function AdvancedVolcanoModel({ showSeismicModes = false }: { showSeismicModes?: boolean } = {}) {
+function AdvancedVolcanoModel({ showSeismicModes = false, title = "Magmakjemi, utbruddsdynamikk og geofarer" }: { showSeismicModes?: boolean; title?: string } = {}) {
   const [scenario, setScenario] = useState<VolcanoScenario>("stratovolcano");
   const vmId = useId().replace(/:/g, "");
 
@@ -258,7 +258,7 @@ function AdvancedVolcanoModel({ showSeismicModes = false }: { showSeismicModes?:
     <ModelFrame
       stackToolbar
       kicker="Interaktiv vulkansimulator"
-      title="Magmakjemi, utbruddsdynamikk og geofarer"
+      title={title}
       lead="Prøv hvordan silikat (SiO₂), gass og temperatur styrer utbruddet, og hvordan overvåking med tremor, GNSS og SO₂ brukes til varsling."
       toolbar={
         <div className="flex flex-wrap gap-1.5">

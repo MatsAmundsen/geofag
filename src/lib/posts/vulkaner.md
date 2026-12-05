@@ -54,7 +54,7 @@ Ved midthavsrygger blir magmaen basaltisk, og utbruddene er rolige (*effusive*).
 
 Når magma stiger og kjøles, krystalliserer mineralene med lite SiO₂ først. Tunge krystaller kan synke ut av smelten, og det kalles *fraksjonering*. Resten av smelten blir derfor rikere på SiO₂. Magma som smelter eller tar opp kontinentalskorpe, blir også rikere på SiO₂.
 
-Jo mer SiO₂ magmaen inneholder, desto seigere er den. Byggesteinene av silisium og oksygen kobles sammen i kjeder og nettverk, og smelten flyter tregere. Seig magma holder på gassen. Det ser du i tabellen under.
+Jo mer SiO₂ magmaen inneholder, desto seigere er den. Byggesteinene av silisium og oksygen kobles sammen i kjeder og nettverk, og smelten flyter tregere. Seig magma holder på gassen. Figur 3.1 viser hva som skjer med gassboblene når magmaen stiger: i basalt slipper de ut, mens seig ryolitt holder på dem. Tallene for SiO₂, temperatur og utbruddsstil ser du i tabellen under figuren.
 
 ```widget
 MagmaViscosity
@@ -80,7 +80,7 @@ SjekkVulkaner1
 
 ## Vulkantyper og landformer
 
-Magmaens egenskaper styrer både utbruddet og formen på vulkanen. Vi skiller mellom tre hovedtyper vulkaner, skjoldvulkan, stratovulkan og sinderkjegle, og i tillegg kalderaer.
+Magmaens egenskaper styrer både utbruddet og formen på vulkanen. Vi skiller mellom tre hovedtyper vulkaner, skjoldvulkan, stratovulkan og sinderkjegle, og i tillegg kalderaer. Figur 3.2 viser hvordan formen henger sammen med magmaens egenskaper.
 
 ```widget
 VolcanoTypes
@@ -112,6 +112,8 @@ En *sinderkjegle* (scoria cone) er en mindre, bratt haug, sjelden over 300–400
 
 **Eksempel:** Parícutin i Mexico, som vokste opp på en åker i 1943 (Foshag og González, 1956).
 
+Hvordan en kaldera dannes, ser du i figur 3.3. Der synker toppen inn når magmakammeret tømmes.
+
 ```widget
 CalderaFormation
 ```
@@ -120,7 +122,7 @@ CalderaFormation
 
 Et krater er åpningen der materiale kommer ut. En *kaldera* er en stor innsynkning. Den oppstår når et magmakammer tømmes så raskt at taket over kammeret faller ned. Et *magmakammer* er et stort område i jordskorpa der magma samler seg før et utbrudd.
 
-Kalderaer kan være noen kilometer brede. Crater Lake i Oregon ble dannet da vulkanen Mount Mazama hadde et stort utbrudd for ca. 7700 år siden (USGS, u.å.-f). Santorini i Hellas fikk kalderaen sin ved et utbrudd ca. 1600 f.Kr. (Friedrich mfl., 2006). Andre kalderaer er titalls kilometer brede, som Toba på Sumatra og Yellowstone i USA. Begge har hatt utbrudd som kastet ut mer enn 1000 km³ tefra. Et så stort utbrudd kalles et *superutbrudd*, og vulkaner som har hatt et superutbrudd, kaller vi ofte *supervulkaner*. Det er altså vulkanen som er en supervulkan, ikke selve utbruddet.
+Kalderaer kan være noen kilometer brede. Crater Lake i Oregon ble dannet da vulkanen Mount Mazama hadde et stort utbrudd for ca. 7700 år siden (USGS, u.å.-f). Santorini i Hellas fikk kalderaen sin ved et utbrudd ca. 1600 f.Kr. (Friedrich mfl., 2006). Andre kalderaer er titalls kilometer brede, som Toba på Sumatra og Yellowstone i USA. Begge har hatt utbrudd som kastet ut mer enn 1000 km³ tefra. Et så stort utbrudd kalles et *superutbrudd*, og vulkaner som har hatt et superutbrudd, kaller vi ofte *supervulkaner*. Det er altså vulkanen som er en supervulkan, ikke selve utbruddet. Figur 3.4 viser en hotspot under en plate som glir over den, og hvordan det gir en kjede av vulkaner.
 
 ```widget
 HotspotPlume
@@ -153,6 +155,8 @@ Askesøylen kan deles i fire soner, nedenfra og opp. Det er ikke trinn som komme
 3. **Oppdriftssonen:** Søylen suger inn luft. Lufta varmes opp, blandingen blir lettere enn lufta rundt, og søylen stiger inn i stratosfæren.
 4. **Paraplysky (umbrella cloud):** Når søylen ikke stiger lenger, brer asken seg ut til siden. Vinden kan føre den langt av gårde.
 
+Figur 3.5 viser de fire sonene i den samme askesøylen.
+
 ```widget
 VolcanoEruptionAnatomy
 ```
@@ -179,7 +183,7 @@ Tre forhold virket sammen:
 
 Islands meteorologiske institutt (Veðurstofa Íslands) overvåker utbruddene på Reykjaneshalvøya, ved Fagradalsfjall 2021–2023 og Sundhnúkur 2023–2025 (Veðurstofa Íslands, u.å.). Disse utbruddene er annerledes. Her kommer basaltisk magma med ca. 48 prosent SiO₂ opp langs sprekker, uten isbre over. Tyntflytende basalt avgasser i fontener og lavastrømmer. Asken når ikke stratosfæren, og utbruddene har så langt ikke truet flytrafikken. Lavaen kan likevel true hus og infrastruktur, som i Grindavík.
 
-Nå kan vi svare på spørsmålet fra starten. Eyjafjallajökull hadde andesittisk (intermediær) magma med ca. 58 prosent SiO₂ under en isbre. Møtet med vannet gjorde utbruddet eksplosivt og asken svært finkornet, og vinden førte den mot Europa. Fagradalsfjall og Sundhnúkur har basalt på tørt land, og lavaen renner ut uten store askeskyer.
+Nå kan vi svare på spørsmålet fra starten. Eyjafjallajökull hadde andesittisk (intermediær) magma med ca. 58 prosent SiO₂ under en isbre. Møtet med vannet gjorde utbruddet eksplosivt og asken svært finkornet, og vinden førte den mot Europa. Fagradalsfjall og Sundhnúkur har basalt på tørt land, og lavaen renner ut uten store askeskyer. Figur 3.6 setter de to typene utbrudd ved siden av hverandre.
 
 ```widget
 IcelandContrast
@@ -189,7 +193,7 @@ IcelandContrast
 
 Chris Newhall og Steve Self innførte i 1982 en skala for styrken på vulkanutbrudd, *vulkansk eksplosivitetsindeks* (Volcanic Explosivity Index, VEI). Skalaen går fra 0 til 8. Den bygger mest på hvor mye tefra utbruddet kaster ut, og hvor høyt askesøylen når. Fra VEI 2 og oppover betyr hvert trinn ca. ti ganger mer tefra. Fra VEI 1 til VEI 2 er spranget større, ca. hundre ganger (Newhall og Self, 1982).
 
-Kolonnen «Utbruddstype» viser hvilken type utbrudd som er vanlig på hvert trinn. Typene er oppkalt etter steder der de er typiske: Hawaii og øyene Stromboli og Vulcano i Italia. Pliniansk kommer fra Plinius, som du har lest om over. Sub- betyr «under», og ultra- betyr «over».
+Kolonnen «Utbruddstype» viser hvilken type utbrudd som er vanlig på hvert trinn. Typene er oppkalt etter steder der de er typiske: Hawaii og øyene Stromboli og Vulcano i Italia. Pliniansk kommer fra Plinius, som du har lest om over. Sub- betyr «under», og ultra- betyr «over». Figur 3.7 viser skalaen som stolper. Tabellen under figuren gir tefravolum, søylehøyde og eksempler på hvert trinn.
 
 ```widget
 VeiScale
@@ -215,10 +219,10 @@ SjekkVulkaner3
 
 ## Vulkanske farer og klima
 
-Lavastrømmer beveger seg ofte sakte nok til at folk kan komme seg unna. De største skadene kommer fra andre prosesser.
+Lavastrømmer beveger seg ofte sakte nok til at folk kan komme seg unna. De største skadene kommer fra andre prosesser. Figur 3.8 viser farene én etter én i det samme landskapet: askesøyle og askefall, pyroklastisk strøm, lahar, gass og lava. Legg merke til hvor langt ut i landskapet hver av dem kan nå.
 
 ```widget
-VolcanicHazards
+G1VulkanFarer
 ```
 
 ### 1. Pyroklastiske strømmer
@@ -231,11 +235,19 @@ En *lahar* er en blanding av vulkansk aske, stein og vann som følger elvedaler.
 
 I Armero i Colombia i 1985 smeltet et utbrudd på Nevado del Ruiz en del av isbreen på toppen. Laharene nådde Armero, ca. 45 km fra vulkanen. Over 23 000 mennesker mistet livet. Hvorfor så mange omkom, ser vi på i delen om forebygging og tilpasning.
 
-### 3. Vulkansk vinter
+### 3. Askefall
+
+Av tefraen som skytes opp, faller de største bitene ned nær krateret, mens den fineste asken, med korn mindre enn 2 mm, kan føres med vinden over hundrevis av kilometer. Askefall er derfor den vulkanske faren som rammer størst områder og skjer oftest. Laget blir tykkest nær vulkanen og tynnere lenger unna. Vulkansk aske er ikke aske fra et bål, men skarpe biter av stein og vulkansk glass. Selv noen millimeter kan skade avlinger, tette vann- og avløpsanlegg, gi kortslutning i strømnettet og gjøre veiene glatte. Våt aske kan veie omtrent dobbelt så mye som tørr aske, og flate tak er mest utsatt for å falle sammen (USGS, u.å.-i). Det skjedde mange steder etter Pinatubo i 1991, som du kan lese om under «Forebygging og tilpasning». Hvorfor asken er farlig for fly, så du i delen om Eyjafjallajökull.
+
+### 4. Vulkanske gasser
+
+Magma inneholder oppløste gasser, og de slipper ut når trykket avtar på vei opp. Mest er det vanndamp, som er ufarlig, men vulkaner slipper også ut karbondioksid (CO₂), svoveldioksid (SO₂) og hydrogensulfid (H₂S). Kald CO₂ er tyngre enn luft og kan renne ned i forsenkninger i terrenget. Der kan gassen samle seg i dødelige mengder, uten farge og uten lukt. Ved mer enn ca. 15 prosent CO₂ i lufta blir folk raskt bevisstløse og kan dø. SO₂ irriterer øyne og luftveier og kan gi sur nedbør og vulkansk smog med vinden, slik som ved Kīlauea på Hawaii (USGS, u.å.-h). Gass kan sive ut fra bakken også i lange perioder uten utbrudd.
+
+### 5. Vulkansk vinter
 
 Grov aske faller ut av lufta i løpet av dager og uker. Svoveldioksid (SO₂) kan bli værende i stratosfæren. Der reagerer SO₂ med vanndamp og danner små dråper av svovelsyre (H₂SO₄). Dråpene sprer sollys, og mindre sol når bakken (Robock, 2000). Kjøligere klima etter store utbrudd kalles *vulkansk vinter*.
 
-Da Tambora i Indonesia hadde et utbrudd i april 1815 (VEI 7; Oppenheimer, 2003), kom svovel opp i stratosfæren. Året etter, 1816, kalles «året uten sommer». Frost og snø i juli og august ødela avlinger i Europa og Nord-Amerika. Pinatubo på Filippinene hadde et stort utbrudd i 1991. De neste ca. tre årene var temperaturen ved jordoverflaten i gjennomsnitt ca. 0,5 °C lavere, og på det meste ca. 0,7 °C lavere (Newhall mfl., 1997; USGS, u.å.-c).
+Da Tambora i Indonesia hadde et utbrudd i april 1815 (VEI 7; Oppenheimer, 2003), kom svovel opp i stratosfæren. Året etter, 1816, kalles «året uten sommer». Frost og snø i juli og august ødela avlinger i Europa og Nord-Amerika. Pinatubo på Filippinene hadde et stort utbrudd i 1991. De neste ca. tre årene var temperaturen ved jordoverflaten i gjennomsnitt ca. 0,5 °C lavere, og på det meste ca. 0,7 °C lavere (Newhall mfl., 1997; USGS, u.å.-c). Figur 3.9 viser hvordan svoveldampen i stratosfæren sprer sollys, og hvordan temperaturen ved bakken kan synke etter et stort utbrudd.
 
 ```widget
 VolcanicWinter
@@ -260,11 +272,22 @@ Vulkaner gir ofte målbare signaler før et utbrudd (Sigurdsson mfl., 2015). Obs
 
 Målingene brukes i fargekoder for luftfart: grønn, gul, oransje og rød. Kodene administreres av FNs organisasjon for sivil luftfart (International Civil Aviation Organization, ICAO). Observatoriene sender også et eget varsel til flyselskapene (Volcano Observatory Notice for Aviation, VONA). Da kan flygninger legges om før asken når luftkorridorene.
 
-Les mer om jordskjelv i [Jordskjelv og jordas indre](/geofag-1/jordskjelv) og om tsunamier i [Tsunami](/geofag-1/tsunami#hva-er-en-tsunami).
+Fargene har faste betydninger (USGS, u.å.-g):
+
+| Fargekode | Betydning |
+| --- | --- |
+| Grønn | Vulkanen er i sin vanlige, rolige tilstand. |
+| Gul | Uro over det vanlige bakgrunnsnivået. |
+| Oransje | Økende uro med større sannsynlighet for utbrudd, men tidspunktet er usikkert. Eller et utbrudd er i gang med lite eller ingen aske. |
+| Rød | Et utbrudd med mye aske er nært forestående eller i gang. |
+
+Fargekoden handler om faren for luftfarten. Faren på bakken kan derfor være stor selv om koden ikke er rød, for eksempel når en lavastrøm nærmer seg en vei. Figur 3.10 følger en tenkt vulkan fra grønn til rød. Se hvordan signalene kommer i en bestemt rekkefølge: først heving, så jordskjelv som blir grunnere, og til slutt mer gass og varme. Ikke alle vulkaner følger denne rekkefølgen, og noen utbrudd kommer med kort varsel.
 
 ```widget
-VolcanoMonitoring
+G1VulkanVarsling
 ```
+
+Les mer om jordskjelv i [Jordskjelv og jordas indre](/geofag-1/jordskjelv) og om tsunamier i [Tsunami](/geofag-1/tsunami#hva-er-en-tsunami).
 
 ## Forebygging og tilpasning
 
@@ -294,6 +317,8 @@ Lavastrømmer går sakte, og noen ganger kan de ledes bort.
 
 Barrierene viser både at tiltakene virker, og at de har grenser. En voll kan lede lava bort, men den kan ikke stoppe lava som kommer opp på feil side av vollen.
 
+I figur 3.11 kan du selv prøve hvordan silikat, gass og temperatur styrer utbruddet, og hvordan overvåking brukes til varsling.
+
 ```widget
 VolcanoModel
 ```
@@ -314,3 +339,57 @@ Norge har én aktiv vulkan: **Beerenberg på Jan Mayen**, 2272 meter over havet.
 - Type: Stratovulkan, isdekket
 - Siste utbrudd: 1985
 - Kjente utbrudd: 1970 og 1985
+
+Figur 3.12 viser hvor Jan Mayen ligger mellom Mohnsryggen og Kolbeinseyryggen, og at Beerenberg er en isdekket stratovulkan.
+
+## Viktige faglige begreper
+
+**Viskositet:** En væskes motstand mot å flyte. Den øker med silikatinnholdet (SiO₂) og synker med temperaturen.
+
+**Skjoldvulkan:** Stor, slak vulkan bygd av tyntflytende basaltisk lava.
+
+**Stratovulkan:** Bratt, lagdelt vulkankjegle bygd opp av vekslende lag av seig lava og tefra.
+
+**Sinderkjegle (scoria cone):** Liten, bratt haug av slagg og sinder rundt åpningen.
+
+**Kaldera:** Stor, sirkulær innsynkning, ofte 5–50 km bred, som oppstår når taket over et delvis tømt magmakammer faller ned.
+
+**Hotspot:** Langvarig, varm sone under platen som leverer magma mens platen glir over.
+
+**Freatomagmatisme:** Eksplosivt utbrudd når magma møter vann eller is, som ved Eyjafjallajökull.
+
+**Paraplysky (umbrella cloud):** Askeskyen som brer seg ut til siden når søylen ikke stiger lenger.
+
+**VEI:** Vulkansk eksplosivitetsindeks (Volcanic Explosivity Index), en skala fra 0 til 8 for hvor mye tefra som kastes ut, og hvor høyt søylen når.
+
+**Pyroklastisk strøm (pyroclastic density current, PDC):** Varm strøm av gass, aske og stein (vanligvis 200–700 °C) som beveger seg raskt nedover vulkanen, vanligvis raskere enn 80 km/t.
+
+**Lahar:** Vulkansk slamstrøm av aske, stein og vann som følger elvedaler.
+
+**Tefra:** Alt fast materiale som slynges ut av en vulkan, fra fin aske til store blokker.
+
+**Askefall:** Tefra som faller ned over et område med vinden. Laget er tykkest nær vulkanen.
+
+**Vulkanske gasser:** Gasser som slipper ut av magmaen, særlig vanndamp, CO₂ og SO₂. CO₂ er tyngre enn luft og kan samle seg i forsenkninger.
+
+**Vulkansk vinter:** Kjøligere klima etter store utbrudd, fordi svovelsyredråper i stratosfæren sprer sollys.
+
+**Harmonisk tremor:** Jevn, lavfrekvent risting fra magma og gass som strømmer i sprekker.
+
+**Fargekode for luftfart:** Varsel i fire nivåer, grønn, gul, oransje og rød, som forteller hvor urolig en vulkan er og om det er aske i lufta.
+
+**Farekart:** Kart som viser hvilke områder som kan bli rammet av lava, aske, pyroklastiske strømmer og laharer.
+
+**Lavabarriere:** Voll av stein og løsmasser som skal lede en lavastrøm bort fra hus og infrastruktur.
+
+## Sammendrag
+
+```widget
+SammendragVulkaner
+```
+
+## Test deg selv
+
+```widget
+QuizVulkaner
+```

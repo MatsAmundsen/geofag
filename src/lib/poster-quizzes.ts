@@ -1564,6 +1564,17 @@ export const QUIZ_VULKANER: QuizQuestion[] = [
     answer: 3,
     explain: "Typen bestemmes av oppbygningen. Beerenberg er bygd av vekslende lag av lava og tefra, og den har bratte sider.",
   },
+  {
+    prompt: "Et observatorium endrer fargekoden for luftfart fra gul til oransje. Hva betyr det?",
+    options: [
+      "Uroen øker og et utbrudd er mer sannsynlig, men tidspunktet er usikkert, eller et utbrudd er i gang med lite aske",
+      "Et utbrudd med mye aske er i gang, og flyene må stå",
+      "Vulkanen har gått tilbake til sin vanlige, rolige tilstand",
+      "Lavaen har nådd bebyggelse",
+    ],
+    answer: 0,
+    explain: "Grønn er vanlig, rolig tilstand. Gul er uro over bakgrunnsnivået. Oransje er økende uro med større sjanse for utbrudd, eller et utbrudd med lite aske. Rød betyr at et utbrudd med mye aske er nært forestående eller i gang.",
+  },
 ];
 
 export const QUIZ_JORDSKJELV: QuizQuestion[] = [
@@ -1666,6 +1677,28 @@ export const QUIZ_JORDSKJELV: QuizQuestion[] = [
     explain:
       "Vi kan ikke endre faren, men vi kan redusere sårbarheten og eksponeringen. En poengmodell gir en relativ indeks, ikke en målt sannsynlighet.",
   },
+  {
+    prompt: "Hvorfor kan et hus på bløt leire riste mer enn et hus på fast fjell like langt fra episenteret?",
+    options: [
+      "Bølgene går saktere i bløte masser, så energien hoper seg opp og utslagene blir større.",
+      "Bølgene går raskere i leire og når fram før de er svekket.",
+      "Leire stopper P-bølgene, så bare overflatebølgene kommer fram.",
+    ],
+    answer: 0,
+    explain:
+      "Når bølgene går fra fast fjell over i bløte masser, går de saktere. Energien forsvinner ikke, så bakken må bevege seg mer. Bølgene kan også bli fanget i laget, slik at det rister lenger.",
+  },
+  {
+    prompt: "Hva er blindsonen ved tidlig varsling av jordskjelv?",
+    options: [
+      "Området nær episenteret der rystelsene kommer før varselet er klart.",
+      "Området der seismografene ikke registrerer P-bølgene.",
+      "Området på den andre siden av jorda der S-bølgene ikke kommer fram.",
+    ],
+    answer: 0,
+    explain:
+      "Varselet må først beregnes ut fra de første P-bølgene. Nær episenteret når S-bølgene og overflatebølgene fram før det, så der får folk nesten ingen varsel. Skyggesonen på den andre siden av jorda er noe annet.",
+  },
 ];
 
 export const QUIZ_SJEKK_JORDSKJELV_1: QuizQuestion[] = [
@@ -1740,6 +1773,17 @@ export const QUIZ_SJEKK_JORDSKJELV_3: QuizQuestion[] = [
     answer: 1,
     explain:
       "Det er utslaget, ikke farten, som avgjør hvor mye bakken rister. Og S-bølger går ikke gjennom væske.",
+  },
+  {
+    prompt: "Hvordan beveger bakken seg i en Rayleigh-bølge?",
+    options: [
+      "I ellipser, omtrent som i en havbølge, og bevegelsen avtar nedover.",
+      "Bare sidelengs, på tvers av bølgeretningen.",
+      "Bare fram og tilbake i bølgeretningen, som i en P-bølge.",
+    ],
+    answer: 0,
+    explain:
+      "Rayleigh-bølgen ruller langs overflaten, og partiklene går i ellipser. Det er Love-bølgen som rister bakken sidelengs.",
   },
 ];
 
@@ -4263,6 +4307,16 @@ export const QUIZ_SJEKK_VULKANER_4: QuizQuestion[] = [
     ],
     answer: 2,
     explain: "Grov aske faller ut i løpet av dager og uker. Det er SO₂ som danner svovelsyredråper i stratosfæren og gir kjøling i noen år.",
+  },
+  {
+    prompt: "Hvorfor er det farlig å oppholde seg i en forsenkning i terrenget nær en vulkan som slipper ut gass?",
+    options: [
+      "CO₂ er tyngre enn luft og kan samle seg der i dødelige mengder",
+      "SO₂ synker alltid ned og blir til lava",
+      "Aske samler seg bare i forsenkninger",
+    ],
+    answer: 0,
+    explain: "Kald CO₂ er tyngre enn luft og kan renne ned i forsenkninger. Gassen har verken farge eller lukt. Ifølge USGS kan luft med mer enn ca. 15 prosent CO₂ raskt gjøre folk bevisstløse og ta livet av dem.",
   },
 ];
 

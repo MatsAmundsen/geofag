@@ -2479,7 +2479,7 @@ export function TransformDiagram() {
  * Vises bare på Vulkaner (injeksjonen krever Eyjafjallajökull).
  * Kort Hawaii-kjede uten dybdetall som biblioteket ikke belegger.
  */
-export function HotspotPlumeDiagram() {
+export function HotspotPlumeDiagram({ heading = "En varm sone under platen" }: { heading?: string } = {}) {
   const motion = useAnimationPlaying();
   const isPlaying = motion.playing;
   const [ageMa, setAgeMa] = useState(6);
@@ -2524,7 +2524,7 @@ export function HotspotPlumeDiagram() {
   return (
     <Diagram
       title="Hotspots og Hawaii-kjeden"
-      heading="En varm sone under platen"
+      heading={heading}
       caption="En hotspot er en langvarig, varm sone under platen. Platen glir over, og øyene blir eldre i bevegelsesretningen. Hvor dypt røttene sitter, er omdiskutert."
       viewBox="0 0 940 480"
       wide
