@@ -55,7 +55,7 @@ NatIsotop
 |---|---|---|---|---|
 | Karbon-12, ¹²₆C | 6 | 6 | 12 | Ja |
 | Karbon-13, ¹³₆C | 6 | 7 | 13 | Ja |
-| Karbon-14, ¹⁴₆C | 6 | 8 | 14 | Nei, halveringstid ca. 5700 år |
+| Karbon-14, ¹⁴₆C | 6 | 8 | 14 | Nei, halveringstid ca. 5730 år |
 
 ### Radioaktivitet: kjerner som omdannes
 
@@ -79,7 +79,7 @@ Historien viser hvordan en uventet observasjon kan bli starten på et helt nytt 
 Ikke alle isotoper er radioaktive. Oksygen har for eksempel de stabile isotopene oksygen-16 og oksygen-18. Vann med det lette oksygen-16 fordamper lettest fra havet, og det lette oksygenet anrikes derfor i isbreene. Under istider blir det dermed forholdsvis mer oksygen-18 igjen i havet (Mangerud, 2024). Forskere måler forholdet mellom de to isotopene i kalkskall fra borkjerner i dyphavet og bruker det til å følge vekslingen mellom istider og mellomistider (Mangerud, 2024). Figuren under er hentet fra Geofag 2 og viser hvordan de to isotopene fordeles.
 
 ```widget
-OxygenIsotope
+NatOksygenIsotop
 ```
 
 Poenget her er at isotoper av samme grunnstoff har samme kjemi, men ulik masse. Små forskjeller i masse kan gi målbare spor i naturen, selv når ingen av isotopene er radioaktive.
@@ -162,7 +162,7 @@ Halveringstidene varierer enormt fra stoff til stoff, fra brøkdeler av et sekun
 | Cesium-137 | β⁻ og γ | ca. 30 år | Nedfall etter Tsjornobyl |
 | Americium-241 | α | ca. 430 år | Røykvarslere |
 | Radium-226 | α | ca. 1600 år | Berggrunn med uran |
-| Karbon-14 | β⁻ | ca. 5700 år | Datering av organisk materiale |
+| Karbon-14 | β⁻ | ca. 5730 år | Datering av organisk materiale |
 | Kalium-40 | β⁻ og elektroninnfangning | ca. 1,25 milliarder år | Mat og kroppen vår |
 | Uran-238 | α | ca. 4,5 milliarder år | Berggrunn |
 
@@ -293,8 +293,9 @@ NatDosestige
 
 | Situasjon | Effektiv dose |
 |---|---|
-| Vanlig tannrøntgen, ett bilde | under 0,0015 mSv |
+| Tannrøntgen, ett bilde | under 0,0015 mSv |
 | Røntgen av lunger, armer eller bein | under 0,1 mSv |
+| Grense for allmennheten fra planlagt strålebruk | 1 mSv per år |
 | De fleste CT-undersøkelser | 1–10 mSv |
 | Gjennomsnittlig årsdose i Norge | 5,2 mSv |
 | Dosegrense per år for yrkeseksponerte | 20 mSv |

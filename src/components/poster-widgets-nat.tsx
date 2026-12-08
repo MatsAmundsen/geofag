@@ -9,13 +9,18 @@ import { lazyWithReload as lazy } from "@/lib/lazy-with-reload";
  * Kap. 7 Radioaktivitet:
  * - NatHalvering → GtHalveringFigur (Geofag 1, figur 7.6), her figur 7.3.
  * - NatHalveringstidLab → HalveringstidFigur (geotid-figurer.tsx), her figur 7.4.
- * OxygenIsotope (Geofag 2, paleo.tsx) brukes direkte uten nummer i en Innblikk-boks.
+ * - NatOksygenIsotop → OxygenIsotopeDiagram (Geofag 2, paleo.tsx), uten nummer i Innblikk-boksen
+ *   «Stabile isotoper som klimaarkiv» i 7.1, med naturfag-overskrift (A2).
  */
 const GtHalveringFigur = lazy(() =>
   import("@/components/diagrams/gt-halvering-figur").then((m) => ({ default: m.GtHalveringFigur })),
 );
 const HalveringstidFigur = lazy(() =>
   import("@/components/diagrams/geotid-figurer").then((m) => ({ default: m.HalveringstidFigur })),
+);
+
+const OxygenIsotopeDiagram = lazy(() =>
+  import("@/components/diagrams/paleo").then((m) => ({ default: m.OxygenIsotopeDiagram })),
 );
 
 const NatIsotopFigur = lazy(() =>
@@ -65,6 +70,9 @@ export const POSTER_WIDGETS_NAT: Record<string, () => JSX.Element> = {
       heading="Figur 7.4 – Utforsk halveringstid for fire dateringsmetoder"
       tilfeldig
     />
+  ),
+  NatOksygenIsotop: () => (
+    <OxygenIsotopeDiagram heading="δ¹⁸O: To oksygenisotoper, to motsatte arkiver" />
   ),
   NatIsotop: () => <NatIsotopFigur />,
   NatSkjerming: () => <NatSkjermingFigur />,
