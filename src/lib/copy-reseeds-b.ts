@@ -13,6 +13,7 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g1-vulkaner-trinnfigurer-2026-12-05", slug: "vulkaner", stale: ["\nVolcanicHazards\n"] },
   // Geografi kapittel 2: nye trinnfigurer (jordas indre og konveksjon, rygg, subduksjon, kollisjon, transform, jordskjelv, vulkan, varmeflekk og Norge), figurnumre 2.1–2.17 og tekst om P- og S-bølger, silika, landhevning og jordskjelv i Norge.
   { flag: "geo-indre-krefter-trinnfigurer-kap2-2026-12-05", slug: "geo-indre-krefter", stale: ["Fartskontrollen regner om"] },
+  { flag: "g1-landformer-trinnfigurer-kap9-2026-12-08", slug: "landformer", stale: ["\nForvitringsformer\n"] },
   // Geografi kapittel 6: nye trinnfigurer (strøm, bestand og lager, fiskeforvaltning, mineraler, petroleum, vannkraft, jordvern), figurnumre 6.1–6.12 og tekst om jordvern og vannkraft.
   { flag: "geo-ressurser-trinnfigurer-kap6-2026-12-05", slug: "geo-ressurser", stale: ["deler forklaringen i fem trinn"] },
   // Geografi kapittel 5: nye trinnfigurer (risiko, skredtyper, fjellskred, snøskred, kvikkleire, flom og overvann), figurnumre 5.2–5.12 og tekst om overvåking og klimaendringer i Norge.

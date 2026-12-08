@@ -1803,6 +1803,12 @@ export const KILDER = {
       href: "https://opentextbc.ca/physicalgeology2ed/chapter/13-3-stream-erosion-and-deposition/",
     },
     {
+      prefix: "Lauritzen, S.-E. (2026, 14. september). ",
+      italic: "Karst",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/karst",
+    },
+    {
       prefix: "Egholm, D. L., Nielsen, S. B., Pedersen, V. K., & Lesemann, J.-E. (2009). Glacial effects limiting mountain height. ",
       italic: "Nature, 460",
       suffix: "(7257), 884–887.",
