@@ -33,6 +33,7 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g1-ressurser-trinnfigurer-kap13-2026-12-08", slug: "geologiske-ressurser", stale: ["\nPetroleumSystem\n"] },
   { flag: "geo-befolkning-feltarbeid-sist-2026-12-03", slug: "geo-befolkning", stale: [" år i figur 10.8"] },
   { flag: "geo-indre-krefter-feltarbeid-sist-2026-12-03", slug: "geo-indre-krefter", stale: ["len i figur 3.5"] },
+  { flag: "g1-feltarbeid-trinnfigurer-kap14-2026-12-08", slug: "feltarbeid", stale: ["\nFieldworkIllustration\n"] },
   { flag: "geo-landskap-feltarbeid-sist-2026-12-03", slug: "geo-landskap", stale: ["024). Figur 4.1"] },
   { flag: "geo-migrasjon-feltarbeid-sist-2026-12-03", slug: "geo-migrasjon", stale: ["under figur 11.3"] },
   { flag: "geo-naering-feltarbeid-sist-2026-12-03", slug: "geo-naering", stale: ["Figur 9.2 viser e"] },

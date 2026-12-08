@@ -216,7 +216,7 @@ function FeltCell({
   );
 }
 
-export function FeltbokDiagram() {
+export function FeltbokDiagram({ heading }: { heading?: string } = {}) {
   const uid = useId().replace(/:/g, "");
   const cols = [
     { label: "ID", value: "R-01", w: 88 },
@@ -234,7 +234,7 @@ export function FeltbokDiagram() {
 
   return (
     <FigureFrame
-      heading="Feltbok · eksempel"
+      heading={heading ?? "Feltbok · eksempel"}
       caption="Feltbok med GPS-punkt. Én rad: ID, tid, koordinater, måling, usikkerhet i posisjonen."
     >
       <ScrollFrame label="Feltbok · eksempel" fade="var(--color-card)">
