@@ -2291,6 +2291,34 @@ export const QUIZ_BERGARTER: QuizQuestion[] = [
 
 export const QUIZ_VANN_OG_FLOM: QuizQuestion[] = [
   {
+    prompt: "Hvorfor får Ottadalen så lite nedbør, mens det faller mye på Jostedalsbreen like ved?",
+    options: [
+      "Ottadalen ligger i regnskygge på lesiden av fjellene",
+      "Ottadalen ligger lavere og får derfor mer fordampning",
+      "Det kommer aldri fronter til Ottadalen",
+      "Breen lager sin egen nedbør",
+    ],
+    answer: 0,
+    explain: "Fuktig luft fra vest stiger og gir nedbør på luvsiden. På lesiden synker lufta, blir varmere og tørrere, og det blir regnskygge. I Ottadalen er årsnedbøren ned mot 200 mm.",
+  },
+  {
+    prompt: "Det regner på et fjell rett på et vannskille. Hva skjer med vannet?",
+    options: [
+      "Alt renner til den største elva i nærheten",
+      "Vannet renner i hver sin retning og havner i ulike vassdrag",
+      "Vannet blir liggende på toppen",
+      "Alt vannet fordamper",
+    ],
+    answer: 1,
+    explain: "Et vannskille er grensen mellom to nedbørfelt. Regn som faller på hver side av det, renner i hver sin retning og havner i ulike bekker og elver.",
+  },
+  {
+    prompt: "Et nedbørfelt får 1000 mm nedbør i løpet av et år, og 300 mm fordamper. Lagrene er like store ved slutten av året som ved starten. Hvor stor er avrenningen?",
+    options: ["300 mm", "700 mm", "1000 mm", "1300 mm"],
+    answer: 1,
+    explain: "Nedbør = avrenning + fordampning ± endring i lagrene. Når lagrene er uendret, blir avrenningen 1000 mm − 300 mm = 700 mm. Tallene er et konstruert eksempel.",
+  },
+  {
     prompt: "Etter tretrinnsstrategien: Hva skal skje med vannet ved et styrtregn på mer enn 40 mm?",
     options: [
       "Alt skal infiltrere der det treffer bakken",

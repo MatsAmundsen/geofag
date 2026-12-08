@@ -8,7 +8,7 @@ const POST = les("./posts/vann-og-flom.md");
 const WIDGETS = les("../components/poster-widgets-vf.tsx");
 const RENDERER = les("../components/poster-widget-renderer.tsx");
 const KAP = 11;
-const ANTALL = 6;
+const ANTALL = 8;
 
 /** Widget-id → figurnummer, lest fra registreringene i poster-widgets-vf.tsx. */
 function figurnumre(): Map<string, number> {
@@ -80,7 +80,7 @@ describe("vann-og-flom-figurnummer", () => {
 });
 
 describe("vann-og-flom-trinnfigurer", () => {
-  for (const navn of ["vf-tette-flater", "vf-magasin"]) {
+  for (const navn of ["vf-nedbortyper", "vf-nedborfelt", "vf-tette-flater", "vf-magasin"]) {
     it(`${navn}: faser, status og bilder passer sammen`, () => {
       const src = les(`../components/diagrams/${navn}-figur.tsx`);
       const faser = JSON.parse(/faser: (\[[^\]]*\])/.exec(src)![1]!) as string[];
@@ -115,7 +115,15 @@ describe("vann-og-flom-tekst og kilder", () => {
   });
 
   it("nye begreper og reseed-flagg er på plass", () => {
-    for (const b of ["Tretrinnsstrategien", "Flomvei"]) {
+    for (const b of [
+      "Tretrinnsstrategien",
+      "Flomvei",
+      "Frontnedbør",
+      "Orografisk nedbør",
+      "Regnskygge",
+      "Nedbørfelt",
+      "Vannskille",
+    ]) {
       assert.match(POST, new RegExp(`\\*\\*${b}:\\*\\*`), b);
     }
     assert.match(
@@ -131,6 +139,14 @@ describe("vann-og-flom-tekst og kilder", () => {
     const bolk = kilder.slice(start, kilder.indexOf("\n  ],", start));
     const par: [string, string][] = [
       ["https://snl.no/overvannsh%C3%A5ndtering", "(Torgersen, 2026)"],
+      ["https://snl.no/frontnedb%C3%B8r", "(Sivle, 2026)"],
+      ["https://snl.no/orografisk_nedb%C3%B8r", "(MetLex, 2026a)"],
+      ["https://snl.no/vannskille", "(MetLex, 2026b)"],
+      ["https://snl.no/regnskygge", "(SNL, 2026)"],
+      ["https://snl.no/nedb%C3%B8rfelt", "(Heggstad og Rosvold, 2026)"],
+      ["https://snl.no/Glomma", "(Thorsnæs, 2026)"],
+      ["https://snl.no/byge", "(Dannevig, Bjørndalen og Sivle, 2026)"],
+      ["https://snl.no/nedb%C3%B8r", "(Dannevig, Holm og Sivle, 2026)"],
     ];
     for (const [url, sitat] of par) {
       assert.ok(bolk.includes(`href: "${url}"`), url);

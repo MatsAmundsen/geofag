@@ -1,5 +1,5 @@
 /**
- * Figur 11.5 (Geofag 1, «Vann og flom», «Tette flater og overvann»): hva som skjer med vannet når skog og myr
+ * Figur 11.7 (Geofag 1, «Vann og flom», «Tette flater og overvann»): hva som skjer med vannet når skog og myr
  * blir by, og hvordan infiltrasjon og flomveier kan dempe flomtoppen.
  *
  * Følger teksten: Når andelen tette flater øker, blir det mer overflateavrenning, mindre infiltrasjon og mindre

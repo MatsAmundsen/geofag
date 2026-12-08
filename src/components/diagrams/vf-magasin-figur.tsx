@@ -1,5 +1,5 @@
 /**
- * Figur 11.6 (Geofag 1, «Vann og flom», «Regulering og vannkraft»): et magasin med ledig plass fanger en del av
+ * Figur 11.8 (Geofag 1, «Vann og flom», «Regulering og vannkraft»): et magasin med ledig plass fanger en del av
  * flommen, slik at flomtoppen nedstrøms blir lavere, og minstevannføring sikrer vann i elva.
  *
  * Følger teksten: Har magasinet ledig plass når flommen kommer, blir flomtoppen nedstrøms lavere. Effekten blir

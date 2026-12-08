@@ -1896,6 +1896,54 @@ export const KILDER = {
   ],
   vannFlom: [
     {
+      prefix: "Dannevig, P., Bjørndalen, E., & Sivle, A. D. (2026, 14. september). ",
+      italic: "Byge",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/byge",
+    },
+    {
+      prefix: "Dannevig, P., Holm, A. K., & Sivle, A. D. (2026, 14. september). ",
+      italic: "Nedbør",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/nedb%C3%B8r",
+    },
+    {
+      prefix: "Heggstad, R., & Rosvold, K. A. (2026, 14. september). ",
+      italic: "Nedbørfelt",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/nedb%C3%B8rfelt",
+    },
+    {
+      prefix: "MetLex. (2026a, 12. oktober). ",
+      italic: "Orografisk nedbør",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/orografisk_nedb%C3%B8r",
+    },
+    {
+      prefix: "MetLex. (2026b, 14. september). ",
+      italic: "Vannskille",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/vannskille",
+    },
+    {
+      prefix: "Sivle, A. D. (2026, 29. mai). ",
+      italic: "Frontnedbør",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/frontnedb%C3%B8r",
+    },
+    {
+      prefix: "Store norske leksikon [SNL]. (2026, 14. september). ",
+      italic: "Regnskygge",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/regnskygge",
+    },
+    {
+      prefix: "Thorsnæs, G. (2026, 3. oktober). ",
+      italic: "Glomma",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/Glomma",
+    },
+    {
       prefix: "Torgersen, G. (2026, 7. desember). ",
       italic: "Overvannshåndtering",
       suffix: ". I Store norske leksikon.",
