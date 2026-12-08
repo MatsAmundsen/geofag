@@ -6,9 +6,9 @@
 
 ## En usynlig gass i kjelleren
 
-Tenk deg at familien din har lagt en liten måleboks på gulvet i kjelleren i to måneder i vintersesongen. Når svaret kommer fra laboratoriet, står det et tall med enheten Bq/m³. Tallet forteller hvor mange radonatomer som omdannes per sekund i én kubikkmeter luft. Radon er en usynlig og luktfri gass som dannes i berggrunnen, og den kan sive inn i hus gjennom sprekker og utettheter i grunnmuren (Direktoratet for strålevern og atomsikkerhet [DSA], 2020).
+Tenk deg at familien din har lagt en liten måleboks på gulvet i kjelleren i to måneder i vintersesongen. Når svaret kommer fra laboratoriet, står det et tall med enheten Bq/m³. Tallet forteller hvor mange radonatomer som omdannes per sekund i én kubikkmeter luft. Radon er en usynlig og luktfri gass som dannes i berggrunnen. Den kan sive inn i hus gjennom sprekker og utettheter i grunnmuren (Direktoratet for strålevern og atomsikkerhet [DSA], 2020).
 
-Ligger tallet over 100 Bq/m³, anbefaler DSA tiltak for å få nivået ned. Ingen oppholdsrom bør ligge over 200 Bq/m³ (DSA, u.å.-a). Radon er den største kilden til stråledose for folk flest i Norge, og DSA anslår at radon i boliger fører til rundt 300 dødsfall av lungekreft hvert år (DSA, u.å.-b). Det er altså ikke bare kjernekraftverk og atomulykker som handler om radioaktivitet. Det handler også om luften i vanlige hjem.
+Ligger tallet over 100 Bq/m³, anbefaler DSA tiltak for å få nivået ned. Ingen oppholdsrom bør ligge over 200 Bq/m³ (DSA, u.å.-a). Radon er den største kilden til stråledose for folk flest i Norge. DSA anslår at radon i boliger fører til rundt 300 dødsfall av lungekreft hvert år (DSA, u.å.-b). Radioaktivitet handler altså ikke bare om kjernekraftverk og atomulykker. Den handler også om luften i vanlige hjem.
 
 For å forstå måleresultatet må vi vite hva som skjer inne i atomkjernen, og hvordan strålingen vekselvirker med kroppen. Vi må også skille mellom enhetene becquerel, gray og sievert. I dette kapitlet bygger vi opp den kunnskapen steg for steg, fra isotoper og kjernereaksjoner til halveringstid, stråledoser og bruk av stråling i medisinen.
 
@@ -65,7 +65,7 @@ Henfallet kan ikke stoppes, framskyndes eller påvirkes med oppvarming, trykk el
 
 I 1896 undersøkte den franske fysikeren Henri Becquerel om stoffer som lyser etter belysning, også kunne sende ut røntgenstråling. Han oppdaget da at uransalter sendte ut en ny type stråling av seg selv, uten at de måtte belyses først. Strålingen gikk gjennom tynn metallfolie og svertet en fotografisk plate (Nobel Prize Outreach, u.å.; Linder, 2025). Den ble i begynnelsen kalt becquerelstråler.
 
-Marie Curie undersøkte fenomenet videre. Hun målte strålingen fra mange mineraler og fant at uranmalmen bekblende var fire til fem ganger mer aktiv enn uraninnholdet kunne forklare. Hun antok derfor at malmen inneholdt et ukjent og mer aktivt grunnstoff. Sammen med Pierre Curie fant hun i 1898 to nye grunnstoffer, polonium og radium, og i det samme arbeidet brukte de ordet radioaktivitet for første gang (Nobel Prize Outreach, u.å.). I 1903 delte Becquerel og ekteparet Curie Nobelprisen i fysikk for arbeidet med radioaktivitet (Linder, 2025). Enheten for aktivitet, becquerel, er oppkalt etter Henri Becquerel.
+Marie Curie undersøkte fenomenet videre. Hun målte strålingen fra mange mineraler og fant at uranmalmen bekblende var fire til fem ganger mer aktiv enn uraninnholdet kunne forklare. Hun antok derfor at malmen inneholdt et ukjent og mer aktivt grunnstoff. Sammen med Pierre Curie fant hun i 1898 to nye grunnstoffer, polonium og radium. I det samme arbeidet brukte de ordet radioaktivitet for første gang (Nobel Prize Outreach, u.å.). I 1903 delte Becquerel og ekteparet Curie Nobelprisen i fysikk for arbeidet med radioaktivitet (Linder, 2025). Enheten for aktivitet, becquerel, er oppkalt etter Henri Becquerel.
 
 Historien viser hvordan en uventet observasjon kan bli starten på et helt nytt fagfelt. Den viser også hvorfor vitenskapen trenger nøyaktige målinger: Curie kunne bare finne de nye grunnstoffene fordi hun målte at malmen strålte sterkere enn den skulle.
 
@@ -84,7 +84,7 @@ Poenget her er at isotoper av samme grunnstoff har samme kjemi, men ulik masse. 
 
 ## Alfa, beta og gamma
 
-De tre vanligste typene stråling fra radioaktive stoffer kalles alfa-, beta- og gammastråling, etter de tre første bokstavene i det greske alfabetet: α, β og γ (Holtebekk & Bjørnstad, 2026). Typene skiller seg fra hverandre i hva strålingen består av, hvordan kjernen endres, og hvor langt strålingen når gjennom stoff.
+De tre vanligste typene stråling fra radioaktive stoffer kalles alfa-, beta- og gammastråling, etter de tre første bokstavene i det greske alfabetet: α, β og γ (Holtebekk & Bjørnstad, 2026). De skiller seg fra hverandre på tre måter: hva strålingen består av, hvordan kjernen endres, og hvor langt strålingen når gjennom stoff.
 
 ### Alfastråling
 
@@ -94,7 +94,7 @@ En **alfapartikkel** består av to protoner og to nøytroner. Det er det samme s
 
 En kjernereaksjon er balansert når summen av nukleontallene og summen av atomnumrene er like på begge sider av pilen. Her er 226 = 222 + 4 og 88 = 86 + 2. Atomnummeret 86 forteller at datterkjernen er radon. Radongassen i kjellere stammer fra denne kjeden av henfall, som starter med uran i berggrunnen (DSA, 2020).
 
-Alfapartikler er tunge og har dobbel positiv ladning. De ioniserer mange atomer langs en kort bane og mister energien raskt. I luft når de bare noen få centimeter, og de stoppes av et papirark eller av det ytterste, døde hudlaget (U.S. Nuclear Regulatory Commission [NRC], 2020; DSA, 2023b). Utenfor kroppen er alfastråling derfor lite farlig. Kommer et alfastrålende stoff inn i kroppen, for eksempel når vi puster inn radon og datterproduktene, kan strålingen avsette mye energi i et lite område av vevet. Det er derfor radon øker risikoen for lungekreft (DSA, u.å.-b).
+Alfapartikler er tunge og har dobbel positiv ladning. De ioniserer mange atomer langs en kort bane og mister energien raskt. I luft når de bare noen få centimeter, og de stoppes av et papirark eller av det ytterste, døde hudlaget (U.S. Nuclear Regulatory Commission [NRC], 2020; DSA, 2023b). Utenfor kroppen er alfastråling derfor lite farlig. Hvis et alfastrålende stoff kommer inn i kroppen, for eksempel når vi puster inn radon og datterproduktene, kan strålingen avsette mye energi i et lite område av vevet. Det er derfor radon øker risikoen for lungekreft (DSA, u.å.-b).
 
 ### Betastråling
 
@@ -104,7 +104,7 @@ Ved **beta-minus-henfall** omdannes et nøytron i kjernen til et proton. Samtidi
 
 Elektronet skrives med nukleontall 0 og ladningstall −1, slik at regnskapet stemmer: 14 = 14 + 0 og 6 = 7 + (−1). Det finnes også **beta-pluss-henfall**, der et proton omdannes til et nøytron og kjernen sender ut et positron, elektronets antipartikkel. Fluor-18, som brukes i PET-undersøkelser, henfaller på denne måten til oksygen-18 (IAEA Nuclear Data Section, u.å.). Vi kommer tilbake til det i underkapitlet om stråling i medisinen.
 
-Betapartikler er mye lettere enn alfapartikler og når lenger. I luft kan de nå fra noen centimeter til et par meter, avhengig av energien, og i hud og vev når de noen få millimeter (DSA, 2023b; NRC, 2020). Noen millimeter aluminium, pleksiglass eller en treplate er nok til å stoppe dem (NRC, 2020).
+Betapartikler er mye lettere enn alfapartikler og når lenger. I luft kan de nå fra noen centimeter til et par meter, avhengig av energien. I hud og vev når de noen få millimeter (DSA, 2023b; NRC, 2020). Noen millimeter aluminium, pleksiglass eller en treplate er nok til å stoppe dem (NRC, 2020).
 
 ### Gammastråling
 
@@ -128,7 +128,7 @@ Mange eldre røykvarslere er ioniseringsvarslere, som inneholder en svært liten
 
 ²⁴¹₉₅Am → ²³⁷₉₃Np + ⁴₂He
 
-Inne i varsleren ioniserer alfapartiklene luften mellom to elektroder, slik at det går en svak strøm. Kommer det røykpartikler inn i kammeret, fester ionene seg til partiklene og strømmen blir svakere. Da utløses alarmen (NRC, u.å.). Alfastrålingen når ikke ut av kammeret. Varsleren skal likevel ikke åpnes, og når den skal kastes, leveres den som EE-avfall. Gjenvinningsselskapet sorterer ut ioniserende røykvarslere og sender den radioaktive delen til egen behandling (NORSIRK, u.å.).
+Inne i varsleren ioniserer alfapartiklene luften mellom to elektroder, slik at det går en svak strøm. Hvis det kommer røykpartikler inn i kammeret, fester ionene seg til partiklene, og strømmen blir svakere. Da utløses alarmen (NRC, u.å.). Alfastrålingen når ikke ut av kammeret. Varsleren skal likevel ikke åpnes, og når den skal kastes, leveres den som EE-avfall. Gjenvinningsselskapet sorterer ut ioniserende røykvarslere og sender den radioaktive delen til egen behandling (NORSIRK, u.å.).
 
 - Hvorfor egner en alfastråler seg bedre enn en gammastråler i en røykvarsler?
 - Hvorfor er det likevel viktig at varsleren ikke åpnes eller knuses?
@@ -182,7 +182,7 @@ Figuren viser det gjennomsnittlige forløpet. I en virkelig prøve med få kjern
 
 ### Fysisk og biologisk halveringstid
 
-Halveringstiden i tabellen kalles den **fysiske halveringstiden**. Når et radioaktivt stoff kommer inn i kroppen til et menneske eller dyr, skilles det også ut med urin og avføring. Tiden det tar før halvparten av stoffet er skilt ut, kalles den **biologiske halveringstiden** (Statens strålevern, 2005). Cesium-137 har en fysisk halveringstid på ca. 30 år, men sauer skiller ut halvparten av cesiumet på 2–3 uker. Hos mennesker er den biologiske halveringstiden for cesium 70–120 dager (Statens strålevern, 2005). Den virkelige reduksjonen i kroppen skyldes begge prosessene samtidig, og domineres av den korteste halveringstiden.
+Halveringstiden i tabellen kalles den **fysiske halveringstiden**. Når et radioaktivt stoff kommer inn i kroppen til et menneske eller dyr, skilles det også ut med urin og avføring. Tiden det tar før halvparten av stoffet er skilt ut, kalles den **biologiske halveringstiden** (Statens strålevern, 2005). Cesium-137 har en fysisk halveringstid på ca. 30 år, men sauer skiller ut halvparten av cesiumet på 2–3 uker. Hos mennesker er den biologiske halveringstiden for cesium 70–120 dager (Statens strålevern, 2005). Den virkelige reduksjonen i kroppen skyldes begge prosessene samtidig, og den domineres av den korteste halveringstiden.
 
 ### Innblikk: Sauene som måtte på nedfôring
 
@@ -205,13 +205,13 @@ Karbon-14 reagerer med oksygen og blir en del av karbondioksidet i lufta. Plante
 
 [figur-7-5]: # (FIGURPLASSHOLDER 7.5: C-14: dannelse, opptak og henfall. Se /workspace/naturfag/figurbestillinger/kap07-radioaktivitet.md.)
 
-Ved å måle hvor mye karbon-14 som er igjen i et bein, et frø eller et stykke trekull, kan vi beregne hvor lenge det er siden organismen døde. Har en trebit 25 prosent igjen av den opprinnelige andelen, er det gått to halveringstider, altså omtrent 2 · 5730 år = 11 460 år. Metoden kan brukes på organisk materiale som er yngre enn ca. 50 000 år (Mangerud, 2025). Etter så lang tid er mindre enn én prosent av karbon-14 igjen, og mengden blir for liten til å måles sikkert.
+Ved å måle hvor mye karbon-14 som er igjen i et bein, et frø eller et stykke trekull, kan vi beregne hvor lenge det er siden organismen døde. Hvis en trebit har 25 prosent igjen av den opprinnelige andelen, er det gått to halveringstider, altså omtrent 2 · 5730 år = 11 460 år. Metoden kan brukes på organisk materiale som er yngre enn ca. 50 000 år (Mangerud, 2025). Etter så lang tid er mindre enn én prosent av karbon-14 igjen, og mengden blir for liten til å måles sikkert.
 
 ### Innblikk: Hvorfor står det to halveringstider for C-14?
 
 I tabeller ser du ofte to litt forskjellige tall for halveringstiden til karbon-14. Den beste målte verdien i dag er ca. 5700 år, med en usikkerhet på ± 30 år (IAEA Nuclear Data Section, u.å.). Store norske leksikon og mange lærebøker bruker 5730 år, en eldre måling som ligger innenfor usikkerheten (Mangerud, 2025). Når laboratoriene oppgir en C-14-alder, bruker de etter internasjonal avtale den enda eldre verdien 5568 år, slik at nye og gamle dateringer kan sammenliknes (Stuiver & Polach, 1977).
 
-Mengden karbon-14 i atmosfæren har heller ikke vært helt konstant. Derfor blir en målt C-14-alder justert mot en kalibreringskurve laget fra blant annet årringer i trær, før den regnes om til kalenderår (Mangerud, 2025). I regneoppgaver i dette kapitlet bruker vi 5730 år og ser bort fra kalibreringen.
+Mengden karbon-14 i atmosfæren har heller ikke vært helt konstant. Derfor blir en målt C-14-alder justert mot en kalibreringskurve laget ut fra blant annet årringer i trær, før den regnes om til kalenderår (Mangerud, 2025). I regneoppgaver i dette kapitlet bruker vi 5730 år og ser bort fra kalibreringen.
 
 - Hvorfor er det nyttig at alle laboratorier bruker samme halveringstid, selv om den ikke er den mest nøyaktige?
 - Hva betyr det at en målt alder må kalibreres?
@@ -234,7 +234,7 @@ Et **henfallsskjema** viser hvordan en kjerne går over i en datterkjerne, og hv
 
 ### Absorbert dose: gray
 
-Når stråling treffer kroppen, avsettes energi i vevet. **Absorbert dose** er energien som tas opp per kilogram stoff. Enheten er **gray** (Gy), og 1 Gy = 1 J/kg (DSA, 2023a). Får en person på 70 kg avsatt 0,07 J jevnt fordelt i kroppen, er den absorberte dosen 0,07 J / 70 kg = 0,001 Gy, altså 1 mGy. Absorbert dose sier ikke noe om hvor skadelig strålingen er, bare hvor mye energi som er tatt opp (DSA, 2023a).
+Når stråling treffer kroppen, avsettes energi i vevet. **Absorbert dose** er energien som tas opp per kilogram stoff. Enheten er **gray** (Gy), og 1 Gy = 1 J/kg (DSA, 2023a). Hvis en person på 70 kg får 0,07 J avsatt jevnt fordelt i kroppen, er den absorberte dosen 0,07 J / 70 kg = 0,001 Gy, altså 1 mGy. Absorbert dose sier ikke noe om hvor skadelig strålingen er, bare hvor mye energi som er tatt opp (DSA, 2023a).
 
 ### Effektiv dose: sievert
 
@@ -293,7 +293,7 @@ Tallene er hentet fra DSA (2024a, 2024b, 2024c), Komperød et al. (2015) og str�
 
 ### Strålevern: tid, avstand og skjerming
 
-Målet med **strålevern** er at dosene skal være så lave som praktisk mulig. Strålevernforskriften setter en grense på 1 mSv per år for effektiv dose til befolkningen fra virksomheter som bruker stråling, og 20 mSv per år for yrkeseksponerte arbeidstakere (Strålevernforskriften, 2016, §§ 6 og 32). Grensene gjelder ikke for pasienter, som får stråling fordi undersøkelsen eller behandlingen er til nytte for dem selv.
+Målet med **strålevern** er at dosene skal være så lave som praktisk mulig. Strålevernforskriften setter en grense på 1 mSv per år for effektiv dose til befolkningen fra virksomheter som bruker stråling. For yrkeseksponerte arbeidstakere er grensen 20 mSv per år (Strålevernforskriften, 2016, §§ 6 og 32). Grensene gjelder ikke for pasienter, som får stråling fordi undersøkelsen eller behandlingen er til nytte for dem selv.
 
 Tre enkle prinsipper reduserer dosen fra en kilde utenfor kroppen:
 
@@ -301,7 +301,7 @@ Tre enkle prinsipper reduserer dosen fra en kilde utenfor kroppen:
 - **Avstand:** Fra en liten kilde sprer strålingen seg utover i alle retninger. Doseraten avtar da med kvadratet av avstanden. Dobbel avstand gir en firedel av doseraten.
 - **Skjerming:** Et passende materiale mellom kilden og kroppen stopper eller svekker strålingen, for eksempel pleksiglass mot beta og bly eller betong mot gamma.
 
-Når det radioaktive stoffet er inne i kroppen, hjelper ikke avstand og skjerming. Da handler strålevernet om å hindre at stoffet kommer inn. Radon er det viktigste eksemplet: Tetting mot grunnen, radonsug og bedre ventilasjon kan redusere nivået vesentlig, og halveres radonnivået, halveres også risikoen for lungekreft fra radon (DSA, u.å.-b). Risikoen er omtrent 20 ganger større for røykere enn for personer som aldri har røykt (DSA, u.å.-b).
+Når det radioaktive stoffet er inne i kroppen, hjelper ikke avstand og skjerming. Da handler strålevernet om å hindre at stoffet kommer inn. Radon er det viktigste eksemplet: Tetting mot grunnen, radonsug og bedre ventilasjon kan redusere nivået vesentlig. Hvis radonnivået halveres, halveres også risikoen for lungekreft fra radon (DSA, u.å.-b). Risikoen er omtrent 20 ganger større for røykere enn for personer som aldri har røykt (DSA, u.å.-b).
 
 ### Innblikk: Les en strålingsnyhet med kritiske øyne
 
