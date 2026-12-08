@@ -342,10 +342,12 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
     "Aktsomhetskart og faresonekart bygger på utløpsmodeller, og Varsom varsler jordskred, sørpeskred og flomskred. Erosjonssikring og motfyllinger kan stabilisere leirskråninger.",
   ],
   VannOgFlom: [
+    "Nedbør dannes når fuktig luft løftes og kjøles ned: i en front, av et fjell eller ved oppvarming fra bakken. På lesiden av fjellet blir det regnskygge. Et nedbørsfelt er avgrenset av vannskiller, og nedbøren går ut igjen som avrenning og fordampning eller lagres i feltet.",
     "Det hydrologiske kretsløpet flytter vann fra hav og land til lufta og tilbake. Sola er drivkraften, og vannet lagres underveis i snø, mark, grunnvann, innsjøer og elver.",
     "Grunnvann fyller porer og sprekker i akviferer. Porøsiteten sier hvor mye vann bakken kan holde, og permeabiliteten om vannet kan strømme. I en tørkeperiode kan elvene bestå av 40–100 prosent grunnvann.",
     "Et hydrogram viser vannføringen mot tid. Regnflommer gir spisse topper, og snøsmelteflommer gir brede. En 100-årsflom har 1 prosent sannsynlighet hvert år.",
     "Hans i august 2023 ga nedbør som tilsvarte en returverdi på 100 år over store områder, og er det dyreste ekstremværet i Norsk Naturskadepools historie målt i erstatninger.",
+    "Tretrinnsstrategien for overvann går ut på å infiltrere små regnskyll, forsinke større og lede de største trygt bort i flomveier. Et magasin med ledig plass kan dempe en flom.",
     "Mennesket endrer kretsløpet. Tette flater gir raskere avrenning og høyere flomtopper, drenering fjerner myrenes svamp, og vassdragsregulering flytter vann i tid og kan dempe flom.",
     "Bærekraftig bruk av ferskvann betyr at uttaket ikke er større enn det som fornyes, at vannet holdes rent, og at vann, land og natur forvaltes samlet. Globalt mangler 2,2 milliarder mennesker trygt forvaltet drikkevann.",
   ],

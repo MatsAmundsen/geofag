@@ -262,7 +262,7 @@ describe("scan chips for the other geosfære chapters", () => {
     const doc = prepareChapterScan(readChapter("vann-og-flom"));
     assert.deepEqual(
       doc.sections.map((section) => section.label),
-      ["Kretsløp", "Akvifer", "Hydrogram", "Flom", "Hans", "Mennesket", "Bærekraft", "Begreper", "Sammendrag", "Quiz"],
+      ["Kretsløp", "Nedbør", "Nedbørsfelt", "Akvifer", "Hydrogram", "Flom", "Hans", "Mennesket", "Bærekraft", "Begreper", "Sammendrag", "Quiz"],
     );
   });
 

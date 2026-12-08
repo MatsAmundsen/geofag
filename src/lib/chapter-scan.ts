@@ -431,6 +431,16 @@ const SECTION_META: SectionMeta[] = [
     subtitle: "Fordampning, nedbør, infiltrasjon og grunnvann",
   },
   {
+    match: /^hvordan dannes nedbøren/i,
+    label: "Nedbør",
+    subtitle: "Front, fjell og byger",
+  },
+  {
+    match: /^hva er et nedbørsfelt/i,
+    label: "Nedbørsfelt",
+    subtitle: "Vannskille og vannbalanse",
+  },
+  {
     match: /akvifer/i,
     label: "Akvifer",
     subtitle: "Porer, sprekker og grunnvann som lagres",

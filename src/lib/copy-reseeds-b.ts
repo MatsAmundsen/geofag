@@ -24,6 +24,7 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g1-isbreer-trinnfigurer-kap10-2026-12-08", slug: "isbreer-og-landformer", stale: ["i Geofag 2.\n\n### Hvordan beveger isen seg?"] },
   // Geografi kapittel 5: nye trinnfigurer (risiko, skredtyper, fjellskred, snøskred, kvikkleire, flom og overvann), figurnumre 5.2–5.12 og tekst om overvåking og klimaendringer i Norge.
   { flag: "geo-naturfare-trinnfigurer-kap5-2026-12-03", slug: "geo-naturfare", stale: ["lokatorkart i fire trinn"] },
+  { flag: "g1-vann-og-flom-trinnfigurer-kap11-2026-12-08", slug: "vann-og-flom", stale: ["\nKretslop\n"] },
   // Geografi kapittel 4: trykk og lokale vinder, nytt vindsystem, tre nedbørtyper og klimadiagram for kyst og innland.
   { flag: "geo-klima-nedbortyper-vindsystem-kap4-2026-12-03", slug: "geo-klima", stale: ["en virkelig målestasjon med stasjonsnummer"] },
   // Geografi: feltarbeid flyttet sist (kapittel 11); figurnumrene i kapittel 2–10 er forskjøvet.

@@ -2313,6 +2313,56 @@ export const QUIZ_BERGARTER: QuizQuestion[] = [
 
 export const QUIZ_VANN_OG_FLOM: QuizQuestion[] = [
   {
+    prompt: "Hvorfor får Ottadalen så lite nedbør, mens det faller mye på Jostedalsbreen like ved?",
+    options: [
+      "Ottadalen ligger i regnskygge på lesiden av fjellene",
+      "Ottadalen ligger lavere og får derfor mer fordampning",
+      "Det kommer aldri fronter til Ottadalen",
+      "Breen lager sin egen nedbør",
+    ],
+    answer: 0,
+    explain: "Fuktig luft fra vest stiger og gir nedbør på luvsiden. På lesiden synker lufta, blir varmere og tørrere, og det blir regnskygge. I Ottadalen er årsnedbøren ned mot 200 mm.",
+  },
+  {
+    prompt: "Det regner på et fjell rett på et vannskille. Hva skjer med vannet?",
+    options: [
+      "Alt renner til den største elva i nærheten",
+      "Vannet renner i hver sin retning og havner i ulike vassdrag",
+      "Vannet blir liggende på toppen",
+      "Alt vannet fordamper",
+    ],
+    answer: 1,
+    explain: "Et vannskille er grensen mellom to nedbørsfelt. Regn som faller på hver side av det, renner i hver sin retning og havner i ulike bekker og elver.",
+  },
+  {
+    prompt: "Et nedbørsfelt får 1000 mm nedbør i løpet av et år, og 300 mm fordamper. Lagrene er like store ved slutten av året som ved starten. Hvor stor er avrenningen?",
+    options: ["300 mm", "700 mm", "1000 mm", "1300 mm"],
+    answer: 1,
+    explain: "Nedbør = avrenning + fordampning ± endring i lagrene. Når lagrene er uendret, blir avrenningen 1000 mm − 300 mm = 700 mm. Tallene er et konstruert eksempel.",
+  },
+  {
+    prompt: "Etter tretrinnsstrategien: Hva skal skje med vannet ved et styrtregn på mer enn 40 mm?",
+    options: [
+      "Alt skal infiltrere der det treffer bakken",
+      "Det skal ledes trygt bort i flomveier på overflaten til nærmeste bekk eller sjø",
+      "Det skal pumpes ned i grunnvannet",
+      "Det skal samles i avløpsledningene under bakken",
+    ],
+    answer: 1,
+    explain: "Små regnskyll skal infiltrere, og større skal forsinkes. Ved de største er det viktigste å få vannet trygt unna, og da skal flomveier på overflaten lede det til bekk eller sjø.",
+  },
+  {
+    prompt: "Hvorfor blir flomtoppen lavere nedstrøms et magasin som har ledig plass?",
+    options: [
+      "Magasinet holder tilbake en del av flomvannet",
+      "Vannet fordamper fra magasinet",
+      "Dammen gjør elva bredere",
+      "Magasinet øker nedbøren lenger opp",
+    ],
+    answer: 0,
+    explain: "Magasinet fanger en del av flomvannet. Effekten blir mindre jo større flommen er, fordi magasinet blir fullt.",
+  },
+  {
     prompt: "Hva er drivkraften i det hydrologiske kretsløpet?",
     options: [
       "Jordas rotasjon",
@@ -2346,7 +2396,7 @@ export const QUIZ_VANN_OG_FLOM: QuizQuestion[] = [
     explain: "Gjentaksintervallet er et gjennomsnitt. En 100-årsflom kan komme to år på rad (Varsom).",
   },
   {
-    prompt: "Hva skjer med avrenningen når et nedbørfelt bygges ut med mange tette flater?",
+    prompt: "Hva skjer med avrenningen når et nedbørsfelt bygges ut med mange tette flater?",
     options: [
       "Mer vann infiltrerer",
       "Avrenningen blir raskere, og flomtoppen blir større",

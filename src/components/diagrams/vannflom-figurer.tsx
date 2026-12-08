@@ -873,7 +873,7 @@ const GEOGRAFI_HY_STATUS = [
   "I skissen får regnflommen mye vann på kort tid. Snøsmelteflommen får tilførsel over lengre tid. Grunnvannstilsiget er et forenklet bakgrunnsbidrag (Varsom, u.å.-a).",
   "Vannet bruker tid fra tilførsel i feltet til økt vannføring i elva. Kurvene viser en prinsipiell forsinkelse (Varsom, u.å.-a).",
   "Flomtoppen er den høyeste vannføringen i en hendelse. Her sammenlikner vi kurveformer, ikke målte verdier eller gjentaksintervall (Varsom, u.å.-a).",
-  "Når tilførselen avtar, synker vannføringen igjen i skissen. Forløpet er forenklet og beskriver ikke alle virkelige nedbørfelt (Varsom, u.å.-a).",
+  "Når tilførselen avtar, synker vannføringen igjen i skissen. Forløpet er forenklet og beskriver ikke alle virkelige nedbørsfelt (Varsom, u.å.-a).",
 ];
 
 export function HydrogramFigur({
@@ -951,7 +951,7 @@ export function HydrogramFigur({
               value={tett}
               onChange={setTett}
               valueLabel={tettLabel}
-              valueText={`${tettLabel} tette flater i nedbørfeltet`}
+              valueText={`${tettLabel} tette flater i nedbørsfeltet`}
             />
           </>
         }
