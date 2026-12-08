@@ -126,16 +126,34 @@ export const KILDER = {
       href: "https://doi.org/10.1029/2004GL020925",
     },
     {
+      prefix: "Store norske leksikon [SNL]. (2026, 14. september). ",
+      italic: "Jordsmonn",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/jordsmonn",
+    },
+    {
       prefix: "Spjeldnæs, N. (2025, 5. september). ",
       italic: "Forvitring",
       suffix: ". I Store norske leksikon.",
       href: "https://snl.no/forvitring",
     },
     {
+      prefix: "Spjeldnæs, N., & Fossen, H. (2026, 14. september). ",
+      italic: "Geotermisk energi",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/geotermisk_energi",
+    },
+    {
       prefix: "U.S. Geological Survey [USGS]. (u.å.). ",
       italic: "Volcanoes can affect climate",
       suffix: ".",
       href: "https://www.usgs.gov/programs/VHP/volcanoes-can-affect-climate",
+    },
+    {
+      prefix: "Vestgarden, L. S. (2026, 11. november). ",
+      italic: "Vannets kretsløp i naturen",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/vannets_kretsl%C3%B8p_i_naturen",
     },
     {
       prefix: "Vestgarden, L. S., & Aarnes, H. (2026, 27. mai). ",

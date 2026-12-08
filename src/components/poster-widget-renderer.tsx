@@ -182,6 +182,7 @@ import { GeoMap } from "@/components/geo-map";
 import { SpheresDiagram } from "@/components/diagrams/spheres";
 import { KarbonatSilikatFigur } from "@/components/diagrams/jordsys-figurer";
 import { EarthSystemsModel } from "@/components/models/earth-systems-model";
+import { POSTER_WIDGETS_JS } from "@/components/poster-widgets-js";
 import { PlateTectonicsModel } from "@/components/models/plate-tectonics-model";
 import { JetAtmosfaeriskElvModellWidget } from "@/components/meteo/jet-atmosfaerisk-elv-modell-widget";
 import { VolcanoModel } from "@/components/models/volcano-model";
@@ -1585,6 +1586,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   SpheresDiagram: () => <SpheresDiagram />,
   CarbonCycleDiagram: () => <KarbonatSilikatFigur />,
   EarthSystemsModel: () => <EarthSystemsModel />,
+  ...POSTER_WIDGETS_JS,
   FjordFoto: () => (
     <PhotoFigure
       src="/images/fig-vestlandet.jpg"
