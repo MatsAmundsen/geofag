@@ -16,7 +16,7 @@ function figurnumre(): Map<string, number> {
   const blokker = WIDGETS.split(/\n {2}(?=Ng\w+: )/).slice(1);
   for (const b of blokker) {
     const id = /^(Ng\w+):/.exec(b)?.[1];
-    const nr = /figur\.overskrift\((\d+),/.exec(b)?.[1];
+    const nr = /figur\.overskrift\(\s*(\d+),/.exec(b)?.[1];
     if (id && nr) ut.set(id, Number(nr));
   }
   return ut;
@@ -33,7 +33,7 @@ describe("norges-geologi-figurnummer", () => {
   });
 
   it("nummererer 9 figurer, hver én gang", () => {
-    const alle = [...WIDGETS.matchAll(/figur\.overskrift\((\d+),/g)].map((m) => Number(m[1]));
+    const alle = [...WIDGETS.matchAll(/figur\.overskrift\(\s*(\d+),/g)].map((m) => Number(m[1]));
     assert.deepEqual(
       [...alle].sort((a, b) => a - b),
       Array.from({ length: ANTALL }, (_, i) => i + 1),
