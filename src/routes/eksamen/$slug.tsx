@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ChevronDown, ExternalLink } from "lucide-react";
-import { Suspense, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Callout } from "@/components/callout";
 import { SolutionView } from "@/components/exam/solution-view";
 import { SiteFooter } from "@/components/site-footer";
@@ -236,6 +236,13 @@ function TaskCard({
     el.addEventListener("beforematch", onMatch);
     return () => el.removeEventListener("beforematch", onMatch);
   }, []);
+  // React 19 skriver hidden som boolsk attributt (hidden=""), og da skjuler Tailwinds preflight
+  // panelet med display:none !important, slik at verken «finn på siden» eller utskrift kan vise det.
+  // Derfor settes hidden="until-found" direkte på elementet etter hver rendering når panelet er lukket.
+  useLayoutEffect(() => {
+    const el = panelRef.current;
+    if (el && !open && el.getAttribute("hidden") !== "until-found") el.setAttribute("hidden", "until-found");
+  });
   const baseId = useId();
   const buttonId = `${baseId}-knapp`;
   const panelId = `${baseId}-losning`;
