@@ -436,8 +436,8 @@ const SECTION_META: SectionMeta[] = [
     subtitle: "Front, fjell og byger",
   },
   {
-    match: /^hva er et nedbørfelt/i,
-    label: "Nedbørfelt",
+    match: /^hva er et nedbørsfelt/i,
+    label: "Nedbørsfelt",
     subtitle: "Vannskille og vannbalanse",
   },
   {

@@ -2310,10 +2310,10 @@ export const QUIZ_VANN_OG_FLOM: QuizQuestion[] = [
       "Alt vannet fordamper",
     ],
     answer: 1,
-    explain: "Et vannskille er grensen mellom to nedbørfelt. Regn som faller på hver side av det, renner i hver sin retning og havner i ulike bekker og elver.",
+    explain: "Et vannskille er grensen mellom to nedbørsfelt. Regn som faller på hver side av det, renner i hver sin retning og havner i ulike bekker og elver.",
   },
   {
-    prompt: "Et nedbørfelt får 1000 mm nedbør i løpet av et år, og 300 mm fordamper. Lagrene er like store ved slutten av året som ved starten. Hvor stor er avrenningen?",
+    prompt: "Et nedbørsfelt får 1000 mm nedbør i løpet av et år, og 300 mm fordamper. Lagrene er like store ved slutten av året som ved starten. Hvor stor er avrenningen?",
     options: ["300 mm", "700 mm", "1000 mm", "1300 mm"],
     answer: 1,
     explain: "Nedbør = avrenning + fordampning ± endring i lagrene. Når lagrene er uendret, blir avrenningen 1000 mm − 300 mm = 700 mm. Tallene er et konstruert eksempel.",
@@ -2374,7 +2374,7 @@ export const QUIZ_VANN_OG_FLOM: QuizQuestion[] = [
     explain: "Gjentaksintervallet er et gjennomsnitt. En 100-årsflom kan komme to år på rad (Varsom).",
   },
   {
-    prompt: "Hva skjer med avrenningen når et nedbørfelt bygges ut med mange tette flater?",
+    prompt: "Hva skjer med avrenningen når et nedbørsfelt bygges ut med mange tette flater?",
     options: [
       "Mer vann infiltrerer",
       "Avrenningen blir raskere, og flomtoppen blir større",

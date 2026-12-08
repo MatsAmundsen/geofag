@@ -57,8 +57,8 @@ export const POSTER_WIDGETS_VF: Record<string, () => JSX.Element> = {
   ),
   VfNedborfelt: () => (
     <VfNedborfeltFigur
-      heading={figur.overskrift(3, "Nedbørfelt og vannskille")}
-      caption="Vannskillet avgrenser nedbørfeltet. Alt vannet innenfor renner til samme vassdrag, og nedbøren går ut igjen som avrenning eller fordampning eller lagres i feltet (Heggstad og Rosvold, 2026; MetLex, 2026b). Feltet er konstruert."
+      heading={figur.overskrift(3, "Nedbørsfelt og vannskille")}
+      caption="Vannskillet avgrenser nedbørsfeltet. Alt vannet innenfor renner til samme vassdrag, og nedbøren går ut igjen som avrenning eller fordampning eller lagres i feltet (Heggstad og Rosvold, 2026; MetLex, 2026b). Feltet er konstruert."
     />
   ),
   VfAkvifer: () => (

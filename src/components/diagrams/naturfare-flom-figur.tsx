@@ -1,7 +1,7 @@
 /**
  * Figur 5.9 (geografi kap. 5, «Flom og overvann»): fra regn til flom og overvann.
  *
- * Tverrsnitt av et lite nedbørfelt: skog og myr i lien, et tettsted med tette flater og ei elv. Regnet trenger ned
+ * Tverrsnitt av et lite nedbørsfelt: skog og myr i lien, et tettsted med tette flater og ei elv. Regnet trenger ned
  * (infiltrasjon) der bakken er åpen, men renner av på overflaten der den er tett, mettet eller frossen (overvann).
  * Elven får større vannføring og går over breddene (flom). Til slutt viser figuren tiltak som NVE framhever:
  * infiltrasjon, fordrøyning og trygge flomveier (NVE, 2024a; Varsom, u.å.-a). Kvalitativt, ingen mengder.
@@ -51,7 +51,7 @@ const BYEN = L("tettsted med tette flater", 470, 470, { color: "#e5e7eb", size: 
 const ELV = L("elv", 745, 470, { color: "#bae6fd", size: 13, badge: [745, 470] });
 
 const etiketter: Lab[][] = [
-  [SKOG, BYEN, ELV, L("kraftig regn over hele nedbørfeltet", 480, 200, { color: K.regn, weight: 800, badge: [480, 200] })],
+  [SKOG, BYEN, ELV, L("kraftig regn over hele nedbørsfeltet", 480, 200, { color: K.regn, weight: 800, badge: [480, 200] })],
   [SKOG, BYEN, ELV, L("infiltrasjon: vannet trenger ned i bakken", 210, 160, { color: K.gronn, weight: 800, at: [150, 290], badge: [210, 160] })],
   [SKOG, BYEN, ELV, L("overvann: vannet renner av på tette flater", 470, 230, { color: K.varm, weight: 800, at: [460, BY - 6], badge: [470, 230] }), L("vann samler seg i lave områder", 470, 252, { color: "#fed7aa", size: 13, badge: [470, 252] })],
   [SKOG, BYEN, ELV, L("flom: elven går over breddene", 745, 230, { color: K.regn, weight: 800, at: [745, FLOM + 6], badge: [745, 230] })],
@@ -68,12 +68,12 @@ const def: Def<S> = {
   tekst: {
     heading: "Fra regn til flom og overvann",
     title:
-      "Tverrsnitt av et lite nedbørfelt med skog og myr i lien til venstre, et tettsted med asfalt og tak i midten og ei elv til høyre. Kraftig regn faller over hele feltet. I skogen og myren trenger mye av vannet ned i bakken. På de tette flatene i tettstedet renner vannet av på overflaten og samler seg i lave områder som overvann. Elven får mer vann og går over breddene. Til slutt vises tiltak: regnbed og grønne flater, et fordrøyningsbasseng og en flomvei som leder vannet trygt til elven. Ingen mengder.",
+      "Tverrsnitt av et lite nedbørsfelt med skog og myr i lien til venstre, et tettsted med asfalt og tak i midten og ei elv til høyre. Kraftig regn faller over hele feltet. I skogen og myren trenger mye av vannet ned i bakken. På de tette flatene i tettstedet renner vannet av på overflaten og samler seg i lave områder som overvann. Elven får mer vann og går over breddene. Til slutt vises tiltak: regnbed og grønne flater, et fordrøyningsbasseng og en flomvei som leder vannet trygt til elven. Ingen mengder.",
     caption: "",
   },
   faser: ["Kraftig regn", "Infiltrasjon", "Overvann", "Elven flommer", "Tiltak"],
   status: [
-    "1. Kraftig regn faller over nedbørfeltet, området som leverer vann til elven.",
+    "1. Kraftig regn faller over nedbørsfeltet, området som leverer vann til elven.",
     "2. Der bakken er åpen, som i skog og myr, trenger mye av vannet ned i jorda. Det kalles infiltrasjon, og det forsinker avrenningen.",
     "3. Asfalt og tak slipper ikke vannet ned. Det samme gjelder bakke som er mettet eller frossen. Vannet renner av på overflaten og samler seg i lave områder: overvann.",
     "4. Elven får mye vann på kort tid, vannføringen stiger, og elven går over breddene. Det er flom i vassdraget.",
@@ -94,7 +94,7 @@ const def: Def<S> = {
     { text: "flomvann og overvann", color: "#3b82f6", kind: "fill" },
     { text: "tiltak", color: K.teal, kind: "fill" },
   ],
-  notes: ["Konstruert nedbørfelt, ikke i målestokk", "Kvalitativt: ingen nedbør- eller vannmengder"],
+  notes: ["Konstruert nedbørsfelt, ikke i målestokk", "Kvalitativt: ingen nedbør- eller vannmengder"],
   viewBox: "0 0 960 540",
   under: (s) => (
     <Maalere

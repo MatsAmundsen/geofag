@@ -121,7 +121,7 @@ describe("vann-og-flom-tekst og kilder", () => {
       "Frontnedbør",
       "Orografisk nedbør",
       "Regnskygge",
-      "Nedbørfelt",
+      "Nedbørsfelt",
       "Vannskille",
     ]) {
       assert.match(POST, new RegExp(`\\*\\*${b}:\\*\\*`), b);

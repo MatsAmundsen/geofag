@@ -17,7 +17,7 @@
 >
 > **I dette kapitlet lærer du om**
 >
-> vannets kretsløp, nedbørtyper, nedbørfelt og vannskiller, vannbalanse, akviferer og grunnvann, hydrogram, flomtyper og 100-årsflom, ekstremværet Hans, hvordan byer, drenering, vannkraft og grunnvannsuttak endrer kretsløpet, og bærekraftig bruk av ferskvann i Norge og i verden.
+> vannets kretsløp, nedbørtyper, nedbørsfelt og vannskiller, vannbalanse, akviferer og grunnvann, hydrogram, flomtyper og 100-årsflom, ekstremværet Hans, hvordan byer, drenering, vannkraft og grunnvannsuttak endrer kretsløpet, og bærekraftig bruk av ferskvann i Norge og i verden.
 
 > **Hva tror du?**
 >
@@ -53,25 +53,25 @@ Nedbør er vann i flytende eller fast form som faller til jordoverflaten, for ek
 - **Orografisk nedbør.** Fjellet tvinger fuktig luft til å stige. Lufta kjøles ned, det dannes skyer, og nedbøren faller på luvsiden. På lesiden synker lufta igjen. Den blir varmere og tørrere, fordi mye av vannet er lagt igjen på luvsiden (MetLex, 2026a). Det nedbørfattige området på lesiden kalles *regnskygge*. I Ottadalen er årsnedbøren ned mot 200 mm, mens det bare få kilometer unna, på Jostedalsbreen, faller omkring 3000 mm i året (SNL, 2026).
 - **Byger.** Når lufta nær bakken blir varmet opp, stiger den og danner bygeskyer. Byger er kortvarige og lokale, og nedbøren kan komme plutselig og svært kraftig. Kraftige byger, *styrtregn*, kan gi lokale oversvømmelser (Dannevig, Bjørndalen og Sivle, 2026).
 
-For hele Norge er gjennomsnittet ca. 1400 mm nedbør i året. De største nedbørsummene over ett døgn eller mer kommer på Vestlandet, mens de mest intense bygene ofte kommer på Østlandet (Dannevig, Holm og Sivle, 2026). Nedbørtypen har betydning for flommen. Langvarig frontnedbør og orografisk nedbør kan fylle opp store nedbørfelt over flere dager, mens byger gir raske flommer i små bekker og overvann i byer. Mer om skyer og nedbør står i kapitlet [Skyer, nedbør og klimasoner](/tema/skyer-nedbor-klimasoner).
+For hele Norge er gjennomsnittet ca. 1400 mm nedbør i året. De største nedbørsummene over ett døgn eller mer kommer på Vestlandet, mens de mest intense bygene ofte kommer på Østlandet (Dannevig, Holm og Sivle, 2026). Nedbørtypen har betydning for flommen. Langvarig frontnedbør og orografisk nedbør kan fylle opp store nedbørsfelt over flere dager, mens byger gir raske flommer i små bekker og overvann i byer. Mer om skyer og nedbør står i kapitlet [Skyer, nedbør og klimasoner](/tema/skyer-nedbor-klimasoner).
 
 ```widget
 VfNedbortyper
 ```
 
-## Hva er et nedbørfelt?
+## Hva er et nedbørsfelt?
 
-Et *nedbørfelt* er et område med felles avrenning til et vassdrag, en innsjø eller en fjord. Nedbørfeltene er avgrenset fra hverandre av *vannskiller* (Heggstad og Rosvold, 2026). I liten skala følger vannskillet de høyeste punktene på et høydedrag. Regn som faller på hver side av et vannskille, renner i hver sin retning, havner i ulike bekker og elver og kan til slutt ende i ulike hav (MetLex, 2026b). Figur 11.3 viser et konstruert nedbørfelt trinn for trinn.
+Et *nedbørsfelt* er et område med felles avrenning til et vassdrag, en innsjø eller en fjord. Nedbørsfeltene er avgrenset fra hverandre av *vannskiller* (Heggstad og Rosvold, 2026). I liten skala følger vannskillet de høyeste punktene på et høydedrag. Regn som faller på hver side av et vannskille, renner i hver sin retning, havner i ulike bekker og elver og kan til slutt ende i ulike hav (MetLex, 2026b). Figur 11.3 viser et konstruert nedbørsfelt trinn for trinn.
 
-I Sør-Norge går et stort vannskille langs Langfjella og Jotunheimen, mellom Vestlandet og Østlandet. Nedbør som faller øst for det, følger vassdragene mot Oslofjorden og Skagerrak, mens nedbør vest for det renner mot Vestlandet. I Nordland og Troms følger vannskillet grovt sett riksgrensa. Elvene på norsk side renner ut i Norskehavet, og elvene på svensk side renner ut i Østersjøen (MetLex, 2026b). Glommavassdraget har Norges største nedbørfelt, 41 970 km², og 422 km² av det ligger i Sverige. Den norske delen utgjør 12,8 prosent av arealet på fastlandet (Thorsnæs, 2026).
+I Sør-Norge går et stort vannskille langs Langfjella og Jotunheimen, mellom Vestlandet og Østlandet. Nedbør som faller øst for det, følger vassdragene mot Oslofjorden og Skagerrak, mens nedbør vest for det renner mot Vestlandet. I Nordland og Troms følger vannskillet grovt sett riksgrensa. Elvene på norsk side renner ut i Norskehavet, og elvene på svensk side renner ut i Østersjøen (MetLex, 2026b). Glommavassdraget har Norges største nedbørsfelt, 41 970 km², og 422 km² av det ligger i Sverige. Den norske delen utgjør 12,8 prosent av arealet på fastlandet (Thorsnæs, 2026).
 
-*Årsavrenningen* fra et nedbørfelt er den delen av nedbøren som ikke fordamper eller blir lagret i feltet som markvann, grunnvann, snø, is eller i vegetasjonen (Heggstad og Rosvold, 2026). Det er vannbalansen fra figur 11.1 brukt på ett felt:
+*Årsavrenningen* fra et nedbørsfelt er den delen av nedbøren som ikke fordamper eller blir lagret i feltet som markvann, grunnvann, snø, is eller i vegetasjonen (Heggstad og Rosvold, 2026). Det er vannbalansen fra figur 11.1 brukt på ett felt:
 
 **nedbør = avrenning + fordampning ± endring i lagrene**
 
 Over mange år jevner endringene i lagrene seg ut. Da er avrenningen omtrent lik nedbøren minus fordampningen (Dingman, 2015). Avrenningen oppgis for eksempel i m³/s, eller som *spesifikk avrenning*, det vil si avrenning per arealenhet, for eksempel i l/(s · km²). I Mellom-Europa er avrenningen i elvene ofte bare en tredjedel til halvparten av nedbøren. I Norge kan det til og med måles mer avrenning enn nedbør, særlig på Vestlandet og i Nordland. Det skyldes at nedbøren oftest måles i de lavere delene av feltet, der det kommer mindre nedbør enn i fjellet, og at målerne ikke fanger opp all nedbøren når det blåser, særlig når den kommer som snø (Heggstad og Rosvold, 2026).
 
-NVE har delt vassdragene i Norge inn i nedbørfelt. I karttjenesten NEVINA kan alle få beregnet nedbørfeltet for et valgfritt punkt i et norsk vassdrag (Heggstad og Rosvold, 2026). Hvor stort og bratt feltet er, og hvor mye vann det kan lagre, avgjør hvor fort og hvor høyt vannføringen stiger etter et regnvær. Det ser du i hydrogrammene i figur 11.5.
+NVE har delt vassdragene i Norge inn i nedbørsfelt. I karttjenesten NEVINA kan alle få beregnet nedbørsfeltet for et valgfritt punkt i et norsk vassdrag (Heggstad og Rosvold, 2026). Hvor stort og bratt feltet er, og hvor mye vann det kan lagre, avgjør hvor fort og hvor høyt vannføringen stiger etter et regnvær. Det ser du i hydrogrammene i figur 11.5.
 
 ```widget
 VfNedborfelt
@@ -111,7 +111,7 @@ YtMaria30
 
 ## Hva er et hydrogram?
 
-Vannføring er vannvolumet som strømmer forbi et punkt i en elv per tidsenhet, ofte målt i m³/s, slik varslingstjenesten Varsom (NVE) definerer det (Varsom, u.å.-a). Et *hydrogram* (hydro = vann, gram = noe skrevet) viser den vannføringen mot tid. Hydrogrammet er en modell av hvordan nedbørfeltet svarer på regn og snøsmelting.
+Vannføring er vannvolumet som strømmer forbi et punkt i en elv per tidsenhet, ofte målt i m³/s, slik varslingstjenesten Varsom (NVE) definerer det (Varsom, u.å.-a). Et *hydrogram* (hydro = vann, gram = noe skrevet) viser den vannføringen mot tid. Hydrogrammet er en modell av hvordan nedbørsfeltet svarer på regn og snøsmelting.
 
 Figur 11.5 viser to slike hydrogram.
 
@@ -176,7 +176,7 @@ Vi mennesker er ikke bare tilskuere til kretsløpet. Vi bygger byer, grøfter jo
 
 ### Tette flater og overvann
 
-Asfalt, tak og betong er *tette flater*: vannet kan ikke trenge ned i bakken. Når et nedbørfelt bygges ut, øker andelen tette flater. Da blir det mer overflateavrenning, mindre infiltrasjon og mindre fordampning, og grunnvannstanden kan synke. Avrenningen går raskere, og flomtoppen blir større enn før utbyggingen (NVE, u.å.-h). Den største flomintensiteten som var målt i Norge fram til 2006, kom i et lite urbant felt, Vestre Vika i Oslo, 13. juli 1984. Der rant det 10 m³ vann per sekund vekk fra hver km² (NVE, u.å.-h).
+Asfalt, tak og betong er *tette flater*: vannet kan ikke trenge ned i bakken. Når et nedbørsfelt bygges ut, øker andelen tette flater. Da blir det mer overflateavrenning, mindre infiltrasjon og mindre fordampning, og grunnvannstanden kan synke. Avrenningen går raskere, og flomtoppen blir større enn før utbyggingen (NVE, u.å.-h). Den største flomintensiteten som var målt i Norge fram til 2006, kom i et lite urbant felt, Vestre Vika i Oslo, 13. juli 1984. Der rant det 10 m³ vann per sekund vekk fra hver km² (NVE, u.å.-h).
 
 Overvann kan også oppstå når bakken er frossen, eller når regnet er så intenst at bakken ikke rekker å ta det opp (NVE, u.å.-e). Det beste tiltaket er god arealplanlegging med trygge flomveier, og å dempe flomtoppene ved å la vannet infiltrere og holdes tilbake, slik naturen selv gjør (NVE, u.å.-e).
 
@@ -270,9 +270,9 @@ SjekkVannOgFlom5
 
 **Regnskygge:** Nedbørfattig område på lesiden av et fjell, der lufta synker og blir tørrere.
 
-**Nedbørfelt:** Område med felles avrenning til et vassdrag, en innsjø eller en fjord.
+**Nedbørsfelt:** Område med felles avrenning til et vassdrag, en innsjø eller en fjord.
 
-**Vannskille:** Grensen mellom to nedbørfelt, ofte langs de høyeste punktene i terrenget.
+**Vannskille:** Grensen mellom to nedbørsfelt, ofte langs de høyeste punktene i terrenget.
 
 **Grunnvann:** Vann som fyller og strømmer gjennom porer og sprekker under bakken.
 

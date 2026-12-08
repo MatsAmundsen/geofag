@@ -1,9 +1,9 @@
 /**
- * Figur 11.3 (Geofag 1, «Vann og flom», «Hva er et nedbørfelt?»): et nedbørfelt avgrenset av vannskiller, med
+ * Figur 11.3 (Geofag 1, «Vann og flom», «Hva er et nedbørsfelt?»): et nedbørsfelt avgrenset av vannskiller, med
  * avrenning til hovedelva og vannbalansen for feltet.
  *
- * Følger teksten: Et nedbørfelt er et område med felles avrenning til et vassdrag, en innsjø eller en fjord, og
- * vannskillet avgrenser nedbørfeltene fra hverandre (Heggstad og Rosvold, 2026). Regn som faller på hver side av et
+ * Følger teksten: Et nedbørsfelt er et område med felles avrenning til et vassdrag, en innsjø eller en fjord, og
+ * vannskillet avgrenser nedbørsfeltene fra hverandre (Heggstad og Rosvold, 2026). Regn som faller på hver side av et
  * vannskille, renner i hver sin retning (MetLex, 2026b). Årsavrenningen er den delen av nedbøren som ikke fordamper
  * eller lagres i feltet (Heggstad og Rosvold, 2026), og det gir vannbalansen (Dingman, 2015).
  * Feltet er konstruert og ikke et bestemt sted.
@@ -114,7 +114,7 @@ const etiketter: Lab[][] = [
     }),
   ],
   [
-    L("nedbørfelt: felles avrenning til samme elv", 820, 60, {
+    L("nedbørsfelt: felles avrenning til samme elv", 820, 60, {
       color: FELT,
       size: 13,
       at: [620, 200],
@@ -145,15 +145,15 @@ const etiketter: Lab[][] = [
 const def: Def<S> = {
   id: "vf-nedborfelt",
   tekst: {
-    heading: "Nedbørfelt og vannskille",
+    heading: "Nedbørsfelt og vannskille",
     title:
-      "Et kart over et konstruert nedbørfelt sett ovenfra. En stiplet rød linje går langs fjelltoppene rundt feltet. Det er vannskillet. Regn som faller på hver side av det, renner i hver sin retning. Innenfor vannskillet renner alt vannet til samme elv. Sideelver samler seg i hovedelva, som går gjennom en innsjø og ut i en fjord. Til slutt viser piler nedbør inn i feltet, fordampning og avrenning ut av det.",
+      "Et kart over et konstruert nedbørsfelt sett ovenfra. En stiplet rød linje går langs fjelltoppene rundt feltet. Det er vannskillet. Regn som faller på hver side av det, renner i hver sin retning. Innenfor vannskillet renner alt vannet til samme elv. Sideelver samler seg i hovedelva, som går gjennom en innsjø og ut i en fjord. Til slutt viser piler nedbør inn i feltet, fordampning og avrenning ut av det.",
     caption: "",
   },
-  faser: ["Vannskille", "Nedbørfelt", "Avrenning", "Vannbalanse"],
+  faser: ["Vannskille", "Nedbørsfelt", "Avrenning", "Vannbalanse"],
   status: [
     "1. Vannskillet følger de høyeste punktene i terrenget. Regn som faller på hver side av det, renner i hver sin retning.",
-    "2. Området innenfor vannskillet er nedbørfeltet. Alt vannet som renner av her, ender i samme vassdrag.",
+    "2. Området innenfor vannskillet er nedbørsfeltet. Alt vannet som renner av her, ender i samme vassdrag.",
     "3. Bekker og sideelver samler vannet i hovedelva. Innsjøer, myr, snø og grunnvann lagrer vann underveis.",
     "4. Det som kommer inn som nedbør, går ut som avrenning eller fordampning, eller blir lagret i feltet. Det er vannbalansen.",
   ],
@@ -167,10 +167,10 @@ const def: Def<S> = {
   etiketter,
   keys: [
     { text: "vannskille", color: SKILLE, kind: "dash" },
-    { text: "nedbørfelt", color: FELT, kind: "fill" },
+    { text: "nedbørsfelt", color: FELT, kind: "fill" },
     { text: "elv og innsjø", color: ELV, kind: "fill" },
   ],
-  notes: ["Konstruert nedbørfelt sett ovenfra, ikke et bestemt sted"],
+  notes: ["Konstruert nedbørsfelt sett ovenfra, ikke et bestemt sted"],
   viewBox: "0 0 960 540",
   tegn: (s, k) => {
     const fase = (k.sek * 0.3) % 1;
