@@ -377,6 +377,7 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
     "Naturstein, pukk, sand, grus og industrimineraler er viktige ressurser i Norge. Vi bruker ca. 11 tonn sand, grus og pukk per person i året, og larvikitten fra Oslo-riften er landets viktigste naturstein.",
     "Olje og gass dannes av organisk materiale i en kildebergart. Det meste av oljen dannes ved ca. 60–130 °C (i Nordsjøen ca. 2–4 km dyp) og gassen ved ca. 130–180 °C, og petroleumen må fanges i et reservoar under en tett takbergart.",
     "Geologer finner ressursene med kartlegging i felt, geokjemiske prøver, geofysikk fra fly og helikopter, kjerneboring og, for petroleum, seismikk.",
+    "Malm tas ut i dagbrudd eller i gruver under jorda. Den knuses, males og skilles, for eksempel ved flotasjon, til et konsentrat. Det som blir igjen, er avgangen, som må legges i et deponi.",
     "Kritiske råvarer utvinnes ofte i få land, for eksempel kobolt i DR Kongo og sjeldne jordarter i Kina. Norge har ingen kobberdrift per oktober 2026, men Nussir er under utbygging.",
     "Utvinning gir avveininger mellom behovet for råvarer og konsekvenser som sjødeponi, tap av reinbeite, arealbeslag og klimautslipp.",
   ],

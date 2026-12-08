@@ -31,6 +31,7 @@ const SECTION_META: SectionMeta[] = [
   { match: /^naturstein, pukk, grus og industrimineraler/i, label: "Stein", subtitle: "Naturstein, byggeråstoff og industrimineraler" },
   { match: /^petroleum – fra plankton/i, label: "Petroleum", subtitle: "Kildebergart, oljevindu og felle" },
   { match: /^hvordan finner vi ressursene/i, label: "Kartlegging", subtitle: "Fra kart til borekjerne" },
+  { match: /^hvordan utvinnes malm/i, label: "Utvinning", subtitle: "Fra gruve til konsentrat" },
   { match: /^hva utvinnes i norge og i verden/i, label: "Norge og verden", subtitle: "Utvinning nasjonalt og globalt" },
   { match: /^hvor gammel er jorda/i, label: "Tid", subtitle: "Eon, æra, periode og epoke" },
   { match: /^relativ alder/i, label: "Relativ alder", subtitle: "Overlagring, gjennomskjæring, fossiler" },

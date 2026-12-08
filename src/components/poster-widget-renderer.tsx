@@ -198,6 +198,7 @@ import { AmocTippingModel } from "@/components/models/amoc-tipping-model";
 import { KatabaticWindDiagram } from "@/components/diagrams/pressure";
 import { FoehnAdiabaticDiagram, TemperatureInversionDiagram } from "@/components/diagrams/weather";
 import { CoriolisModel } from "@/components/models/coriolis-model";
+import { POSTER_WIDGETS_RS } from "@/components/poster-widgets-rs";
 import { CtdProfileModel } from "@/components/models/ctd-profile-model";
 import { EkmanUpwellingModel } from "@/components/models/ekman-upwelling-model";
 import { FieldworkObservationModel } from "@/components/models/fieldwork-observation-model";
@@ -1767,6 +1768,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   Feltbok: () => <FeltbokDiagram />,
   FraBergartTilBrudd: () => <FraBergartTilBruddDiagram />,
   PetroleumSystem: () => <PetroleumSnittFigur />,
+  ...POSTER_WIDGETS_RS,
   Ressurskart: () => <RessurskartFigur />,
   OfiolittSnitt: () => <OfiolittSnittDiagram />,
   Kaledonidene: () => <KaledonideneFigur />,

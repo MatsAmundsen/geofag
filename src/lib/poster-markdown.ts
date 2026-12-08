@@ -353,7 +353,7 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     require: "Hva er en geologisk ressurs?",
   },
   {
-    widgets: ["Ressurskart"],
+    widgets: ["RsKart"],
     afterParagraph: "I Fensfeltet i Telemark ligger",
     require: "Hva er en geologisk ressurs?",
   },

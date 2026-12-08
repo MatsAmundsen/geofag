@@ -2589,6 +2589,28 @@ export const QUIZ_SKRED: QuizQuestion[] = [
 
 export const QUIZ_GEOLOGISKE_RESSURSER: QuizQuestion[] = [
   {
+    prompt: "Hva skjer med malmkornene i en flotasjonstank?",
+    options: [
+      "De løses opp i vannet",
+      "Luftbobler fester seg til dem og løfter dem opp",
+      "De synker til bunnen sammen med gråberget",
+      "De smelter og blir til metall",
+    ],
+    answer: 1,
+    explain: "Kjemikalier gjør overflaten på malmmineralene vannavstøtende. Luftbobler fester seg til kornene og løfter dem opp, mens resten synker og blir avgang.",
+  },
+  {
+    prompt: "Hvorfor blir det mer gråberg å fjerne jo dypere et dagbrudd blir?",
+    options: [
+      "Fordi malmen blir rikere mot dypet",
+      "Fordi formen på bruddet gjør at det blir bredere øverst jo dypere det går",
+      "Fordi gråberget vokser når det kommer luft til",
+      "Fordi maskinene blir mindre",
+    ],
+    answer: 1,
+    explain: "Formen på et dagbrudd gjør at det blir bredere øverst jo dypere det går. Derfor må stadig mer stein uten malm, gråberg, tas ut for å komme til malmen.",
+  },
+  {
     prompt: "Hva skiller de to typene hydrotermale malmer?",
     options: [
       "Den ene er avsatt fra gasser som koker ut av magma, den andre fra varme løsninger på havbunnen",
