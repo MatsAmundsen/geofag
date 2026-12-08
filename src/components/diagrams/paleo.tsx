@@ -457,9 +457,16 @@ export function Sommersol65NDiagram() {
  */
 export function OxygenIsotopeDiagram({
   heading = "δ¹⁸O: Samme isotop, to motsatte arkiver",
+  naturfagEtiketter = false,
 }: {
   /** Valgfri overskrift (naturfag bruker sin egen). Standard er Geofag 2-overskriften. */
   heading?: string;
+  /**
+   * Naturfag: «Innlandsis på land» og «Låser gigantiske mengder lett ¹⁶O» flyttes ned i iskappen, og
+   * «Snøfall (sterkt anriket på ¹⁶O)» flyttes til høyre for pilen, så ingen linje krysser teksten (M2).
+   * Standard false = Geofag 2 uendret.
+   */
+  naturfagEtiketter?: boolean;
 } = {}) {
   return (
     <Diagram
@@ -513,7 +520,7 @@ export function OxygenIsotopeDiagram({
           {/* Polar Ice Sheet (Center-Right) */}
           <ellipse cx="580" cy="95" rx="40" ry="20" fill="#1b3240" stroke={C.cold} />
           <Arrow d="M 580 118 L 580 155" marker={m.cold} color={C.cold} width={2} />
-          <L x="580" y="140" fill={C.cold} size={11} anchor="start">
+          <L x={naturfagEtiketter ? "594" : "580"} y="140" fill={C.cold} size={11} anchor="start">
             Snøfall (sterkt anriket på ¹⁶O)
           </L>
 
@@ -524,10 +531,10 @@ export function OxygenIsotopeDiagram({
             stroke={C.cold}
             strokeWidth="2.4"
           />
-          <L x="620" y="210" fill={C.white} size={14} weight={600} anchor="middle">
+          <L x="620" y={naturfagEtiketter ? "226" : "210"} fill={C.white} size={14} weight={600} anchor="middle">
             Innlandsis på land
           </L>
-          <L x="620" y="232" fill={C.cold} size={12} anchor="middle">
+          <L x="620" y={naturfagEtiketter ? "248" : "232"} fill={C.cold} size={12} anchor="middle">
             Låser gigantiske mengder lett ¹⁶O
           </L>
 

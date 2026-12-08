@@ -5,7 +5,8 @@
  * Antallet prikker i stokken og molekylene i lufta er bare illustrasjon.
  */
 import { useId, type ReactNode } from "react";
-import { KuleGradient, Kjerne, NAT, NatStegFigur, Pil, T, nuklide } from "./nat-kit";
+import { KuleGradient, Kjerne, NAT, NatStegFigur, Pil, T } from "./nat-kit";
+import { nuklide } from "./nat-nuklide";
 import { prng } from "./prosess-kit";
 
 const HEADING = "Figur 7.5 – C-14: dannelse, opptak og henfall";

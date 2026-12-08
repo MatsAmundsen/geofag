@@ -22,8 +22,7 @@ import { getPost, type Post } from "@/lib/posts";
 /**
  * Kapittelside for Naturfag, samme mal som GeografiKapittelSide (PR #319/#323):
  * header med aksentfarge, innholdsnavigasjon, PosterBody med Innblikk-bokser og
- * overskriftsankere, kildeliste og forrige/neste. Naturfag har ennå ikke bannerfoto,
- * så headeren er en rolig gradient i kapittelfargen.
+ * overskriftsankere, kildeliste og forrige/neste. Headeren har banneret naturfag-banner.svg.
  */
 export function NaturfagKapittelSide({
   kapittel,
@@ -97,7 +96,7 @@ export function NaturfagKapittelSide({
       <SiteHeader />
       <main id="innhold" className="flex-1">
         <header className="relative isolate min-h-[23rem] overflow-hidden sm:min-h-[27rem]">
-          {/* Banner: midlertidig plassholder-SVG til DesignBOT leverer naturfag-banner.svg (samme filnavn).
+          {/* Banner: naturfag-banner.svg.
               Samme overlegg som Geografi-kapitlene, så tittelen er lesbar i både lyst og mørkt tema. */}
           <img
             src={NATURFAG_BILDER.banner}

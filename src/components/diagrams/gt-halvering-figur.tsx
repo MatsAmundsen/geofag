@@ -6,7 +6,8 @@
  * (Mangerud, 2025a). Hvilke kjerner som brytes ned, er tilfeldig; rekkefølgen her er bare valgt for tegningen.
  * Regneeksemplet er et konstruert eksempel og gir en ukalibrert C-14-alder.
  */
-import type { ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
+import { FigureScale, figureFont } from "./isbre-kit";
 import { StegFigur, type Def, type Lab } from "./steg-figur";
 import { r1 } from "./steg-kit";
 import { op } from "./klima-modell-geo";
@@ -39,11 +40,17 @@ const ay = (andel: number) => AY - AH * andel;
 type S = { n: number; eks: number };
 
 /** `aar` er ordet etter 11 460 i regneeksemplet: «C-14-år» i Geofag 1, «år» i naturfag (alder før kalibrering). */
-const lagEtiketter = (aar: string): Lab[][] => [
+/**
+ * `naturfag`: naturfag-varianten (figur 7.3) flytter «datterisotop» ned under «N av 64 igjen», så de ikke
+ * overlapper (M2). Standard false gir Geofag 1-figuren uendret.
+ */
+const lagEtiketter = (aar: string, naturfag = false): Lab[][] => [
   [
     L("morisotop: 64 kjerner", 220, 80, { color: GT.mor, size: 14, badge: [220, 80] }),
     L("etter 1 halveringstid: 32 igjen", ax(1) + 14, ay(0.5) - 18, { color: GT.tekst, size: 13, anchor: "start", at: [ax(1), ay(0.5)], badge: [ax(1) + 40, ay(0.5) - 30] }),
-    L("datterisotop", 220, 470, { color: GT.datter, size: 14, badge: [220, 470] }),
+    naturfag
+      ? L("datterisotop", 220, 512, { color: GT.datter, size: 14, badge: [220, 512] })
+      : L("datterisotop", 220, 470, { color: GT.datter, size: 14, badge: [220, 470] }),
   ],
   [L("etter 2: 16 igjen, en fjerdedel", ax(2) + 14, ay(0.25) - 18, { color: GT.tekst, size: 13, anchor: "start", at: [ax(2), ay(0.25)], badge: [ax(2) + 40, ay(0.25) - 30] })],
   [L("etter 3: 8 igjen, en åttendedel", ax(3) + 12, ay(0.125) - 26, { color: GT.tekst, size: 13, anchor: "start", at: [ax(3), ay(0.125)], badge: [ax(3) + 30, ay(0.125) - 40] })],
@@ -57,7 +64,7 @@ const lagEtiketter = (aar: string): Lab[][] => [
   ],
 ];
 
-const lagDef = (aar: string): Def<S> => ({
+const lagDef = (aar: string, naturfag = false): Def<S> => ({
   id: "gt-halvering",
   tekst: {
     heading: "Halveringstid: hvor mye er igjen?",
@@ -81,7 +88,7 @@ const lagDef = (aar: string): Def<S> => ({
     { n: 4, eks: 0 },
     { n: 4, eks: 1 },
   ],
-  etiketter: lagEtiketter(aar),
+  etiketter: lagEtiketter(aar, naturfag),
   keys: [
     { text: "morisotop", color: GT.mor, kind: "fill" },
     { text: "datterisotop", color: GT.datter, kind: "fill" },
@@ -117,23 +124,23 @@ const lagDef = (aar: string): Def<S> => ({
             </text>
           </g>
         ))}
-        <text x={AX - 10} y={AY - AH - 22} textAnchor="end" fontSize={15} fontWeight={700} fill={GT.skala}>
+        <Aarstall x={AX - 10} y={AY - AH - 22} naturfag={naturfag} size={15} anchor="end" weight={700} fill={GT.skala}>
           prosent igjen
-        </text>
+        </Aarstall>
         {[0, 1, 2, 3, 4].map((n) => (
           <g key={n}>
             <line x1={r1(ax(n))} x2={r1(ax(n))} y1={AY} y2={AY + 8} stroke={GT.skala} strokeWidth={2} />
             <text x={r1(ax(n))} y={AY + 28} textAnchor="middle" fontSize={18} fontWeight={800} fill={GT.tekst}>
               {n}
             </text>
-            <text x={r1(ax(n))} y={AY + 50} textAnchor="middle" fontSize={14} fontWeight={600} fill={GT.dempet}>
+            <Aarstall x={r1(ax(n))} y={AY + 50} naturfag={naturfag}>
               {n === 0 ? "C-14: 0" : (n * 5730).toLocaleString("nb-NO").replace(/\u00a0/g, " ")}
-            </text>
+            </Aarstall>
           </g>
         ))}
-        <text x={AX + AW / 2} y={AY + 76} textAnchor="middle" fontSize={15} fontWeight={700} fill={GT.skala}>
+        <Aarstall x={AX + AW / 2} y={AY + 76} naturfag={naturfag} size={15} weight={700} fill={GT.skala}>
           antall halveringstider (og år for C-14)
-        </text>
+        </Aarstall>
         {kurve.length > 1 ? <path d={`M${kurve.join(" L")}`} fill="none" stroke={GT.mor} strokeWidth={4.5} strokeLinecap="round" /> : null}
         {[0, 1, 2, 3, 4]
           .filter((n) => n <= s.n + 0.001)
@@ -150,11 +157,42 @@ const lagDef = (aar: string): Def<S> => ({
   },
 });
 
+/**
+ * Årstall under x-aksen. Naturfag: minst 12 CSS-piksler (figureFont). Geofag 1: 14 enheter som før.
+ */
+function Aarstall({
+  x,
+  y,
+  naturfag,
+  children,
+  size = 14,
+  anchor = "middle",
+  weight = 600,
+  fill = GT.dempet,
+}: {
+  x: number;
+  y: number;
+  naturfag: boolean;
+  children: ReactNode;
+  size?: number;
+  anchor?: "start" | "middle" | "end";
+  weight?: number;
+  fill?: string;
+}) {
+  const skala = useContext(FigureScale);
+  return (
+    <text x={x} y={y} textAnchor={anchor} fontSize={naturfag ? figureFont(size, skala) : size} fontWeight={weight} fill={fill}>
+      {children}
+    </text>
+  );
+}
+
 /** Én definisjon per etikett, så StegFigur får samme objekt ved hver tegning (etikettlageret er knyttet til objektet). */
 const DEFS = new Map<string, Def<S>>();
-function defFor(aar: string) {
-  let d = DEFS.get(aar);
-  if (!d) DEFS.set(aar, (d = lagDef(aar)));
+function defFor(aar: string, naturfag = false) {
+  const nokkel = `${aar}|${naturfag ? "nat" : "gt"}`;
+  let d = DEFS.get(nokkel);
+  if (!d) DEFS.set(nokkel, (d = lagDef(aar, naturfag)));
   return d;
 }
 
@@ -162,11 +200,14 @@ export function GtHalveringFigur({
   heading,
   caption,
   aarEtikett = "C-14-år",
+  naturfagEtiketter = false,
 }: {
   heading?: string;
   caption?: ReactNode;
   /** Ordet etter 11 460 i regneeksemplet. Standard «C-14-år» (Geofag 1); naturfag bruker «år». */
   aarEtikett?: string;
+  /** Naturfag (figur 7.3): «datterisotop» flyttes ned under «N av 64 igjen». Standard false = Geofag 1 uendret. */
+  naturfagEtiketter?: boolean;
 }) {
-  return <StegFigur def={defFor(aarEtikett)} heading={heading} caption={caption} />;
+  return <StegFigur def={defFor(aarEtikett, naturfagEtiketter)} heading={heading} caption={caption} />;
 }

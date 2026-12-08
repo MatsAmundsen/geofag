@@ -4,7 +4,8 @@
  * så det kan skaleres på mobil. Antall prikker og linjer er bare illustrasjon (Borthne & Kløw, 2025).
  */
 import { useId, type ReactNode } from "react";
-import { NAT, NatStegFigur, Pil, T, nuklide } from "./nat-kit";
+import { NAT, NatStegFigur, Pil, T } from "./nat-kit";
+import { nuklide } from "./nat-nuklide";
 import { prng } from "./prosess-kit";
 
 const HEADING = "Figur 7.9 – PET: fra positron til bilde";

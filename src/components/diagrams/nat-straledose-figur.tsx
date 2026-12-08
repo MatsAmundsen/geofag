@@ -11,7 +11,7 @@ const CAPTION =
   "Gjennomsnittlig effektiv dose per person i Norge er ca. 5,2 mSv per år. Nesten halvparten kommer fra radon i inneluft (Komperød et al., 2015; Statens strålevern, 2015).";
 const MERKNAD = "Gjennomsnitt. Radondosen varierer svært mye fra bolig til bolig.";
 const TITLE =
-  "Stablet søyle for gjennomsnittlig effektiv dose per person i Norge, sum ca. 5,2 mSv per år, største kilde først: radon i inneluft 2,5 mSv (ca. 48 %), medisinske undersøkelser 1,1 mSv, mat og drikke 0,53 mSv, gammastråling fra bakken og bygninger 0,47 mSv, kosmisk stråling inkludert flyreiser 0,35 mSv, thoron (radon-220) 0,22 mSv og andre stoffer i luft og forurensning under 0,01 mSv. Hver kilde har et eget symbol: hus med kjeller, sykehus, eple, fjell med hus, fly, hus og fabrikkpipe.";
+  "Stablet søyle for gjennomsnittlig effektiv dose per person i Norge, sum ca. 5,2 mSv per år, største kilde først: radon i inneluft 2,5 mSv (ca. 48 %), medisinske undersøkelser 1,1 mSv, mat og drikke 0,53 mSv, gammastråling fra bakken og bygninger 0,47 mSv, kosmisk stråling inkludert flyreiser 0,35 mSv, thoron (radon-220) i inneluft 0,22 mSv og andre stoffer i luft og forurensning under 0,01 mSv. Hver kilde har et eget symbol: hus med kjeller, sykehus, eple, fjell med hus, fly, hus og fabrikkpipe.";
 
 type Ikon = "radon" | "medisin" | "mat" | "bakke" | "fly" | "thoron" | "andre";
 type Kilde = {
@@ -65,8 +65,8 @@ const KILDER: Kilde[] = [
     ikon: "fly",
   },
   {
-    navn: "Thoron (radon-220)",
-    smal: ["Thoron (radon-220)"],
+    navn: "Thoron (radon-220) i inneluft",
+    smal: ["Thoron (radon-220)", "i inneluft"],
     verdi: 0.22,
     tekst: "0,22 mSv",
     farge: "#f0abfc",

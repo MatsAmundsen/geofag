@@ -12,15 +12,17 @@ import { lazyWithReload as lazy } from "@/lib/lazy-with-reload";
  * - NatOksygenIsotop → OxygenIsotopeDiagram (Geofag 2, paleo.tsx), uten nummer i Innblikk-boksen
  *   «Stabile isotoper som klimaarkiv» i 7.1, med naturfag-overskrift (A2).
  */
+// Naturfag-mobilvariant (DesignBOT, M1/M2): smal utforming på mobil, den gamle figuren når den er bred.
 const GtHalveringFigur = lazy(() =>
-  import("@/components/diagrams/gt-halvering-figur").then((m) => ({ default: m.GtHalveringFigur })),
+  import("@/components/diagrams/nat-mobil-gamle").then((m) => ({ default: m.NatHalveringMobil })),
 );
 const HalveringstidFigur = lazy(() =>
   import("@/components/diagrams/geotid-figurer").then((m) => ({ default: m.HalveringstidFigur })),
 );
 
+// Naturfag-mobilvariant (DesignBOT, M1/M2): smal utforming på mobil, det gamle diagrammet når det er bredt.
 const OxygenIsotopeDiagram = lazy(() =>
-  import("@/components/diagrams/paleo").then((m) => ({ default: m.OxygenIsotopeDiagram })),
+  import("@/components/diagrams/nat-mobil-gamle").then((m) => ({ default: m.NatOksygenIsotopMobil })),
 );
 
 const NatIsotopFigur = lazy(() =>

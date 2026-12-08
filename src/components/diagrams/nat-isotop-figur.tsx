@@ -4,7 +4,8 @@
  * Kjernene er skjematiske: kulene viser antall protoner og nøytroner, ikke den virkelige formen på kjernen.
  */
 import { useId } from "react";
-import { KuleGradient, Kjerne, Linjer, NAT, NatFigur, Pil, T, nuklide } from "./nat-kit";
+import { KuleGradient, Kjerne, Linjer, NAT, NatFigur, Pil, T } from "./nat-kit";
+import { nuklide } from "./nat-nuklide";
 
 const HEADING = "Figur 7.1 – Isotopnotasjon og karbonisotopene";
 const CAPTION =

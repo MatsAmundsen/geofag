@@ -179,7 +179,7 @@ export function NatDosestigeFigur({
             />
             <line
               x1={12}
-              x2={L.ax - 2}
+              x2={L.ax - (small ? 62 : 74)}
               y1={r1(lav)}
               y2={r1(lav)}
               stroke="#86efac"
@@ -198,7 +198,7 @@ export function NatDosestigeFigur({
             />
             <line
               x1={12}
-              x2={L.ax - 2}
+              x2={L.ax - (small ? 62 : 74)}
               y1={r1(hoy)}
               y2={r1(hoy)}
               stroke={NAT.rod}

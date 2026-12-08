@@ -3,7 +3,8 @@
  * Klassisk energinivådiagram: energi oppover (uten skala), atomnummeret Z øker mot høyre ved β⁻.
  * Etiketter og tall er ordrett fra figurbestillingen. Tykkelsen på β⁻-pilene viser andelen (ca. 95 % og ca. 5 %).
  */
-import { NAT, NatFigur, Pil, T, nuklide } from "./nat-kit";
+import { NAT, NatFigur, Pil, T } from "./nat-kit";
+import { nuklide } from "./nat-nuklide";
 
 const HEADING = "Figur 7.6 – Henfallsskjema for cesium-137";
 const CAPTION =

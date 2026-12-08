@@ -258,7 +258,6 @@ function Hub() {
             </article>
 
             <article className="relative flex min-h-[100dvh] flex-col justify-end">
-              {/* Midlertidig plassholder-SVG (tydelig merket) til DesignBOT leverer naturfag-kort.svg. */}
               <img
                 src="/images/naturfag/naturfag-kort.svg"
                 alt=""

@@ -9,8 +9,7 @@
  */
 
 /**
- * Bildestier for Naturfag. Filene i public/images/naturfag/ er midlertidige plassholder-SVG-er
- * (tydelig merket) til DesignBOT leverer de endelige bildene med samme filnavn.
+ * Bildestier for Naturfag. Filene i public/images/naturfag/ er ferdige SVG-bilder.
  * - naturfag-kort.svg: forsidekortet på / (stående 9:16, 1008×1792)
  * - naturfag-banner.svg: banner på /naturfag og kapittelsidene (16:9, 1792×1008)
  * - kap07-radioaktivitet-kort.svg: kortbilde for kap. 7 på /naturfag og CMS-thumbnail (16:9, 1600×900,

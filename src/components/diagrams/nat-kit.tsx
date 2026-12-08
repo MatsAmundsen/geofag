@@ -7,11 +7,18 @@
  * alltid minst 12 CSS-piksler (figureFont).
  */
 import type { ReactNode } from "react";
-import { IsbreFigur, type Key } from "./isbre-figur";
+import { IsbreFigur, type Key, type Lab } from "./isbre-figur";
+import { etiketterVed, lagerFor } from "./nat-steg-etiketter";
 import { figureFont, useInView } from "./isbre-kit";
 import { C, PlayPauseToggle, font } from "./svg-kit";
 import { TidslinjeKontroller } from "./prosess-figur";
 import { tidslinjeVerdi, useFigurSmal, useTidslinje } from "./prosess-kit";
+
+/**
+ * Naturfag-figurene bruker bred utforming fra omtrent 700 px figur-bredde (M6: ved 768 ble den smale utformingen
+ * skalert ×2,3 og 1050–1450 px høy). Standardgrensen i useFigurSmal er 760.
+ */
+export const NAT_BRED_FRA = 640;
 
 /** Farger. Mørk figurflate som resten av nettstedet; tekstfarger har minst 4,5:1 mot flaten. */
 export const NAT = {
@@ -131,7 +138,7 @@ export function NatFigur({
   remark?: ReactNode;
   children: (ctx: NatCtx) => ReactNode;
 }) {
-  const [wrapRef, small] = useFigurSmal();
+  const [wrapRef, small] = useFigurSmal(NAT_BRED_FRA);
   return (
     <div ref={wrapRef}>
       <IsbreFigur
@@ -172,6 +179,7 @@ export function NatStegFigur<S extends Record<string, number>>({
   smal,
   keys,
   notes,
+  etiketter,
   children,
 }: {
   id: string;
@@ -184,11 +192,16 @@ export function NatStegFigur<S extends Record<string, number>>({
   bilder: S[];
   bred: string;
   smal: string;
+  /**
+   * Valgfrie etiketter per bilde (som i StegFigur): på bred skjerm tekst med leder, på smal skjerm nummermerker
+   * i figuren og en nummerert forklaringsliste under. Brukes av naturfag-varianten av figur 7.3.
+   */
+  etiketter?: Lab[][];
   keys?: Key[];
   notes?: string[];
   children: (ctx: NatStegCtx<S>) => ReactNode;
 }) {
-  const [wrapRef, small] = useFigurSmal();
+  const [wrapRef, small] = useFigurSmal(NAT_BRED_FRA);
   const [ref, visible] = useInView<SVGSVGElement>();
   const tl = useTidslinje({
     antall: faser.length,
@@ -198,10 +211,12 @@ export function NatStegFigur<S extends Record<string, number>>({
     element: ref,
   });
   const s = tidslinjeVerdi(bilder, tl.p);
+  const lab = etiketter ? etiketterVed(etiketter, lagerFor(etiketter), tl.p) : undefined;
   return (
     <div ref={wrapRef}>
       <IsbreFigur
         svgRef={ref}
+        labels={lab}
         title={title}
         heading={heading}
         caption={caption}
@@ -400,41 +415,5 @@ export function Kjerne({
         </g>
       ))}
     </g>
-  );
-}
-
-/**
- * Nuklidesymbol med nukleontall oppe og atomnummer nede til venstre, stablet (¹⁴₆C), som tspan-er inne i en <text>.
- * Unicode-hevet skrift mangler for flere sifre i nettstedets skrift, derfor tegnes tallene som mindre tspan-er.
- * Tallene er 72 % av teksten, men aldri under 12 CSS-piksler (figureFont). De høyrestilles mot symbolet.
- * Bruk inne i T med samme size og scale: <T size={20} …>{nuklide("137", "55", "Cs", 20, scale)} · T½ ≈ 30 år</T>.
- */
-export function nuklide(
-  a: string,
-  z: string,
-  sym: string,
-  size: number,
-  scale: number,
-  key = `${a}-${z}-${sym}`,
-): ReactNode {
-  const fp = figureFont(size, scale);
-  const fs = Math.min(fp, figureFont(size * 0.72, scale));
-  const w = (t: string) => t.replace(/m/g, "mm").replace(/−/g, "--").length * 0.52 * fs;
-  const wa = w(a);
-  const wz = w(z);
-  const bred = Math.max(wa, wz);
-  const r = (v: number) => Math.round(v * 10) / 10;
-  return (
-    <tspan key={key}>
-      <tspan fontSize={fs} dy={r(-0.42 * fp)} dx={r(bred - wa)}>
-        {a}
-      </tspan>
-      <tspan fontSize={fs} dx={r(-wz)} dy={r(0.42 * fp + 0.3 * fp)}>
-        {z}
-      </tspan>
-      <tspan dy={r(-0.3 * fp)} dx={r(0.04 * fp)}>
-        {sym}
-      </tspan>
-    </tspan>
   );
 }
