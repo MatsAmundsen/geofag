@@ -13,7 +13,7 @@ export const TOWN_SITES = [
   { name: "Skole", x: 0.55 },
   { name: "Nytt bygg", x: 0.505 },
 ] as const;
-export function ModelRisk() {
+export function ModelRisk({ heading }: { heading?: string } = {}) {
   const [scene, setScene] = useState<Scene>("hoy"),
     [act, setAct] = useState<Act>("ingen");
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -158,6 +158,7 @@ export function ModelRisk() {
       id="m7"
       status={riskStatus(scene, act, count(false), count(true))}
       index="M7"
+      heading={heading}
       title="Fare, eksponering og sårbarhet"
       question="Hvilket ledd endrer tiltaket når det samme scenariet sammenlignes før og etter?"
       assume="Terreng, bygg og to scenarionivåer er oppdiktet. Helblå sjø har en fast normalhavflate; valgt tenkt vannivå vises separat med lys skravur og stiplet grense. Vannet fylles statisk bare fra sjøen gjennom sammenhengende lave områder. Dette er ikke bølgedynamikk eller en beregning av oppskylling. Ingen sannsynlighet, sårbarhetsgrad eller risikoprosent beregnes."

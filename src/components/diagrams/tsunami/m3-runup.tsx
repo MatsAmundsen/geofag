@@ -29,7 +29,7 @@ type Focus = "alle" | "1" | "2" | "3" | "4";
 const SLOPE: Record<Beach, number> = { slak: 1 / 60, bratt: 1 / 15 };
 const cellOf = (x: number) => Math.min(N - 1, Math.max(0, Math.floor(x / DX)));
 
-export function ModelRunup() {
+export function ModelRunup({ heading }: { heading?: string } = {}) {
   const [beach, setBeach] = useState<Beach>("slak");
   const [lead, setLead] = useState<Lead>("dal");
   const [amp, setAmp] = useState(1.5);
@@ -422,6 +422,7 @@ export function ModelRunup() {
     <Lab
       id="m3"
       index="M3"
+      heading={heading}
       title="Fire mål for samme bølge"
       question="Hvorfor er bølgehøyde, oppskylling, oversvømmelsesdybde og inntrenging fire forskjellige tall for samme bølge?"
       assume="Begrepsmodell langs én tenkt strand, ikke et bestemt sted. Ikke-lineær gruntvannslikning med litt friksjon mot bunnen. Bølgen er en lang bølge fra 30 m dyp, og den kan ikke brekke slik en vindbølge gjør. Alle høyder er målt fra havnivået i ro. Dette er ikke et farekart og gir ikke lokale flomnivåer."

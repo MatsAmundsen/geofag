@@ -865,9 +865,9 @@ export const KILDER = {
       href: "https://www.noaa.gov/jetstream/tsunamis/detection-warning-and-forecasting",
     },
     {
-      prefix: "Store norske leksikon [SNL]. (u.å.). ",
+      prefix: "Bondevik, S. (2026, 14. september). ",
       italic: "Storeggaskredet",
-      suffix: ".",
+      suffix: ". I Store norske leksikon.",
       href: "https://snl.no/Storeggaskredet",
     },
     {
