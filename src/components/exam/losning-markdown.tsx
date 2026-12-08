@@ -1,0 +1,90 @@
+import type { ReactNode } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { TableScroll } from "@/components/scroll-frame";
+import { cn } from "@/lib/utils";
+
+/**
+ * Viser ferdig løsningsforslag eller oppgavetekst fra markdown, ordrett.
+ * `baseLevel` er overskriftsnivået som «##» i markdown skal få på siden, slik at
+ * rekkefølgen blir riktig inne i et oppgavekort (h2) eller i helsidevisningen.
+ */
+export function LosningMarkdown({
+  markdown,
+  baseLevel = 3,
+  className,
+  skipTitle = false,
+}: {
+  markdown: string;
+  baseLevel?: 2 | 3;
+  className?: string;
+  /** Hopp over en «# Tittel» øverst (siden har tittelen fra før). */
+  skipTitle?: boolean;
+}) {
+  const level = (depth: number) => Math.min(6, Math.max(2, baseLevel + depth - 2));
+  const heading = (depth: number) =>
+    function Heading({ children }: { children?: ReactNode }) {
+      const n = level(depth);
+      const cls =
+        n <= 3
+          ? "mt-6 font-display text-xl font-medium tracking-tight text-foreground first:mt-0"
+          : "mt-5 text-base font-semibold text-foreground first:mt-0";
+      if (n === 2) return <h2 className={cls}>{children}</h2>;
+      if (n === 3) return <h3 className={cls}>{children}</h3>;
+      if (n === 4) return <h4 className={cls}>{children}</h4>;
+      if (n === 5) return <h5 className={cls}>{children}</h5>;
+      return <h6 className={cls}>{children}</h6>;
+    };
+  const source = skipTitle ? markdown.replace(/^#\s[^\n]*\n+/, "") : markdown;
+  return (
+    <div className={cn("losning-md space-y-3 text-[0.95rem] leading-relaxed text-foreground/95", className)}>
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          h1: heading(1),
+          h2: heading(2),
+          h3: heading(3),
+          h4: heading(4),
+          a: ({ href, children }) => (
+            <a
+              href={href}
+              className="break-words text-primary underline decoration-1 underline-offset-[0.18em] hover:decoration-2"
+              target={href?.startsWith("http") ? "_blank" : undefined}
+              rel={href?.startsWith("http") ? "noreferrer" : undefined}
+            >
+              {children}
+            </a>
+          ),
+          ul: ({ children }) => <ul className="list-disc space-y-1.5 pl-6">{children}</ul>,
+          ol: ({ children, start }) => (
+            <ol className="list-decimal space-y-1.5 pl-6" start={start}>
+              {children}
+            </ol>
+          ),
+          hr: () => <hr className="my-6 border-border" />,
+          table: ({ children }: { children?: ReactNode }) => (
+            <TableScroll
+              caption="Tabell"
+              visuallyHiddenCaption
+              className="my-4"
+              fade="var(--color-card)"
+              tableClassName="w-full border-collapse text-left text-sm"
+            >
+              {children}
+            </TableScroll>
+          ),
+          th: ({ children }: { children?: ReactNode }) => (
+            <th className="border border-border bg-muted/50 px-2 py-1.5 align-top font-medium break-words">
+              {children}
+            </th>
+          ),
+          td: ({ children }: { children?: ReactNode }) => (
+            <td className="border border-border px-2 py-1.5 align-top break-words">{children}</td>
+          ),
+        }}
+      >
+        {source}
+      </ReactMarkdown>
+    </div>
+  );
+}

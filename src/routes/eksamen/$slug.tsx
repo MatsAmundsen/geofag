@@ -1,16 +1,19 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ExternalLink } from "lucide-react";
-import { useState } from "react";
+import { ChevronDown, ExternalLink } from "lucide-react";
+import { useId, useState, type ReactNode } from "react";
 import { Callout } from "@/components/callout";
 import { SolutionView } from "@/components/exam/solution-view";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { V2026TaskFigure } from "@/components/exam/v2026/task-figure";
+import { LosningMarkdown } from "@/components/exam/losning-markdown";
+import { ExamFigure } from "@/components/diagrams/exam-figures";
 import { displayPrompt, taskHeading } from "@/lib/eksamen/display";
 import { loadExamSet } from "@/lib/eksamen/load";
 import type { ExamTask } from "@/lib/eksamen/types";
-import type { Solution } from "@/lib/eksamen/solution-types";
+import type { FigureId, Solution } from "@/lib/eksamen/solution-types";
+import type { ExamLosning } from "@/lib/eksamen/load";
 import { v2026FigureBadge, v2026HasFigure } from "@/lib/eksamen/figures/v2026/registry";
 import { topicHead } from "@/lib/seo";
 
@@ -47,9 +50,9 @@ export const Route = createFileRoute("/eksamen/$slug")({
 });
 
 function ExamSetPage() {
-    const { vis } = Route.useSearch();
+  const { vis } = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { set, solutions } = Route.useLoaderData();
+  const { set, solutions, losning, figures } = Route.useLoaderData();
   const view: View = vis === "losningsforslag" ? "losningsforslag" : "oppgaver";
 
   function setView(next: View) {
@@ -91,7 +94,7 @@ function ExamSetPage() {
                 <Link to="/eksamen" reloadDocument>Alle sett</Link>
               </Button>
             </div>
-            <div className="mt-8 flex flex-wrap gap-2" role="tablist" aria-label="Visning">
+            <div className="mt-8 flex flex-wrap gap-2" role="group" aria-label="Visning">
               <Button
                 type="button"
                 variant={view === "oppgaver" ? "default" : "secondary"}
@@ -154,17 +157,45 @@ function ExamSetPage() {
           ) : null}
 
           {view === "oppgaver" ? (
-            <ol className="mt-10 space-y-8">
-              {set.tasks.map((task: ExamTask) => (
-                <TaskCard
-                  key={task.number}
-                  slug={set.slug}
-                  officialUrl={set.officialUrl}
-                  task={task}
-                  solution={solutions[task.number]}
-                />
-              ))}
-            </ol>
+            <>
+              {set.intro ? (
+                <section className="mt-10 rounded-2xl border border-border bg-card p-5 sm:p-6" aria-labelledby="sett-info">
+                  <h2 id="sett-info" className="font-display text-2xl font-medium tracking-tight">
+                    Om eksamen
+                  </h2>
+                  <LosningMarkdown markdown={set.intro} className="mt-3" />
+                </section>
+              ) : null}
+              {losning ? (
+                <p className="mt-8 max-w-2xl text-sm text-muted-foreground">
+                  Trykk «Vis løsningsforslag» under en oppgave for å se forslaget til den. Innledning,
+                  vekting og kilder står i visningen Løsningsforslag.
+                </p>
+              ) : null}
+              <ol className="mt-10 space-y-8">
+                {set.tasks.map((task: ExamTask) => (
+                  <TaskCard
+                    key={task.number}
+                    slug={set.slug}
+                    officialUrl={set.officialUrl}
+                    task={task}
+                    solution={solutions[task.number]}
+                    losningMd={losning?.perTask[task.number]}
+                    figures={figures?.[task.number]}
+                  />
+                ))}
+              </ol>
+              {set.sources ? (
+                <section className="mt-10" aria-labelledby="sett-kilder">
+                  <h2 id="sett-kilder" className="font-display text-2xl font-medium tracking-tight">
+                    Kilder i oppgavesettet
+                  </h2>
+                  <LosningMarkdown markdown={set.sources} className="mt-3 text-sm" />
+                </section>
+              ) : null}
+            </>
+          ) : losning ? (
+            <FullLosning losning={losning} />
           ) : (
             <section className="mt-10">
               <h2 className="font-display text-3xl font-medium tracking-tight">Løsningsforslag</h2>
@@ -196,31 +227,139 @@ function TaskCard({
   officialUrl,
   task,
   solution,
+  losningMd,
+  figures,
 }: {
   slug: string;
   officialUrl: string;
   task: ExamTask;
   solution: Solution | undefined;
+  losningMd?: string;
+  figures?: FigureId[];
 }) {
   const [open, setOpen] = useState(false);
+  const baseId = useId();
+  const buttonId = `${baseId}-knapp`;
+  const panelId = `${baseId}-losning`;
   const heading = taskHeading(task.prompt, task.title);
 
   return (
     <li className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+      {task.themeIntro ? (
+        <div className="mb-5 rounded-xl border border-primary/30 bg-primary/8 px-4 py-3 text-sm">
+          <LosningMarkdown markdown={task.themeIntro} baseLevel={3} />
+        </div>
+      ) : null}
       <TaskMeta slug={slug} task={task} heading={heading} />
-      <pre className="mt-4 whitespace-pre-wrap font-sans text-sm leading-relaxed text-foreground/95">
-        {displayPrompt(task.prompt)}
-      </pre>
-      <TaskFigure slug={slug} task={task} officialUrl={officialUrl} />
+      <TaskPrompt slug={slug} task={task} officialUrl={officialUrl} />
+      <TaskSupplement task={task} />
       <div className="mt-5">
-        <Button type="button" variant="secondary" onClick={() => setOpen((v) => !v)}>
+        <Button
+          id={buttonId}
+          type="button"
+          variant="secondary"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((v) => !v)}
+        >
           {open ? "Skjul løsningsforslag" : "Vis løsningsforslag"}
+          <ChevronDown aria-hidden="true" className={`size-4 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
         </Button>
-        {open ? <SolutionBlock solution={solution} /> : null}
+        <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!open}>
+          {open ? (
+            losningMd ? (
+              <LosningBlock markdown={losningMd} figures={figures} />
+            ) : (
+              <SolutionBlock solution={solution} />
+            )
+          ) : null}
+        </div>
       </div>
     </li>
   );
 }
+
+function LosningBlock({ markdown, figures }: { markdown: string; figures?: FigureId[] }) {
+  return (
+    <div className="mt-4 rounded-xl border border-primary/30 bg-primary/5 px-4 py-4 sm:px-5">
+      <p className="text-xs font-medium uppercase tracking-wider text-primary">Løsningsforslag</p>
+      <LosningMarkdown markdown={markdown} baseLevel={3} className="mt-2" />
+      {figures?.length ? (
+        <div className="mt-4">
+          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+            Illustrasjon fra Geofag.com
+          </p>
+          {figures.map((id) => (
+            <ExamFigure key={id} id={id} />
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function FullLosning({ losning }: { losning: ExamLosning }) {
+  const title = losning.full.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? "Løsningsforslag";
+  return (
+    <section className="mt-10" aria-labelledby="losning-tittel">
+      <h2 id="losning-tittel" className="font-display text-3xl font-medium tracking-tight">
+        {title}
+      </h2>
+      <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
+        Vil du se oppgave og løsning sammen, velg Oppgaver og trykk «Vis løsningsforslag» under
+        oppgaven.
+      </p>
+      <div className="mt-8 sm:rounded-2xl sm:border sm:border-border sm:bg-card sm:p-6">
+        <LosningMarkdown markdown={losning.full} skipTitle baseLevel={3} />
+      </div>
+    </section>
+  );
+}
+
+function TaskPrompt({ slug, task, officialUrl }: { slug: string; task: ExamTask; officialUrl: string }) {
+  if (!task.prompt.trim()) return <TaskFigure slug={slug} task={task} officialUrl={officialUrl} />;
+  if (task.format === "md") {
+    const [before, ...rest] = task.prompt.split(FIGURE_MARKER);
+    const after = rest.join("\n");
+    const figure = <TaskFigure slug={slug} task={task} officialUrl={officialUrl} />;
+    return (
+      <>
+        <LosningMarkdown markdown={before} baseLevel={3} className="mt-4" />
+        {figure}
+        {after.trim() ? <LosningMarkdown markdown={after} baseLevel={3} className="mt-4" /> : null}
+      </>
+    );
+  }
+  return (
+    <>
+      <pre className="mt-4 whitespace-pre-wrap font-sans text-sm leading-relaxed text-foreground/95">
+        {displayPrompt(task.prompt)}
+      </pre>
+      <TaskFigure slug={slug} task={task} officialUrl={officialUrl} />
+    </>
+  );
+}
+
+function TaskSupplement({ task }: { task: ExamTask }): ReactNode {
+  if (!task.supplement) return null;
+  return (
+    <section
+      className="mt-5 rounded-xl border border-dashed border-border bg-muted/40 px-4 py-3"
+      aria-label={task.prompt.trim() ? "Resten av oppgaven, gjengitt i egne ord" : "Oppgaven, gjengitt i egne ord"}
+    >
+      <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+        {task.prompt.trim() ? "Resten av oppgaven, gjengitt i egne ord" : "Oppgaven, gjengitt i egne ord"}
+      </p>
+      <p className="mt-1 text-xs text-muted-foreground">
+        Sammendrag av Udirs oppgave, ikke Udirs ordlyd. Tall er omtrentlige avlesninger fra
+        figurene. Originalen åpner du hos Udir.
+      </p>
+      <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-foreground/95">{task.supplement}</p>
+    </section>
+  );
+}
+
+const FIGURE_MARKER = "{{figur}}";
 
 function SolutionCard({
   slug,
@@ -238,10 +377,8 @@ function SolutionCard({
   return (
     <li className="rounded-2xl border border-border bg-card p-5 sm:p-6">
       <TaskMeta slug={slug} task={task} heading={heading} />
-      <pre className="mt-4 whitespace-pre-wrap font-sans text-sm leading-relaxed text-foreground/95">
-        {displayPrompt(task.prompt)}
-      </pre>
-      <TaskFigure slug={slug} task={task} officialUrl={officialUrl} />
+      <TaskPrompt slug={slug} task={task} officialUrl={officialUrl} />
+      <TaskSupplement task={task} />
       <SolutionBlock solution={solution} />
     </li>
   );
