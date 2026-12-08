@@ -338,8 +338,8 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     require: "Hva er kvikkleire?",
   },
   {
-    widgets: ["KvikkleireSteg"],
-    beforeLine: "Figuren er en modell av de stegene",
+    widgets: ["SrKvikkleire"],
+    beforeLine: "Figur 12.4 er en modell av de stegene",
     require: "Hva er kvikkleire?",
   },
   {

@@ -455,7 +455,7 @@ describe("jordsystemene poster", () => {
     const skred = listedWidgetIds(
       injectPosterWidgets(readFileSync(join(lib, "posts/skred.md"), "utf8")),
     );
-    for (const id of ["KvikkleireForklaring", "KvikkleireSteg", "QuizSkred"]) {
+    for (const id of ["KvikkleireForklaring", "SrKvikkleire", "SrKvikkDannelse", "QuizSkred"]) {
       assert.equal(skred.has(id), true, `skred missing ${id}`);
     }
     const bergarter = readFileSync(join(lib, "posts/bergarter.md"), "utf8");
