@@ -634,7 +634,7 @@ export function NatOksygenIsotopMobil({
           {({ scale }) => <OksygenMedium scale={scale} />}
         </NatFigur>
       ) : (
-        <OxygenIsotopeDiagram heading={heading} naturfagEtiketter />
+        <OxygenIsotopeDiagram heading={heading} />
       )}
     </div>
   );
