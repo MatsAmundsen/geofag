@@ -30,12 +30,12 @@ function Sphere({
   );
 }
 
-export function SpheresDiagram() {
+export function SpheresDiagram({ heading = "Drivere og mottakere" }: { heading?: string } = {}) {
   return (
     <div className="mx-auto w-full max-w-lg">
       <Diagram
         title="Fem sfærer med piler inn mot berg, jord, elv og grunnvann. Atmosfære, kryosfære og biosfære er drivere. Geosfære og hydrosfære er mottakere."
-        heading="Drivere og mottakere"
+        heading={heading}
         caption="Atmosfære, kryosfære og biosfære graver, løser og avsetter. Geosfære og hydrosfære er mottakerne i geofag 1."
         viewBox="0 0 440 530"
       >

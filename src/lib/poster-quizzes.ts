@@ -3121,6 +3121,39 @@ export const QUIZ_ISBRE: QuizQuestion[] = [
 
 export const QUIZ_JORDSYSTEMENE: QuizQuestion[] = [
   {
+    prompt: "Hvilke to energikilder driver vekselvirkningene mellom jordsystemene?",
+    options: [
+      "Vind og tidevann",
+      "Sola og varmen i jordas indre",
+      "Vulkaner og jordskjelv",
+      "Månen og havstrømmene",
+    ],
+    answer: 1,
+    explain: "Solenergien driver vannets kretsløp sammen med tyngdekraften. Varmen i jordas indre kommer særlig fra radioaktive mineraler som spaltes, og driver platebevegelsene.",
+  },
+  {
+    prompt: "Hvorfor ligger det marin leire på land rundt Oslo og Trondheim?",
+    options: [
+      "Elvene har fraktet leira opp fra fjorden",
+      "Landet var presset ned av isen, havet sto høyt, og etterpå hevet landet seg",
+      "Vinden har blåst leira inn fra havet",
+      "Leira er dannet av forvitret granitt på stedet",
+    ],
+    answer: 1,
+    explain: "Etter siste istid sto havet opp til marin grense, ca. 220 moh. rundt Oslo. Leira ble avsatt på havbunnen, og da landet hevet seg, kom den gamle havbunnen opp på land.",
+  },
+  {
+    prompt: "Hvorfor gjør breelva vannet i en innsjø melkeaktig, mens vannet som renner ut, er klarere?",
+    options: [
+      "Slammet løser seg opp i innsjøen",
+      "Farten faller i innsjøen, så slammet synker sakte til bunns",
+      "Innsjøen fryser og holder på slammet",
+      "Fisk og plankton spiser slammet",
+    ],
+    answer: 1,
+    explain: "Slam er svært fine korn som holder seg svevende i rennende vann. I innsjøen faller farten, slammet synker, og innsjøen blir en felle for sediment.",
+  },
+  {
     prompt: "Hvilke sfærer er mottakerne i geofag 1?",
     options: [
       "Atmosfæren og biosfæren",

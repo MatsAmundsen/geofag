@@ -413,6 +413,8 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
   ],
   Jordsystemene: [
     "Jorda kan deles i fem sfærer som utveksler masse og energi: geosfæren, hydrosfæren, atmosfæren, kryosfæren og biosfæren. I geofag 1 er geosfæren og hydrosfæren mottakerne.",
+    "To energikilder driver vekselvirkningene: Sola driver vannets kretsløp sammen med tyngdekraften, og varmen i jordas indre, særlig fra radioaktive mineraler, driver platebevegelsene.",
+    "Oppå berggrunnen ligger løsmasser som isen, havet og elvene har lagt igjen: morene, breelvavsetninger og marin leire. Øverst har biosfæren omdannet løsmassene til jordsmonn.",
     "Elver graver, transporterer og avsetter, og innsjøer fanger sediment. Hydrosfæren former geosfæren, og geosfæren styrer vannet tilbake.",
     "Isbreer grov ut U-daler, botner og fjorder og la igjen morener og breelvavsetninger. Løsmassene i Norge er særlig fra siste istid, ca. 117 000–11 700 år siden.",
     "Et stort utbrudd kan kjøle jorda i noen år fordi SO₂ blir til sulfataerosoler i stratosfæren, slik Pinatubo gjorde i 1991. Vulkansk CO₂ i dag er lite mot de menneskeskapte utslippene.",

@@ -417,10 +417,14 @@ describe("jordsystemene poster", () => {
     const ids = listedWidgetIds(injected);
     for (const id of [
       "VekselvirkningForklaring",
-      "SpheresDiagram",
+      "JsSfaerer",
+      "JsLosmasser",
+      "JsIsbre",
       "FjordFoto",
-      "CarbonCycleDiagram",
-      "EarthSystemsModel",
+      "JsVulkan",
+      "JsKarbonat",
+      "JsJordsystemModell",
+      "JsTidsskala",
       "QuizJordsystemene",
       "SjekkJordsystemene1",
       "SjekkJordsystemene2",
@@ -439,7 +443,7 @@ describe("jordsystemene poster", () => {
     assert.equal(md.includes("## Test deg selv"), true);
     assert.equal(md.includes("## Kilder"), false);
     const maria = GEO_MARIA_VIDEOS.filter((video) => md.includes(mariaWidgetFence(video.widgetId))).length;
-    assert.equal(ids.size, 10 + maria);
+    assert.equal(ids.size, 14 + maria);
     assert.equal(ids.has("QuizVulkaner"), false);
     assert.equal(ids.has("QuizHoytrykk"), false);
   });
