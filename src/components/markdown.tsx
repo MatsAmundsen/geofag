@@ -1,4 +1,4 @@
-import { Children, isValidElement, type ReactNode } from "react";
+import { Children, cloneElement, isValidElement, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { PhotoFigure } from "@/components/photo-figure";
@@ -165,6 +165,36 @@ function splitCaption(children: ReactNode): { caption: ReactNode | null; hidden:
   return { caption, hidden, body };
 }
 
+/**
+ * Bare Bergarter (wordTables): kildenøkler som «u.å.-a)» eller «u.å.-b;» skal
+ * ikke brytes etter bindestreken. Nøkkelen pakkes i <span whitespace-nowrap>.
+ * Teksten endres ikke; bare oppmerkingen rundt den.
+ */
+const KILDENOKKEL = /(u\.å\.-[a-z]\)?)/g;
+const KILDENOKKEL_HEL = /^u\.å\.-[a-z]\)?$/;
+
+function holdKildenoklerSamlet(node: ReactNode): ReactNode {
+  if (typeof node === "string") {
+    if (!node.includes("u.å.-")) return node;
+    return node.split(KILDENOKKEL).map((del, i) =>
+      KILDENOKKEL_HEL.test(del) ? (
+        <span key={i} className="whitespace-nowrap">
+          {del}
+        </span>
+      ) : (
+        del
+      ),
+    );
+  }
+  if (Array.isArray(node)) {
+    return Children.map(node, (barn) => holdKildenoklerSamlet(barn));
+  }
+  if (isValidElement<{ children?: ReactNode }>(node) && node.props.children != null) {
+    return cloneElement(node, undefined, holdKildenoklerSamlet(node.props.children));
+  }
+  return node;
+}
+
 export function Markdown({
   children,
   className,
@@ -297,7 +327,7 @@ export function Markdown({
                     : "border border-border px-2 py-1 align-top font-medium [overflow-wrap:anywhere]"
               }
             >
-              {children}
+              {wordTables ? holdKildenoklerSamlet(children) : children}
             </th>
           ),
           td: ({ children }: { children?: ReactNode }) => (
@@ -310,7 +340,7 @@ export function Markdown({
                     : "border border-border px-2 py-1 align-top [overflow-wrap:anywhere]"
               }
             >
-              {children}
+              {wordTables ? holdKildenoklerSamlet(children) : children}
             </td>
           ),
         }}
