@@ -212,6 +212,7 @@ function series(min: [number, number], max: [number, number]) {
     { key: "F", tMin: [25, 1], tMax: [28.5, 5], pMax: [330, 7], pMin: [20, 4] },
   ];
   const cw = 300, chh = 230, top0 = mapH + 40;
+  const NOTE_H = 22;
   C.forEach((c, i) => {
     const ox = (i % 2) * (cw + 40), oy = top0 + Math.floor(i / 2) * (chh + 30);
     const px0 = ox + 56, px1 = ox + cw - 40, py0 = oy + 30, py1 = oy + chh - 34;
@@ -221,21 +222,21 @@ function series(min: [number, number], max: [number, number]) {
     const xm = (m: number) => px0 + ((m - 0.5) / 12) * (px1 - px0);
     const yp = (v: number) => py1 - (v / pTop) * (py1 - py0);
     const yt = (v: number) => py1 - ((v - tLo) / (tHi - tLo)) * (py1 - py0);
-    let g = text(ox, oy + 12, c.key, { size: 20, weight: 700 });
+    let g = text(Math.max(ox, 4), oy + 12, c.key, { size: 20, weight: 700 });
     g += `<line x1="${px0}" y1="${py1}" x2="${px1}" y2="${py1}" stroke="${MUTED}" stroke-width="1"/>`;
     const bw = ((px1 - px0) / 12) * 0.7;
     if (c.pBand) {
       // Søyler opp til laveste avleste verdi + skravert bånd opp til høyeste avleste verdi, like i alle måneder.
       const lo = c.pMin[0], hi = c.pMax[0];
       g += `<defs><pattern id="pb-${c.key}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${COLD}" fill-opacity="0.18"/><rect width="2.2" height="6" fill="${COLD}"/></pattern></defs>`;
+      g += text((px0 + px1) / 2, py1 + 44, `Nedbør: jevn, ${nb(lo)}–${nb(hi)} mm`, { size: 15, weight: 600, anchor: "middle" });
       for (let k = 1; k <= 12; k++) {
         g += `<rect x="${f1(xm(k) - bw / 2)}" y="${f1(yp(lo))}" width="${f1(bw)}" height="${f1(py1 - yp(lo))}" fill="${COLD}"/>`;
         g += `<rect x="${f1(xm(k) - bw / 2)}" y="${f1(yp(hi))}" width="${f1(bw)}" height="${f1(yp(lo) - yp(hi))}" fill="url(#pb-${c.key})"/>`;
       }
       g += `<line x1="${f1(px0)}" y1="${f1(yp(hi))}" x2="${f1(px1)}" y2="${f1(yp(hi))}" stroke="${COLD}" stroke-width="1.5" stroke-dasharray="5 3"/>`;
       // etiketten står under båndet (over temperaturkurven), midt i diagrammet
-      g += text((px0 + px1) / 2, yp(lo) + 22, "Nedbør: jevn,", { size: 15, weight: 600, anchor: "middle" });
-      g += text((px0 + px1) / 2, yp(lo) + 40, `${nb(lo)}–${nb(hi)} mm`, { size: 15, weight: 600, anchor: "middle" });
+            
     } else {
       P.forEach((v, k) => (g += `<rect x="${f1(xm(k + 1) - bw / 2)}" y="${f1(yp(v))}" width="${f1(bw)}" height="${f1(py1 - yp(v))}" fill="${COLD}"/>`));
     }
@@ -246,9 +247,9 @@ function series(min: [number, number], max: [number, number]) {
     g += text(px0 - 6, py0 - 10, "mm", { size: 15, anchor: "end", fill: COLD, halo: false }) + text(px1 + 6, py0 - 10, "°C", { size: 15, fill: WARM, halo: false });
     b += g;
   });
-  const H = top0 + 3 * (chh + 30) + 10;
+  const H = top0 + 3 * (chh + 30) + NOTE_H + 10;
   add(8, { id: "h2026-8", heading: "Seks klimadiagrammer rundt Stillehavet", title: "Kart med seks steder og seks klimadiagrammer A–F",
-    desc: "Kart over Stillehavet med breddegradene 60° N, 30° N, 0°, 30° S og 60° S og seks steder: Hooper Bay, Vancouver, Manila, Honolulu, Lima og Bluff. Under kartet står seks klimadiagrammer, A–F, med månedlig nedbør (blå søyler, mm) og temperatur (rød linje, °C). A: 6–14 °C, nedbør 88–127 mm, jevn. B: 22–25 °C, nedbør 12–55 mm, mest om vinteren. C: 16,5–22 °C, nedbør 8–40 mm, svært tørt. D: 3–18 °C, nedbør 57–360 mm, mest om vinteren. E: −12 til 10,5 °C, nedbør 32–100 mm, mest på sensommeren. F: 25–28,5 °C, nedbør 20–330 mm, monsun juni–oktober.",
+    desc: "Kart over Stillehavet med breddegradene 60° N, 30° N, 0°, 30° S og 60° S og seks steder: Hooper Bay, Vancouver, Manila, Honolulu, Lima og Bluff. Under kartet står seks klimadiagrammer, A–F, med månedlig nedbør (blå søyler, mm) og temperatur (rød linje, °C). A: 6–14 °C, nedbør 88–127 mm, jevn, vist som et bånd mellom laveste og høyeste avleste verdi uten sesong. B: 22–25 °C, nedbør 12–55 mm, mest om vinteren. C: 16,5–22 °C, nedbør 8–40 mm, svært tørt. D: 3–18 °C, nedbør 57–360 mm, mest om vinteren. E: −12 til 10,5 °C, nedbør 32–100 mm, mest på sensommeren. F: 25–28,5 °C, nedbør 20–330 mm, monsun juni–oktober.",
     w: W, h: H, minWidth: 520, body: b });
 }
 

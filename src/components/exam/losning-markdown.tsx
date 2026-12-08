@@ -107,7 +107,7 @@ function headingText(line: string) {
  * eller grunnlaget, f.eks. «Tabell, Oppgave 5». Flere tabeller under samme overskrift nummereres.
  * Nøkkelen er linjenummeret der tabellen starter (1-indeksert).
  */
-export function tableCaptionMap(md: string, base?: string): Map<number, string> {
+function tableCaptionMap(md: string, base?: string): Map<number, string> {
   const out = new Map<number, string>();
   const counts = new Map<string, number>();
   let heading = "";

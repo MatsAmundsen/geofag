@@ -195,7 +195,7 @@ function ExamSetPage() {
               ) : null}
             </>
           ) : losning ? (
-            <FullLosning losning={losning} />
+            <FullLosning losning={losning} label={set.label} />
           ) : (
             <section className="mt-10">
               <h2 className="font-display text-3xl font-medium tracking-tight">Løsningsforslag</h2>
@@ -305,7 +305,7 @@ function LosningBlock({ markdown, tableLabel }: { markdown: string; tableLabel?:
   );
 }
 
-function FullLosning({ losning }: { losning: ExamLosning }) {
+function FullLosning({ losning, label }: { losning: ExamLosning; label: string }) {
   const title = losning.full.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? "Løsningsforslag";
   return (
     <section className="mt-10" aria-labelledby="losning-tittel">
@@ -317,7 +317,7 @@ function FullLosning({ losning }: { losning: ExamLosning }) {
         oppgaven.
       </p>
       <div className="mt-8 sm:rounded-2xl sm:border sm:border-border sm:bg-card sm:p-6">
-        <LosningMarkdown markdown={losning.full} skipTitle baseLevel={3} tableLabel={set.label} />
+        <LosningMarkdown markdown={losning.full} skipTitle baseLevel={3} tableLabel={label} />
       </div>
     </section>
   );
