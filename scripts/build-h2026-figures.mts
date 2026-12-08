@@ -59,7 +59,13 @@ function rectGeo(lon0: number, lat0: number, lon1: number, lat1: number) {
 
 type Fig = { id: string; heading: string; title: string; desc: string; w: number; h: number; minWidth: number; body: string };
 const figs: Record<string, Fig[]> = {};
-const add = (task: number, f: Fig) => (figs[task] ??= []).push(f);
+/** Minstebredden settes slik at den minste teksten aldri blir under 12 px på skjermen. */
+const add = (task: number, f: Fig) => {
+  const sizes = [...f.body.matchAll(/font-size="([\d.]+)"/g)].map((m) => Number(m[1]));
+  const minFont = sizes.length ? Math.min(...sizes) : 16;
+  f.minWidth = Math.max(f.minWidth, Math.ceil((f.w * 12) / minFont));
+  (figs[task] ??= []).push(f);
+};
 
 // ---------------------------------------------------------------- albedo-skala
 const ALB = ["#0d2440", "#123d63", "#1b5d7f", "#2f7d8a", "#5a9a83", "#93b37a", "#c9c88a", "#e9e2c4", "#fbf9f2"];
@@ -220,10 +226,10 @@ function series(min: [number, number], max: [number, number]) {
     const bw = ((px1 - px0) / 12) * 0.7;
     P.forEach((v, k) => (g += `<rect x="${f1(xm(k + 1) - bw / 2)}" y="${f1(yp(v))}" width="${f1(bw)}" height="${f1(py1 - yp(v))}" fill="${COLD}"/>`));
     g += `<polyline points="${T.map((v, k) => `${f1(xm(k + 1))},${f1(yt(v))}`).join(" ")}" fill="none" stroke="${WARM}" stroke-width="3" stroke-linejoin="round"/>`;
-    for (const v of [0, pTop / 2, pTop]) g += text(px0 - 6, yp(v) + 5, nb(v), { size: 14, anchor: "end", fill: COLD, halo: false });
-    for (let v = tLo; v <= tHi; v += 10) g += text(px1 + 6, yt(v) + 5, nb(v), { size: 14, fill: WARM, halo: false });
-    "JFMAMJJASOND".split("").forEach((m, k) => (g += text(xm(k + 1), py1 + 18, m, { size: 13, anchor: "middle", fill: MUTED, halo: false })));
-    g += text(px0 - 6, py0 - 10, "mm", { size: 13, anchor: "end", fill: COLD, halo: false }) + text(px1 + 6, py0 - 10, "°C", { size: 13, fill: WARM, halo: false });
+    for (const v of [0, pTop / 2, pTop]) g += text(px0 - 6, yp(v) + 5, nb(v), { size: 15, anchor: "end", fill: COLD, halo: false });
+    for (let v = tLo; v <= tHi; v += 10) g += text(px1 + 6, yt(v) + 5, nb(v), { size: 15, fill: WARM, halo: false });
+    "JFMAMJJASOND".split("").forEach((m, k) => (g += text(xm(k + 1), py1 + 18, m, { size: 15, anchor: "middle", fill: MUTED, halo: false })));
+    g += text(px0 - 6, py0 - 10, "mm", { size: 15, anchor: "end", fill: COLD, halo: false }) + text(px1 + 6, py0 - 10, "°C", { size: 15, fill: WARM, halo: false });
     b += g;
   });
   const H = top0 + 3 * (chh + 30) + 10;
@@ -296,8 +302,8 @@ function arrowHead(x: number, y: number, angle: number, color: string) {
     const Y = (d: number) => y0 + (d / 2000) * (y1 - y0);
     let g = text((x0 + x1) / 2, 28, label, { size: 16, weight: 600, anchor: "middle" });
     g += `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="none" stroke="${MUTED}" stroke-width="1"/>`;
-    for (const t of ticks) g += `<line x1="${f1(X(t))}" y1="${y0}" x2="${f1(X(t))}" y2="${y1}" stroke="${GRID}" stroke-width="1"/>` + text(X(t), y0 - 8, nb(t, dec), { size: 14, anchor: "middle", fill: MUTED, halo: false });
-    for (const d of [0, 500, 1000, 1500, 2000]) g += text(x0 - 8, Y(d) + 5, nb(d), { size: 14, anchor: "end", fill: MUTED, halo: false });
+    for (const t of ticks) g += `<line x1="${f1(X(t))}" y1="${y0}" x2="${f1(X(t))}" y2="${y1}" stroke="${GRID}" stroke-width="1"/>` + text(X(t), y0 - 8, nb(t, dec), { size: 15, anchor: "middle", fill: MUTED, halo: false });
+    for (const d of [0, 500, 1000, 1500, 2000]) g += text(x0 - 8, Y(d) + 5, nb(d), { size: 15, anchor: "end", fill: MUTED, halo: false });
     for (const [vals, col] of [[K, WARM], [O, COLD]] as const) {
       g += `<polyline points="${vals.map((v, i) => `${f1(X(v))},${f1(Y(D[i]))}`).join(" ")}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>`;
       g += vals.map((v, i) => `<circle cx="${f1(X(v))}" cy="${f1(Y(D[i]))}" r="3.5" fill="${col}"/>`).join("");
@@ -335,14 +341,14 @@ function arrowHead(x: number, y: number, angle: number, color: string) {
       const [lx, ly] = pts[pts.length - 1];
       const onTop = lx < x1 - 2;
       const label = nb(r / 1000, 4);
-      t += onTop ? text(lx, y0 - 10, label, { size: 13, anchor: "middle", fill: MUTED, halo: false, rotate: -40 }) : text(x1 + 8, ly + 5, label, { size: 13, fill: MUTED, halo: false });
+      t += onTop ? text(lx, y0 - 10, label, { size: 15, anchor: "middle", fill: MUTED, halo: false, rotate: -40 }) : text(x1 + 8, ly + 5, label, { size: 15, fill: MUTED, halo: false });
     }
   }
-  for (let s = 30; s <= 36; s += 1) t += text(X(s), y1 + 22, nb(s), { size: 14, anchor: "middle", fill: MUTED, halo: false });
-  for (let tt = 0; tt <= 30; tt += 5) t += text(x0 - 8, Y(tt) + 5, nb(tt), { size: 14, anchor: "end", fill: MUTED, halo: false });
+  for (let s = 30; s <= 36; s += 1) t += text(X(s), y1 + 22, nb(s), { size: 15, anchor: "middle", fill: MUTED, halo: false });
+  for (let tt = 0; tt <= 30; tt += 5) t += text(x0 - 8, Y(tt) + 5, nb(tt), { size: 15, anchor: "end", fill: MUTED, halo: false });
   t += text((x0 + x1) / 2, y1 + 50, "Salinitet", { size: 15, anchor: "middle", fill: MUTED, halo: false });
   t += text(24, (y0 + y1) / 2, "Temperatur (°C)", { size: 15, anchor: "middle", rotate: -90, fill: MUTED, halo: false });
-  t += text(x1 + 8, H3 - 14, "kg/dm³", { size: 13, fill: MUTED, halo: false });
+  t += text(x1 + 8, H3 - 14, "kg/dm³", { size: 15, fill: MUTED, halo: false });
   add(9, { id: "h2026-9c", heading: "T-S-diagram med isopyknaler", title: "T-S-diagram med isopyknaler fra 1,0180 til 1,0285 kg/dm³",
     desc: "Diagram med salinitet 30–36 på førsteaksen og temperatur −2 til 30 °C på andreaksen. Linjene viser konstant tetthet fra 1,0180 kg/dm³ øverst til venstre til 1,0285 kg/dm³ nederst til høyre, med 0,0005 mellom hver linje. Hver andre linje er merket. Diagrammet har ingen markører: oppgaven er å plassere overflatevannet fra de to stasjonene.",
     w: W3, h: H3, minWidth: 480, body: t });
@@ -395,13 +401,13 @@ function frontSymbols(proj: GeoProjection, pts: [number, number][], kind: "stati
     const col = isH ? "#7cc4ff" : "#ff8a7a";
     return `<text x="${f1(x)}" y="${f1(y)}" text-anchor="middle" font-family="${FONT}" font-size="26" font-weight="800" fill="${col}" stroke="#0b1620" stroke-width="4" paint-order="stroke">${isH ? "H" : "L"}</text>` +
       `<text x="${f1(x)}" y="${f1(y + 20)}" text-anchor="middle" font-family="${FONT}" font-size="15" font-weight="700" fill="#ffffff" stroke="#0b1620" stroke-width="4" paint-order="stroke">${esc(s.slice(2))}</text>` +
-      (extra ? `<text x="${f1(x)}" y="${f1(y + 38)}" text-anchor="middle" font-family="${FONT}" font-size="14" font-weight="600" fill="#ffffff" stroke="#0b1620" stroke-width="4" paint-order="stroke">${esc(extra)}</text>` : "");
+      (extra ? `<text x="${f1(x)}" y="${f1(y + 38)}" text-anchor="middle" font-family="${FONT}" font-size="15" font-weight="600" fill="#ffffff" stroke="#0b1620" stroke-width="4" paint-order="stroke">${esc(extra)}</text>` : "");
   }).join("");
 
   // 1 kart
   { const p = mk(); let b = base(p) + `<path d="${pathD(p, BORDERS50)}" fill="none" stroke="#9fb0a0" stroke-width="1" stroke-opacity="0.6"/>`;
     b += pin(p) + lab(p, 135.6, 33.55, "Wakayama", { anchor: "start", fill: "#ffd84d" });
-    b += lab(p, 142.8, 43.6, "Hokkaido", { anchor: "middle" }) + lab(p, 139.6, 37.0, "Honshu", { anchor: "middle" }) + lab(p, 130.7, 32.2, "Kyushu", { anchor: "end" }) + lab(p, 133.4, 33.35, "Shikoku", { anchor: "middle", size: 14 } as any);
+    b += lab(p, 142.8, 43.6, "Hokkaido", { anchor: "middle" }) + lab(p, 139.6, 37.0, "Honshu", { anchor: "middle" }) + lab(p, 130.7, 32.2, "Kyushu", { anchor: "end" }) + lab(p, 133.4, 33.35, "Shikoku", { anchor: "middle", size: 15 } as any);
     b += lab(p, 134, 40, "Japanhavet", { italic: true, weight: 500, fill: "#cfe3f2", anchor: "middle" }) + lab(p, 150, 30, "Stillehavet", { italic: true, weight: 500, fill: "#cfe3f2", anchor: "middle" });
     b += lab(p, 127.6, 37.5, "Korea", { anchor: "middle", weight: 500 }) + lab(p, 116, 31, "Kina", { anchor: "middle", weight: 500 });
     add(12, { id: "h2026-12a", heading: "Kart over Japan med Wakayama", title: "Kart over Japan med Wakayama", desc: "Kart over Japan og nabolandene. Wakayama ligger sør på Honshu, ved ca. 34° N og 135° Ø, på vestsiden av Kii-halvøya.", w: W, h: H, minWidth: 460, body: b }); }
@@ -447,7 +453,7 @@ function frontSymbols(proj: GeoProjection, pts: [number, number][], kind: "stati
     add(12, { id, heading, title, desc, w: W, h: H, minWidth: 460, body: b });
   };
   {
-    const p = mk(); const fog = (lon: number, lat: number) => lab(p, lon, lat, "FOG", { size: 14, fill: "#d6dde3", anchor: "middle" });
+    const p = mk(); const fog = (lon: number, lat: number) => lab(p, lon, lat, "FOG", { size: 15, fill: "#d6dde3", anchor: "middle" });
     panelMap("h2026-12c", "Analysekart 15. juni kl. 06 UTC", "Analysekart 15. juni 2026 kl. 06 UTC",
       "En stasjonær front ligger langs ca. 30–33° N fra Sør-Kina til like sør for Kii-halvøya og videre til et lavtrykk på 1004 hPa sør-sørøst for Japan, som beveger seg med 20 knop og har kulingvarsel. Høytrykk 1016 hPa over Japanhavet og Korea er nesten stillestående. Lavtrykk 996 hPa over Kina beveger seg sakte. Lavtrykk 1010 hPa nord for Japan. Tåke nær Korea, i Japanhavet og sør for Japan. Wakayama er merket med gul prikk.",
       [["stationary", [[113, 27.5], [120, 29.5], [127, 31], [132, 32.6], [135.5, 33.1], [139, 32.2], [142, 31]]]],
@@ -523,8 +529,8 @@ function frontSymbols(proj: GeoProjection, pts: [number, number][], kind: "stati
   const pts: string[] = [];
   for (let yr = 1645; yr <= 2015; yr += 0.25) pts.push(`${f1(X(yr))},${f1(Y(yr < 1715 ? 0 : shape(yr)))}`);
   let b = `<line x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}" stroke="${MUTED}" stroke-width="1"/>`;
-  for (const v of [0, 100, 200, 300]) b += `<line x1="${x0}" y1="${f1(Y(v))}" x2="${x1}" y2="${f1(Y(v))}" stroke="${GRID}" stroke-width="1"/>` + text(x0 - 8, Y(v) + 5, nb(v), { size: 14, anchor: "end", fill: MUTED, halo: false });
-  for (const yr of [1600, 1700, 1800, 1900, 2000]) b += text(X(yr), y1 + 22, String(yr), { size: 14, anchor: "middle", fill: MUTED, halo: false });
+  for (const v of [0, 100, 200, 300]) b += `<line x1="${x0}" y1="${f1(Y(v))}" x2="${x1}" y2="${f1(Y(v))}" stroke="${GRID}" stroke-width="1"/>` + text(x0 - 8, Y(v) + 5, nb(v), { size: 15, anchor: "end", fill: MUTED, halo: false });
+  for (const yr of [1600, 1700, 1800, 1900, 2000]) b += text(X(yr), y1 + 22, String(yr), { size: 15, anchor: "middle", fill: MUTED, halo: false });
   b += `<rect x="${f1(X(1645))}" y="${y0}" width="${f1(X(1715) - X(1645))}" height="${y1 - y0}" fill="#3f8fd8" fill-opacity="0.18"/>`;
   b += text((X(1645) + X(1715)) / 2, y0 + 40, "Maunder-", { size: 15, weight: 600, anchor: "middle" }) + text((X(1645) + X(1715)) / 2, y0 + 58, "minimum", { size: 15, weight: 600, anchor: "middle" });
   b += `<polyline points="${pts.join(" ")}" fill="none" stroke="${WARM}" stroke-width="1.6" stroke-opacity="0.55"/>`;
@@ -536,7 +542,7 @@ function frontSymbols(proj: GeoProjection, pts: [number, number][], kind: "stati
   b += `<line x1="${f1(X(2012))}" y1="${f1(Y(100) - 8)}" x2="${f1(X(2008))}" y2="${f1(Y(100) - 40)}" stroke="${MUTED}" stroke-width="1.2"/>`;
   b += text(X(2008), Y(100) - 46, "ca. 100", { size: 15, weight: 600, anchor: "middle" });
   b += text(X(1810), Y(100) - 10, "50–100", { size: 15, weight: 600, anchor: "middle" });
-  b += text(X(1622), Y(150), "ikke", { size: 14, anchor: "middle", fill: MUTED, halo: false }) + text(X(1622), Y(150) + 18, "avlest", { size: 14, anchor: "middle", fill: MUTED, halo: false });
+  b += text(X(1622), Y(150), "ikke", { size: 15, anchor: "middle", fill: MUTED, halo: false }) + text(X(1622), Y(150) + 18, "avlest", { size: 15, anchor: "middle", fill: MUTED, halo: false });
   b += text(x0 - 48, (y0 + y1) / 2, "Antall solflekker", { size: 15, anchor: "middle", rotate: -90, fill: MUTED, halo: false });
   b += text((x0 + x1) / 2, H - 16, "År", { size: 15, anchor: "middle", fill: MUTED, halo: false });
   add(18, { id: "h2026-18", heading: "Solflekker fra 1600 til i dag (skjematisk)", title: "Skjematisk kurve over antall solflekker fra 1600 til i dag",
@@ -551,8 +557,8 @@ function frontSymbols(proj: GeoProjection, pts: [number, number][], kind: "stati
   const X = (yr: number) => x0 + ((yr - 2023.5) / 7.2) * (x1 - x0);
   const Y = (v: number) => y1 - (v / 250) * (y1 - y0);
   let b = "";
-  for (const v of [0, 50, 100, 150, 200, 250]) b += `<line x1="${x0}" y1="${f1(Y(v))}" x2="${x1}" y2="${f1(Y(v))}" stroke="${GRID}" stroke-width="1"/>` + text(x0 - 8, Y(v) + 5, nb(v), { size: 14, anchor: "end", fill: MUTED, halo: false });
-  for (let yr = 2024; yr <= 2030; yr++) b += text(X(yr), y1 + 22, String(yr), { size: 14, anchor: "middle", fill: MUTED, halo: false });
+  for (const v of [0, 50, 100, 150, 200, 250]) b += `<line x1="${x0}" y1="${f1(Y(v))}" x2="${x1}" y2="${f1(Y(v))}" stroke="${GRID}" stroke-width="1"/>` + text(x0 - 8, Y(v) + 5, nb(v), { size: 15, anchor: "end", fill: MUTED, halo: false });
+  for (let yr = 2024; yr <= 2030; yr++) b += text(X(yr), y1 + 22, String(yr), { size: 15, anchor: "middle", fill: MUTED, halo: false });
   const NOAA = [[2025, 115, 115], [2026, 105, 110], [2027, 90, 100], [2028, 65, 75], [2029, 42, 52], [2030, 20, 28]];
   const band = NOAA.map(([y, lo]) => `${f1(X(y))},${f1(Y(lo))}`).concat(NOAA.slice().reverse().map(([y, , hi]) => `${f1(X(y))},${f1(Y(hi))}`));
   b += `<polygon points="${band.join(" ")}" fill="#3f8fd8" fill-opacity="0.3"/>`;
@@ -595,7 +601,7 @@ function frontSymbols(proj: GeoProjection, pts: [number, number][], kind: "stati
     b += text(cx1 + 70, ly, name, { size: 16, weight: 600 }) + text(cx1 + 70, ly + 20, info, { size: 15, fill: MUTED });
   });
   b += `<line x1="${cx0 - 20}" y1="${y0}" x2="${cx0 - 20}" y2="${y1}" stroke="${MUTED}" stroke-width="1"/>`;
-  for (const v of [0, 20, 40, 60, 80, 100]) b += `<line x1="${cx0 - 26}" y1="${f1(Y(v))}" x2="${cx0 - 20}" y2="${f1(Y(v))}" stroke="${MUTED}" stroke-width="1"/>` + text(cx0 - 30, Y(v) + 5, nb(v), { size: 14, anchor: "end", fill: MUTED, halo: false });
+  for (const v of [0, 20, 40, 60, 80, 100]) b += `<line x1="${cx0 - 26}" y1="${f1(Y(v))}" x2="${cx0 - 20}" y2="${f1(Y(v))}" stroke="${MUTED}" stroke-width="1"/>` + text(cx0 - 30, Y(v) + 5, nb(v), { size: 15, anchor: "end", fill: MUTED, halo: false });
   b += text(18, (y0 + y1) / 2, "Høyde over bakken (cm)", { size: 15, anchor: "middle", rotate: -90, fill: MUTED, halo: false });
   b += `<rect x="${cx0 - 30}" y="${y1}" width="${cx1 - cx0 + 60}" height="10" fill="#6b5a45"/>`;
   add(21, { id: "h2026-21", heading: "Snøprofil", title: "Snøprofil, 1 meter snø",
