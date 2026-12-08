@@ -120,7 +120,10 @@ function ExamSetPage() {
           {set.officialUrl ? (
             <Callout title="Figurer og fasit">
               <p>
-                Figurene i oppgavene er tegnet på nytt etter Udirs eksamensmateriell, og kilden står ved hver figur.
+                {/* GeoBOT2 8.12.2026: H2026 og V2026 har egne figurer; de seks eldre settene viser ingen figurer. */}
+                {set.slug === "h2026" || set.slug === "v2026"
+                  ? "Figurene i oppgavene er tegnet på nytt etter Udirs eksamensmateriell, og kilden står ved hver figur."
+                  : "Figurene fra Udir er ikke gjengitt her. Åpne settet hos Udir for å se dem."}
               </p>
               <p>
                 {set.fasitSource === "udir"
