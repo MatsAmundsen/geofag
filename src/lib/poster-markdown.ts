@@ -378,27 +378,27 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     require: "Nigardsbreen, en arm av Jostedalsbreen",
   },
   {
-    widgets: ["BreLengdesnitt"],
-    beforeHeading: "Isen som agent",
+    widgets: ["IbLengdesnitt"],
+    beforeHeading: "Hvordan beveger isen seg?",
     require: "Nigardsbreen, en arm av Jostedalsbreen",
   },
   {
-    widgets: ["VdalTilUdal"],
+    widgets: ["IbUdal"],
     beforeHeading: "Fjord",
     require: "Nigardsbreen, en arm av Jostedalsbreen",
   },
   {
-    widgets: ["BotnEggTind"],
+    widgets: ["IbBotn"],
     beforeImage: "/images/isbre-romsdalseggen.jpg",
     require: "Nigardsbreen, en arm av Jostedalsbreen",
   },
   {
-    widgets: ["Avsetningsformer"],
+    widgets: ["IbAvsetning"],
     beforeHeading: "Erosjonsformer og avsetningsformer side om side",
     require: "Nigardsbreen, en arm av Jostedalsbreen",
   },
   {
-    widgets: ["Frostsprengning"],
+    widgets: ["IbFrost"],
     beforeHeading: "Ur",
     require: "Nigardsbreen, en arm av Jostedalsbreen",
   },
@@ -408,7 +408,7 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     require: "Nigardsbreen, en arm av Jostedalsbreen",
   },
   {
-    widgets: ["IsostasiSnitt"],
+    widgets: ["IbIsostasi"],
     beforeHeading: "Marin grense",
     require: "Nigardsbreen, en arm av Jostedalsbreen",
   },

@@ -315,13 +315,15 @@ describe("injectPosterWidgets", () => {
     const ids = listedWidgetIds(injected);
     for (const id of [
       "FirnForklaring",
-      "BreLengdesnitt",
-      "VdalTilUdal",
-      "BotnEggTind",
-      "Avsetningsformer",
-      "Frostsprengning",
+      "IbLengdesnitt",
+      "IbErosjon",
+      "IbUdal",
+      "IbBotn",
+      "IbAvsetning",
+      "IbFrost",
       "IsostasiForklaring",
-      "IsostasiSnitt",
+      "IbIsostasi",
+      "IbTilbake",
       "QuizIsbre",
     ]) {
       assert.equal(ids.has(id), true, `isbre missing ${id}`);
@@ -335,7 +337,7 @@ describe("injectPosterWidgets", () => {
       injectPosterWidgets(readFileSync(join(lib, "posts/vulkaner.md"), "utf8")),
     );
     assert.equal(vulkaner.has("QuizIsbre"), false);
-    assert.equal(vulkaner.has("BreLengdesnitt"), false);
+    assert.equal(vulkaner.has("IbLengdesnitt"), false);
   });
 });
 

@@ -231,6 +231,7 @@ import { YouTubeVideo } from "@/components/youtube-video";
 import { G2_PAKKE_A_WIDGETS } from "@/components/g2-pakke-a-widgets";
 import { QUIZ_ENERGI_A } from "@/lib/poster-quizzes-pakke-a";
 import { POSTER_WIDGETS_B } from "@/components/poster-widgets-b";
+import { POSTER_WIDGETS_IB } from "@/components/poster-widgets-ib";
 import { POSTER_WIDGETS_BG } from "@/components/poster-widgets-bg";
 import { POSTER_WIDGETS_PT } from "@/components/poster-widgets-pt";
 import { POSTER_WIDGETS_TS, TSUNAMI_OVERSKRIFT } from "@/components/poster-widgets-ts";
@@ -1799,6 +1800,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   VdalTilUdal: () => <VdalTilUdalDiagram />,
   // ny terrengmodell (botn-egg-tind-figur.tsx), lastes lat; den gamle BotnEggTind i isbreer.tsx brukes ikke lenger her
   BotnEggTind: () => <BotnEggTindFigurLat />,
+  ...POSTER_WIDGETS_IB,
   Avsetningsformer: () => <AvsetningsformerDiagram />,
   Frostsprengning: () => <FrostsprengningDiagram />,
   IsostasiForklaring: () => (
