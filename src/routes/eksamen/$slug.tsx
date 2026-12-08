@@ -251,9 +251,6 @@ function TaskCard({
   const baseId = useId();
   const buttonId = `${baseId}-knapp`;
   const panelId = `${baseId}-losning`;
-  // DesignSjekk 8.12.2026: alle knappene heter «Vis løsningsforslag». aria-describedby mot
-  // oppgaveoverskriften gjør hver knapp og hvert panel unikt for skjermlesere (ingen synlig tekst endres).
-  const headingId = `${baseId}-oppgave`;
   // GeoBOT2 8.12.2026: title-feltet er overskriften i alle sett.
   const heading = task.title.trim() || taskHeading(task.prompt, task.title);
 
@@ -264,7 +261,7 @@ function TaskCard({
           <LosningMarkdown markdown={task.themeIntro} baseLevel={3} tableLabel="Tema" />
         </div>
       ) : null}
-      <TaskMeta slug={slug} task={task} heading={heading} headingId={headingId} />
+      <TaskMeta slug={slug} task={task} heading={heading} />
       <TaskPrompt slug={slug} task={task} officialUrl={officialUrl} />
       <TaskSupplement task={task} />
       <div className="mt-5">
@@ -274,10 +271,12 @@ function TaskCard({
           variant="secondary"
           aria-expanded={open}
           aria-controls={panelId}
-          aria-describedby={headingId}
           onClick={() => setOpen((v) => !v)}
         >
           {open ? "Skjul løsningsforslag" : "Vis løsningsforslag"}
+          {/* DesignSjekk 8.12.2026: visuelt skjult oppgavenummer gjør knappens og panelets
+              tilgjengelige navn unike, også når flere oppgaver har samme tematittel. */}
+          <span className="sr-only"> for oppgave {task.number}</span>
           <ChevronDown aria-hidden="true" className={`size-4 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
         </Button>
         {/* Løsningen er alltid i DOM. Lukket: skjult med CSS ([hidden] og .losning-panel), slik at
@@ -287,7 +286,7 @@ function TaskCard({
           id={panelId}
           ref={panelRef}
           role="region"
-          aria-labelledby={`${buttonId} ${headingId}`}
+          aria-labelledby={buttonId}
           className="losning-panel"
           {...(open ? {} : ({ hidden: "until-found" } as Record<string, string>))}
         >
@@ -400,7 +399,7 @@ function SolutionCard({
   );
 }
 
-function TaskMeta({ slug, task, heading, headingId }: { slug: string; task: ExamTask; heading: string; headingId?: string }) {
+function TaskMeta({ slug, task, heading }: { slug: string; task: ExamTask; heading: string }) {
   const figureNote =
     slug === "v2026"
       ? v2026FigureBadge(task.number)
@@ -416,7 +415,7 @@ function TaskMeta({ slug, task, heading, headingId }: { slug: string; task: Exam
         {task.kind === "skrive" ? " · skrive" : " · interaktiv"}
         {figureNote}
       </p>
-      <h2 id={headingId} className="mt-1 font-display text-2xl font-medium tracking-tight">{heading}</h2>
+      <h2 className="mt-1 font-display text-2xl font-medium tracking-tight">{heading}</h2>
     </>
   );
 }
