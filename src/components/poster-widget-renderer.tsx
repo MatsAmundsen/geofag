@@ -136,12 +136,14 @@ import {
   VinkeldiskordansFigur,
 } from "@/components/diagrams/geotid-figurer";
 import { POSTER_WIDGETS_GT } from "@/components/poster-widgets-gt";
+import { POSTER_WIDGETS_NG } from "@/components/poster-widgets-ng";
 import {
   KaledonideneFigur,
   NorskehavetFigur,
   OslograbenFigur,
 } from "@/components/diagrams/norgesgeo-figurer";
 import { NorgesGeodynamikkKart } from "@/components/diagrams/norges-geodynamikk-kart";
+import { POSTER_WIDGETS_LF } from "@/components/poster-widgets-lf";
 import {
   BowenReactionSeriesDiagram,
   GrainSizeDistributionDiagram,
@@ -166,6 +168,7 @@ import {
   KretslopFigur,
 } from "@/components/diagrams/vannflom-figurer";
 import { SmeltingUnderTynnPlateDiagram } from "@/components/diagrams/mantle-melting";
+import { POSTER_WIDGETS_VF } from "@/components/poster-widgets-vf";
 import { Callout } from "@/components/callout";
 import {
   FjellskredBolgeDiagram,
@@ -173,6 +176,7 @@ import {
   SkredSonerDiagram,
 } from "@/components/diagrams/skred";
 import { FeltbokDiagram, FraBergartTilBruddDiagram } from "@/components/diagrams/ressurser";
+import { POSTER_WIDGETS_SR } from "@/components/poster-widgets-sr";
 import { PetroleumSnittFigur, RessurskartFigur } from "@/components/diagrams/ressurs-figurer";
 import {
   DensityDiagram,
@@ -182,6 +186,7 @@ import { GeoMap } from "@/components/geo-map";
 import { SpheresDiagram } from "@/components/diagrams/spheres";
 import { KarbonatSilikatFigur } from "@/components/diagrams/jordsys-figurer";
 import { EarthSystemsModel } from "@/components/models/earth-systems-model";
+import { POSTER_WIDGETS_JS } from "@/components/poster-widgets-js";
 import { PlateTectonicsModel } from "@/components/models/plate-tectonics-model";
 import { JetAtmosfaeriskElvModellWidget } from "@/components/meteo/jet-atmosfaerisk-elv-modell-widget";
 import { VolcanoModel } from "@/components/models/volcano-model";
@@ -198,6 +203,7 @@ import { AmocTippingModel } from "@/components/models/amoc-tipping-model";
 import { KatabaticWindDiagram } from "@/components/diagrams/pressure";
 import { FoehnAdiabaticDiagram, TemperatureInversionDiagram } from "@/components/diagrams/weather";
 import { CoriolisModel } from "@/components/models/coriolis-model";
+import { POSTER_WIDGETS_RS } from "@/components/poster-widgets-rs";
 import { CtdProfileModel } from "@/components/models/ctd-profile-model";
 import { EkmanUpwellingModel } from "@/components/models/ekman-upwelling-model";
 import { FieldworkObservationModel } from "@/components/models/fieldwork-observation-model";
@@ -205,6 +211,7 @@ import { FoehnModel } from "@/components/models/foehn-model";
 import { GlacierMassBalanceModel } from "@/components/models/glacier-mass-balance-model";
 import { HurricaneSpinModel } from "@/components/models/hurricane-spin-model";
 import { OceanCurrentModel } from "@/components/models/ocean-current-model";
+import { POSTER_WIDGETS_FA } from "@/components/poster-widgets-fa";
 import { SnowProfileModel } from "@/components/models/snow-profile-model";
 import { WindPowerModel } from "@/components/models/wind-power-model";
 import { MarineEnergyModel } from "@/components/models/marine-energy-model";
@@ -228,8 +235,10 @@ import { YouTubeVideo } from "@/components/youtube-video";
 import { G2_PAKKE_A_WIDGETS } from "@/components/g2-pakke-a-widgets";
 import { QUIZ_ENERGI_A } from "@/lib/poster-quizzes-pakke-a";
 import { POSTER_WIDGETS_B } from "@/components/poster-widgets-b";
+import { POSTER_WIDGETS_IB } from "@/components/poster-widgets-ib";
 import { POSTER_WIDGETS_BG } from "@/components/poster-widgets-bg";
 import { POSTER_WIDGETS_PT } from "@/components/poster-widgets-pt";
+import { POSTER_WIDGETS_TS, TSUNAMI_OVERSKRIFT } from "@/components/poster-widgets-ts";
 import {
   IodFaseFigur,
   IodHavtemperaturFigur,
@@ -606,6 +615,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   WilsonCycle: () => <WilsonCycleDiagram />,
   QuizOfiolittWilson: () => <Quiz questions={QUIZ_OFIOLITT_WILSON} intro={PLATE_QUIZ_INTRO} />,
   NorwayTectonics: () => <NorwayTectonicsHistoryDiagram />,
+  ...POSTER_WIDGETS_NG,
   GeoMapNorway: () => (
     <GeoMap
       center={[65, -3]}
@@ -1469,39 +1479,40 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   ),
   TsunamiM1: () => (
     <TsunamiLaster modell="m1">
-      <TsunamiM1 />
+      <TsunamiM1 heading={TSUNAMI_OVERSKRIFT.TsunamiM1} />
     </TsunamiLaster>
   ),
   TsunamiM2: () => (
     <TsunamiLaster modell="m2">
-      <TsunamiM2 />
+      <TsunamiM2 heading={TSUNAMI_OVERSKRIFT.TsunamiM2} />
     </TsunamiLaster>
   ),
   TsunamiM3: () => (
     <TsunamiLaster modell="m3">
-      <TsunamiM3 />
+      <TsunamiM3 heading={TSUNAMI_OVERSKRIFT.TsunamiM3} />
     </TsunamiLaster>
   ),
   TsunamiM4: () => (
     <TsunamiLaster modell="m4">
-      <TsunamiM4 />
+      <TsunamiM4 heading={TSUNAMI_OVERSKRIFT.TsunamiM4} />
     </TsunamiLaster>
   ),
   TsunamiM5: () => (
     <TsunamiLaster modell="m5">
-      <TsunamiM5 />
+      <TsunamiM5 heading={TSUNAMI_OVERSKRIFT.TsunamiM5} />
     </TsunamiLaster>
   ),
   TsunamiM6: () => (
     <TsunamiLaster modell="m6">
-      <TsunamiM6 />
+      <TsunamiM6 heading={TSUNAMI_OVERSKRIFT.TsunamiM6} />
     </TsunamiLaster>
   ),
   TsunamiM7: () => (
     <TsunamiLaster modell="m7">
-      <TsunamiM7 />
+      <TsunamiM7 heading={TSUNAMI_OVERSKRIFT.TsunamiM7} />
     </TsunamiLaster>
   ),
+  ...POSTER_WIDGETS_TS,
   SilicateStructure: () => <SilicateStructureDiagram />,
   // syklus og «følg en norsk bergart» er slått sammen i én figur (bergartssyklus-figur.tsx)
   RockCycle: () => <BergartssyklusFigurLat />,
@@ -1555,6 +1566,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   Hydrograph: () => <HydrogramFigur />,
   AkviferSnitt: () => <AkviferFigur />,
   HansNedbor: () => <HansNedborFigur />,
+  ...POSTER_WIDGETS_VF,
   AkviferForklaring: () => (
     <Callout title="Hva betyr «akvifer»?">
       <p>
@@ -1585,6 +1597,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   SpheresDiagram: () => <SpheresDiagram />,
   CarbonCycleDiagram: () => <KarbonatSilikatFigur />,
   EarthSystemsModel: () => <EarthSystemsModel />,
+  ...POSTER_WIDGETS_JS,
   FjordFoto: () => (
     <PhotoFigure
       src="/images/fig-vestlandet.jpg"
@@ -1642,6 +1655,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   MeanderOgKroksjo: () => <MeanderOgKroksjo />,
   GilbertDelta: () => <GilbertDelta />,
   LandskapBlokk: () => <LandskapBlokkFigurLat />,
+  ...POSTER_WIDGETS_LF,
   FrostsprekkFoto: () => (
     <PhotoFigure
       src="/images/fig-forvitring.jpg"
@@ -1696,6 +1710,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   ),
   SkredTyper: () => <SkredTyperFigur />,
   SkredKrefter: () => <SkredKrefterFigur />,
+  ...POSTER_WIDGETS_SR,
   GeoMigrasjonSkyveTrekk: () => <GeografiSkyveTrekk />,
   GeoMigrasjonNorge: () => <GeografiFlyttingNorge />,
   GeoMigrasjonHistorie: () => <GeografiMigrasjonHistorie />,
@@ -1764,9 +1779,11 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   SkredSoner: () => <SkredSonerDiagram />,
   FjellskredBolge: () => <FjellskredBolgeDiagram />,
   FieldworkIllustration: () => <FeltmetodeFigur />,
+  ...POSTER_WIDGETS_FA,
   Feltbok: () => <FeltbokDiagram />,
   FraBergartTilBrudd: () => <FraBergartTilBruddDiagram />,
   PetroleumSystem: () => <PetroleumSnittFigur />,
+  ...POSTER_WIDGETS_RS,
   Ressurskart: () => <RessurskartFigur />,
   OfiolittSnitt: () => <OfiolittSnittDiagram />,
   Kaledonidene: () => <KaledonideneFigur />,
@@ -1791,6 +1808,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   VdalTilUdal: () => <VdalTilUdalDiagram />,
   // ny terrengmodell (botn-egg-tind-figur.tsx), lastes lat; den gamle BotnEggTind i isbreer.tsx brukes ikke lenger her
   BotnEggTind: () => <BotnEggTindFigurLat />,
+  ...POSTER_WIDGETS_IB,
   Avsetningsformer: () => <AvsetningsformerDiagram />,
   Frostsprengning: () => <FrostsprengningDiagram />,
   IsostasiForklaring: () => (

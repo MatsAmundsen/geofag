@@ -38,7 +38,7 @@ export const SKRED_WARNING_STAGES = [
   { title: "Eventuelle målinger", detail: "Manglende signal utelukker ikke en bølge" },
   { title: "Mer kunnskap hvis data kommer", detail: "Flere data, fortsatt usikkerhet" },
 ] as const;
-export function ModelWarning() {
+export function ModelWarning({ heading }: { heading?: string } = {}) {
   const [source, setSource] = useState<Source>("skjelv");
   const [playing, setPlaying] = useState(false),
     [step, setStep] = useState(0);
@@ -100,6 +100,7 @@ export function ModelWarning() {
       id="m6"
       status={warningStatus(source, step, `${stages[step].title}. ${stages[step].detail}`)}
       index="M6"
+      heading={heading}
       title="Varslingskjeden og dens grenser"
       question="Må første varsel vente på at bølgen er målt?"
       assume="Dette er en prinsippskisse, ikke en klokke for et bestemt varslingssystem. Tid og rekkefølge kan variere. Målinger kan oppdatere et seismisk førstevarsel, men er ikke et krav før det sendes. Skred kan mangle seismisk førstevarsel."

@@ -13,8 +13,11 @@ describe("Feltarbeid etter kapittelmalen", () => {
       assert.ok(sjekkWidgetIds().includes(`SjekkFeltarbeid${n}`));
     }
     for (const w of [
-      "FieldworkIllustration",
-      "Feltbok",
+      "FaMetoder",
+      "FaJordprofil",
+      "FaFeltbok",
+      "FaUsikkerhet",
+      "FaTolkning",
       "SammendragFeltarbeid",
       "QuizFeltarbeid",
     ]) {

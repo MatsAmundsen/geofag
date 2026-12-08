@@ -301,7 +301,7 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     require: "Hva er forvitring?",
   },
   {
-    widgets: ["Kretslop"],
+    widgets: ["VfKretslop"],
     afterHeading: "Hva er det hydrologiske kretsløpet?",
     require: "Hva er en akvifer?",
   },
@@ -312,18 +312,18 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
   },
   {
     // Etter avsnittet om porøsitet og permeabilitet i «Hva er en akvifer?» (Vann og flom).
-    widgets: ["AkviferSnitt"],
+    widgets: ["VfAkvifer"],
     afterParagraph: /I fjell styres permeabiliteten av sprekker/i,
     require: "Hva er en akvifer?",
   },
   {
-    widgets: ["HansNedbor"],
+    widgets: ["VfHans"],
     // Etter avsnittet som slutter med «MET skriver at klimaendringer kan forsterke …» (Hans).
     afterParagraph: /MET skriver at klimaendringer kan forsterke/i,
     require: "Hva er en akvifer?",
   },
   {
-    widgets: ["Hydrograph"],
+    widgets: ["VfHydrogram"],
     afterHeading: "Hva er et hydrogram?",
     require: "Hva er en akvifer?",
   },
@@ -338,8 +338,8 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     require: "Hva er kvikkleire?",
   },
   {
-    widgets: ["KvikkleireSteg"],
-    beforeLine: "Figuren er en modell av de stegene",
+    widgets: ["SrKvikkleire"],
+    beforeLine: "Figur 12.4 er en modell av de stegene",
     require: "Hva er kvikkleire?",
   },
   {
@@ -353,7 +353,7 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     require: "Hva er en geologisk ressurs?",
   },
   {
-    widgets: ["Ressurskart"],
+    widgets: ["RsKart"],
     afterParagraph: "I Fensfeltet i Telemark ligger",
     require: "Hva er en geologisk ressurs?",
   },
@@ -378,27 +378,27 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     require: "Nigardsbreen, en arm av Jostedalsbreen",
   },
   {
-    widgets: ["BreLengdesnitt"],
-    beforeHeading: "Isen som agent",
+    widgets: ["IbLengdesnitt"],
+    beforeHeading: "Hvordan beveger isen seg?",
     require: "Nigardsbreen, en arm av Jostedalsbreen",
   },
   {
-    widgets: ["VdalTilUdal"],
+    widgets: ["IbUdal"],
     beforeHeading: "Fjord",
     require: "Nigardsbreen, en arm av Jostedalsbreen",
   },
   {
-    widgets: ["BotnEggTind"],
+    widgets: ["IbBotn"],
     beforeImage: "/images/isbre-romsdalseggen.jpg",
     require: "Nigardsbreen, en arm av Jostedalsbreen",
   },
   {
-    widgets: ["Avsetningsformer"],
+    widgets: ["IbAvsetning"],
     beforeHeading: "Erosjonsformer og avsetningsformer side om side",
     require: "Nigardsbreen, en arm av Jostedalsbreen",
   },
   {
-    widgets: ["Frostsprengning"],
+    widgets: ["IbFrost"],
     beforeHeading: "Ur",
     require: "Nigardsbreen, en arm av Jostedalsbreen",
   },
@@ -408,7 +408,7 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     require: "Nigardsbreen, en arm av Jostedalsbreen",
   },
   {
-    widgets: ["IsostasiSnitt"],
+    widgets: ["IbIsostasi"],
     beforeHeading: "Marin grense",
     require: "Nigardsbreen, en arm av Jostedalsbreen",
   },

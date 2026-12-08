@@ -32,7 +32,7 @@ function crestDepth(s: Linear1D): number {
 }
 const COAST_DEPTH = 30;
 
-export function ModelShoal() {
+export function ModelShoal({ heading }: { heading?: string } = {}) {
   const [deep, setDeep] = useState(4000);
   const [period, setPeriod] = useState(20);
   const [marker, setMarker] = useState(1000);
@@ -271,6 +271,7 @@ export function ModelShoal() {
     <Lab
       id="m2"
       index="M2"
+      heading={heading}
       title="Fra dypt hav inn på sokkelen"
       question="Hvorfor går bølgen saktere og blir kortere når vannet blir grunnere?"
       assume="Lineær lang bølge over en tenkt havbunn. Farten er √(g · d) med g = 9,81 m/s², og den gjelder bølgefronten til en lang, ikke-brytende langbølge, ikke vannets egen strømning. Perioden er fast. Modellen viser at bølgen blir høyere på sokkelen, men den regner ikke ut hvor høy den blir på land. Ikke oppskylling eller faresone."

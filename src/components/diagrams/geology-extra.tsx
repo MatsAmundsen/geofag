@@ -1,10 +1,10 @@
 import { Arrow, C, Diagram, L } from "./svg-kit";
 
-export function GrainSizeDistributionDiagram() {
+export function GrainSizeDistributionDiagram({ heading = "Kornfordeling og sortering" }: { heading?: string } = {}) {
   return (
     <Diagram
       title="Kornstørrelser og sortering i geofag: fra leire til blokk, og usortert morene mot sortert elveavsetning"
-      heading="Kornfordeling og sortering"
+      heading={heading}
       caption="Kornstørrelse måles i millimeter og forteller om energien i transportmediet. Rennende vann og vind sorterer partikler etter vekt, mens en isbre transporterer alt sammen og avsetter usortert morene."
       viewBox="0 0 900 440"
       wide

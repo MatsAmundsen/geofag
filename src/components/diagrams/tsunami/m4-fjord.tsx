@@ -18,7 +18,7 @@ import {
 } from "./sim/fjord";
 import { ink } from "./sim/palette";
 
-export function ModelFjord() {
+export function ModelFjord({ heading }: { heading?: string } = {}) {
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
   const progress = useRef(0);
@@ -117,6 +117,7 @@ export function ModelFjord() {
       id="m4"
       status={fjordStatus(position, playing)}
       index="M4"
+      heading={heading}
       title="Skred i en stilisert fjord"
       question="Hva skjer i kildesonen, og hva skjer når bølgen når den andre siden?"
       assume="Dette er en kvalitativ prosessmodell. Skredkontur og bølgepuls er foreskrevet, ikke beregnet med en validert skredmodell. Langbølgeformelen validerer ikke selve nedslaget. Modellen gjenskaper ikke Tafjord eller Loen og beregner ikke oppskylling."
