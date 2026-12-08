@@ -10,7 +10,7 @@ const HEADING = "Figur 7.1 – Isotopnotasjon og karbonisotopene";
 const CAPTION =
   "Isotopnotasjonen viser nukleontallet øverst og atomnummeret nederst. De tre karbonisotopene har alle seks protoner, men seks, sju og åtte nøytroner. Bare karbon-14 er radioaktiv (IAEA Nuclear Data Section, u.å.).";
 const TITLE =
-  "Til venstre står isotopnotasjonen for karbon-14: et stort C med 14 oppe til venstre og 6 nede til venstre. Piler forklarer at 14 er nukleontallet A (protoner + nøytroner), 6 er atomnummeret Z (antall protoner) og C er grunnstoffsymbolet for karbon. Under står: Antall nøytroner N = A − Z = 14 − 6 = 8. Til høyre står tre kjerner som kuler: karbon-12 med 6 protoner og 6 nøytroner, stabil; karbon-13 med 6 protoner og 7 nøytroner, stabil; karbon-14 med 6 protoner og 8 nøytroner, radioaktiv med halveringstid ca. 5700 år. Protonene er oransje og merket med pluss, nøytronene er grå.";
+  "Til venstre står isotopnotasjonen for karbon-14: et stort C med 14 oppe til venstre og 6 nede til venstre. Piler forklarer at 14 er nukleontallet A (protoner + nøytroner), 6 er atomnummeret Z (antall protoner) og C er grunnstoffsymbolet for karbon. Under står: Antall nøytroner N = A − Z = 14 − 6 = 8. Til høyre står tre kjerner som kuler: karbon-12 med 6 protoner og 6 nøytroner, stabil; karbon-13 med 6 protoner og 7 nøytroner, stabil; karbon-14 med 6 protoner og 8 nøytroner, radioaktiv med halveringstid ca. 5730 år. Protonene er oransje og merket med pluss, nøytronene er grå.";
 
 const A_FARGE = NAT.gul;
 const Z_FARGE = NAT.protonLys;
@@ -19,7 +19,7 @@ const C_FARGE = "#8fdde2";
 const ISOTOPER = [
   { navn: "¹²₆C: 6 p + 6 n", a: "12", info: "stabil", n: 6 },
   { navn: "¹³₆C: 6 p + 7 n", a: "13", info: "stabil", n: 7 },
-  { navn: "¹⁴₆C: 6 p + 8 n", a: "14", info: "radioaktiv, T½ ≈ 5700 år", n: 8 },
+  { navn: "¹⁴₆C: 6 p + 8 n", a: "14", info: "radioaktiv, T½ ca. 5730 år", n: 8 },
 ];
 
 export function NatIsotopFigur({
