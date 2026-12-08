@@ -1,12 +1,13 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ChevronDown, ExternalLink } from "lucide-react";
-import { useId, useState, type ReactNode } from "react";
+import { Suspense, useId, useState, type ReactNode } from "react";
 import { Callout } from "@/components/callout";
 import { SolutionView } from "@/components/exam/solution-view";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { V2026TaskFigure } from "@/components/exam/v2026/task-figure";
+import { H2026_FIGURE_TASKS, H2026TaskFigureLazy } from "@/components/exam/h2026";
 import { LosningMarkdown } from "@/components/exam/losning-markdown";
 import { ExamFigure } from "@/components/diagrams/exam-figures";
 import { displayPrompt, taskHeading } from "@/lib/eksamen/display";
@@ -385,7 +386,14 @@ function SolutionCard({
 }
 
 function TaskMeta({ slug, task, heading }: { slug: string; task: ExamTask; heading: string }) {
-  const figureNote = slug === "v2026" ? v2026FigureBadge(task.number) : task.needsFigure ? " · figur hos Udir" : "";
+  const figureNote =
+    slug === "v2026"
+      ? v2026FigureBadge(task.number)
+      : slug === "h2026" && H2026_FIGURE_TASKS.has(task.number)
+        ? " · egen figur"
+        : task.needsFigure
+          ? " · figur hos Udir"
+          : "";
   return (
     <>
       <p className="text-xs uppercase tracking-wider text-muted-foreground">
@@ -401,6 +409,13 @@ function TaskMeta({ slug, task, heading }: { slug: string; task: ExamTask; headi
 function TaskFigure({ slug, task, officialUrl }: { slug: string; task: ExamTask; officialUrl: string }) {
   if (slug === "v2026" && v2026HasFigure(task.number)) {
     return <V2026TaskFigure number={task.number} officialUrl={officialUrl} />;
+  }
+  if (slug === "h2026" && H2026_FIGURE_TASKS.has(task.number)) {
+    return (
+      <Suspense fallback={<p className="my-8 text-sm text-muted-foreground">Laster figur …</p>}>
+        <H2026TaskFigureLazy number={task.number} />
+      </Suspense>
+    );
   }
   return <FigureHint needsFigure={task.needsFigure} officialUrl={officialUrl} />;
 }
