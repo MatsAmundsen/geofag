@@ -6,7 +6,7 @@ export const v2025: ExamSet = {
   season: "V",
   year: 2025,
   kind: "eksamen",
-  complete: true,
+  complete: false,
   officialUrl: "https://kandidat.udir.no/epsmateriell/eksamen?fagkode=REA3043&malform=nb-NO&semester=V&ar=2025&eksamensdeltype=Eksamen",
   fasitSource: "udir",
   themes: [
@@ -168,7 +168,7 @@ export const v2025: ExamSet = {
       kind: "skrive",
       needsFigure: true,
       prompt: "REA3043 Geofag 2\nOppgave 22\nOppgave 22 – paleoklima, AMOC og modeller\na) Klimaforskere modellerer ulike tilstander av AMOC\n\nForskere har identifisert fire forskjellige stabile tilstander for AMOC:\n\n1. Avslått: ingen dypvannsdannelse i Nord-Atlanteren\n2. Svak: konveksjon hovedsakelig sør for 55° N\n3. Dagens: dypvannsdannelse i Labradorhavet, Grønlandshavet og Norskehavet\n4. Sterk: konveksjon som strekker seg inn i Arktis\n\nFigur 1 nedenfor presenterer to figursett som viser modellerte data for de fire tilstandene. \n\na, b, c og d viser maksimal isutbredelse (grå linje) og i tillegg hvor dypt konveksjonen i havet går, altså hvor dypt blandingslaget går.\ne, f, g og h viser styrken på AMOC i Sv (Sverdrup). Positive verdier betyr at strømmen er nordgående, mens negative verdier betyr at strømmen er sørgående.\n \n\n \n\nFigur 1 er hentet fra Willeit, M. og Ganopolski, A. (2024). Generalized stability landscape of the Atlantic meridional overturning circulation. Earth System Dynamics, 15(6), 1417–1434. https://doi.org/10.5194/esd-15-1417-2024 \n       \n\nForskerne undersøkte hvordan AMOC reagerer på endringer i atmosfærisk CO2-konsentrasjon og ferskvannstilførsel til Nord-Atlanteren. Generelt fant de at\n\nhøyere CO2-nivåer favoriserer sterkere AMOC-tilstander\nøkt ferskvannstilførsel svekker AMOC\n\nFigur 2 nedenfor viser sammensettinger av CO2-nivåer og ferskvannstilførsel ved de ulike stabile tilstandene av AMOC. \n\nDen horisontale aksen viser styrken på ferskvannstilførselen, og den vertikale viser CO2-nivåene i atmosfæren. Fargekoden angir hvor sterke havstrømmer det er (gitt i Sv) i de ulike stabile AMOC-tilstandene. Prikken markerer ingen endring i ferskvannstilførsel og førindustriell verdi av CO2.\n\n \n\nFigur 2 er hentet fra Willeit, M. og Ganopolski, A. (2024). Generalized stability landscape of the Atlantic meridional overturning circulation. Earth System Dynamics, 15(6), 1417–1434. https://doi.org/10.5194/esd-15-1417-2024\n   \n\nNedenfor finner du fire påstander om de ulike AMOC-tilstandene. To av påstandene er sanne, og to er usanne.\n\nNår AMOC er avslått, er det ingen dypvannsdannelse i Nord-Atlanteren.\nEn sterk AMOC oppstår bare dersom CO2-nivåene er lavere enn 280 ppm.\nVed høye CO2-konsentrasjoner (over 400 ppm) krever en sterk AMOC-tilstand en større negativ ferskvannstilførsel for å være stabil enn de andre tilstandene.\nSjøisutbredelsen i Nord-Atlanteren er størst i den sterke AMOC-tilstanden.\nKortsvarsoppgave: Du skal gjøre rede for de to påstandene som du mener er sanne. Begrunn svaret ditt med utgangspunkt i figurene ovenfor.",
-      supplement: "22b (langsvar) AMOC og paleodata – identisk med eksempeloppgaven oppg. 12 (NOAA-kart over paleodatakilder): vurder hvordan dataene kan si noe om hvordan AMOC har variert.",
+      supplement: "22b (langsvar) AMOC og paleodata – Figur 3, NOAA-kart over kilder til paleoklimatiske data: Vurder hvordan dataene kan si noe om hvordan AMOC har variert.",
     },
     {
       number: 23,

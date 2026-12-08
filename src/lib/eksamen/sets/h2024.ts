@@ -131,7 +131,7 @@ export const h2024: ExamSet = {
       kind: "interaktiv",
       needsFigure: true,
       prompt: "",
-      supplement: "Janssonhaugen, Svalbard (78,18°N, 275 moh., 1999–2023, dybde 0–100 m, −25 til +20 °C): sesongsvingning øverst; under ca. 10 m −10 til −15 °C hele perioden (lesing usikker); kald kjerne krymper fra ca. 2003; gradvis oppvarming ned mot ca. 70 m; ved 90–100 m nær uendret. Sant/usant: 1 maks dybde permafrost 30 m i 1999; 2 laveste temp nær overflaten; 3 aktivt lag under 10 m; 4 oppvarming til over 90 m dyp i hele perioden.",
+      supplement: "Janssonhaugen, Svalbard (78,18°N, 275 moh., 1999–2023, dybde 0–100 m, −25 til +20 °C): sesongsvingning øverst; under ca. 10 m −10 til −15 °C hele perioden; kald kjerne krymper fra ca. 2003; gradvis oppvarming ned mot ca. 70 m; ved 90–100 m nær uendret. Sant/usant: 1 maks dybde permafrost 30 m i 1999; 2 laveste temp nær overflaten; 3 aktivt lag under 10 m; 4 oppvarming til over 90 m dyp i hele perioden.",
     },
     {
       number: 17,

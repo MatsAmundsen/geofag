@@ -169,7 +169,7 @@ const RAIN = (v: number): Blob[] => [[-63, -4, 9, v], [-52, -8, 6, v], [20, 0, 7
 }
 
 // ---------------------------------------------------------------- Oppg. 8 klimadiagrammer
-type Clim = { key: string; tMin: [number, number]; tMax: [number, number]; pMax: [number, number]; pMin: [number, number] };
+type Clim = { key: string; tMin: [number, number]; tMax: [number, number]; pMax: [number, number]; pMin: [number, number]; /** Nedbøren vises som et bånd mellom laveste og høyeste avleste verdi, uten sesong (Bluff, «jevn nedbør»). */ pBand?: boolean };
 function series(min: [number, number], max: [number, number]) {
   // [verdi, måned 1–12]. Halv cosinus fra min til maks og tilbake, langs året.
   const [vmin, mmin] = min, [vmax, mmax] = max;
@@ -204,7 +204,7 @@ function series(min: [number, number], max: [number, number]) {
   }
   // diagrammer A–F
   const C: Clim[] = [
-    { key: "A", tMin: [6, 7], tMax: [14, 1], pMax: [127, 6], pMin: [88, 12] },
+    { key: "A", tMin: [6, 7], tMax: [14, 1], pMax: [127, 6], pMin: [88, 12], pBand: true },
     { key: "B", tMin: [22, 2], tMax: [25, 8], pMax: [55, 12], pMin: [12, 7] },
     { key: "C", tMin: [16.5, 8], tMax: [22, 2], pMax: [40, 2], pMin: [8, 8] },
     { key: "D", tMin: [3, 1], tMax: [18, 7], pMax: [360, 11], pMin: [57, 7] },
@@ -214,17 +214,31 @@ function series(min: [number, number], max: [number, number]) {
   const cw = 300, chh = 230, top0 = mapH + 40;
   C.forEach((c, i) => {
     const ox = (i % 2) * (cw + 40), oy = top0 + Math.floor(i / 2) * (chh + 30);
-    const px0 = ox + 44, px1 = ox + cw - 40, py0 = oy + 30, py1 = oy + chh - 34;
+    const px0 = ox + 56, px1 = ox + cw - 40, py0 = oy + 30, py1 = oy + chh - 34;
     const T = series(c.tMin, c.tMax), P = series(c.pMin, c.pMax);
     const pTop = c.pMax[0] > 200 ? 400 : c.pMax[0] > 100 ? 150 : 100;
     const tLo = Math.min(0, Math.floor(c.tMin[0] / 10) * 10), tHi = Math.max(30, Math.ceil(c.tMax[0] / 10) * 10);
     const xm = (m: number) => px0 + ((m - 0.5) / 12) * (px1 - px0);
     const yp = (v: number) => py1 - (v / pTop) * (py1 - py0);
     const yt = (v: number) => py1 - ((v - tLo) / (tHi - tLo)) * (py1 - py0);
-    let g = text(ox, oy + 16, c.key, { size: 20, weight: 700 });
+    let g = text(ox, oy + 12, c.key, { size: 20, weight: 700 });
     g += `<line x1="${px0}" y1="${py1}" x2="${px1}" y2="${py1}" stroke="${MUTED}" stroke-width="1"/>`;
     const bw = ((px1 - px0) / 12) * 0.7;
-    P.forEach((v, k) => (g += `<rect x="${f1(xm(k + 1) - bw / 2)}" y="${f1(yp(v))}" width="${f1(bw)}" height="${f1(py1 - yp(v))}" fill="${COLD}"/>`));
+    if (c.pBand) {
+      // Søyler opp til laveste avleste verdi + skravert bånd opp til høyeste avleste verdi, like i alle måneder.
+      const lo = c.pMin[0], hi = c.pMax[0];
+      g += `<defs><pattern id="pb-${c.key}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="${COLD}" fill-opacity="0.18"/><rect width="2.2" height="6" fill="${COLD}"/></pattern></defs>`;
+      for (let k = 1; k <= 12; k++) {
+        g += `<rect x="${f1(xm(k) - bw / 2)}" y="${f1(yp(lo))}" width="${f1(bw)}" height="${f1(py1 - yp(lo))}" fill="${COLD}"/>`;
+        g += `<rect x="${f1(xm(k) - bw / 2)}" y="${f1(yp(hi))}" width="${f1(bw)}" height="${f1(yp(lo) - yp(hi))}" fill="url(#pb-${c.key})"/>`;
+      }
+      g += `<line x1="${f1(px0)}" y1="${f1(yp(hi))}" x2="${f1(px1)}" y2="${f1(yp(hi))}" stroke="${COLD}" stroke-width="1.5" stroke-dasharray="5 3"/>`;
+      // etiketten står under båndet (over temperaturkurven), midt i diagrammet
+      g += text((px0 + px1) / 2, yp(lo) + 22, "Nedbør: jevn,", { size: 15, weight: 600, anchor: "middle" });
+      g += text((px0 + px1) / 2, yp(lo) + 40, `${nb(lo)}–${nb(hi)} mm`, { size: 15, weight: 600, anchor: "middle" });
+    } else {
+      P.forEach((v, k) => (g += `<rect x="${f1(xm(k + 1) - bw / 2)}" y="${f1(yp(v))}" width="${f1(bw)}" height="${f1(py1 - yp(v))}" fill="${COLD}"/>`));
+    }
     g += `<polyline points="${T.map((v, k) => `${f1(xm(k + 1))},${f1(yt(v))}`).join(" ")}" fill="none" stroke="${WARM}" stroke-width="3" stroke-linejoin="round"/>`;
     for (const v of [0, pTop / 2, pTop]) g += text(px0 - 6, yp(v) + 5, nb(v), { size: 15, anchor: "end", fill: COLD, halo: false });
     for (let v = tLo; v <= tHi; v += 10) g += text(px1 + 6, yt(v) + 5, nb(v), { size: 15, fill: WARM, halo: false });
@@ -261,7 +275,7 @@ function arrowHead(x: number, y: number, angle: number, color: string) {
     ["Nordlige\nStillehavsstrøm", true, [[146, 38.5], [165, 41], [-170, 42.5], [-142, 45]], [-166, 35.5], "middle"],
     ["Alaskastrømmen", false, [[-137, 51], [-139, 56.5], [-150, 59.5], [-162, 56.5]], [-150, 64.5], "middle"],
     ["Californiastrømmen", false, [[-130, 46], [-123, 35], [-115, 24]], [-121, 27], "start"],
-    ["Nordlige ekvatorialstrøm", true, [[-112, 17], [-140, 16], [180, 15], [132, 16]], [157, 20.5], "middle"],
+    ["Nordlige ekvatorialstrøm", true, [[-112, 17], [-140, 16], [180, 15], [132, 16]], [157, 10.6], "middle"],
     ["Ekvatoriale motstrøm", true, [[132, 6], [170, 6], [-150, 6], [-95, 6]], [-160, -1], "middle"],
     ["Sørlige ekvatorialstrøm", true, [[-85, -9], [-120, -10], [-170, -11], [160, -12]], [-140, -16.5], "middle"],
     ["Østaustralske strøm", true, [[156, -15], [155.5, -25], [152.5, -35]], [158, -28], "start"],
@@ -406,7 +420,7 @@ function frontSymbols(proj: GeoProjection, pts: [number, number][], kind: "stati
 
   // 1 kart
   { const p = mk(); let b = base(p) + `<path d="${pathD(p, BORDERS50)}" fill="none" stroke="#9fb0a0" stroke-width="1" stroke-opacity="0.6"/>`;
-    b += pin(p) + lab(p, 135.6, 33.55, "Wakayama", { anchor: "start", fill: "#ffd84d" });
+    b += pin(p) + lab(p, 135.6, 33.55, "Wakayama", { anchor: "start", fill: "#ffffff" });
     b += lab(p, 142.8, 43.6, "Hokkaido", { anchor: "middle" }) + lab(p, 139.6, 37.0, "Honshu", { anchor: "middle" }) + lab(p, 130.7, 32.2, "Kyushu", { anchor: "end" }) + lab(p, 133.4, 33.35, "Shikoku", { anchor: "middle", size: 15 } as any);
     b += lab(p, 134, 40, "Japanhavet", { italic: true, weight: 500, fill: "#cfe3f2", anchor: "middle" }) + lab(p, 150, 30, "Stillehavet", { italic: true, weight: 500, fill: "#cfe3f2", anchor: "middle" });
     b += lab(p, 127.6, 37.5, "Korea", { anchor: "middle", weight: 500 }) + lab(p, 116, 31, "Kina", { anchor: "middle", weight: 500 });
@@ -434,7 +448,7 @@ function frontSymbols(proj: GeoProjection, pts: [number, number][], kind: "stati
       });
       b += `<polygon points="${up.concat(down).join(" ")}" fill="#f2f5f8" fill-opacity="0.55" filter="url(#jp-cloud)"/>`;
     }
-    b += pin(p) + lab(p, 135.5, 33.75, "Wakayama", { anchor: "start", fill: "#ffd84d", size: 15 } as any);
+    b += pin(p) + lab(p, 135.5, 33.75, "Wakayama", { anchor: "start", fill: "#ffffff", size: 15 } as any);
     // tegnforklaring
     const L = [["#e0763f", "25–30 °C"], ["#e7c34a", "20–25 °C"], ["#9bc46a", "15–20 °C"]];
     b += `<rect x="10" y="${H - 132}" width="196" height="122" rx="8" fill="#0b1620" fill-opacity="0.82"/>`;
@@ -533,7 +547,7 @@ function frontSymbols(proj: GeoProjection, pts: [number, number][], kind: "stati
   for (const yr of [1600, 1700, 1800, 1900, 2000]) b += text(X(yr), y1 + 22, String(yr), { size: 15, anchor: "middle", fill: MUTED, halo: false });
   b += `<rect x="${f1(X(1645))}" y="${y0}" width="${f1(X(1715) - X(1645))}" height="${y1 - y0}" fill="#3f8fd8" fill-opacity="0.18"/>`;
   b += text((X(1645) + X(1715)) / 2, y0 + 40, "Maunder-", { size: 15, weight: 600, anchor: "middle" }) + text((X(1645) + X(1715)) / 2, y0 + 58, "minimum", { size: 15, weight: 600, anchor: "middle" });
-  b += `<polyline points="${pts.join(" ")}" fill="none" stroke="${WARM}" stroke-width="1.6" stroke-opacity="0.55"/>`;
+  b += `<polyline points="${pts.join(" ")}" fill="none" stroke="#c9d3da" stroke-width="1.4" stroke-opacity="0.9"/>`;
   // avleste ankerpunkter
   b += `<rect x="${f1(X(1790))}" y="${f1(Y(100))}" width="${f1(X(1830) - X(1790))}" height="${f1(Y(50) - Y(100))}" fill="${WARM}" fill-opacity="0.25" stroke="${WARM}" stroke-width="1.5"/>`;
   for (const [yr, v] of [[1780, 260], [1957, 270], [2012, 100]]) b += `<circle cx="${f1(X(yr))}" cy="${f1(Y(v))}" r="5.5" fill="${WARM}" stroke="${HALO}" stroke-width="2"/>`;

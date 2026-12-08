@@ -14,12 +14,15 @@ export function LosningMarkdown({
   baseLevel = 3,
   className,
   skipTitle = false,
+  tableLabel,
 }: {
   markdown: string;
   baseLevel?: 2 | 3;
   className?: string;
   /** Hopp over en «# Tittel» øverst (siden har tittelen fra før). */
   skipTitle?: boolean;
+  /** Grunnlag for tilgjengelig navn på tabeller, f.eks. «Oppgave 5». */
+  tableLabel?: string;
 }) {
   const level = (depth: number) => Math.min(6, Math.max(2, baseLevel + depth - 2));
   const heading = (depth: number) =>
@@ -36,6 +39,7 @@ export function LosningMarkdown({
       return <h6 className={cls}>{children}</h6>;
     };
   const source = skipTitle ? markdown.replace(/^#\s[^\n]*\n+/, "") : markdown;
+  const tableNames = tableCaptionMap(source, tableLabel);
   return (
     <div className={cn("losning-md space-y-3 text-[0.95rem] leading-relaxed text-foreground/95", className)}>
       <ReactMarkdown
@@ -62,9 +66,9 @@ export function LosningMarkdown({
             </ol>
           ),
           hr: () => <hr className="my-6 border-border" />,
-          table: ({ children }: { children?: ReactNode }) => (
+          table: ({ children, node }: { children?: ReactNode; node?: { position?: { start: { line: number } } } }) => (
             <TableScroll
-              caption="Tabell"
+              caption={tableNames.get(node?.position?.start.line ?? -1) ?? (tableLabel ? `Tabell, ${tableLabel}` : "Tabell")}
               visuallyHiddenCaption
               className="my-4"
               fade="var(--color-card)"
@@ -87,4 +91,42 @@ export function LosningMarkdown({
       </ReactMarkdown>
     </div>
   );
+}
+
+/** Ren tekst fra en overskriftslinje i markdown (uten #, **, * og lenker). */
+function headingText(line: string) {
+  return line
+    .replace(/^#+\s*/, "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/[*_`]/g, "")
+    .trim();
+}
+
+/**
+ * Gir hver tabell i markdown et eget tilgjengelig navn: «Tabell, <nærmeste overskrift over>»
+ * eller grunnlaget, f.eks. «Tabell, Oppgave 5». Flere tabeller under samme overskrift nummereres.
+ * Nøkkelen er linjenummeret der tabellen starter (1-indeksert).
+ */
+export function tableCaptionMap(md: string, base?: string): Map<number, string> {
+  const out = new Map<number, string>();
+  const counts = new Map<string, number>();
+  let heading = "";
+  let inTable = false;
+  md.split("\n").forEach((line, i) => {
+    if (/^#{1,6}\s/.test(line)) heading = headingText(line);
+    const isRow = /^\s*\|/.test(line);
+    if (isRow && !inTable) {
+      const ctx = heading || base || "";
+      let name = ctx ? `Tabell, ${ctx}` : "Tabell";
+      const n = (counts.get(name) ?? 0) + 1;
+      counts.set(name, n);
+      if (n > 1) name = `${name} (${n})`;
+      out.set(i + 1, name);
+    }
+    inTable = isRow;
+  });
+  // Hvis flere tabeller deler navn, får også den første nummeret (1).
+  const multi = new Set([...counts.entries()].filter(([, n]) => n > 1).map(([k]) => k));
+  for (const [line, name] of out) if (multi.has(name)) out.set(line, `${name} (1)`);
+  return out;
 }

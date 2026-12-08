@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ChevronDown, ExternalLink } from "lucide-react";
-import { Suspense, useId, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Callout } from "@/components/callout";
 import { SolutionView } from "@/components/exam/solution-view";
 import { SiteFooter } from "@/components/site-footer";
@@ -9,11 +9,11 @@ import { Button } from "@/components/ui/button";
 import { V2026TaskFigure } from "@/components/exam/v2026/task-figure";
 import { H2026_FIGURE_TASKS, H2026TaskFigureLazy } from "@/components/exam/h2026";
 import { LosningMarkdown } from "@/components/exam/losning-markdown";
-import { ExamFigure } from "@/components/diagrams/exam-figures";
+import "@/components/exam/losning-panel.css";
 import { displayPrompt, taskHeading } from "@/lib/eksamen/display";
 import { loadExamSet } from "@/lib/eksamen/load";
 import type { ExamTask } from "@/lib/eksamen/types";
-import type { FigureId, Solution } from "@/lib/eksamen/solution-types";
+import type { Solution } from "@/lib/eksamen/solution-types";
 import type { ExamLosning } from "@/lib/eksamen/load";
 import { v2026FigureBadge, v2026HasFigure } from "@/lib/eksamen/figures/v2026/registry";
 import { topicHead } from "@/lib/seo";
@@ -53,7 +53,7 @@ export const Route = createFileRoute("/eksamen/$slug")({
 function ExamSetPage() {
   const { vis } = Route.useSearch();
   const navigate = Route.useNavigate();
-  const { set, solutions, losning, figures } = Route.useLoaderData();
+  const { set, solutions, losning } = Route.useLoaderData();
   const view: View = vis === "losningsforslag" ? "losningsforslag" : "oppgaver";
 
   function setView(next: View) {
@@ -125,7 +125,7 @@ function ExamSetPage() {
                   gjenbruk på en offentlig nettside, eller en egen figur. Udirs skjermbilder er ikke
                   brukt. Krediteringen står under hver original.
                 </p>
-              ) : (
+              ) : losning ? null : (
                 <p>
                   Udirs kart, satellittbilder og grafer åpner du i det offisielle settet — bak passord
                   fra skolen. Vi kopierer dem ikke. Figurene under løsningsforslagene er våre egne
@@ -164,7 +164,7 @@ function ExamSetPage() {
                   <h2 id="sett-info" className="font-display text-2xl font-medium tracking-tight">
                     Om eksamen
                   </h2>
-                  <LosningMarkdown markdown={set.intro} className="mt-3" />
+                  <LosningMarkdown markdown={set.intro} className="mt-3" tableLabel="Om eksamen" />
                 </section>
               ) : null}
               {losning ? (
@@ -182,7 +182,6 @@ function ExamSetPage() {
                     task={task}
                     solution={solutions[task.number]}
                     losningMd={losning?.perTask[task.number]}
-                    figures={figures?.[task.number]}
                   />
                 ))}
               </ol>
@@ -191,7 +190,7 @@ function ExamSetPage() {
                   <h2 id="sett-kilder" className="font-display text-2xl font-medium tracking-tight">
                     Kilder i oppgavesettet
                   </h2>
-                  <LosningMarkdown markdown={set.sources} className="mt-3 text-sm" />
+                  <LosningMarkdown markdown={set.sources} className="mt-3 text-sm" tableLabel="Kilder i oppgavesettet" />
                 </section>
               ) : null}
             </>
@@ -229,26 +228,35 @@ function TaskCard({
   task,
   solution,
   losningMd,
-  figures,
 }: {
   slug: string;
   officialUrl: string;
   task: ExamTask;
   solution: Solution | undefined;
   losningMd?: string;
-  figures?: FigureId[];
 }) {
   const [open, setOpen] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  // Nettleserens «finn på siden» åpner et panel med hidden=until-found (beforematch).
+  // Da følger knappen etter, slik at aria-expanded stemmer.
+  useEffect(() => {
+    const el = panelRef.current;
+    if (!el) return;
+    const onMatch = () => setOpen(true);
+    el.addEventListener("beforematch", onMatch);
+    return () => el.removeEventListener("beforematch", onMatch);
+  }, []);
   const baseId = useId();
   const buttonId = `${baseId}-knapp`;
   const panelId = `${baseId}-losning`;
-  const heading = taskHeading(task.prompt, task.title);
+  // GeoBOT2 8.12.2026: title-feltet er overskriften i alle sett.
+  const heading = task.title.trim() || taskHeading(task.prompt, task.title);
 
   return (
     <li className="rounded-2xl border border-border bg-card p-5 sm:p-6">
       {task.themeIntro ? (
         <div className="mb-5 rounded-xl border border-primary/30 bg-primary/8 px-4 py-3 text-sm">
-          <LosningMarkdown markdown={task.themeIntro} baseLevel={3} />
+          <LosningMarkdown markdown={task.themeIntro} baseLevel={3} tableLabel="Tema" />
         </div>
       ) : null}
       <TaskMeta slug={slug} task={task} heading={heading} />
@@ -266,35 +274,33 @@ function TaskCard({
           {open ? "Skjul løsningsforslag" : "Vis løsningsforslag"}
           <ChevronDown aria-hidden="true" className={`size-4 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
         </Button>
-        <div id={panelId} role="region" aria-labelledby={buttonId} hidden={!open}>
-          {open ? (
-            losningMd ? (
-              <LosningBlock markdown={losningMd} figures={figures} />
-            ) : (
-              <SolutionBlock solution={solution} />
-            )
-          ) : null}
+        {/* Løsningen er alltid i DOM. Lukket: skjult med CSS ([hidden] og .losning-panel), slik at
+            nettleserens «finn på siden» kan åpne den i nettlesere som støtter hidden=until-found,
+            og slik at den vises ved utskrift. */}
+        <div
+          id={panelId}
+          ref={panelRef}
+          role="region"
+          aria-labelledby={buttonId}
+          className="losning-panel"
+          {...(open ? {} : ({ hidden: "until-found" } as Record<string, string>))}
+        >
+          {losningMd ? (
+            <LosningBlock markdown={losningMd} tableLabel={`løsningsforslag, oppgave ${task.number}`} />
+          ) : (
+            <SolutionBlock solution={solution} />
+          )}
         </div>
       </div>
     </li>
   );
 }
 
-function LosningBlock({ markdown, figures }: { markdown: string; figures?: FigureId[] }) {
+function LosningBlock({ markdown, tableLabel }: { markdown: string; tableLabel?: string }) {
   return (
     <div className="mt-4 rounded-xl border border-primary/30 bg-primary/5 px-4 py-4 sm:px-5">
       <p className="text-xs font-medium uppercase tracking-wider text-primary">Løsningsforslag</p>
-      <LosningMarkdown markdown={markdown} baseLevel={3} className="mt-2" />
-      {figures?.length ? (
-        <div className="mt-4">
-          <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-            Illustrasjon fra Geofag.com
-          </p>
-          {figures.map((id) => (
-            <ExamFigure key={id} id={id} />
-          ))}
-        </div>
-      ) : null}
+      <LosningMarkdown markdown={markdown} baseLevel={3} className="mt-2" tableLabel={tableLabel} />
     </div>
   );
 }
@@ -311,7 +317,7 @@ function FullLosning({ losning }: { losning: ExamLosning }) {
         oppgaven.
       </p>
       <div className="mt-8 sm:rounded-2xl sm:border sm:border-border sm:bg-card sm:p-6">
-        <LosningMarkdown markdown={losning.full} skipTitle baseLevel={3} />
+        <LosningMarkdown markdown={losning.full} skipTitle baseLevel={3} tableLabel={set.label} />
       </div>
     </section>
   );
@@ -325,9 +331,9 @@ function TaskPrompt({ slug, task, officialUrl }: { slug: string; task: ExamTask;
     const figure = <TaskFigure slug={slug} task={task} officialUrl={officialUrl} />;
     return (
       <>
-        <LosningMarkdown markdown={before} baseLevel={3} className="mt-4" />
+        <LosningMarkdown markdown={before} baseLevel={3} className="mt-4" tableLabel={`oppgave ${task.number}`} />
         {figure}
-        {after.trim() ? <LosningMarkdown markdown={after} baseLevel={3} className="mt-4" /> : null}
+        {after.trim() ? <LosningMarkdown markdown={after} baseLevel={3} className="mt-4" tableLabel={`oppgave ${task.number}`} /> : null}
       </>
     );
   }
@@ -373,7 +379,8 @@ function SolutionCard({
   task: ExamTask;
   solution: Solution | undefined;
 }) {
-  const heading = taskHeading(task.prompt, task.title);
+  // GeoBOT2 8.12.2026: title-feltet er overskriften i alle sett.
+  const heading = task.title.trim() || taskHeading(task.prompt, task.title);
 
   return (
     <li className="rounded-2xl border border-border bg-card p-5 sm:p-6">

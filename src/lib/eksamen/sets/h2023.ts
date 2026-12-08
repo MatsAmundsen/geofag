@@ -6,7 +6,7 @@ export const h2023: ExamSet = {
   season: "H",
   year: 2023,
   kind: "eksamen",
-  complete: true,
+  complete: false,
   officialUrl: "https://kandidat.udir.no/epsmateriell/eksamen?fagkode=REA3043&malform=nb-NO&semester=H&ar=2023&eksamensdeltype=Eksamen",
   fasitSource: "eget",
   themes: [

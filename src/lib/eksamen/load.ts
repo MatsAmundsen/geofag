@@ -1,5 +1,5 @@
 import { createIsomorphicFn, createServerFn } from "@tanstack/react-start";
-import type { FigureId, Solution } from "./solution-types";
+import type { Solution } from "./solution-types";
 import type { ExamKind, ExamSet } from "./types";
 
 /** Ferdig løsningsforslag i markdown: hele dokumentet og blokker per oppgave. */
@@ -10,7 +10,6 @@ export type ExamPayload = {
   solutions: Record<number, Solution>;
   losning: ExamLosning | null;
   /** Illustrasjoner (egne tegninger) per oppgave for sett med markdown-løsning. */
-  figures: Record<number, FigureId[]>;
 };
 
 /** Offentlig metadata til lista på /eksamen (ingen oppgavetekst). */

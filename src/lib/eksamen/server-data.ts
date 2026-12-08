@@ -7,7 +7,6 @@ import { SOLUTIONS } from "./solutions";
 import { LOSNING_MD } from "./losning";
 import { parseLosning } from "./losning-md";
 import type { ExamLosning, ExamMeta, ExamPayload } from "./load";
-import type { FigureId } from "./solution-types";
 
 function losningFor(slug: string): ExamLosning | null {
   const md = LOSNING_MD[slug];
@@ -21,14 +20,10 @@ export function examPayload(slug: string): ExamPayload | null {
   if (!set) return null;
   const losning = losningFor(slug);
   const old = SOLUTIONS[slug] ?? {};
-  if (!losning) return { set, solutions: old, losning: null, figures: {} };
-  // Settene med ferdig løsningsforslag i markdown bruker det. Fra de gamle løsningene
-  // beholdes bare figurlista (egne pedagogiske tegninger), vist som illustrasjon.
-  const figures: Record<number, FigureId[]> = {};
-  for (const [n, sol] of Object.entries(old)) {
-    if (sol.figures?.length) figures[Number(n)] = sol.figures;
-  }
-  return { set, solutions: {}, losning, figures };
+  if (!losning) return { set, solutions: old, losning: null };
+  // Settene med ferdig løsningsforslag i markdown bruker bare det. De gamle illustrasjonene
+  // er ikke sjekket mot de nye løsningene og vises ikke (GeoBOT2, 8.12.2026).
+  return { set, solutions: {}, losning };
 }
 
 export function examMetaList(): ExamMeta[] {

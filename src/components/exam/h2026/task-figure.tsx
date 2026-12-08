@@ -20,7 +20,7 @@ const UDIR_SOURCE: Record<number, string> = {
 /** Figurer med kart bruker Natural Earth-kystlinjer. */
 const USES_MAP = new Set(["h2026-3", "h2026-5", "h2026-6", "h2026-8", "h2026-9a", "h2026-12a", "h2026-12b", "h2026-12c", "h2026-12d", "h2026-12e", "h2026-13", "h2026-24"]);
 const EXTRA_NOTE: Record<string, string> = {
-  "h2026-8": "Bokstavene A–F er lagt til av Geofag.com. Kurvene mellom de avleste største og minste verdiene er glattet, så måneder uten avlest verdi er omtrentlige.",
+  "h2026-8": "Bokstavene A–F er lagt til av Geofag.com. I diagram B–F er kurvene mellom de avleste største og minste verdiene glattet, så måneder uten avlest verdi er omtrentlige. I diagram A (Bluff) er nedbøren jevn hele året; den skraverte toppen av søylene viser spennet mellom laveste og høyeste avleste nedbør, uten sesong.",
   "h2026-9c": "Isopyknalene er regnet ut med tilstandslikningen for sjøvann (EOS-80) ved overflatetrykk.",
   "h2026-12c": "Bare trykksentre med kjent plassering er tegnet. Stasjonsplott og isobarer er ikke med.",
   "h2026-12d": "Bare trykksentre med kjent plassering er tegnet. Isobarer er ikke med.",
