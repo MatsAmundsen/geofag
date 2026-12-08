@@ -9,15 +9,39 @@ import { figurSerie } from "@/lib/figur-nummer";
  */
 const figur = figurSerie("norges-geologi");
 
-const NgGrunnfjellFigur = lazy(() => import("@/components/diagrams/ng-grunnfjell-figur").then((m) => ({ default: m.NgGrunnfjellFigur })));
-const NgLokalFigur = lazy(() => import("@/components/diagrams/ng-lokal-figur").then((m) => ({ default: m.NgLokalFigur })));
-const OfiolittSnittDiagram = lazy(() => import("@/components/diagrams/plates").then((m) => ({ default: m.OfiolittSnittDiagram })));
-const NorwayTectonicsHistoryDiagram = lazy(() => import("@/components/diagrams/plates").then((m) => ({ default: m.NorwayTectonicsHistoryDiagram })));
-const KaledonideneFigur = lazy(() => import("@/components/diagrams/norgesgeo-figurer").then((m) => ({ default: m.KaledonideneFigur })));
-const OslograbenFigur = lazy(() => import("@/components/diagrams/norgesgeo-figurer").then((m) => ({ default: m.OslograbenFigur })));
-const NorskehavetFigur = lazy(() => import("@/components/diagrams/norgesgeo-figurer").then((m) => ({ default: m.NorskehavetFigur })));
-const IsostasiSnitt = lazy(() => import("@/components/diagrams/isbreer").then((m) => ({ default: m.IsostasiSnitt })));
-const NorgesGeodynamikkKart = lazy(() => import("@/components/diagrams/norges-geodynamikk-kart").then((m) => ({ default: m.NorgesGeodynamikkKart })));
+const NgGrunnfjellFigur = lazy(() =>
+  import("@/components/diagrams/ng-grunnfjell-figur").then((m) => ({
+    default: m.NgGrunnfjellFigur,
+  })),
+);
+const NgLokalFigur = lazy(() =>
+  import("@/components/diagrams/ng-lokal-figur").then((m) => ({ default: m.NgLokalFigur })),
+);
+const OfiolittSnittDiagram = lazy(() =>
+  import("@/components/diagrams/plates").then((m) => ({ default: m.OfiolittSnittDiagram })),
+);
+const NorwayTectonicsHistoryDiagram = lazy(() =>
+  import("@/components/diagrams/plates").then((m) => ({
+    default: m.NorwayTectonicsHistoryDiagram,
+  })),
+);
+const KaledonideneFigur = lazy(() =>
+  import("@/components/diagrams/norgesgeo-figurer").then((m) => ({ default: m.KaledonideneFigur })),
+);
+const OslograbenFigur = lazy(() =>
+  import("@/components/diagrams/norgesgeo-figurer").then((m) => ({ default: m.OslograbenFigur })),
+);
+const NorskehavetFigur = lazy(() =>
+  import("@/components/diagrams/norgesgeo-figurer").then((m) => ({ default: m.NorskehavetFigur })),
+);
+const IsostasiSnitt = lazy(() =>
+  import("@/components/diagrams/isbreer").then((m) => ({ default: m.IsostasiSnitt })),
+);
+const NorgesGeodynamikkKart = lazy(() =>
+  import("@/components/diagrams/norges-geodynamikk-kart").then((m) => ({
+    default: m.NorgesGeodynamikkKart,
+  })),
+);
 
 export const POSTER_WIDGETS_NG: Record<string, () => JSX.Element> = {
   NgGrunnfjell: () => (
@@ -26,10 +50,29 @@ export const POSTER_WIDGETS_NG: Record<string, () => JSX.Element> = {
       caption="Den svekonorvegiske fjellkjeden ble dannet for ca. 1140–900 millioner år siden og slitt ned i flere hundre millioner år. Mot slutten av prekambrium var store deler av landet en nesten flat slette, det subkambriske peneplanet. Fra kambrium la havet nye lag oppå. Snittet er konstruert og ikke i målestokk (Bingen mfl., 2008; Bryhni og Fossen, 2024)."
     />
   ),
-  NgOfiolitt: () => <OfiolittSnittDiagram heading={figur.overskrift(2, "Leka-ofiolitten: havbunn og øvre mantel på land")} />,
-  NgKaledonidene: () => <KaledonideneFigur heading={figur.overskrift(3, "Kaledonidene: Iapetushavet lukkes, og skyvedekker legges over grunnfjellet")} />,
-  NgOslorift: () => <OslograbenFigur heading={figur.overskrift(4, "Oslo-riften: riftdal, rombeporfyr og larvikitt")} />,
-  NgNorskehavet: () => <NorskehavetFigur heading={figur.overskrift(5, "Norskehavet åpner seg: Norge og Grønland skilles")} />,
+  NgOfiolitt: () => (
+    <OfiolittSnittDiagram
+      heading={figur.overskrift(2, "Leka-ofiolitten: havbunn og øvre mantel på land")}
+    />
+  ),
+  NgKaledonidene: () => (
+    <KaledonideneFigur
+      heading={figur.overskrift(
+        3,
+        "Kaledonidene: Iapetushavet lukkes, og skyvedekker legges over grunnfjellet",
+      )}
+    />
+  ),
+  NgOslorift: () => (
+    <OslograbenFigur
+      heading={figur.overskrift(4, "Oslo-riften: riftdal, rombeporfyr og larvikitt")}
+    />
+  ),
+  NgNorskehavet: () => (
+    <NorskehavetFigur
+      heading={figur.overskrift(5, "Norskehavet åpner seg: Norge og Grønland skilles")}
+    />
+  ),
   NgIsostasi: () => (
     <IsostasiSnitt
       heading={figur.overskrift(6, "Glasial isostasi og marin grense")}
@@ -42,6 +85,17 @@ export const POSTER_WIDGETS_NG: Record<string, () => JSX.Element> = {
       caption="Berggrunnen er eldst. En gang som skjærer gjennom gneisen, er yngre enn gneisen. Løsmassene er fra istiden og tiden etter, og myra er yngst. Sand og grus er byggeråstoff og grunnvannsmagasin, og marin leire gir god jord, men kan gi kvikkleirefare. Landskapet er konstruert (NGU, u.å.-a, u.å.-b)."
     />
   ),
-  NgTidslinje: () => <NorwayTectonicsHistoryDiagram heading={figur.overskrift(8, "Norges geologiske reise: grunnfjell, kaledonider, Oslofeltet og Norskehavet")} />,
-  NgKart: () => <NorgesGeodynamikkKart heading={figur.overskrift(9, "Nøkkelsteder i Norges geologiske historie")} />,
+  NgTidslinje: () => (
+    <NorwayTectonicsHistoryDiagram
+      heading={figur.overskrift(
+        8,
+        "Norges geologiske reise: grunnfjell, kaledonider, Oslofeltet og Norskehavet",
+      )}
+    />
+  ),
+  NgKart: () => (
+    <NorgesGeodynamikkKart
+      heading={figur.overskrift(9, "Nøkkelsteder i Norges geologiske historie")}
+    />
+  ),
 };
