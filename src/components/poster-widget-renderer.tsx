@@ -143,6 +143,7 @@ import {
   OslograbenFigur,
 } from "@/components/diagrams/norgesgeo-figurer";
 import { NorgesGeodynamikkKart } from "@/components/diagrams/norges-geodynamikk-kart";
+import { POSTER_WIDGETS_LF } from "@/components/poster-widgets-lf";
 import {
   BowenReactionSeriesDiagram,
   GrainSizeDistributionDiagram,
@@ -1648,6 +1649,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   MeanderOgKroksjo: () => <MeanderOgKroksjo />,
   GilbertDelta: () => <GilbertDelta />,
   LandskapBlokk: () => <LandskapBlokkFigurLat />,
+  ...POSTER_WIDGETS_LF,
   FrostsprekkFoto: () => (
     <PhotoFigure
       src="/images/fig-forvitring.jpg"

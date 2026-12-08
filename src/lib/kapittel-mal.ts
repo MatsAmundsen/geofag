@@ -351,6 +351,7 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
   Landformer: [
     "Landformene er resultatet av indre krefter som løfter berggrunnen, og ytre krefter som bryter den ned og flytter materialet.",
     "Forvitring bryter ned berget der det ligger. Mekanisk forvitring, som frostsprengning, deler berget opp, og kjemisk forvitring omdanner mineralene.",
+    "Karbonsyre i regnvannet løser kalkstein og marmor. Over lang tid gir det karst med grotter, underjordiske elveløp og doliner, og i Norge er stripekarst i tynne marmorlag vanlig.",
     "Hjulströms diagram viser at sand eroderes ved lavest strømfart, mens fast leire kan kreve like stor fart som grus fordi leirkornene henger sammen.",
     "Elva graver V-daler i øvre løp, lager meandere og kroksjøer på flatere land og bygger delta der den munner ut.",
     "Viddene er etter den klassiske modellen rester av et gammelt, flatt landskap, mens fjordene og U-dalene er formet av isen. Hvordan fjellplatåene ble dannet, er omstridt.",

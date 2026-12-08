@@ -3432,6 +3432,28 @@ export const QUIZ_SJEKK_LANDFORMER_5: QuizQuestion[] = [
 
 export const QUIZ_LANDFORMER: QuizQuestion[] = [
   {
+    prompt: "Hvorfor blir det grotter i kalkstein, men sjelden i granitt?",
+    options: [
+      "Kalkstein er mykere, så frostsprengningen virker raskere",
+      "Karbonsyre i vannet løser opp kalken, mens feltspaten i granitt omdannes til leire og kvartsen blir igjen",
+      "Granitt ligger alltid under havnivå",
+      "Kalkstein smelter ved lavere temperatur enn granitt",
+    ],
+    answer: 1,
+    explain: "Kalken løses opp og føres bort med vannet som ioner, slik at det blir hulrom. Ved hydrolyse av granitt blir det dannet leirmineraler, og kvartskornene blir igjen. Berget smuldrer opp i stedet for å bli hult.",
+  },
+  {
+    prompt: "En buktende elv rettes ut over noen kilometer. Hva kan skje lenger ned i vassdraget?",
+    options: [
+      "Elva renner saktere og avsetter mer",
+      "Ingenting, fordi vannmengden er den samme",
+      "Elva renner fortere og kan erodere mer i breddene",
+      "Elva fryser lettere om vinteren",
+    ],
+    answer: 2,
+    explain: "Den rette kanalen er kortere, så fallet blir større og vannet renner fortere. Raskere vann kan rive løs og frakte mer materiale lenger ned der elva ikke er sikret.",
+  },
+  {
     prompt: "Hvilken påstand om indre og ytre krefter er riktig?",
     options: [
       "De ytre kreftene drives av varmen i jordas indre.",
