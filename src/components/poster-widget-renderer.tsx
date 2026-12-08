@@ -136,6 +136,7 @@ import {
   VinkeldiskordansFigur,
 } from "@/components/diagrams/geotid-figurer";
 import { POSTER_WIDGETS_GT } from "@/components/poster-widgets-gt";
+import { POSTER_WIDGETS_NAT } from "@/components/poster-widgets-nat";
 import {
   KaledonideneFigur,
   NorskehavetFigur,
@@ -1531,6 +1532,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   Vinkeldiskordans: () => <VinkeldiskordansFigur />,
   // Geologisk tid: trinnfigurene 7.1–7.7 (poster-widgets-gt.tsx).
   ...POSTER_WIDGETS_GT,
+  ...POSTER_WIDGETS_NAT,
   ForvitringForklaring: () => (
     <Callout title="Hva betyr «forvitring»?">
       <p>
