@@ -39,6 +39,12 @@ Etter dette ble fjellkjeden slitt ned i flere hundre millioner år. Mot slutten 
 
 I store deler av Sør-Norge og i Nord-Norge ligger grunnfjellet i dagen. Andre steder er det dekket av yngre bergarter, for eksempel skyvedekkene fra den kaledonske fjellkjeden eller lagene og vulkanene i Oslofeltet.
 
+Det subkambriske peneplanet er senere blottlagt ved erosjon, for eksempel på sentrale deler av Hardangervidda (Bryhni, 2026b). Den flate vidda er altså ikke formet av isen alene. Den er en svært gammel erosjonsflate som isen og elvene bare har bearbeidet. Figur 8.1 viser rekkefølgen: Først bygges en fjellkjede opp, og granitt trenger inn i skorpa. Så slites fjellkjeden ned til en slette, og til slutt legger havet nye lag oppå. Grensen mellom grunnfjellet og de nye lagene er en _diskordans_, et brudd i lagrekken der flere hundre millioner år mangler.
+
+```widget
+NgGrunnfjell
+```
+
 ```widget
 SjekkNorgesGeologi1
 ```
@@ -59,8 +65,10 @@ En fullstendig ofiolitt har en fast rekkefølge av lag fra havbunnen og ned i ma
 
 _Radiolaritt_ er en hard, kiselrik sedimentær bergart. Den er dannet av skjelettene til _radiolarier_ (stråledyr), som er encellede organismer med skjelett av kisel. De lever som plankton i havet. Når de dør, synker skjelettene til bunns og danner et kiselslam på dyphavsbunnen, slik Store norske leksikon (SNL) beskriver det (SNL, 2026). Radiolarier er ikke alger. Kiselalgene (diatomeene) er en annen gruppe encellede organismer (Throndsen og Egeland, 2026).
 
+I figur 8.2 kan du følge lagene i Leka-ofiolitten fra havbunnen og ned i mantelen.
+
 ```widget
-OfiolittSnitt
+NgOfiolitt
 ```
 
 På Leka er peridotitten fra mantelen forvitret til en gulbrun til rustbrun farge, og det er lite vegetasjon på den. Det gjør landskapet lett å kjenne igjen (Trollfjell Geopark, u.å.). Ofiolitten ble skjøvet opp på kanten av et kontinent da Iapetushavet ble mindre (Furnes mfl., 1988). For ca. 500 millioner år siden kan Midt-Norge ha sett ut som Indonesia i dag, med øybuer, vulkaner og smale havområder (Løvø, 2014). Leka-ofiolitten er derfor et bevis på at Iapetushavet fantes, og at det lukket seg.
@@ -87,8 +95,10 @@ Under kollisjonen ble store flak av berggrunn revet løs og skjøvet over hveran
 
 _Jotundekket_ er et av de største skyvedekkene. Det består av gabbro og beslektede dypbergarter. Bergartene ble dannet for ca. 1690–1250 millioner år siden, og de ble skjøvet flere hundre kilometer mot sørøst for ca. 425 millioner år siden. I dag danner Jotundekket de høyeste fjellene i Norge, i Jotunheimen (Bryhni og Askheim, 2024). Rondane består derimot for en stor del av kvartsitt og omdannet feltspatrik sandstein, såkalt _sparagmitt_. De hardeste partiene med kvartsitt danner de høye fjellene der (Oftedahl, 1948; Bryhni og Fossen, 2024).
 
+Figur 8.3 viser hele forløpet: Iapetushavet åpent, subduksjon og obduksjon, kollisjonen mellom Baltika og Laurentia, og restene av fjellkjeden slik de ligger i dag.
+
 ```widget
-Kaledonidene
+NgKaledonidene
 ```
 
 ### Varme og trykk omdanner bergartene
@@ -119,8 +129,10 @@ I sen karbon og perm (perm: for ca. 299–252 millioner år siden), like etter a
 
 Oslo-riften ble dannet for ca. 300 millioner år siden, i sen karbon, og var aktiv gjennom perm (Bryhni og Fossen, 2024). Den strekker seg fra Langesund i sør til Brumunddal i nord og fortsetter ut i Skagerrak. Da skorpa ble strukket, sank en lang blokk ned mellom forkastninger, og det ble dannet en _riftdal_ (graben) (Spjeldnæs og Askheim, 2024). Oslofeltet er altså ikke én vulkan, men restene av en riftdal med mange vulkaner.
 
+I figur 8.4 kan du følge riften trinn for trinn, fra skorpa strekkes til erosjonen har blottlagt larvikitt og rombeporfyr.
+
 ```widget
-OsloriftBergarter
+NgOslorift
 ```
 
 Fordi blokken sank ned, ble lagene fra kambrium til silur (for ca. 539–419 millioner år siden) bevart i Oslofeltet. Andre steder ble de slitt bort. Derfor finner vi mange fossiler, for eksempel trilobitter, i skifer og kalkstein rundt Oslo.
@@ -145,8 +157,10 @@ Etter Oslo-riften ble skorpa vest for Norge strukket flere ganger, blant annet i
 
 For ca. 55 millioner år siden sprakk kontinentet helt opp mellom Grønland og Norge, og Norskehavet begynte å åpne seg (Bryhni og Fossen, 2024). Det skjedde med mye vulkanisme. Siden da har Grønland og Norge glidd fra hverandre langs Den midtatlantiske ryggen.
 
+Figur 8.5 viser hvordan skorpa først ble strukket i flere omganger, og hvordan ny havbunn siden har skilt Norge og Grønland.
+
 ```widget
-Norskehavet
+NgNorskehavet
 ```
 
 Norskekysten er i dag en _passiv kontinentalmargin_. Det betyr at overgangen fra kontinent til havbunn ikke er en plategrense. Norge og havbunnen utenfor ligger på den samme platen, Den eurasiske plate. Plategrensen er spredningsryggen midt i havet.
@@ -167,15 +181,17 @@ Tyngden av isen presset jordskorpa ned. Jordskorpa og den øvre, stive mantelen 
 
 Da klimaet ble varmere, smeltet isen raskt (Bryhni og Fossen, 2024). Uten tyngden fra isen begynte landet å heve seg igjen. Hevingen gikk raskt i begynnelsen og har siden gått langsommere.
 
+Figur 8.6 viser hvordan isen presser landet ned, hvordan havet flommer inn når isen smelter, og hvordan landet hever seg igjen.
+
 ```widget
-IsostasiSnittNorgesGeologi
+NgIsostasi
 ```
 
 ### Marin grense
 
-Mens landet ennå var presset ned, sto havet høyere langs kysten enn i dag. Det høyeste nivået havet nådde etter istiden, kaller vi _marin grense_ (Bryhni, 2026). I Oslo-området sto havet opptil ca. 220 m høyere enn i dag. Den høyeste marine grensen i Norge er 221 m i Skådalen i Oslo (Bryhni, 2026; NGU, u.å.-b). Landet har hevet seg mer enn dette, fordi havnivået samtidig steg da isen smeltet.
+Mens landet ennå var presset ned, sto havet høyere langs kysten enn i dag. Det høyeste nivået havet nådde etter istiden, kaller vi _marin grense_ (Bryhni, 2026a). I Oslo-området sto havet opptil ca. 220 m høyere enn i dag. Den høyeste marine grensen i Norge er 221 m i Skådalen i Oslo (Bryhni, 2026a; NGU, u.å.-b). Landet har hevet seg mer enn dette, fordi havnivået samtidig steg da isen smeltet.
 
-Marin grense er lavest ytterst på kysten, der isen var tynnest. Ved Jæren og Lista er den nær 0 m, og ved Bottenviken i Sverige er den nesten 290 m (Bryhni, 2026).
+Marin grense er lavest ytterst på kysten, der isen var tynnest. Ved Jæren og Lista er den nær 0 m, og ved Bottenviken i Sverige er den nesten 290 m (Bryhni, 2026a).
 
 Under marin grense ble det avsatt _marin leire_ på havbunnen. Da landet steg, kom leira opp på land. Den gir god jordbruksjord, men noen steder har saltet blitt vasket ut av leira, slik at den har blitt til _kvikkleire_. Over marin grense finnes det ikke marin leire, og der er det ingen fare for kvikkleireskred (NGU, u.å.-b). Du kan lese mer om dette i kapitlet [Skred](/geofag-1/skred).
 
@@ -205,13 +221,27 @@ Kart fra NGU viser berggrunn, løsmasser og marin grense for hele landet (NGU, u
 
 Geologien har betydning for ressursene i området. Grus og sand fra breelvavsetninger brukes som byggeråstoff, og de kan inneholde mye grunnvann. Fast fjell kan brukes til pukk eller naturstein, som larvikitt. Marin leire gir god jordbruksjord, men kan også gi fare for kvikkleireskred. Du kan lese mer om hvordan du planlegger og gjennomfører feltarbeid, i kapitlet [Feltarbeid](/geofag-1/feltarbeid).
 
+### Slik leser du historien i et område
+
+Figur 8.7 viser et konstruert eksempel på hvordan du kan gå fram. Landskapet er tenkt, men metoden er den samme som geologer bruker.
+
+1. Finn berggrunnen på berggrunnskartet, og se etter bergarten i en skjæring eller et berg i dagen. Noter strukturer som lagdeling, folder, sprekker og ganger.
+2. Finn løsmassene på løsmassekartet. Sjekk om stedet ligger over eller under marin grense.
+3. Grav et lite hull eller se i en grøft, og beskriv jordsmonnet: farge, kornstørrelse og hvor mye organisk materiale det er.
+4. Ordne observasjonene i tid. Berggrunnen er eldst, en gang er yngre enn bergarten den skjærer gjennom, løsmassene fra istiden ligger over berggrunnen, og myr og elveavsetninger er yngst. Dette er prinsippene for relativ alder fra kapitlet [Geologisk tid](/geofag-1/geologisk-tid).
+5. Vurder hva geologien betyr for området: Hvor kan det finnes grus, pukk eller grunnvann, og hvor kan det være fare for skred?
+
+```widget
+NgLokal
+```
+
 ```widget
 SjekkNorgesGeologi7
 ```
 
 ## Tidslinje og nøkkelsteder
 
-Tidslinjen og kartet under samler historien i dette kapitlet.
+Tabellen, tidslinjen i figur 8.8 og kartet i figur 8.9 samler historien i dette kapitlet.
 
 | Tid (millioner år siden) | Hendelse                                                    | Spor vi kan se i dag                     |
 | ------------------------ | ----------------------------------------------------------- | ---------------------------------------- |
@@ -225,16 +255,22 @@ Tidslinjen og kartet under samler historien i dette kapitlet.
 | ca. 0,02–0               | Siste istid slutter, landet hever seg                       | Marin grense, marin leire, landheving    |
 
 ```widget
-NorwayTectonics
+NgTidslinje
 ```
 
 ```widget
-NorgesGeodynamikkKart
+NgKart
 ```
 
 ## Viktige begreper
 
 **Grunnfjell:** De eldste bergartene i Norge, for det meste gneis og granitt fra prekambrium.
+
+**Svekonorvegisk fjellkjededannelse:** Fjellkjededannelsen som foldet og omdannet grunnfjellet i Sør-Norge for ca. 1140–900 millioner år siden.
+
+**Det subkambriske peneplanet:** Den nesten flate erosjonsflaten grunnfjellet var slitt ned til da havet trengte inn over landet i begynnelsen av kambrium.
+
+**Diskordans:** Et brudd i lagrekken der yngre lag ligger på en erodert flate av eldre bergarter.
 
 **Ofiolitt:** En pakke av havbunnsskorpe og øvre mantel som er skjøvet opp på land.
 

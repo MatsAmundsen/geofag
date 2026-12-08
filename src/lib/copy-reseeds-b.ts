@@ -11,6 +11,7 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g1-jordskjelv-trinnfigurer-2026-12-05", slug: "jordskjelv", stale: ["\nElasticRebound\n"] },
   // Geofag 1 Vulkaner: nye trinnfigurer (vulkanske farer og overvåking med fargekoder) og tekst om askefall, gass og varslingsnivåer.
   { flag: "g1-vulkaner-trinnfigurer-2026-12-05", slug: "vulkaner", stale: ["\nVolcanicHazards\n"] },
+  { flag: "g1-norges-geologi-trinnfigurer-kap8-2026-12-08", slug: "norges-geologi", stale: ["\nOfiolittSnitt\n"] },
   // Geografi kapittel 2: nye trinnfigurer (jordas indre og konveksjon, rygg, subduksjon, kollisjon, transform, jordskjelv, vulkan, varmeflekk og Norge), figurnumre 2.1–2.17 og tekst om P- og S-bølger, silika, landhevning og jordskjelv i Norge.
   { flag: "geo-indre-krefter-trinnfigurer-kap2-2026-12-05", slug: "geo-indre-krefter", stale: ["Fartskontrollen regner om"] },
   // Geografi kapittel 6: nye trinnfigurer (strøm, bestand og lager, fiskeforvaltning, mineraler, petroleum, vannkraft, jordvern), figurnumre 6.1–6.12 og tekst om jordvern og vannkraft.
