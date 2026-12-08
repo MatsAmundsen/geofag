@@ -47,7 +47,9 @@ Atomer av samme grunnstoff kan ha ulikt antall nøytroner. Slike varianter kalle
 
 Vi skriver en isotop med symbolet for grunnstoffet, nukleontallet oppe til venstre og atomnummeret nede til venstre: ¹⁴₆C. I løpende tekst skriver vi ofte bare karbon-14 eller C-14, fordi grunnstoffsymbolet alltid gir atomnummeret. Figur 7.1 viser hvordan notasjonen leses, og hvordan de tre karbonisotopene skiller seg fra hverandre.
 
-[figur-7-1]: # (FIGURPLASSHOLDER 7.1: Isotopnotasjon og karbonisotopene. Se /workspace/naturfag/figurbestillinger/kap07-radioaktivitet.md.)
+```widget
+NatIsotop
+```
 
 | Isotop | Protoner (Z) | Nøytroner (N) | Nukleontall (A) | Stabil? |
 |---|---|---|---|---|
@@ -114,7 +116,9 @@ Gammastråling har svært høy gjennomtrengningsevne og kan gå tvers gjennom kr
 
 Figur 7.2 sammenlikner de tre strålingstypene med hensyn til rekkevidde og skjerming.
 
-[figur-7-2]: # (FIGURPLASSHOLDER 7.2: Alfa, beta og gamma: rekkevidde og skjerming. Se /workspace/naturfag/figurbestillinger/kap07-radioaktivitet.md.)
+```widget
+NatSkjerming
+```
 
 | Strålingstype | Hva den består av | Endring i kjernen | Stoppes av |
 |---|---|---|---|
@@ -203,7 +207,9 @@ Karbon-14 dannes hele tiden høyt oppe i atmosfæren. Kosmisk stråling slår l�
 
 Karbon-14 reagerer med oksygen og blir en del av karbondioksidet i lufta. Planter tar opp karbondioksid i fotosyntesen, og dyr og mennesker får karbonet gjennom maten. Så lenge en organisme lever, har den derfor omtrent samme andel karbon-14 i karbonet sitt som atmosfæren (Mangerud, 2025). Når organismen dør, tar den ikke opp nytt karbon. Karbon-14 som allerede er der, henfaller tilbake til nitrogen-14 ved betahenfall, og andelen halveres omtrent hvert 5730. år (Mangerud, 2025). Figur 7.5 viser hele kretsløpet og henfallsskjemaet.
 
-[figur-7-5]: # (FIGURPLASSHOLDER 7.5: C-14: dannelse, opptak og henfall. Se /workspace/naturfag/figurbestillinger/kap07-radioaktivitet.md.)
+```widget
+NatC14
+```
 
 Ved å måle hvor mye karbon-14 som er igjen i et bein, et frø eller et stykke trekull, kan vi beregne hvor lenge det er siden organismen døde. Hvis en trebit har 25 prosent igjen av den opprinnelige andelen, er det gått to halveringstider, altså omtrent 2 · 5730 år = 11 460 år. Metoden kan brukes på organisk materiale som er yngre enn ca. 50 000 år (Mangerud, 2025). Etter så lang tid er mindre enn én prosent av karbon-14 igjen, og mengden blir for liten til å måles sikkert.
 
@@ -230,7 +236,9 @@ Aktiviteten avtar med samme halveringstid som antallet kjerner. Et stoff med kor
 
 Et **henfallsskjema** viser hvordan en kjerne går over i en datterkjerne, og hvilken stråling som sendes ut underveis. Cesium-137 er et godt eksempel. Omtrent 95 prosent av kjernene henfaller ved betahenfall til barium-137m. Det er en eksitert tilstand av barium-137, og den har en halveringstid på ca. 2,6 minutter. Barium-137m sender deretter ut et gammafoton med energi 662 keV og blir stabilt barium-137. Resten av cesiumkjernene henfaller direkte til grunntilstanden i barium-137 (IAEA Nuclear Data Section, u.å.). Gammastrålingen fra cesium-137 kommer altså egentlig fra datterkjernen. Figur 7.6 viser skjemaet.
 
-[figur-7-6]: # (FIGURPLASSHOLDER 7.6: Henfallsskjema for cesium-137. Se /workspace/naturfag/figurbestillinger/kap07-radioaktivitet.md.)
+```widget
+NatCs137
+```
 
 ### Absorbert dose: gray
 
@@ -267,7 +275,9 @@ Tallene er fra StrålevernRapport 2015:12 (Komperød et al., 2015). Summen avrun
 
 Radon står for 2,5 mSv per år, det vil si 48 prosent av den samlede dosen (Komperød et al., 2015). Verdensgjennomsnittet er ca. 3,0 mSv per år. Norge ligger høyere, først og fremst fordi geologien og byggeskikken gir mer radon, og fordi vi har mer medisinsk strålebruk (Komperød et al., 2015). Kalium-40 i kroppen gir en nesten konstant dose på ca. 0,17 mSv per år, uansett hva vi spiser, fordi kroppen regulerer kaliuminnholdet nøye (Komperød et al., 2015). Figur 7.7 viser kildene til årsdosen.
 
-[figur-7-7]: # (FIGURPLASSHOLDER 7.7: Strålingskilder i hverdagen, 5,2 mSv per år. Se /workspace/naturfag/figurbestillinger/kap07-radioaktivitet.md.)
+```widget
+NatStraledoseKilder
+```
 
 Gjennomsnittet skjuler store forskjeller. Radondosen til enkeltpersoner i Norge varierer fra nær null til rundt 1000 mSv per år, avhengig av boligen (Statens strålevern, 2015). Uranrike bergarter som alunskifer, granitt og pegmatitt, og løsmasser som slipper gass lett gjennom, gir særlig høy risiko. Det kalde klimaet bidrar også: Når husene varmes opp om vinteren, oppstår det undertrykk i de nederste etasjene, og jordluft med radon suges inn (DSA, 2020). Det er derfor DSA anbefaler at alle boligeiere måler radon, unntatt i leiligheter fra og med tredje etasje (DSA, 2026b).
 
@@ -277,7 +287,9 @@ Ioniserende stråling kan skade DNA direkte, ved å bryte bindinger i molekylet,
 
 Sammenhengen mellom stråledose og kreftrisiko er godt dokumentert for effektive doser fra ca. 100 mSv og oppover. Ved lavere doser er kreft så vanlig av andre årsaker at en liten økning ikke kan påvises statistisk (DSA, 2024a). I strålevernet antar vi likevel at risikoen er proporsjonal med dosen helt ned til null. Tilleggsrisikoen for å dø av kreft beregnes til ca. 5 prosent per 1000 mSv (DSA, 2024a). Ved svært høye doser over kort tid dør så mange celler at organer slutter å fungere. Slike **akutte skader** kan være dødelige fra ca. 2000 mSv (DSA, 2024a). Figur 7.8 setter dosene i dette kapitlet inn på samme skala.
 
-[figur-7-8]: # (FIGURPLASSHOLDER 7.8: Dosestige fra 0,001 til 10 000 mSv. Se /workspace/naturfag/figurbestillinger/kap07-radioaktivitet.md.)
+```widget
+NatDosestige
+```
 
 | Situasjon | Effektiv dose |
 |---|---|
@@ -326,7 +338,9 @@ I **nukleærmedisin** får pasienten et radioaktivt stoff, et **sporstoff**, som
 
 **PET** (positronemisjonstomografi) bruker isotoper som sender ut positroner, oftest fluor-18 bundet til et sukkermolekyl. Når et positron møter et elektron i vevet, forsvinner begge og blir til to gammafotoner som går i motsatt retning. Maskinen registrerer fotonparene og regner ut hvor de kom fra (Borthne & Kløw, 2025). Kreftsvulster med høyt stoffskifte tar opp mye sukker og blir tydelige på bildet. PET kombineres ofte med CT, slik at legene både ser aktiviteten og hvor i kroppen den er (Borthne & Kløw, 2025). Figur 7.9 viser prinsippet.
 
-[figur-7-9]: # (FIGURPLASSHOLDER 7.9: PET: fra positron til bilde. Se /workspace/naturfag/figurbestillinger/kap07-radioaktivitet.md.)
+```widget
+NatPet
+```
 
 ### Strålebehandling av kreft
 

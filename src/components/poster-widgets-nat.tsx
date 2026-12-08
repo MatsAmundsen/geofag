@@ -18,6 +18,40 @@ const HalveringstidFigur = lazy(() =>
   import("@/components/diagrams/geotid-figurer").then((m) => ({ default: m.HalveringstidFigur })),
 );
 
+const NatIsotopFigur = lazy(() =>
+  import("@/components/diagrams/nat-isotop-figur").then((m) => ({ default: m.NatIsotopFigur })),
+);
+
+const NatSkjermingFigur = lazy(() =>
+  import("@/components/diagrams/nat-skjerming-figur").then((m) => ({
+    default: m.NatSkjermingFigur,
+  })),
+);
+
+const NatCs137Figur = lazy(() =>
+  import("@/components/diagrams/nat-cs137-figur").then((m) => ({ default: m.NatCs137Figur })),
+);
+
+const NatStraledoseFigur = lazy(() =>
+  import("@/components/diagrams/nat-straledose-figur").then((m) => ({
+    default: m.NatStraledoseFigur,
+  })),
+);
+
+const NatDosestigeFigur = lazy(() =>
+  import("@/components/diagrams/nat-dosestige-figur").then((m) => ({
+    default: m.NatDosestigeFigur,
+  })),
+);
+
+const NatC14Figur = lazy(() =>
+  import("@/components/diagrams/nat-c14-figur").then((m) => ({ default: m.NatC14Figur })),
+);
+
+const NatPetFigur = lazy(() =>
+  import("@/components/diagrams/nat-pet-figur").then((m) => ({ default: m.NatPetFigur })),
+);
+
 export const POSTER_WIDGETS_NAT: Record<string, () => JSX.Element> = {
   NatHalvering: () => (
     <GtHalveringFigur
@@ -32,4 +66,11 @@ export const POSTER_WIDGETS_NAT: Record<string, () => JSX.Element> = {
       tilfeldig
     />
   ),
+  NatIsotop: () => <NatIsotopFigur />,
+  NatSkjerming: () => <NatSkjermingFigur />,
+  NatC14: () => <NatC14Figur />,
+  NatCs137: () => <NatCs137Figur />,
+  NatPet: () => <NatPetFigur />,
+  NatStraledoseKilder: () => <NatStraledoseFigur />,
+  NatDosestige: () => <NatDosestigeFigur />,
 };
