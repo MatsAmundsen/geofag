@@ -119,19 +119,9 @@ function ExamSetPage() {
         <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
           {set.officialUrl ? (
             <Callout title="Figurer og fasit">
-              {set.slug === "v2026" ? (
-                <p>
-                  Figurene i dette settet er enten originalen fra kilden, når lisensen tillater
-                  gjenbruk på en offentlig nettside, eller en egen figur. Udirs skjermbilder er ikke
-                  brukt. Krediteringen står under hver original.
-                </p>
-              ) : losning ? null : (
-                <p>
-                  Udirs kart, satellittbilder og grafer åpner du i det offisielle settet — bak passord
-                  fra skolen. Vi kopierer dem ikke. Figurene under løsningsforslagene er våre egne
-                  pedagogiske tegninger.
-                </p>
-              )}
+              <p>
+                Figurene i oppgavene er tegnet på nytt etter Udirs eksamensmateriell, og kilden står ved hver figur.
+              </p>
               <p>
                 {set.fasitSource === "udir"
                   ? "Interaktive nøkler og skrivepunkter er sjekket mot Udirs forhåndssensur og sensorveiledning. Teksten er omskrevet — last ned originalen hos Udir hvis du skal sensurere."
