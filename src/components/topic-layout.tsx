@@ -297,6 +297,7 @@ export function TopicLayout({
                   resolvedSlug === "jordskjelv-naturfare" ||
                   resolvedSlug === "jordsystemene" ||
                   resolvedSlug === "isbreer-og-landformer" ||
+                  resolvedSlug === "bergarter" ||
                   resolvedSlug === "vaerkart" ||
                   resolvedSlug === "vindsystemet"
                 }

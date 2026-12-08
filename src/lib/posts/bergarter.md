@@ -135,17 +135,19 @@ Disse sju mineralene går igjen i bergartene i dette kapitlet. Tabellen samler k
 | --- | --- | --- | --- | --- |
 | Kvarts (SiO₂), tektosilikat | 7 | ingen kløv, skjellaktig brudd | fargeløs når den er ren, men finnes i mange farger. Glassglans. Hvit eller ufarget strek | granitt, sandstein, kvartsitt, gneis (Raade mfl., 2026b) |
 | Feltspat (kalifeltspat og plagioklas), tektosilikat | 6 | to retninger med god kløv, omtrent vinkelrett på hverandre | hvit, grå, rødlig, grønnlig, blålig til svart | granitt, larvikitt, gabbro, basalt (Raade og Fossen, 2025d) |
-| Glimmer (muskovitt og biotitt), fyllosilikat | 2½ | én fullkommen retning, spalter i tynne flak | muskovitt er fargeløs eller sølvfarget, biotitt er svart til mørk brun. Glassglans og perleaktig glans på kløvflatene | granitt, fyllitt, glimmerskifer (Raade mfl., 2026a) |
+| Glimmer (muskovitt og biotitt), fyllosilikat | 2½ | én fullkommen retning, spalter i tynne flak | muskovitt er fargeløs eller sølvfarget, biotitt er svart til mørk brun. Glassglans og perleaktig glans på kløvflatene | granitt, fyllitt, glimmerskifer (Raade, 2025b; Raade mfl., 2026a) |
 | Kalsitt (CaCO₃), karbonat | 3 | tre retninger, ikke vinkelrett | fargeløs eller hvit, ofte farget av forurensninger. Bruser i kald, fortynnet saltsyre | kalkstein, marmor (SNL, 2026a) |
 | Olivin ((Mg,Fe)₂SiO₄), nesosilikat | 6½–7 | ingen kløv, skjellaktig brudd | olivengrønn. Glassglans. Ufarget strek | gabbro, basalt, peridotitt (Garmo og Fossen, 2026) |
 | Pyroksen (augitt), inosilikat med enkle kjeder | 5½–6 | to tydelige retninger som står nesten vinkelrett på hverandre. Skjellaktig til splintret brudd | hvit til lys grønn, mot svart når jerninnholdet øker. Grågrønn strek | gabbro, basalt (Selbekk mfl., 2026) |
-| Amfibol (hornblende), inosilikat med doble kjeder | 6 | to tydelige retninger med vinkel nær 60° | mørk grønn til svart | grønnstein, amfibolitt (Raade, 2026; SNL, 2026b; NGU, u.å.-e; Raade og Fossen, 2024) |
+| Amfibol (hornblende), inosilikat med doble kjeder | 6 | to tydelige retninger med vinkel nær 60° | mørk grønn til svart | grønnstein, amfibolitt (Raade, 2025b; Raade, 2026; SNL, 2026b; NGU, u.å.-e; Raade og Fossen, 2024) |
 
 Hardheten er tatt fra Store norske leksikon (Raade, 2025b; Garmo og Fossen, 2026; Selbekk mfl., 2026). Der tabellen oppgir et område, som 5½–6, er det fordi kilden gjør det.
 
 To malmmineraler viser hvorfor du bør teste mer enn farge:
 
-| | Hematitt (Fe₂O₃) | Pyritt (FeS₂) |
+**Hematitt og pyritt sammenlignet**
+
+| Kjennetegn | Hematitt (Fe₂O₃) | Pyritt (FeS₂) |
 | --- | --- | --- |
 | Farge og glans | svart og metallisk | messinggul og metallisk |
 | Strek | blodrød | grønnsvart |

@@ -4339,9 +4339,9 @@ export const QUIZ_SJEKK_BERGARTER_8: QuizQuestion[] = [
   {
     prompt: "Hvorfor spalter glimmer i tynne flak, mens kvarts ikke har kløv?",
     options: [
-      "Glimmer er hardere enn kvarts",
-      "Kvarts er en bergart, og glimmer er et mineral",
-      "Glimmer har sjikt som holdes sammen av svakere bindinger, mens kvarts ikke har utpregede svake flater",
+      "Glimmer er hardere enn kvarts, så den deler seg lettere",
+      "Kvarts er en bergart, mens glimmer er et mineral",
+      "Glimmer har sjikt med svake bindinger mellom seg",
     ],
     answer: 2,
     explain: "Spaltbarhet skyldes krystallstrukturen. I glimmer holdes sjiktene sammen av svakere bindingskrefter, så mineralet spalter langs sjiktene. Kvarts har ingen kløv og brekker med skjellaktig brudd.",
