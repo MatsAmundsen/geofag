@@ -15,9 +15,15 @@ export function LosningMarkdown({
   className,
   skipTitle = false,
   tableLabel,
+  headingShift = 0,
 }: {
   markdown: string;
   baseLevel?: 2 | 3;
+  /**
+   * Flytter det semantiske overskriftsnivået (h-taggen) uten å endre utseendet.
+   * -1 gjør en h4 til h3, slik at overskriftene følger h2 → h3 inne i et oppgavekort.
+   */
+  headingShift?: number;
   className?: string;
   /** Hopp over en «# Tittel» øverst (siden har tittelen fra før). */
   skipTitle?: boolean;
@@ -27,9 +33,10 @@ export function LosningMarkdown({
   const level = (depth: number) => Math.min(6, Math.max(2, baseLevel + depth - 2));
   const heading = (depth: number) =>
     function Heading({ children }: { children?: ReactNode }) {
-      const n = level(depth);
+      const visual = level(depth);
+      const n = Math.min(6, Math.max(2, visual + headingShift));
       const cls =
-        n <= 3
+        visual <= 3
           ? "mt-6 font-display text-xl font-medium tracking-tight text-foreground first:mt-0"
           : "mt-5 text-base font-semibold text-foreground first:mt-0";
       if (n === 2) return <h2 className={cls}>{children}</h2>;

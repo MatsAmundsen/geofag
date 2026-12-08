@@ -121,9 +121,11 @@ function ExamSetPage() {
             <Callout title="Figurer og fasit">
               <p>
                 {/* GeoBOT2 8.12.2026: H2026 og V2026 har egne figurer; de seks eldre settene viser ingen figurer. */}
-                {set.slug === "h2026" || set.slug === "v2026"
+                {set.slug === "h2026"
                   ? "Figurene i oppgavene er tegnet på nytt etter Udirs eksamensmateriell, og kilden står ved hver figur."
-                  : "Figurene fra Udir er ikke gjengitt her. Åpne settet hos Udir for å se dem."}
+                  : set.slug === "v2026"
+                    ? "Figurene er hentet fra Udirs eksamenssett, og kilden står ved hver figur."
+                    : "Figurene fra Udir er ikke gjengitt her. Åpne settet hos Udir for å se dem."}
               </p>
               <p>
                 {set.fasitSource === "udir"
@@ -249,6 +251,9 @@ function TaskCard({
   const baseId = useId();
   const buttonId = `${baseId}-knapp`;
   const panelId = `${baseId}-losning`;
+  // DesignSjekk 8.12.2026: alle knappene heter «Vis løsningsforslag». aria-describedby mot
+  // oppgaveoverskriften gjør hver knapp og hvert panel unikt for skjermlesere (ingen synlig tekst endres).
+  const headingId = `${baseId}-oppgave`;
   // GeoBOT2 8.12.2026: title-feltet er overskriften i alle sett.
   const heading = task.title.trim() || taskHeading(task.prompt, task.title);
 
@@ -259,7 +264,7 @@ function TaskCard({
           <LosningMarkdown markdown={task.themeIntro} baseLevel={3} tableLabel="Tema" />
         </div>
       ) : null}
-      <TaskMeta slug={slug} task={task} heading={heading} />
+      <TaskMeta slug={slug} task={task} heading={heading} headingId={headingId} />
       <TaskPrompt slug={slug} task={task} officialUrl={officialUrl} />
       <TaskSupplement task={task} />
       <div className="mt-5">
@@ -269,6 +274,7 @@ function TaskCard({
           variant="secondary"
           aria-expanded={open}
           aria-controls={panelId}
+          aria-describedby={headingId}
           onClick={() => setOpen((v) => !v)}
         >
           {open ? "Skjul løsningsforslag" : "Vis løsningsforslag"}
@@ -281,7 +287,7 @@ function TaskCard({
           id={panelId}
           ref={panelRef}
           role="region"
-          aria-labelledby={buttonId}
+          aria-labelledby={`${buttonId} ${headingId}`}
           className="losning-panel"
           {...(open ? {} : ({ hidden: "until-found" } as Record<string, string>))}
         >
@@ -300,7 +306,9 @@ function LosningBlock({ markdown, tableLabel }: { markdown: string; tableLabel?:
   return (
     <div className="mt-4 rounded-xl border border-primary/30 bg-primary/5 px-4 py-4 sm:px-5">
       <p className="text-xs font-medium uppercase tracking-wider text-primary">Løsningsforslag</p>
-      <LosningMarkdown markdown={markdown} baseLevel={3} className="mt-2" tableLabel={tableLabel} />
+      {/* DesignSjekk 8.12.2026: «### Oppgave …» i løsnings-md ble h4 rett under oppgavens h2.
+          overskriftene løftes ett nivå uten å endre utseendet. */}
+      <LosningMarkdown markdown={markdown} baseLevel={3} headingShift={-1} className="mt-2" tableLabel={tableLabel} />
     </div>
   );
 }
@@ -392,7 +400,7 @@ function SolutionCard({
   );
 }
 
-function TaskMeta({ slug, task, heading }: { slug: string; task: ExamTask; heading: string }) {
+function TaskMeta({ slug, task, heading, headingId }: { slug: string; task: ExamTask; heading: string; headingId?: string }) {
   const figureNote =
     slug === "v2026"
       ? v2026FigureBadge(task.number)
@@ -408,7 +416,7 @@ function TaskMeta({ slug, task, heading }: { slug: string; task: ExamTask; headi
         {task.kind === "skrive" ? " · skrive" : " · interaktiv"}
         {figureNote}
       </p>
-      <h2 className="mt-1 font-display text-2xl font-medium tracking-tight">{heading}</h2>
+      <h2 id={headingId} className="mt-1 font-display text-2xl font-medium tracking-tight">{heading}</h2>
     </>
   );
 }
