@@ -175,9 +175,9 @@ const def: Def<S> = {
         />
         <g opacity={op(s.mor)}>
           {stein.map(([x], i) => (
-            <path
+            <polygon
               key={i}
-              d={korn(x, overflate(x) + 12 + (i % 3) * 8, 3 + (i % 2), 6, rnd)}
+              points={korn(x, overflate(x) + 12 + (i % 3) * 8, 3 + (i % 2), 6, rnd)}
               fill="#5b4a36"
               data-nocheck=""
             />
