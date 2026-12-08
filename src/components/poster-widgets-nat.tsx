@@ -22,10 +22,14 @@ export const POSTER_WIDGETS_NAT: Record<string, () => JSX.Element> = {
   NatHalvering: () => (
     <GtHalveringFigur
       heading="Figur 7.3 – Halveringstid: hvor mye er igjen?"
+      aarEtikett="år"
       caption="For hver halveringstid blir halvparten av de radioaktive kjernene som er igjen, til datterkjerner: 64, 32, 16, 8 og 4. Andelen følger N = N₀ · (1/2)ⁿ. Hvilke kjerner som henfaller, er tilfeldig. Regneeksemplet bruker halveringstiden 5730 år for C-14 og gir en alder før kalibrering (Mangerud, 2025)."
     />
   ),
   NatHalveringstidLab: () => (
-    <HalveringstidFigur heading="Figur 7.4 – Utforsk halveringstid for fire dateringsmetoder" />
+    <HalveringstidFigur
+      heading="Figur 7.4 – Utforsk halveringstid for fire dateringsmetoder"
+      tilfeldig
+    />
   ),
 };

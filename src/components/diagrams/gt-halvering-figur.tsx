@@ -6,8 +6,9 @@
  * (Mangerud, 2025a). Hvilke kjerner som brytes ned, er tilfeldig; rekkefølgen her er bare valgt for tegningen.
  * Regneeksemplet er et konstruert eksempel og gir en ukalibrert C-14-alder.
  */
-import { type Def, type Lab } from "./steg-figur";
-import { lagFigur, r1 } from "./steg-kit";
+import type { ReactNode } from "react";
+import { StegFigur, type Def, type Lab } from "./steg-figur";
+import { r1 } from "./steg-kit";
 import { op } from "./klima-modell-geo";
 import { GT, L } from "./gt-geo";
 
@@ -37,7 +38,8 @@ const ay = (andel: number) => AY - AH * andel;
 
 type S = { n: number; eks: number };
 
-const etiketter: Lab[][] = [
+/** `aar` er ordet etter 11 460 i regneeksemplet: «C-14-år» i Geofag 1, «år» i naturfag (alder før kalibrering). */
+const lagEtiketter = (aar: string): Lab[][] => [
   [
     L("morisotop: 64 kjerner", 220, 80, { color: GT.mor, size: 14, badge: [220, 80] }),
     L("etter 1 halveringstid: 32 igjen", ax(1) + 14, ay(0.5) - 18, { color: GT.tekst, size: 13, anchor: "start", at: [ax(1), ay(0.5)], badge: [ax(1) + 40, ay(0.5) - 30] }),
@@ -51,16 +53,16 @@ const etiketter: Lab[][] = [
   ],
   [
     L("Regneeksempel: 25 prosent C-14 igjen", 940, 290, { color: GT.gul, size: 14, anchor: "end", at: [ax(2) + 8, ay(0.25) - 8], badge: [760, 290] }),
-    L("2 × 5730 år = 11 460 C-14-år", 940, 316, { color: GT.gul, size: 14, anchor: "end", badge: [820, 316] }),
+    L(`2 × 5730 år = 11 460 ${aar}`, 940, 316, { color: GT.gul, size: 14, anchor: "end", badge: [820, 316] }),
   ],
 ];
 
-const def: Def<S> = {
+const lagDef = (aar: string): Def<S> => ({
   id: "gt-halvering",
   tekst: {
     heading: "Halveringstid: hvor mye er igjen?",
     title:
-      "Til venstre står 64 runde atomkjerner i et rutenett. Alle er oransje morisotoper i starten. For hver halveringstid blir halvparten av de oransje til blå datterisotoper: 32, så 16, 8 og 4 er oransje igjen. Til høyre viser en kurve andelen morisotop som er igjen, fra 100 prosent ved null halveringstider til 50, 25, 12,5 og 6,25 prosent. Under x-aksen står tilsvarende alder for C-14: 5730, 11 460, 17 190 og 22 920 år. I siste trinn er det tegnet et regneeksempel: 25 prosent C-14 igjen gir to halveringstider, altså 11 460 C-14-år.",
+      `Til venstre står 64 runde atomkjerner i et rutenett. Alle er oransje morisotoper i starten. For hver halveringstid blir halvparten av de oransje til blå datterisotoper: 32, så 16, 8 og 4 er oransje igjen. Til høyre viser en kurve andelen morisotop som er igjen, fra 100 prosent ved null halveringstider til 50, 25, 12,5 og 6,25 prosent. Under x-aksen står tilsvarende alder for C-14: 5730, 11 460, 17 190 og 22 920 år. I siste trinn er det tegnet et regneeksempel: 25 prosent C-14 igjen gir to halveringstider, altså 11 460 ${aar}.`,
     caption: "",
   },
   faser: ["1 halveringstid", "2 halveringstider", "3 halveringstider", "4 halveringstider", "Regneeksempel"],
@@ -69,7 +71,7 @@ const def: Def<S> = {
     "2. Etter to halveringstider er en fjerdedel igjen. Det er halvparten av det som var igjen, ikke resten.",
     "3. Etter tre halveringstider er en åttendedel igjen. Jo flere datterisotoper, desto eldre er mineralet.",
     "4. Etter fire halveringstider er 1/16 igjen. Mengden avtar stadig langsommere.",
-    "5. Regneeksempel: Et bein har 25 prosent igjen av sitt C-14. Det er to halveringstider: 2 × 5730 år = 11 460 C-14-år, før kalibrering.",
+    "5. Regneeksempel: Et bein har 25 prosent igjen av sitt C-14. Det er to halveringstider: 2 × 5730 år = 11 460 " + aar + ", før kalibrering.",
   ],
   bilder: [
     { n: 0, eks: 0 },
@@ -79,7 +81,7 @@ const def: Def<S> = {
     { n: 4, eks: 0 },
     { n: 4, eks: 1 },
   ],
-  etiketter,
+  etiketter: lagEtiketter(aar),
   keys: [
     { text: "morisotop", color: GT.mor, kind: "fill" },
     { text: "datterisotop", color: GT.datter, kind: "fill" },
@@ -146,6 +148,25 @@ const def: Def<S> = {
       </>
     );
   },
-};
+});
 
-export const GtHalveringFigur = lagFigur(def);
+/** Én definisjon per etikett, så StegFigur får samme objekt ved hver tegning (etikettlageret er knyttet til objektet). */
+const DEFS = new Map<string, Def<S>>();
+function defFor(aar: string) {
+  let d = DEFS.get(aar);
+  if (!d) DEFS.set(aar, (d = lagDef(aar)));
+  return d;
+}
+
+export function GtHalveringFigur({
+  heading,
+  caption,
+  aarEtikett = "C-14-år",
+}: {
+  heading?: string;
+  caption?: ReactNode;
+  /** Ordet etter 11 460 i regneeksemplet. Standard «C-14-år» (Geofag 1); naturfag bruker «år». */
+  aarEtikett?: string;
+}) {
+  return <StegFigur def={defFor(aarEtikett)} heading={heading} caption={caption} />;
+}
