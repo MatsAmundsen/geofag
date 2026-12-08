@@ -30,6 +30,7 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g1-skred-trinnfigurer-kap12-2026-12-08", slug: "skred", stale: ["\nSkredKrefter\n"] },
   // Geografi: feltarbeid flyttet sist (kapittel 11); figurnumrene i kapittel 2–10 er forskjøvet.
   { flag: "geo-baerekraft-feltarbeid-sist-2026-12-03", slug: "geo-baerekraft", stale: ["Figur 8.3 viser d"] },
+  { flag: "g1-ressurser-trinnfigurer-kap13-2026-12-08", slug: "geologiske-ressurser", stale: ["\nPetroleumSystem\n"] },
   { flag: "geo-befolkning-feltarbeid-sist-2026-12-03", slug: "geo-befolkning", stale: [" år i figur 10.8"] },
   { flag: "geo-indre-krefter-feltarbeid-sist-2026-12-03", slug: "geo-indre-krefter", stale: ["len i figur 3.5"] },
   { flag: "geo-landskap-feltarbeid-sist-2026-12-03", slug: "geo-landskap", stale: ["024). Figur 4.1"] },

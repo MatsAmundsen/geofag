@@ -12,10 +12,10 @@ describe("Geologiske ressurser etter kapittelmalen", () => {
       assert.ok(widgets.includes(`SjekkGeologiskeRessurser${n}`));
       assert.ok(sjekkWidgetIds().includes(`SjekkGeologiskeRessurser${n}`));
     }
-    for (const w of ["MalmForklaring", "FraBergartTilBrudd", "PetroleumSystem", "SammendragGeologiskeRessurser", "QuizGeologiskeRessurser"]) {
+    for (const w of ["MalmForklaring", "RsMalm", "RsBrudd", "RsPetroleum", "RsLeting", "RsUtvinning", "RsKart", "SammendragGeologiskeRessurser", "QuizGeologiskeRessurser"]) {
       assert.ok(widgets.includes(w), w);
     }
-    assert.equal(SAMMENDRAG.GeologiskeRessurser.length, 6);
+    assert.equal(SAMMENDRAG.GeologiskeRessurser.length, 7);
   });
 
   it("har ingen plassholdere eller fasitsitater", () => {

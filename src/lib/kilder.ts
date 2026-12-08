@@ -2385,6 +2385,12 @@ export const KILDER = {
       href: "https://snl.no/Engebøfjellet",
     },
     {
+      prefix: "Bjørlykke, A. (2026, 14. september). ",
+      italic: "Gruvedrift",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/gruvedrift",
+    },
+    {
       prefix: "Bryhni, I. (2024a, 26. november). ",
       italic: "Oljevindu",
       suffix: ". I Store norske leksikon.",
@@ -2451,6 +2457,12 @@ export const KILDER = {
       href: "https://snl.no/petroleum",
     },
     {
+      prefix: "Hofstad, K. (2026, 17. november). ",
+      italic: "Flotasjon",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/flotasjon",
+    },
+    {
       prefix: "Høyesterett. (2026, 17. juni). ",
       italic: "Tillatelser til gruvedrift i Engebøfjellet er ugyldige (HR-2026-1360-A)",
       suffix: ".",
@@ -2467,6 +2479,12 @@ export const KILDER = {
       italic: "Nussir-gruven nærmer seg produksjon: Alle tillatelser på plass",
       suffix: ". Hammerfestingen.",
       href: "https://www.hammerfestingen.no/nussir-gruven-narmer-seg-produksjon-alle-tillatelser-pa-plass/s/5-160-89977",
+    },
+    {
+      prefix: "Kleiv, R. A. (2026, 14. september). ",
+      italic: "Oppredning",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/oppredning",
     },
     {
       prefix: "Klima- og miljødepartementet. (2026, 30. september). ",
