@@ -3646,6 +3646,23 @@ export const QUIZ_SJEKK_NORGES_GEOLOGI_7: QuizQuestion[] = [
 
 export const QUIZ_NORGES_GEOLOGI: QuizQuestion[] = [
   {
+    prompt: "Hva er det subkambriske peneplanet?",
+    options: [
+      "En slette dannet av marin leire etter istiden",
+      "En nesten flat erosjonsflate på grunnfjellet som havet trengte inn over i begynnelsen av kambrium",
+      "Et lavaplatå fra Oslo-riften",
+      "Havbunnen i Iapetushavet",
+    ],
+    answer: 1,
+    explain: "Fjellkjedene i grunnfjellet ble slitt ned i flere hundre millioner år. Flaten er senere blottlagt ved erosjon, for eksempel på sentrale deler av Hardangervidda.",
+  },
+  {
+    prompt: "En gang av diabas skjærer gjennom en gneis, og begge er dekket av morene og myr. Hva er eldst?",
+    options: ["Diabasgangen", "Morenen", "Gneisen", "Myra"],
+    answer: 2,
+    explain: "En gang er yngre enn bergarten den skjærer gjennom. Morenen er fra istiden og ligger over berggrunnen, og myra er dannet etter istiden. Gneisen er derfor eldst.",
+  },
+  {
     prompt: "Hvilket utsagn om Leka-ofiolitten er riktig?",
     options: [
       "Den er en lavastrøm fra Oslo-riften",

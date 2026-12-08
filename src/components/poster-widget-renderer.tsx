@@ -136,6 +136,7 @@ import {
   VinkeldiskordansFigur,
 } from "@/components/diagrams/geotid-figurer";
 import { POSTER_WIDGETS_GT } from "@/components/poster-widgets-gt";
+import { POSTER_WIDGETS_NG } from "@/components/poster-widgets-ng";
 import {
   KaledonideneFigur,
   NorskehavetFigur,
@@ -608,6 +609,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   WilsonCycle: () => <WilsonCycleDiagram />,
   QuizOfiolittWilson: () => <Quiz questions={QUIZ_OFIOLITT_WILSON} intro={PLATE_QUIZ_INTRO} />,
   NorwayTectonics: () => <NorwayTectonicsHistoryDiagram />,
+  ...POSTER_WIDGETS_NG,
   GeoMapNorway: () => (
     <GeoMap
       center={[65, -3]}

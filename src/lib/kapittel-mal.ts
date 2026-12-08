@@ -363,6 +363,8 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
     "Oslo-riften ble dannet for ca. 300 millioner år siden og var aktiv gjennom perm. Den ble dannet da skorpa ble strukket i Nord-Europa like etter at Pangea var satt sammen. Riften ga rombeporfyr, larvikitt og bevarte lag med fossiler fra kambrium og silur.",
     "Norskehavet åpnet seg for ca. 55 millioner år siden. Norskekysten er en passiv kontinentalmargin, og Jan Mayen med Beerenberg ligger på spredningsryggen.",
     "Innlandsisen presset landet ned. Etter istiden sto havet opptil ca. 220 m høyere enn i dag i Oslo-området, og landet hever seg fortsatt, mest der isen var tykkest.",
+    "Mot slutten av prekambrium var grunnfjellet slitt ned til en nesten flat slette, det subkambriske peneplanet, som i dag er blottlagt blant annet på Hardangervidda.",
+    "Historien i et område leser du ved å kombinere berggrunn, løsmasser og jordsmonn fra kart og felt og ordne observasjonene etter prinsippene for relativ alder.",
   ],
   Feltarbeid: [
     "Geofaglig feltarbeid har fire steg: planlegging, innsamling av data i felt, bearbeiding og tolkning, og presentasjon.",

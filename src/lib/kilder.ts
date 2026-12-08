@@ -1498,7 +1498,13 @@ export const KILDER = {
       href: "https://snl.no/amfibolitt",
     },
     {
-      prefix: "Bryhni, I. (2026, 7. juli). ",
+      prefix: "Bryhni, I. (2026b, 14. september). ",
+      italic: "Peneplan",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/peneplan",
+    },
+    {
+      prefix: "Bryhni, I. (2026a, 7. juli). ",
       italic: "Marin grense",
       suffix: ". I Store norske leksikon.",
       href: "https://snl.no/marin_grense",
