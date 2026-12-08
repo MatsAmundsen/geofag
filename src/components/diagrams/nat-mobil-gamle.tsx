@@ -111,7 +111,15 @@ const hEtiketter = (aar: string) => [
   ],
 ];
 
-function HalveringSmal({ s, aar, scale }: { s: { n: number; eks: number }; aar: string; scale: number }) {
+function HalveringSmal({
+  s,
+  aar,
+  scale,
+}: {
+  s: { n: number; eks: number };
+  aar: string;
+  scale: number;
+}) {
   void aar;
   const kurve = Array.from({ length: 81 }, (_, i) => i / 20)
     .filter((n) => n <= s.n + 0.001)
@@ -608,7 +616,15 @@ export function NatOksygenIsotopMobil({
   const smallWindow = useNarrow();
   const inner = width - (smallWindow ? 18 : 42);
   const modus: "smal" | "mellom" | "gammel" =
-    width > 0 ? (inner < O_SMAL_TIL ? "smal" : inner < O_GAMMEL_FRA ? "mellom" : "gammel") : smallWindow ? "smal" : "mellom";
+    width > 0
+      ? inner < O_SMAL_TIL
+        ? "smal"
+        : inner < O_GAMMEL_FRA
+          ? "mellom"
+          : "gammel"
+      : smallWindow
+        ? "smal"
+        : "mellom";
   return (
     <div ref={ref} data-nat-mobil={modus}>
       {modus === "smal" ? (
@@ -668,15 +684,50 @@ function ArkivMedium({
   const h = 312;
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} rx={10} fill="#10202a" stroke={farge} strokeWidth={1.8} />
+      <rect
+        x={x}
+        y={y}
+        width={w}
+        height={h}
+        rx={10}
+        fill="#10202a"
+        stroke={farge}
+        strokeWidth={1.8}
+      />
       <circle cx={x + 28} cy={y + 32} r={15} fill={farge} />
-      <T x={x + 28} y={y + 38} size={17} weight={800} anchor="middle" fill="#0f171c" halo={farge} scale={scale}>
+      <T
+        x={x + 28}
+        y={y + 38}
+        size={17}
+        weight={800}
+        anchor="middle"
+        fill="#0f171c"
+        halo={farge}
+        scale={scale}
+      >
         {nr}
       </T>
-      <Linjer x={x + 54} y={y + 30} lh={23} linjer={tittel} size={17} weight={700} fill={farge} scale={scale} />
+      <Linjer
+        x={x + 54}
+        y={y + 30}
+        lh={23}
+        linjer={tittel}
+        size={17}
+        weight={700}
+        fill={farge}
+        scale={scale}
+      />
       <Linjer x={x + 16} y={y + 98} lh={24} linjer={linjer} size={15} scale={scale} />
       <rect x={x + 14} y={y + h - 54} width={w - 28} height={40} rx={5} fill="#0b151c" />
-      <T x={x + w / 2} y={y + h - 28} size={15} weight={700} anchor="middle" fill={farge} scale={scale}>
+      <T
+        x={x + w / 2}
+        y={y + h - 28}
+        size={15}
+        weight={700}
+        anchor="middle"
+        fill={farge}
+        scale={scale}
+      >
         {signal}
       </T>
     </g>
@@ -692,7 +743,12 @@ function OksygenMedium({ scale }: { scale: number }) {
 
       {/* tropisk hav og vanndamp */}
       <rect x={16} y={196} width={150} height={96} fill="#0e2634" rx={6} />
-      <path d="M 16 196 Q 54 190 91 196 Q 129 202 166 196" stroke={C.teal} strokeWidth={2.5} fill="none" />
+      <path
+        d="M 16 196 Q 54 190 91 196 Q 129 202 166 196"
+        stroke={C.teal}
+        strokeWidth={2.5}
+        fill="none"
+      />
       <T x={91} y={238} size={17} weight={700} anchor="middle" fill={C.teal} scale={scale}>
         Tropisk hav
       </T>
@@ -720,7 +776,15 @@ function OksygenMedium({ scale }: { scale: number }) {
       />
 
       {/* skyer som avkjøles */}
-      <ellipse cx={262} cy={104} rx={80} ry={30} fill="#203a48" stroke={C.muted} strokeWidth={1.5} />
+      <ellipse
+        cx={262}
+        cy={104}
+        rx={80}
+        ry={30}
+        fill="#203a48"
+        stroke={C.muted}
+        strokeWidth={1.5}
+      />
       <T x={262} y={110} size={16} anchor="middle" scale={scale}>
         Skyer avkjøles
       </T>
@@ -758,7 +822,12 @@ function OksygenMedium({ scale }: { scale: number }) {
       />
 
       {/* innlandsis og rest-havet */}
-      <path d="M 390 316 Q 510 176 630 316 L 630 326 L 390 326 Z" fill="#234556" stroke={C.cold} strokeWidth={2.6} />
+      <path
+        d="M 390 316 Q 510 176 630 316 L 630 326 L 390 326 Z"
+        fill="#234556"
+        stroke={C.cold}
+        strokeWidth={2.6}
+      />
       <T x={510} y={280} size={17} weight={700} anchor="middle" fill={C.white} scale={scale}>
         Innlandsis på land
       </T>
