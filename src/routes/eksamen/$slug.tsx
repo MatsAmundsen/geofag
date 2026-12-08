@@ -333,7 +333,7 @@ function TaskPrompt({ slug, task, officialUrl }: { slug: string; task: ExamTask;
   }
   return (
     <>
-      <pre className="mt-4 whitespace-pre-wrap font-sans text-sm leading-relaxed text-foreground/95">
+      <pre className="mt-4 whitespace-pre-wrap break-words [overflow-wrap:anywhere] font-sans text-sm leading-relaxed text-foreground/95">
         {displayPrompt(task.prompt)}
       </pre>
       <TaskFigure slug={slug} task={task} officialUrl={officialUrl} />
@@ -355,7 +355,7 @@ function TaskSupplement({ task }: { task: ExamTask }): ReactNode {
         Sammendrag av Udirs oppgave, ikke Udirs ordlyd. Tall er omtrentlige avlesninger fra
         figurene. Originalen åpner du hos Udir.
       </p>
-      <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-foreground/95">{task.supplement}</p>
+      <p className="mt-3 whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-sm leading-relaxed text-foreground/95">{task.supplement}</p>
     </section>
   );
 }
