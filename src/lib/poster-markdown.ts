@@ -301,7 +301,7 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     require: "Hva er forvitring?",
   },
   {
-    widgets: ["Kretslop"],
+    widgets: ["VfKretslop"],
     afterHeading: "Hva er det hydrologiske kretsløpet?",
     require: "Hva er en akvifer?",
   },
@@ -312,18 +312,18 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
   },
   {
     // Etter avsnittet om porøsitet og permeabilitet i «Hva er en akvifer?» (Vann og flom).
-    widgets: ["AkviferSnitt"],
+    widgets: ["VfAkvifer"],
     afterParagraph: /I fjell styres permeabiliteten av sprekker/i,
     require: "Hva er en akvifer?",
   },
   {
-    widgets: ["HansNedbor"],
+    widgets: ["VfHans"],
     // Etter avsnittet som slutter med «MET skriver at klimaendringer kan forsterke …» (Hans).
     afterParagraph: /MET skriver at klimaendringer kan forsterke/i,
     require: "Hva er en akvifer?",
   },
   {
-    widgets: ["Hydrograph"],
+    widgets: ["VfHydrogram"],
     afterHeading: "Hva er et hydrogram?",
     require: "Hva er en akvifer?",
   },

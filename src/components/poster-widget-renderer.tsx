@@ -166,6 +166,7 @@ import {
   KretslopFigur,
 } from "@/components/diagrams/vannflom-figurer";
 import { SmeltingUnderTynnPlateDiagram } from "@/components/diagrams/mantle-melting";
+import { POSTER_WIDGETS_VF } from "@/components/poster-widgets-vf";
 import { Callout } from "@/components/callout";
 import {
   FjellskredBolgeDiagram,
@@ -1555,6 +1556,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   Hydrograph: () => <HydrogramFigur />,
   AkviferSnitt: () => <AkviferFigur />,
   HansNedbor: () => <HansNedborFigur />,
+  ...POSTER_WIDGETS_VF,
   AkviferForklaring: () => (
     <Callout title="Hva betyr «akvifer»?">
       <p>

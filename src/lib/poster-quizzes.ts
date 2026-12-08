@@ -2291,6 +2291,28 @@ export const QUIZ_BERGARTER: QuizQuestion[] = [
 
 export const QUIZ_VANN_OG_FLOM: QuizQuestion[] = [
   {
+    prompt: "Etter tretrinnsstrategien: Hva skal skje med vannet ved et styrtregn på mer enn 40 mm?",
+    options: [
+      "Alt skal infiltrere der det treffer bakken",
+      "Det skal ledes trygt bort i flomveier på overflaten til nærmeste bekk eller sjø",
+      "Det skal pumpes ned i grunnvannet",
+      "Det skal samles i avløpsledningene under bakken",
+    ],
+    answer: 1,
+    explain: "Små regnskyll skal infiltrere, og større skal forsinkes. Ved de største er det viktigste å få vannet trygt unna, og da skal flomveier på overflaten lede det til bekk eller sjø.",
+  },
+  {
+    prompt: "Hvorfor blir flomtoppen lavere nedstrøms et magasin som har ledig plass?",
+    options: [
+      "Magasinet holder tilbake en del av flomvannet",
+      "Vannet fordamper fra magasinet",
+      "Dammen gjør elva bredere",
+      "Magasinet øker nedbøren lenger opp",
+    ],
+    answer: 0,
+    explain: "Magasinet fanger en del av flomvannet. Effekten blir mindre jo større flommen er, fordi magasinet blir fullt.",
+  },
+  {
     prompt: "Hva er drivkraften i det hydrologiske kretsløpet?",
     options: [
       "Jordas rotasjon",

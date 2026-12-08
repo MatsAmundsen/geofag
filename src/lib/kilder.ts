@@ -1896,6 +1896,12 @@ export const KILDER = {
   ],
   vannFlom: [
     {
+      prefix: "Torgersen, G. (2026, 7. desember). ",
+      italic: "Overvannshåndtering",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/overvannsh%C3%A5ndtering",
+    },
+    {
       prefix: "Cohen, K. M., Finney, S. C., Gibbard, P. L., & Fan, J.-X. (2026). ",
       italic: "The ICS International Chronostratigraphic Chart",
       suffix: " (v2026/06). International Commission on Stratigraphy.",

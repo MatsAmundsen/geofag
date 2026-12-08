@@ -345,6 +345,7 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
     "Grunnvann fyller porer og sprekker i akviferer. Porøsiteten sier hvor mye vann bakken kan holde, og permeabiliteten om vannet kan strømme. I en tørkeperiode kan elvene bestå av 40–100 prosent grunnvann.",
     "Et hydrogram viser vannføringen mot tid. Regnflommer gir spisse topper, og snøsmelteflommer gir brede. En 100-årsflom har 1 prosent sannsynlighet hvert år.",
     "Hans i august 2023 ga nedbør som tilsvarte en returverdi på 100 år over store områder, og er det dyreste ekstremværet i Norsk Naturskadepools historie målt i erstatninger.",
+    "Tretrinnsstrategien for overvann går ut på å infiltrere små regnskyll, forsinke større og lede de største trygt bort i flomveier. Et magasin med ledig plass kan dempe en flom.",
     "Mennesket endrer kretsløpet. Tette flater gir raskere avrenning og høyere flomtopper, drenering fjerner myrenes svamp, og vassdragsregulering flytter vann i tid og kan dempe flom.",
     "Bærekraftig bruk av ferskvann betyr at uttaket ikke er større enn det som fornyes, at vannet holdes rent, og at vann, land og natur forvaltes samlet. Globalt mangler 2,2 milliarder mennesker trygt forvaltet drikkevann.",
   ],

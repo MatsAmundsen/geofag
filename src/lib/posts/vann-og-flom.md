@@ -31,11 +31,13 @@ Vann fordamper mest fra havet, men også fra bakken, elver og innsjøer. Planter
 
 Overflatevannet renner i bekker og elver ut i havet. Vann som infiltrerer, tas opp av røtter eller lagres som grunnvann. Noe grunnvann kommer raskt ut igjen i kilder, elver og innsjøer. Noe blir liggende under bakken, eller renner ut i havet (NGU, u.å.-g).
 
+I figur 11.1 kan du følge vannet trinn for trinn gjennom kretsløpet.
+
 ```widget
-Kretslop
+VfKretslop
 ```
 
-Figuren er en modell av de samme lagrene: snø, mark, grunnvann, innsjø og elv. Pilene viser tilførsel, lagring og tap til lufta og til havet. Modellen kan også skrives som et regnestykke, en *vannbalanse*: Nedbøren i et område er lik avrenningen pluss fordampningen pluss endringen i lagrene (Dingman, 2015).
+Figur 11.1 er en modell av de samme lagrene: snø, mark, grunnvann, innsjø og elv. Pilene viser tilførsel, lagring og tap til lufta og til havet. Modellen kan også skrives som et regnestykke, en *vannbalanse*: Nedbøren i et område er lik avrenningen pluss fordampningen pluss endringen i lagrene (Dingman, 2015).
 
 Lite av vannet på jorda er ferskvann vi kan bruke. Ca. 97 prosent av vannet er saltvann, nesten alt i havet (96,5 prosent). Bare ca. 2,5 prosent er ferskvann. Av ferskvannet er over 68 prosent bundet i is og breer og ca. 30 prosent er grunnvann. Elver og innsjøer utgjør bare en liten brøkdel, men det er likevel derfra vi henter mye av vannet vi bruker. USAs geologiske undersøkelse (USGS) har beregnet disse andelene (USGS, u.å.). Is og snø regner vi i dette nettstedet til kryosfæren, se kapitlet [Jordsystemene](/geofag-1/jordsystemene).
 
@@ -52,6 +54,12 @@ AkviferForklaring
 Grunnvann er vann som fyller og strømmer gjennom porer og sprekker i undergrunnen. Overflaten kalles *grunnvannsspeilet*: flaten der grunnvannstrykket er lik lufttrykket. Under speilet er sonen mettet. Over speilet, i markvannssonen, er hulrommene bare delvis fylt med vann (NGU, u.å.-d). En *akvifer* er berg eller løsmasse som kan lagre grunnvann og slippe det fra seg. NGU kaller grunnvann en geologisk ressurs som ligger skjult i bakken (NGU, u.å.-b).
 
 Hvor mye vann bakken kan holde, følger *porøsiteten*, andelen hulrom. I norske løsmasser og bergarter går den fra nærmest null i *krystalline bergarter* (hardt, krystallinsk grunnfjell uten porer) til 50 prosent i løsmasser (NGU, u.å.-d). Om vannet kan strømme, følger *permeabiliteten*. Løst pakket, godt sortert grus og sand har store, sammenhengende hulrom og høy permeabilitet. Silt og leire har små korn, er tett pakket og har lav permeabilitet. Usortert materiale har også lav permeabilitet, fordi de små kornene fyller hulrommene mellom de store. I fjell styres permeabiliteten av sprekker, med unntak av sandstein og kalkbergarter (NGU, u.å.-c). Leire kan altså ha høy total porøsitet og likevel slippe lite vann gjennom, mens sand har høyere effektiv porøsitet og permeabilitet (Freeze og Cherry, 1979).
+
+Figur 11.2 sammenligner sand og grus, leire, usortert morene og oppsprukket fjell som akviferer.
+
+```widget
+VfAkvifer
+```
 
 De beste akviferene i Norge er ofte sand og grus som smeltevannet sorterte da innlandsisen smeltet. De fleste løsmassene våre er knyttet til innlandsisen, som morene, breelvavsetninger og marine sedimenter (NGU, u.å.-e). Siste istid sluttet for ca. 11 700 år siden (Cohen mfl., 2026), så de store grunnvannsmagasinene i løsmasser ligger i avsetninger fra isavsmeltingen.
 
@@ -73,8 +81,10 @@ YtMaria30
 
 Vannføring er vannvolumet som strømmer forbi et punkt i en elv per tidsenhet, ofte målt i m³/s, slik varslingstjenesten Varsom (NVE) definerer det (Varsom, u.å.-a). Et *hydrogram* (hydro = vann, gram = noe skrevet) viser den vannføringen mot tid. Hydrogrammet er en modell av hvordan nedbørfeltet svarer på regn og snøsmelting.
 
+Figur 11.3 viser to slike hydrogram.
+
 ```widget
-Hydrograph
+VfHydrogram
 ```
 
 Figuren setter to kurver ved siden av hverandre. Den ene er en spiss regnflom. Den andre er en bred snøsmelteflom. NVE skriver at regnværsflommer gjerne treffer de mindre sidevassdragene, og at de er vanskeligere å varsle enn vårflom i de store vassdragene (NVE, u.å.-g). I en vårflom kan vannføringen øke til det mangedobbelte på få dager (Varsom, u.å.-b). Mellom flommene holder grunnvannet vannføringen oppe.
@@ -116,6 +126,12 @@ Ekstremværet Hans lå over Sør-Norge fra 7. til 9. august 2023. Mest nedbør f
 
 Nedbøren falt over et uvanlig stort område. Det ga mye vann i de mange sideelvene som til slutt renner ut i noen få hovedelver, og derfor ble flommene så store (MET, 2023). MET skriver at klimaendringer kan forsterke en slik nedbørhendelse (MET, 2023).
 
+Figur 11.4 sammenligner nedbøren over tre døgn ved Geilo og Vang i Valdres under Hans med rekordene fra 1938.
+
+```widget
+VfHans
+```
+
 Målt i forsikringserstatninger for bygninger og innbo er Hans det dyreste ekstremværet i Norsk Naturskadepools historie, med et anslag på ca. 3,1 milliarder kroner (Norsk Naturskadepool, 2025). NVE omtaler Hans som den dyreste naturkatastrofen som har rammet Norge. I løpet av 2023 sendte NVE ut 124 jordskredvarsler og 174 flomvarsler på gult, oransje eller rødt nivå (NVE, 2024).
 
 ```widget
@@ -132,6 +148,14 @@ Asfalt, tak og betong er *tette flater*: vannet kan ikke trenge ned i bakken. N�
 
 Overvann kan også oppstå når bakken er frossen, eller når regnet er så intenst at bakken ikke rekker å ta det opp (NVE, u.å.-e). Det beste tiltaket er god arealplanlegging med trygge flomveier, og å dempe flomtoppene ved å la vannet infiltrere og holdes tilbake, slik naturen selv gjør (NVE, u.å.-e).
 
+Mange kommuner planlegger etter *tretrinnsstrategien*, som bransjeforeningen Norsk Vann introduserte i 2008. Små regnskyll, under ca. 20 mm, skal infiltrere der regnet treffer bakken, eller fordampe. Ved 20–40 mm på kort tid skal overskuddsvannet forsinkes i naturlige forsenkninger eller i anlegg som er laget for det. Ved mer enn 40 mm er det viktigste å få vannet trygt unna, og da skal flomveier på overflaten lede det til nærmeste bekk eller sjø (Torgersen, 2026). Før ca. 1970 ble mange bekker i byene lagt i betongrør, såkalt bekkelukking. Nå blir flere av dem åpnet igjen. En åpen bekk kan ta unna mer vann ved styrtregn enn en bekk i en betongkulvert, og den gir bedre levevilkår for fugler, fisk og insekter (Torgersen, 2026).
+
+Figur 11.5 viser hva som skjer med vannet når skog og myr blir by, og hvordan tiltakene virker.
+
+```widget
+VfTetteFlater
+```
+
 ### Drenering av myr og jord
 
 Myr og annen våtmark virker som en svamp. Intakte våtmarker holder vann tilbake og kan dempe flom, inntil de er fulle. I tørkeperioder kan de gi vann til bekker og fylle opp grunnvannet (Miljødirektoratet, u.å.). I Norge har det lenge vært vanlig å grøfte myr for å dyrke den. Når myra dreneres, senkes vannstanden, torva tørker, og karbonet i den slippes ut som klimagasser (Weldon mfl., 2016). Da mister landskapet også noe av svampen som jevnet ut vannføringen.
@@ -141,6 +165,12 @@ Myr og annen våtmark virker som en svamp. Intakte våtmarker holder vann tilbak
 Vannkraft står for om lag 89 prosent av den norske normalårsproduksjonen av strøm. Vi har over 1800 vannkraftverk og rundt 1100 magasiner (Energidepartementet, u.å.). En *vassdragsregulering* lagrer vann i magasiner, slik at strømmen kan produseres når vi trenger den mest, for eksempel om vinteren (NVE, u.å.-a). Reguleringen flytter altså vann i tid: Mindre vann renner i elva når magasinene fylles, og mer når de tappes.
 
 Magasinene kan også dempe flom. Har magasinet ledig plass når flommen kommer, blir flomtoppen nedstrøms lavere. Effekten blir mindre jo større flommen er (NVE, 2023). Under vårflommen i 2023 styrte kraftverkene som regulerer magasinet (*regulantene*) vannføringen aktivt. Flommen i Sør-Norge ble da mindre enn fryktet (NVE, 2024). Elvestrekninger nedenfor en demning kan få så lite vann at fisk og annet liv tar skade. Derfor setter NVE ofte vilkår om *minstevannføring*: en viss mengde vann som alltid skal slippes forbi (NVE, u.å.-d).
+
+Figur 11.6 viser hvordan et magasin med ledig plass demper en flom, og hva minstevannføring betyr.
+
+```widget
+VfMagasin
+```
 
 ### Grunnvannsuttak og forurensning
 
@@ -223,6 +253,10 @@ SjekkVannOgFlom5
 **Overvann:** Vann som samler seg og renner av på tette flater, særlig i tettbygde områder.
 
 **Regnflom, snøsmelteflom og regn- og snøsmelteflom:** Flom som skyldes bare regn, bare snøsmelting, eller begge deler sammen.
+
+**Tretrinnsstrategien:** Plan for overvann i tre trinn: infiltrere små regnskyll, forsinke større regnskyll og lede de største trygt bort i flomveier.
+
+**Flomvei:** Trygg vei på overflaten der overvannet kan renne til en bekk eller sjø uten å gjøre skade.
 
 **Vassdragsregulering:** Inngrep som lagrer vann i magasiner og styrer vannføringen, for eksempel for vannkraft.
 
