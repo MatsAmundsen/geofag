@@ -1,8 +1,7 @@
-/* Løsningspanel i eksamensoppgavene. Lukket panel har hidden="until-found" og er skjult.
-   Ved utskrift vises alle løsninger. Egen fil, slik at src/styles.css ikke endres. */
-.losning-panel[hidden] {
-  display: none;
-}
+/* Løsningspanel i eksamensoppgavene. Lukket panel har hidden="until-found", som nettleseren selv
+   skjuler (content-visibility: hidden) og åpner når brukeren søker med «finn på siden».
+   Vi setter derfor ikke display: none her. Ved utskrift vises alle løsninger.
+   Egen fil, slik at src/styles.css ikke endres. */
 @media print {
   .losning-panel,
   .losning-panel[hidden] {
