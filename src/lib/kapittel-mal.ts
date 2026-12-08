@@ -333,6 +333,7 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
     "Isen avsatte usortert morene, mens smeltevannet sorterte breelvmateriale. Endemorener, Raet, esker, drumlin og breelvdeltaer forteller hvor isfronten sto.",
     "Frostsprengning og trykkavlastning er mekanisk forvitring. Etter istida har landet hevet seg, og marin grense ligger 0–220 m over dagens havnivå.",
     "Mennesker tar ut sand og grus og henter grunnvann fra isens avsetninger, og bygger på marin leire. Norske breer krymper i et varmere klima.",
+    "Når en bre trekker seg tilbake, legger den igjen morener og breelvavsetninger, og det kan dannes bresjøer. En bresjø bak en morenerygg kan tømmes plutselig i et jøkullaup, og tunneler kan senke vannstanden.",
   ],
   Skred: [
     "Skred er masser av fjell, stein, jord, leire eller snø som beveger seg ned en skråning. Vi skiller steinsprang, steinskred, fjellskred, jordskred, flomskred og kvikkleireskred.",

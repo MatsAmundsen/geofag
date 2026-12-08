@@ -1747,6 +1747,18 @@ export const KILDER = {
       href: "https://www.nve.no/nytt-fra-nve/nyheter-hydrologi/norske-breer-kartlagt-pa-ny/",
     },
     {
+      prefix: "Hagen, J. O. (2026, 14. september). ",
+      italic: "Bresjø",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/bresj%C3%B8",
+    },
+    {
+      prefix: "Store norske leksikon [SNL]. (2026, 14. september). ",
+      italic: "Jøkullaup",
+      suffix: ".",
+      href: "https://snl.no/j%C3%B8kullaup",
+    },
+    {
       prefix: "Store norske leksikon [SNL]. (u.å.-a). ",
       italic: "Frostsprengning",
       suffix: ".",

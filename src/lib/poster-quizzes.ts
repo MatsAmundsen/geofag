@@ -3060,6 +3060,28 @@ export const QUIZ_SJEKK_ISBRE_4: QuizQuestion[] = [
 
 export const QUIZ_ISBRE: QuizQuestion[] = [
   {
+    prompt: "En bergknaus er slak og glattslipt på den ene siden og bratt og ru på den andre. Hvilken vei gikk isen?",
+    options: [
+      "Fra den bratte siden mot den slake",
+      "Fra den slake siden mot den bratte",
+      "Langs knausen, på tvers av begge sidene",
+      "Det kan ikke avgjøres",
+    ],
+    answer: 1,
+    explain: "Et rundsva blir slipt glatt ved skuring på siden isen kom fra. På lesiden plukket isen løs blokker, og der blir knausen ru og bratt.",
+  },
+  {
+    prompt: "Hvorfor kan en bresjø bak en morenerygg være farlig?",
+    options: [
+      "Vannet er så kaldt at det fryser hele året",
+      "Steinmelet gjør vannet giftig",
+      "Bryter vannet gjennom ryggen, kan kanalen utvides raskt og sjøen tømmes på timer eller dager",
+      "Bresjøen presser landet ned",
+    ],
+    answer: 2,
+    explain: "Når vannet først renner gjennom eller over moreneryggen, utvider smelting og erosjon kanalen. Det gir en plutselig flom, et jøkullaup. Tunneler kan senke vannstanden og hindre dette.",
+  },
+  {
     prompt: "Hvorfor er morene usortert, mens breelvmateriale er sortert?",
     options: [
       "Morene er eldre og har blitt blandet over tid",

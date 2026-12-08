@@ -15,6 +15,7 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "geo-indre-krefter-trinnfigurer-kap2-2026-12-05", slug: "geo-indre-krefter", stale: ["Fartskontrollen regner om"] },
   // Geografi kapittel 6: nye trinnfigurer (strøm, bestand og lager, fiskeforvaltning, mineraler, petroleum, vannkraft, jordvern), figurnumre 6.1–6.12 og tekst om jordvern og vannkraft.
   { flag: "geo-ressurser-trinnfigurer-kap6-2026-12-05", slug: "geo-ressurser", stale: ["deler forklaringen i fem trinn"] },
+  { flag: "g1-isbreer-trinnfigurer-kap10-2026-12-08", slug: "isbreer-og-landformer", stale: ["i Geofag 2.\n\n### Hvordan beveger isen seg?"] },
   // Geografi kapittel 5: nye trinnfigurer (risiko, skredtyper, fjellskred, snøskred, kvikkleire, flom og overvann), figurnumre 5.2–5.12 og tekst om overvåking og klimaendringer i Norge.
   { flag: "geo-naturfare-trinnfigurer-kap5-2026-12-03", slug: "geo-naturfare", stale: ["lokatorkart i fire trinn"] },
   // Geografi kapittel 4: trykk og lokale vinder, nytt vindsystem, tre nedbørtyper og klimadiagram for kyst og innland.
