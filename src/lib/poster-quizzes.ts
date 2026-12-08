@@ -2107,6 +2107,28 @@ export const QUIZ_SJEKK_TSUNAMI_6: QuizQuestion[] = [
 ];
 
 export const QUIZ_TSUNAMI: QuizQuestion[] = [
+  {
+    prompt: "Hva er den viktigste forskjellen på en vindbølge og en tsunami ute på åpent hav?",
+    options: [
+      "Vindbølgen er alltid høyere",
+      "Vindbølgen beveger bare det øverste vannlaget, mens tsunamien flytter hele vannsøylen",
+      "Tsunamien er en enkelt bølge, vindbølgene kommer i serie",
+      "Tsunamien merkes godt om bord på skip",
+    ],
+    answer: 1,
+    explain: "Vindbølger berører først og fremst det øverste vannlaget. En tsunami går gjennom hele vannsøylen og kan ha bølgelengde på flere hundre kilometer, men den er sjelden mer enn ca. én meter høy ute på havet.",
+  },
+  {
+    prompt: "Hvorfor kunne Storeggaskredet gli ut på en skråning som heller bare 0,3–2°?",
+    options: [
+      "Fordi en plategrense brøt opp under skråningen",
+      "Fordi myk, vannrik leire under morenematerialet mistet styrke da den ble strukket",
+      "Fordi tsunamien kom først og rev løs massene",
+      "Fordi havnivået sank brått",
+    ],
+    answer: 1,
+    explain: "Glideplanene lå i myk leire (konturitt). Da et parti nederst gled ut, mistet massene bak støtten. Leira ble strukket og svakere, og skredet grep bakover bit for bit.",
+  },
   QUIZ_SKJELVFARE[0]!,
   {
     prompt: "En lang tsunami går fra dypt hav inn mot grunt vann. Hva er riktig om farten?",

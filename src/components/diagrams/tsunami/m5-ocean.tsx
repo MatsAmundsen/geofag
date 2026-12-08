@@ -23,7 +23,7 @@ function fmt(seconds: number) {
   if (!Number.isFinite(seconds)) return "uten forbindelse";
   return `${nb(seconds / 3600, 1)} t`;
 }
-export function ModelOcean() {
+export function ModelOcean({ heading }: { heading?: string } = {}) {
   const [id, setId] = useState<BasinId>("india");
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
@@ -170,6 +170,7 @@ export function ModelOcean() {
       id="m5"
       status={oceanStatus(id, time, playing)}
       index="M5"
+      heading={heading}
       title="Gangtid i to havbasseng"
       question="Hvordan leder landbarrierer bølgeveien rundt kysten?"
       assume={`Idealisert, konstant havdyp ${nb(o.depth)} m. Dijkstra på et 8-koblet rutenett, uten diagonale snarveier over land. Sfæriske kantavstander i meter og fart √(gd). Oppløsning: ${resolution}. Natural Earth 1:110 millioner er grovt kystgrunnlag; landmasken er konservativ og kan stenge smale sund. Rutenettet gir retningsavhengig tilnærmingsfeil. Ingen målt batymetri, refleksjon eller historisk bruddkilde.`}

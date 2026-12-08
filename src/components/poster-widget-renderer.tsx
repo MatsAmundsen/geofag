@@ -230,6 +230,7 @@ import { QUIZ_ENERGI_A } from "@/lib/poster-quizzes-pakke-a";
 import { POSTER_WIDGETS_B } from "@/components/poster-widgets-b";
 import { POSTER_WIDGETS_BG } from "@/components/poster-widgets-bg";
 import { POSTER_WIDGETS_PT } from "@/components/poster-widgets-pt";
+import { POSTER_WIDGETS_TS, TSUNAMI_OVERSKRIFT } from "@/components/poster-widgets-ts";
 import {
   IodFaseFigur,
   IodHavtemperaturFigur,
@@ -1469,39 +1470,40 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   ),
   TsunamiM1: () => (
     <TsunamiLaster modell="m1">
-      <TsunamiM1 />
+      <TsunamiM1 heading={TSUNAMI_OVERSKRIFT.TsunamiM1} />
     </TsunamiLaster>
   ),
   TsunamiM2: () => (
     <TsunamiLaster modell="m2">
-      <TsunamiM2 />
+      <TsunamiM2 heading={TSUNAMI_OVERSKRIFT.TsunamiM2} />
     </TsunamiLaster>
   ),
   TsunamiM3: () => (
     <TsunamiLaster modell="m3">
-      <TsunamiM3 />
+      <TsunamiM3 heading={TSUNAMI_OVERSKRIFT.TsunamiM3} />
     </TsunamiLaster>
   ),
   TsunamiM4: () => (
     <TsunamiLaster modell="m4">
-      <TsunamiM4 />
+      <TsunamiM4 heading={TSUNAMI_OVERSKRIFT.TsunamiM4} />
     </TsunamiLaster>
   ),
   TsunamiM5: () => (
     <TsunamiLaster modell="m5">
-      <TsunamiM5 />
+      <TsunamiM5 heading={TSUNAMI_OVERSKRIFT.TsunamiM5} />
     </TsunamiLaster>
   ),
   TsunamiM6: () => (
     <TsunamiLaster modell="m6">
-      <TsunamiM6 />
+      <TsunamiM6 heading={TSUNAMI_OVERSKRIFT.TsunamiM6} />
     </TsunamiLaster>
   ),
   TsunamiM7: () => (
     <TsunamiLaster modell="m7">
-      <TsunamiM7 />
+      <TsunamiM7 heading={TSUNAMI_OVERSKRIFT.TsunamiM7} />
     </TsunamiLaster>
   ),
+  ...POSTER_WIDGETS_TS,
   SilicateStructure: () => <SilicateStructureDiagram />,
   // syklus og «følg en norsk bergart» er slått sammen i én figur (bergartssyklus-figur.tsx)
   RockCycle: () => <BergartssyklusFigurLat />,

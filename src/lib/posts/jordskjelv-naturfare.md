@@ -40,9 +40,13 @@ En tsunami er ikke det samme som en vindbølge, et tidevann eller en stormflo. V
 
 NOAA anslår at om lag 80 prosent av de kjente tsunamiene er utløst av jordskjelv (NOAA, u.å.-a). Det betyr ikke at hvert undersjøiske skjelv lager en tsunami. Det betyr at jordskjelv er den vanligste kjente årsaken i historiske registre.
 
-Bølgen involverer en stor vannmasse, ikke bare en tynn hinne i overflaten. På dypt hav går den gjennom hele vannsøylen, fra overflaten til bunnen (NOAA, u.å.-b). Bølgelengden, avstanden fra en bølgetopp til den neste, kan bli flere hundre kilometer (NOAA, u.å.-b). Derfor er bølgen lav og lang ute på havet. NOAA skriver at den sjelden er mer enn om lag én meter høy der, og at folk om bord vanligvis ikke merker at den passerer (NOAA, u.å.-b).
+Bølgen involverer en stor vannmasse, ikke bare en tynn hinne i overflaten. På dypt hav går den gjennom hele vannsøylen, fra overflaten til bunnen (NOAA, u.å.-b). Bølgelengden, avstanden fra en bølgetopp til den neste, kan bli flere hundre kilometer (NOAA, u.å.-b). Derfor er bølgen lav og lang ute på havet. NOAA skriver at den sjelden er mer enn om lag én meter høy der, og at folk om bord vanligvis ikke merker at den passerer (NOAA, u.å.-b). Figur 5.1 sammenligner en vindbølge og en tsunami steg for steg.
 
 En tsunami er heller ikke alltid en surfende vegg. Når den når land, kan den se ut som en flom som stiger fort, eller som en vegg av vann. Den oppfører seg ikke som en vanlig vindbølge, og den blir sjelden en høy, brytende bølge av den typen man ser på et bølgepostkort (NOAA, u.å.-c). At bølgen er lav ute på havet, er altså ikke et tegn på at den er ufarlig. Det er et tegn på at energien er spredt over en svært lang bølge. Spørsmålet i starten av kapitlet handler nettopp om den overgangen.
+
+```widget
+TsBolgetyper
+```
 
 ## Hvordan settes vannet i bevegelse?
 
@@ -50,7 +54,7 @@ De fleste store tsunamier i verdenshavene henger sammen med en *subduksjonssone*
 
 Der platene henger fast, kan kanten av den øvre plata bli dratt ned og bøyd. Når låsen ryker, kan havbunnen løftes eller senkes brått. Vannet over følger med. Så søker vannflaten tilbake mot likevekt, og bølger brer seg utover (NOAA, u.å.-a). Hvor mye bunnen flytter seg, hvor stort område som flyttes, og hvor dypt vannet er ved kilden, har alle noe å si for hvor stor tsunamien kan bli (NOAA, u.å.-a).
 
-I modell M1 kan du følge hvordan heving og senkning av havbunnen flytter vannet og setter i gang bølger. Modellen viser en idealisert kilde, ikke en rekonstruksjon av et bestemt jordskjelv.
+I figur 5.2 kan du følge hvordan heving og senkning av havbunnen flytter vannet og setter i gang bølger. Modellen viser en idealisert kilde, ikke en rekonstruksjon av et bestemt jordskjelv.
 
 ```widget
 TsunamiM1
@@ -94,7 +98,7 @@ Når bølgen kommer inn på grunnere vann, går *bølgefronten* saktere, fordi f
 
 Havbunnens form kan også bøye bølgefronten. Det kalles brytning når ulike deler av fronten går med ulik fart. Bølgen kan reflekteres fra en bratt kyst og gå tilbake utover. Bukter, grunner og øyer gjør at samme bølge ikke ser lik ut noen kilometer lenger borte (NOAA, u.å.-c). En enkel formel for ett dyp forklarer ikke hele dette mønsteret.
 
-I modell M2 sammenligner du den samme lange bølgen på ulike dyp. Følg hvordan farten og bølgelengden avtar når vannet blir grunnere. Farten gjelder bølgefronten, ikke vannets strømning.
+I figur 5.3 sammenligner du den samme lange bølgen på ulike dyp. Følg hvordan farten og bølgelengden avtar når vannet blir grunnere. Farten gjelder bølgefronten, ikke vannets strømning.
 
 ```widget
 TsunamiM2
@@ -110,7 +114,7 @@ Tall fra en tsunami blir fort blandet sammen fordi ordet «høyde» brukes om fl
 
 *Bølgehøyde* ute i vannet er den loddrette avstanden fra bølgedal til bølgetopp der bølgen fortsatt er en bølge. *Oppskylling*, på engelsk run-up, er hvor høyt over havnivået vannet når opp på land på ett sted (NOAA, u.å.-c). *Oversvømmelsesdybde* er hvor dypt vannet står på et punkt på land. *Inntrenging* er hvor langt inn over land vannet går, målt vannrett.
 
-Bruk modell M3 til å skille de fire målene. Bølgehøyde måles ute i vannet, oppskylling over havnivået, oversvømmelsesdybde over bakken og inntrenging vannrett inn fra strandlinjen. Modellen er en begrepsmodell og gir ikke lokale flomnivåer.
+Bruk figur 5.4 til å skille de fire målene. Bølgehøyde måles ute i vannet, oppskylling over havnivået, oversvømmelsesdybde over bakken og inntrenging vannrett inn fra strandlinjen. Modellen er en begrepsmodell og gir ikke lokale flomnivåer.
 
 ```widget
 TsunamiM3
@@ -144,7 +148,7 @@ Loen ligger ved innsjøen Lovatnet, ikke ved en fjord. 15. januar 1905 omkom 61 
 
 Kjeden er den samme begge steder, men tallene er stedets egne: kilden er et fjellskred, skredet flytter vann, bølgen treffer bebyggelse som ligger lavt, og konsekvensen avhenger av hvor husene sto. At maksimum ett sted er 61 eller 74 høydemeter, sier ikke at hele fjorden eller hele innsjøen hadde den bølgehøyden. Neste gang du ser ett tall i en nyhet, spør hvor målingen er tatt, og om den er oppskylling, vanndyp på land eller bølgehøyde ute i vannet.
 
-Et skred ned i en smal fjord eller en innsjø er et annet fysisk problem enn en lang bølge som har gått over et verdenshav. Nær nedslaget trengs modeller som tar hensyn til mer enn den enkle langbølgeformelen. Norges geotekniske institutt [NGI] skiller mellom kildemodell, spredning og selve oversvømmelsen, og peker på at fjordtsunamier fra fjellskred krever mer avansert modellering (NGI, u.å.; Harbitz mfl., 2014).
+Figur 5.5 viser et skred i en stilisert fjord. Et skred ned i en smal fjord eller en innsjø er et annet fysisk problem enn en lang bølge som har gått over et verdenshav. Nær nedslaget trengs modeller som tar hensyn til mer enn den enkle langbølgeformelen. Norges geotekniske institutt [NGI] skiller mellom kildemodell, spredning og selve oversvømmelsen, og peker på at fjordtsunamier fra fjellskred krever mer avansert modellering (NGI, u.å.; Harbitz mfl., 2014).
 
 ```widget
 TsunamiM4
@@ -156,11 +160,30 @@ SjekkTsunami1
 
 ## Storegga: spor etter en forhistorisk tsunami
 
-Storeggaskredet gikk i Norskehavet for ca. 8150 år siden. Volumet er vurdert til 2400–3200 km³. Spor etter tsunamien ligger 3–20 m over datidens havnivå (Store norske leksikon [SNL], u.å.).
+Storeggaskredet gikk i Norskehavet for ca. 8150 år siden. Volumet er vurdert til 2400–3200 km³. Spor etter tsunamien ligger 3–20 m over datidens havnivå (Bondevik, 2026).
 
-Dette var et undersjøisk skred i sedimenter, ikke en plategrense som «røk». Skredet utviklet seg bakover, retrogressivt: da en del gled ut, ble skråningen bak ustabil og gled etter. En teori er at et jordskjelv utløste den første utglidingen. Det er en hypotese, ikke et observert faktum (SNL, u.å.). Storegga er derfor ikke et bevis på at Norge ligger på en aktiv plategrense.
+Dette var et undersjøisk skred i sedimenter, ikke en plategrense som «røk». Skredet utviklet seg bakover, retrogressivt: da en del gled ut, ble skråningen bak ustabil og gled etter. En teori er at et jordskjelv utløste den første utglidingen. Det er en hypotese, ikke et observert faktum (Bondevik, 2026). Figur 5.6 viser hvordan skredet utviklet seg, og hvor sporene etter tsunamien ligger. Storegga er derfor ikke et bevis på at Norge ligger på en aktiv plategrense.
 
-Når vi leser Storegga, må tre lag holdes fra hverandre. *Feltspor* er avsetninger geologene finner på land, lagt igjen av vannet den gangen. *Rekonstruert kilde* er forskernes bilde av hvor skredet løsnet og hvor stort det var, bygget ut fra havbunnen og avsetningene. *Modellert spredning* er en beregning av hvordan en bølge kan ha beveget seg, gitt den kilden. Et spor i bakken er ikke det samme som en kartlagt bølgehøyde langs hele kysten, og en modell er ikke det samme som en måling fra 8150 år siden. Havnivået var også et annet. Høydene 3–20 m er målt mot datidens havnivå, ikke mot dagens (SNL, u.å.). Modellen ved de to globale katastrofene viser idealisert gangtid over et hav med konstant dyp, der bølgeveien må gå rundt land. Den gir ingen bølgehøyde, verken for de to katastrofene eller for Storegga.
+Når vi leser Storegga, må tre lag holdes fra hverandre. *Feltspor* er avsetninger geologene finner på land, lagt igjen av vannet den gangen. *Rekonstruert kilde* er forskernes bilde av hvor skredet løsnet og hvor stort det var, bygget ut fra havbunnen og avsetningene. *Modellert spredning* er en beregning av hvordan en bølge kan ha beveget seg, gitt den kilden. Et spor i bakken er ikke det samme som en kartlagt bølgehøyde langs hele kysten, og en modell er ikke det samme som en måling fra 8150 år siden. Havnivået var også et annet. Høydene 3–20 m er målt mot datidens havnivå, ikke mot dagens (Bondevik, 2026). Modellen i figur 5.7 viser idealisert gangtid over et hav med konstant dyp, der bølgeveien må gå rundt land. Den gir ingen bølgehøyde, verken for de to katastrofene eller for Storegga.
+
+### Hvordan vet vi det?
+
+Hvordan kan et skred gli ut på en skråning som nesten er flat? Store deler av skråningen heller bare 0,3–2° (Bondevik, 2026). Forklaringen ligger i lagene. Under istidene la isen kompakt morenemateriale på sokkelen og nedover skråningen. Etter istiden ble det avsatt myk leire og silt med mye vann i porene. Slik leire som havstrømmer har lagt langs skråningen, kaller vi *konturitt*. Alle glideplanene for Storeggaskredet ligger i konturittene (Bondevik, 2026).
+
+Kjeden kan skrives slik:
+
+1. Et parti nederst i skråningen glir ut, og massene bak mister støtten.
+2. Massene bak siger litt nedover, og leira under blir strukket.
+3. Når leira strekkes, blir den mykere og mister mye av styrken.
+4. Et nytt parti glir ut, og slik fortsetter skredet bakover.
+
+Mekanismen ligner mye på hvordan et kvikkleireskred utvikler seg på land (Bondevik, 2026). Det kan du lese mer om i kapitlet [Skred](/geofag-1/skred).
+
+Sporene etter tsunamien er funnet i innsjøer nær havnivået langs norskekysten, fra Bømlo i sør til Nordkapp i nord. De finnes også i elvemunninger i Skottland og i torv på Shetland. Den mest nøyaktige dateringen er gjort på mosestengler som ble begravd i tsunamiavsetningene på land. Mosene var fortsatt svakt grønne da de ble funnet, og det er god grunn til å tro at de var levende da bølgen kom. De er datert med karbon-14 til 8140 ± 30 år før nåtid (Bondevik, 2026). Hvordan karbon-14-datering virker, står i kapitlet [Geologisk tid og datering](/geofag-1/geologisk-tid).
+
+```widget
+TsStoregga
+```
 
 ```widget
 SjekkTsunami4
@@ -191,6 +214,8 @@ Utenfor Japan var det svært få dødsfall. NOAA forklarer det med varsler i tid
 | Varsling den gangen | Ikke et offisielt system for Indiahavet | Varsler fantes. Langt unna rakk mange å evakuere |
 | Hva som skiller utfallet | Kort tid og lite kunnskap mange steder | Restfare nær kilden, selv med varsling og vern |
 
+Figur 5.7 viser hvor lang tid bølgen bruker over to havbasseng med ulikt dyp.
+
 ```widget
 TsunamiM5
 ```
@@ -214,7 +239,7 @@ Varslene har feilmarginer. Den første magnitudevurderingen kan endres, og model
 
 Naturlige tegn kan være det eneste varselet nær kilden. NOAA nevner kraftig eller langvarig risting, at vannet trekker seg unormalt tilbake, og et brøl fra havet (NOAA, u.å.-a). På en tsunamiutsatt kyst skal du beskytte deg under ristingen, og gå til høyere grunn så snart det er trygt, ved kraftig eller langvarig risting. Ikke vent på at havet trekker seg tilbake, og ikke vent på et offisielt varsel. Tilbaketrekking kommer ikke alltid først (NOAA, u.å.-a; NOAA, u.å.-c).
 
-Varslingskategorier som brukes i USA, er et amerikansk system. De er ikke det norske systemet, og de skal ikke leses som norske faregrader. I Norge er det fjord- og innsjøbølger fra skred, og overvåking av ustabile fjellparti, som er den nære problemstillingen. Den tar vi i neste del.
+Figur 5.8 viser varslingskjeden og hvor den har grenser. Varslingskategorier som brukes i USA, er et amerikansk system. De er ikke det norske systemet, og de skal ikke leses som norske faregrader. I Norge er det fjord- og innsjøbølger fra skred, og overvåking av ustabile fjellparti, som er den nære problemstillingen. Den tar vi i neste del.
 
 ```widget
 TsunamiM6
@@ -250,7 +275,7 @@ Slik kan undersøkelsen legges opp:
 4. Si hvilket ledd tiltaket treffer: fare, eksponering eller sårbarhet.
 5. Forklar avvik og usikkerhet: hva kartet ikke viser, og hva en pedagogisk modell utelater. Modellen er ikke et beredskapsverktøy.
 
-Modellen under er til å undersøke ideer. Den er ikke et farekart. Det offisielle kartet og sjekklisten hører fortsatt med.
+Modellen i figur 5.9 er til å undersøke ideer. Den er ikke et farekart. Det offisielle kartet og sjekklisten hører fortsatt med.
 
 ```widget
 TsunamiM7
@@ -287,7 +312,7 @@ Perioden er omtrent den samme når bølgen går inn på grunnere vann. Farten sy
 
 **Tafjord-tallene som øvelse i målbegrep.** 61 høydemeter er største oppgitte oppskylling. 17 høydemeter og 300 m inntrenging gjelder Tafjord-bygda (NVE, 2024). Ingen av disse tallene er bølgehøyden midt i fjorden. En lav bølge ute i vannet og en høy oppskylling på land er to ulike mål.
 
-**Storegga i tre lag.** Alderen ca. 8150 år og volumet 2400–3200 km³ er vurderinger av skredet. Sporene 3–20 m ligger over datidens havnivå (SNL, u.å.). Et kart som viser en modellert bølge, er ikke det samme som et jordlag du kan peke på. Jordskjelv som utløser er fortsatt en hypotese.
+**Storegga i tre lag.** Alderen ca. 8150 år og volumet 2400–3200 km³ er vurderinger av skredet. Sporene 3–20 m ligger over datidens havnivå (Bondevik, 2026). Et kart som viser en modellert bølge, er ikke det samme som et jordlag du kan peke på. Jordskjelv som utløser er fortsatt en hypotese.
 
 **Varslingstid er ikke ett tall.** Under én time, noen ganger minutter, nær kilden. Vanligvis minst tre timer for en fjernkilde. 7–8 timer og om lag 13 timer er NOAA-eksempler fra Stillehavet, ikke fra en norsk fjord (NOAA, u.å.-c). I en fjord kan et skred gi en bølge før noe varslingssystem som er bygget for jordskjelv i verdenshavet, rekker å si ifra.
 
@@ -323,6 +348,10 @@ Perioden er omtrent den samme når bølgen går inn på grunnere vann. Farten sy
 
 **Nærkilde og fjernkilde:** Om bølgen har minutter eller timer på vei til kysten du står på. Samme tsunami kan være begge deler, avhengig av stedet (NOAA, u.å.-c).
 
+**Konturitt:** Myk leire og silt med mye vann i porene, avsatt av havstrømmer langs kontinentalskråningen. Glideplanene for Storeggaskredet ligger i slike lag (Bondevik, 2026).
+
+**Retrogressivt skred:** Et skred som starter nederst og griper bakover, fordi massene bak mister støtten og glir etter, bit for bit.
+
 **Fare, eksponering og sårbarhet:** Muligheten for hendelsen, det som ligger i området, og hvor hardt det rammes. Risiko er de tre sett i sammenheng.
 
 **Scenario:** En mulig hendelse vi undersøker. Det er ikke en prognose om at den kommer på et bestemt klokkeslett.
@@ -335,7 +364,8 @@ Perioden er omtrent den samme når bølgen går inn på grunnere vann. Farten sy
 - Ikke alle undersjøiske skjelv lager tsunami. En skjelvtsunami har vanligvis en tydelig vertikal bevegelse av havbunnen. Skred, særlig i fjord og innsjø, er den viktige norske mekanismen (NOAA, u.å.-a).
 - Farten til en lang bølge avhenger av dypet, v = √(g · d), med g ≈ 9,8 m/s². Grunning gjør bølgen saktere, kortere og vanligvis høyere. Formelen gjelder ikke som fasit i selve skrednedslaget (NOAA, u.å.-b).
 - Bølgehøyde, oppskylling, vanndyp på land og inntrenging er ulike mål. Tafjord-maksimum på 61 høydemeter er ikke høyden i bygda, som hadde 17 høydemeter og 300 m inntrenging (NVE, 2024).
-- Storegga er et sedimentskred for ca. 8150 år siden, ikke en plategrense. Jordskjelv som utløser er en hypotese. Spor, rekonstruksjon og modell er tre ulike ting (SNL, u.å.).
+- En vindbølge beveger bare det øverste vannlaget, mens en tsunami flytter hele vannsøylen.
+- Storegga er et sedimentskred for ca. 8150 år siden, ikke en plategrense. Jordskjelv som utløser er en hypotese. Spor, rekonstruksjon og modell er tre ulike ting (Bondevik, 2026).
 - Indiahavet 2004 og Tohoku 2011 hadde begge magnitude 9,1. Utfallet handlet også om varslingstid, eksponering og sårbarhet. Dødstall fra ulike kilder teller ikke nødvendigvis det samme (NOAA, u.å.-d).
 - Nær kilden kan et offisielt varsel komme for sent. Beskytt deg under ristingen, og gå til høyere grunn så snart det er trygt, ved kraftig eller langvarig risting på en tsunamiutsatt kyst. Ikke vent på tilbaketrekking eller på et offisielt varsel (NOAA, u.å.-a; NOAA, u.å.-c).
 - På Åknes er oppgaven å leve med en kjent fare: overvåking, scenarioer og arealplan. Totalscenarioet gjengis ikke som tabell her. En elevmodell er ikke et beredskapsverktøy (NVE, u.å.).

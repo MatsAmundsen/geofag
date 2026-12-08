@@ -9,6 +9,8 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g1-geologisk-tid-trinnfigurer-kap7-2026-12-05", slug: "geologisk-tid", stale: ["prinsippene brukes sammen (figur 1)"] },
   // Geofag 1 Jordskjelv: nye trinnfigurer (spenning og tilbakefjæring, seismiske bølger, episenter, magnitude og intensitet, grunnforhold, tidlig varsling) og tekst om grunnforhold og varsling.
   { flag: "g1-jordskjelv-trinnfigurer-2026-12-05", slug: "jordskjelv", stale: ["\nElasticRebound\n"] },
+  // Geofag 1 kapittel 5 Tsunami: to nye trinnfigurer (vindbølge og tsunami, Storeggaskredet), figurnumre 5.1–5.9 for modellene M1–M7 og tekst om konturitt, skredmekanisme og datering av Storegga.
+  { flag: "g1-tsunami-trinnfigurer-kap5-2026-12-08", slug: "jordskjelv-naturfare", stale: ["I modell M1 kan du følge"] },
   // Geofag 1 Vulkaner: nye trinnfigurer (vulkanske farer og overvåking med fargekoder) og tekst om askefall, gass og varslingsnivåer.
   { flag: "g1-vulkaner-trinnfigurer-2026-12-05", slug: "vulkaner", stale: ["\nVolcanicHazards\n"] },
   // Geografi kapittel 2: nye trinnfigurer (jordas indre og konveksjon, rygg, subduksjon, kollisjon, transform, jordskjelv, vulkan, varmeflekk og Norge), figurnumre 2.1–2.17 og tekst om P- og S-bølger, silika, landhevning og jordskjelv i Norge.
