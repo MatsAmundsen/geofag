@@ -335,6 +335,7 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
     "Mennesker tar ut sand og grus og henter grunnvann fra isens avsetninger, og bygger på marin leire. Norske breer krymper i et varmere klima.",
   ],
   Skred: [
+    "Kvikkleire dannes når ferskt grunnvann vasker saltet ut av marin leire over hundrevis til tusenvis av år. Overbelastes den, kollapser korthusstrukturen, og leira blir flytende.",
     "Skred er masser av fjell, stein, jord, leire eller snø som beveger seg ned en skråning. Vi skiller steinsprang, steinskred, fjellskred, jordskred, flomskred og kvikkleireskred.",
     "Kvikkleire er marin leire der saltet er vasket ut. Overbelastes den, kollapser korthusstrukturen, og skredet kan forplante seg bakover, slik det gjorde i Gjerdrum i 2020.",
     "Fjellskred som går ut i en fjord eller innsjø, kan gi flodbølger, som i Tafjord 1934 og Loen 1905 og 1936. NVE overvåker ustabile fjellpartier med høy risiko kontinuerlig.",

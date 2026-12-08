@@ -2131,6 +2131,12 @@ export const KILDER = {
 
   skred: [
     {
+      prefix: "Direktoratet for byggkvalitet [DiBK]. (u.å.). ",
+      italic: "§ 7-3. Sikkerhet mot skred",
+      suffix: ". Byggteknisk forskrift (TEK17) med veiledning.",
+      href: "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/7/7-3",
+    },
+    {
       prefix: "Gjerdrumutvalget. (2021). ",
       italic: "Årsakene til kvikkleireskredet i Gjerdrum 2020",
       suffix: ". Delrapport, vedlegg til NOU 2022: 3. Olje- og energidepartementet.",

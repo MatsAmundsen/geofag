@@ -2531,6 +2531,23 @@ export const QUIZ_SJEKK_SKRED_2: QuizQuestion[] = [
 
 export const QUIZ_SKRED: QuizQuestion[] = [
   {
+    prompt: "En skole skal bygges i et skredfareområde. Hvor stor kan den årlige sannsynligheten for skred høyst være etter byggteknisk forskrift?",
+    options: ["1/100", "1/1000", "1/5000", "1/10"],
+    answer: 2,
+    explain: "Skoler, barnehager og sykehjem er i sikkerhetsklasse S3, med stor konsekvens. Der er grensen 1/5000. En enebolig er i S2 (1/1000), og en garasje i S1 (1/100).",
+  },
+  {
+    prompt: "Hvilket tiltak gjør en leirskråning mer stabil?",
+    options: [
+      "Å fylle masse på toppen av skråningen",
+      "Å grave ut i foten av skråningen",
+      "Å fylle masse i bunnen som motvekt",
+      "Å rette ut bekken så den renner fortere",
+    ],
+    answer: 2,
+    explain: "Motfylling i bunnen holder skråningen på plass. Fylling på toppen og graving i foten er nettopp det som oftest overbelaster leira.",
+  },
+  {
     prompt: "Hva skjer når kvikkleire blir overbelastet?",
     options: [
       "All marin leire er allerede flytende fra den ble avsatt.",

@@ -173,6 +173,7 @@ import {
   SkredSonerDiagram,
 } from "@/components/diagrams/skred";
 import { FeltbokDiagram, FraBergartTilBruddDiagram } from "@/components/diagrams/ressurser";
+import { POSTER_WIDGETS_SR } from "@/components/poster-widgets-sr";
 import { PetroleumSnittFigur, RessurskartFigur } from "@/components/diagrams/ressurs-figurer";
 import {
   DensityDiagram,
@@ -1696,6 +1697,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   ),
   SkredTyper: () => <SkredTyperFigur />,
   SkredKrefter: () => <SkredKrefterFigur />,
+  ...POSTER_WIDGETS_SR,
   GeoMigrasjonSkyveTrekk: () => <GeografiSkyveTrekk />,
   GeoMigrasjonNorge: () => <GeografiFlyttingNorge />,
   GeoMigrasjonHistorie: () => <GeografiMigrasjonHistorie />,
