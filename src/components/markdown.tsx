@@ -170,6 +170,7 @@ export function Markdown({
   className,
   scrollTables = false,
   wrapTables = false,
+  wordTables = false,
   captionFallback = "",
   searchable = false,
   headingIds,
@@ -180,6 +181,12 @@ export function Markdown({
   scrollTables?: boolean;
   /** Let table text wrap so the page itself does not scroll sideways. */
   wrapTables?: boolean;
+  /**
+   * Bare Bergarter: cellene bryter bare på ordgrenser (ikke midt i ord), og
+   * tabellen er så bred som innholdet krever, men aldri bredere enn rammen når
+   * den får plass. Ruller sideveis bare når lengste ord i kolonnene ikke får plass.
+   */
+  wordTables?: boolean;
   /** Heading from the previous markdown chunk, when a widget sits between heading and table. */
   captionFallback?: string;
   /** Marker teksten som brødtekst for søket (treffene i søkeindeksen ligger her). */
@@ -187,7 +194,8 @@ export function Markdown({
   /** Delt kø for hele kapitlet. Uten kø får overskriftene ingen id. */
   headingIds?: HeadingIdCursor;
 }) {
-  const nowrap = scrollTables && !wrapTables;
+  const nowrap = scrollTables && !wrapTables && !wordTables;
+  const celleOrd = "border border-border px-2 py-1 align-top [overflow-wrap:normal] [word-break:normal] [hyphens:manual]";
   return (
     <div
       className={cn("space-y-4 text-base leading-relaxed text-foreground/90", className)}
@@ -266,10 +274,13 @@ export function Markdown({
               <TableScroll
                 caption={caption ?? "Tabell"}
                 visuallyHiddenCaption={hidden || caption == null}
+                className={wordTables ? "scroll-frame--hint-over" : undefined}
                 tableClassName={
                   nowrap
                     ? "w-max border-collapse text-left text-sm"
-                    : "w-full border-collapse text-left text-sm"
+                    : wordTables
+                      ? "w-fit border-collapse text-left text-sm"
+                      : "w-full border-collapse text-left text-sm"
                 }
               >
                 {body}
@@ -281,7 +292,9 @@ export function Markdown({
               className={
                 nowrap
                   ? "whitespace-nowrap border border-border px-2 py-1 font-medium"
-                  : "border border-border px-2 py-1 align-top font-medium [overflow-wrap:anywhere]"
+                  : wordTables
+                    ? `${celleOrd} font-medium`
+                    : "border border-border px-2 py-1 align-top font-medium [overflow-wrap:anywhere]"
               }
             >
               {children}
@@ -292,7 +305,9 @@ export function Markdown({
               className={
                 nowrap
                   ? "whitespace-nowrap border border-border px-2 py-1 align-top"
-                  : "border border-border px-2 py-1 align-top [overflow-wrap:anywhere]"
+                  : wordTables
+                    ? celleOrd
+                    : "border border-border px-2 py-1 align-top [overflow-wrap:anywhere]"
               }
             >
               {children}

@@ -607,6 +607,21 @@ article :is(p, li, figcaption, td, th, dd, blockquote) a:not(.no-underline):not(
   }
 }
 
+/*
+ * Bare Bergarter (scroll-frame--hint-over): «Sveip →» legges i en egen linje
+ * over tabellen i stedet for oppå kolonneoverskriftene.
+ */
+@media (max-width: 40rem) {
+  .scroll-frame--hint-over[data-overflow="true"] {
+    padding-top: 1.75rem;
+  }
+
+  .scroll-frame--hint-over .scroll-frame__hint {
+    top: 0;
+    right: 0;
+  }
+}
+
 .table-scroll__caption {
   caption-side: top;
   position: sticky;

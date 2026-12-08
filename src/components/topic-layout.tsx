@@ -297,10 +297,10 @@ export function TopicLayout({
                   resolvedSlug === "jordskjelv-naturfare" ||
                   resolvedSlug === "jordsystemene" ||
                   resolvedSlug === "isbreer-og-landformer" ||
-                  resolvedSlug === "bergarter" ||
                   resolvedSlug === "vaerkart" ||
                   resolvedSlug === "vindsystemet"
                 }
+                wordTables={resolvedSlug === "bergarter"}
                 wrapTables={
                   resolvedSlug === "skred" ||
                   resolvedSlug === "geologiske-ressurser" ||

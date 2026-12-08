@@ -169,6 +169,7 @@ export function PosterBody({
   cleanChapter,
   scrollTables = false,
   wrapTables = false,
+  wordTables = false,
   headingAnchors = false,
   headingIdAlias,
   innblikk = false,
@@ -178,6 +179,8 @@ export function PosterBody({
   cleanChapter?: boolean;
   scrollTables?: boolean;
   wrapTables?: boolean;
+  /** Bare Bergarter: bryt tabellceller på ordgrenser, «Sveip →» over tabellen. */
+  wordTables?: boolean;
   /** Stabile overskrifts-id-er, samme slug som scan-modus. Av som standard. */
   headingAnchors?: boolean;
   /** Bytter enkelte anker-id-er (slug → id), f.eks. Geografis underkapittel-id-er. */
@@ -213,6 +216,7 @@ export function PosterBody({
           key={`${prefix}m-${index}`}
           scrollTables={scrollTables}
           wrapTables={wrapTables}
+          wordTables={wordTables}
           captionFallback={captionFallback}
           searchable
           headingIds={headingIds}
