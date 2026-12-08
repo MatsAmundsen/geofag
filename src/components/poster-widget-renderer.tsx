@@ -205,6 +205,7 @@ import { FoehnModel } from "@/components/models/foehn-model";
 import { GlacierMassBalanceModel } from "@/components/models/glacier-mass-balance-model";
 import { HurricaneSpinModel } from "@/components/models/hurricane-spin-model";
 import { OceanCurrentModel } from "@/components/models/ocean-current-model";
+import { POSTER_WIDGETS_FA } from "@/components/poster-widgets-fa";
 import { SnowProfileModel } from "@/components/models/snow-profile-model";
 import { WindPowerModel } from "@/components/models/wind-power-model";
 import { MarineEnergyModel } from "@/components/models/marine-energy-model";
@@ -1764,6 +1765,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   SkredSoner: () => <SkredSonerDiagram />,
   FjellskredBolge: () => <FjellskredBolgeDiagram />,
   FieldworkIllustration: () => <FeltmetodeFigur />,
+  ...POSTER_WIDGETS_FA,
   Feltbok: () => <FeltbokDiagram />,
   FraBergartTilBrudd: () => <FraBergartTilBruddDiagram />,
   PetroleumSystem: () => <PetroleumSnittFigur />,

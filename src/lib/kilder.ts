@@ -2536,6 +2536,18 @@ export const KILDER = {
   ],
   feltarbeid: [
     {
+      prefix: "Almås, Å. R. (2026, 14. september). ",
+      italic: "Jord",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/jord",
+    },
+    {
+      prefix: "Bratberg, E., & Svendgård-Stokke, S. (2026, 14. september). ",
+      italic: "Podsol",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/podsol",
+    },
+    {
       prefix: "Friluftsloven. (1957). ",
       italic: "Lov om friluftslivet (LOV-1957-06-28-16)",
       suffix: ". Lovdata.",

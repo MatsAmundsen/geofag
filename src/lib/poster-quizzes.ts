@@ -2647,6 +2647,23 @@ export const QUIZ_GEOLOGISKE_RESSURSER: QuizQuestion[] = [
 
 export const QUIZ_FELTARBEID: QuizQuestion[] = [
   {
+    prompt: "Du graver en grop i en furuskog og finner et askegrått lag under humusen. Hva er det?",
+    options: [
+      "Et lag med vulkansk aske",
+      "Bleikjord, der sigevannet har vasket ut løselige stoffer",
+      "Leire som er avsatt i havet",
+      "Et utfellingslag med jern",
+    ],
+    answer: 1,
+    explain: "I en podsol ligger bleikjorda under råhumusen. Sigevannet har vasket ut løselige stoffer, og stoffene felles ut igjen i det rødbrune laget under.",
+  },
+  {
+    prompt: "Du tar tiden for en flottør fem ganger og får 24, 26, 25, 23 og 27 s. Hva er gjennomsnittet?",
+    options: ["23 s", "24 s", "25 s", "27 s"],
+    answer: 2,
+    explain: "Summen er 125 s, og 125 s delt på 5 er 25 s. Spredningen fra 23 til 27 s viser hvor mye målingene varierer.",
+  },
+  {
     prompt: "Hva handler kjerneelementet geofaglig feltarbeid om?",
     options: [
       "Bare å ta steinprøver",

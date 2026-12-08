@@ -367,9 +367,9 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
   Feltarbeid: [
     "Geofaglig feltarbeid har fire steg: planlegging, innsamling av data i felt, bearbeiding og tolkning, og presentasjon.",
     "Planleggingen starter med en problemstilling og en hypotese som kan testes med data, og den omfatter valg av lokalitet, utstyr, risikovurdering og tillatelser.",
-    "I felt kan du blant annet beskrive blotninger, måle strøk og fall, undersøke kornfordeling, måle skuringsstriper, vannføring, temperatur og pH og registrere skredspor.",
+    "I felt kan du blant annet beskrive blotninger, måle strøk og fall, undersøke kornfordeling, beskrive en jordprofil, måle skuringsstriper, vannføring, temperatur og pH og registrere skredspor.",
     "Georefererte data er knyttet til en posisjon i et referansesystem. En mobil-GPS har en usikkerhet på ca. 5 m, og feltboka skal ha ID, tid, koordinater, måling og usikkerhet.",
-    "Alle målinger har usikkerhet, så målingene bør gjentas.",
+    "Alle målinger har usikkerhet, så målingene bør gjentas. Gjennomsnittet er et bedre mål enn én måling, og spredningen viser hvor sikker du kan være.",
     "I tolkningen vurderer du om dataene støtter hypotesen, og i presentasjonen skiller du mellom det du observerte og det du tolker.",
   ],
   GeologiskeRessurser: [
