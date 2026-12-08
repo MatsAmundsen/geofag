@@ -35,7 +35,7 @@ Målene bygger på KM13882, med støtte i KM13879, KM13889 og KM13877 (Udir, u.�
 
 Stråling er transport av energi i form av partikler eller elektromagnetiske bølger. Synlig lys, varmestråling, radiobølger, UV-stråling, røntgenstråling og strålingen fra radioaktive stoffer er alle eksempler på stråling, men de har svært forskjellige egenskaper (DSA, u.å.-c). Det avgjørende skillet går mellom stråling som kan ionisere stoff, og stråling som ikke kan det.
 
-**Ioniserende stråling** har så mye energi per partikkel eller foton at den kan rive elektroner løs fra atomer og molekyler. Da dannes det ioner, og kjemiske bindinger kan brytes. Røntgenstråling, gammastråling og partikkelstrålingen fra radioaktive stoffer er ioniserende (DSA, 2023a). Radiobølger, mikrobølger og synlig lys har for lite energi per foton til å ionisere (DSA, u.å.-c). UV-stråling behandles for seg i strålevernet. Elektromagnetisk stråling og spekteret ser vi nærmere på i kapittel 6.
+**Ioniserende stråling** har så mye energi per partikkel eller foton at den kan rive elektroner løs fra atomer og molekyler. Da dannes det ioner, og kjemiske bindinger kan brytes. Røntgenstråling, gammastråling og partikkelstrålingen fra radioaktive stoffer er ioniserende (DSA, 2023a). Radiobølger, mikrobølger og synlig lys har for lite energi per foton til å ionisere (DSA, u.å.-c). UV-stråling regnes som ikke-ioniserende stråling i strålevernet (Komperød et al., 2015). Elektromagnetisk stråling og spekteret ser vi nærmere på i kapittel 6.
 
 ### Atomkjernen: protoner og nøytroner
 
@@ -155,7 +155,7 @@ Halveringstidene varierer enormt fra stoff til stoff, fra brøkdeler av et sekun
 | Technetium-99m | γ | ca. 6 timer | Skjelett- og organundersøkelser |
 | Radon-222 | α | ca. 3,8 døgn | Inneluft |
 | Jod-131 | β⁻ og γ | ca. 8 døgn | Behandling av skjoldbruskkjertelen |
-| Cesium-137 | β⁻ og γ | ca. 30 år | Nedfall etter Tsjernobyl |
+| Cesium-137 | β⁻ og γ | ca. 30 år | Nedfall etter Tsjornobyl |
 | Americium-241 | α | ca. 430 år | Røykvarslere |
 | Radium-226 | α | ca. 1600 år | Berggrunn med uran |
 | Karbon-14 | β⁻ | ca. 5700 år | Datering av organisk materiale |
@@ -207,9 +207,9 @@ Karbon-14 reagerer med oksygen og blir en del av karbondioksidet i lufta. Plante
 
 Ved å måle hvor mye karbon-14 som er igjen i et bein, et frø eller et stykke trekull, kan vi beregne hvor lenge det er siden organismen døde. Hvis en trebit har 25 prosent igjen av den opprinnelige andelen, er det gått to halveringstider, altså omtrent 2 · 5730 år = 11 460 år. Metoden kan brukes på organisk materiale som er yngre enn ca. 50 000 år (Mangerud, 2025). Etter så lang tid er mindre enn én prosent av karbon-14 igjen, og mengden blir for liten til å måles sikkert.
 
-### Innblikk: Hvorfor står det to halveringstider for C-14?
+### Innblikk: Hvorfor står det flere halveringstider for C-14?
 
-I tabeller ser du ofte to litt forskjellige tall for halveringstiden til karbon-14. Den beste målte verdien i dag er ca. 5700 år, med en usikkerhet på ± 30 år (IAEA Nuclear Data Section, u.å.). Store norske leksikon og mange lærebøker bruker 5730 år, en eldre måling som ligger innenfor usikkerheten (Mangerud, 2025). Når laboratoriene oppgir en C-14-alder, bruker de etter internasjonal avtale den enda eldre verdien 5568 år, slik at nye og gamle dateringer kan sammenliknes (Stuiver & Polach, 1977).
+I tabeller og rapporter kan du møte tre litt forskjellige tall for halveringstiden til karbon-14. Den eldste verdien, 5568 år, kalles Libby-halveringstiden. Når laboratoriene rapporterer en C-14-alder, bruker de fortsatt denne verdien etter internasjonal avtale, slik at nye og gamle dateringer kan sammenliknes (Stuiver & Polach, 1977; Mangerud, 2025). En ny måling på 5730 år ble anbefalt som beste verdi på en radiokarbonkonferanse i Cambridge i 1962, og den kalles Cambridge-halveringstiden. Store norske leksikon og mange lærebøker bruker fortsatt 5730 år (Mangerud, 2025). Den beste målte verdien i dag er ca. 5700 år, med en usikkerhet på ± 30 år (IAEA Nuclear Data Section, u.å.).
 
 Mengden karbon-14 i atmosfæren har heller ikke vært helt konstant. Derfor blir en målt C-14-alder justert mot en kalibreringskurve laget ut fra blant annet årringer i trær, før den regnes om til kalenderår (Mangerud, 2025). I regneoppgaver i dette kapitlet bruker vi 5730 år og ser bort fra kalibreringen.
 
@@ -228,7 +228,7 @@ Aktiviteten avtar med samme halveringstid som antallet kjerner. Et stoff med kor
 
 ### Henfallsskjema
 
-Et **henfallsskjema** viser hvordan en kjerne går over i en datterkjerne, og hvilken stråling som sendes ut underveis. Cesium-137 er et godt eksempel. Omtrent 95 prosent av kjernene henfaller ved betahenfall til barium-137m, som er en eksitert tilstand. Barium-137m sender deretter ut et gammafoton med energi 662 keV og blir stabilt barium-137, med en halveringstid på ca. 2,6 minutter. Resten av cesiumkjernene henfaller direkte til grunntilstanden i barium-137 (IAEA Nuclear Data Section, u.å.). Gammastrålingen fra cesium-137 kommer altså egentlig fra datterkjernen. Figur 7.6 viser skjemaet.
+Et **henfallsskjema** viser hvordan en kjerne går over i en datterkjerne, og hvilken stråling som sendes ut underveis. Cesium-137 er et godt eksempel. Omtrent 95 prosent av kjernene henfaller ved betahenfall til barium-137m. Det er en eksitert tilstand av barium-137, og den har en halveringstid på ca. 2,6 minutter. Barium-137m sender deretter ut et gammafoton med energi 662 keV og blir stabilt barium-137. Resten av cesiumkjernene henfaller direkte til grunntilstanden i barium-137 (IAEA Nuclear Data Section, u.å.). Gammastrålingen fra cesium-137 kommer altså egentlig fra datterkjernen. Figur 7.6 viser skjemaet.
 
 [figur-7-6]: # (FIGURPLASSHOLDER 7.6: Henfallsskjema for cesium-137. Se /workspace/naturfag/figurbestillinger/kap07-radioaktivitet.md.)
 
@@ -240,7 +240,7 @@ Når stråling treffer kroppen, avsettes energi i vevet. **Absorbert dose** er e
 
 Samme absorberte dose kan gi ulik skade. Alfastråling avsetter energien tettere langs banen enn beta- og gammastråling, og gir derfor mer skade i cellene per gray (DSA, 2023b). Organene i kroppen er dessuten ulikt følsomme for stråling. **Effektiv dose** tar hensyn til både strålingstypen og hvilke organer som rammes, og gir ett tall for risikoen for hele kroppen. Enheten er **sievert** (Sv) (DSA, 2023a). Fordi 1 Sv er en stor dose, bruker vi oftest millisievert (mSv) og mikrosievert (µSv).
 
-I strålevernet regnes absorbert dose om ved å gange med en **strålingsvektfaktor**. Den er 1 for gamma-, røntgen- og betastråling og 20 for alfastråling (International Commission on Radiological Protection [ICRP], 2007). En absorbert dose på 1 mGy fra alfastråling i et organ tilsvarer dermed en ekvivalent dose på 20 mSv til organet. Deretter vektes organene etter hvor følsomme de er, og summen blir den effektive dosen.
+I strålevernet regnes absorbert dose om ved å gange med en **strålingsvektfaktor**. Den er 1 for gamma-, røntgen- og betastråling og 20 for alfastråling (International Commission on Radiological Protection [ICRP], 2007). Produktet kalles **ekvivalent dose** til organet, og enheten er også sievert. En absorbert dose på 1 mGy fra alfastråling i et organ tilsvarer dermed en ekvivalent dose på 20 mSv til organet. Deretter vektes organene etter hvor følsomme de er, og summen blir den effektive dosen.
 
 | Størrelse | Spørsmål den svarer på | Enhet |
 |---|---|---|
@@ -255,7 +255,7 @@ Alle mennesker utsettes hele tiden for ioniserende stråling fra naturen. Den ko
 | Kilde | Gjennomsnittlig dose (mSv/år) |
 |---|---|
 | Radon i inneluft | 2,5 |
-| Thoron i inneluft | 0,22 |
+| Thoron (radon-220) i inneluft | 0,22 |
 | Medisinske undersøkelser | 1,1 |
 | Mat og drikke | 0,53 |
 | Gammastråling fra bakken og bygninger | 0,47 |
@@ -263,7 +263,7 @@ Alle mennesker utsettes hele tiden for ioniserende stråling fra naturen. Den ko
 | Andre stoffer i luft og forurensning | under 0,01 |
 | **Sum** | **ca. 5,2** |
 
-Tallene er fra StrålevernRapport 2015:12 (Komperød et al., 2015). Summen avrundes til 5,2 mSv per år.
+Tallene er fra StrålevernRapport 2015:12 (Komperød et al., 2015). Summen avrundes til 5,2 mSv per år. Thoron er radon-220, en isotop av radon som dannes i thoriumrekken og har en halveringstid på ca. 56 sekunder (IAEA Nuclear Data Section, u.å.).
 
 Radon står for 2,5 mSv per år, det vil si 48 prosent av den samlede dosen (Komperød et al., 2015). Verdensgjennomsnittet er ca. 3,0 mSv per år. Norge ligger høyere, først og fremst fordi geologien og byggeskikken gir mer radon, og fordi vi har mer medisinsk strålebruk (Komperød et al., 2015). Kalium-40 i kroppen gir en nesten konstant dose på ca. 0,17 mSv per år, uansett hva vi spiser, fordi kroppen regulerer kaliuminnholdet nøye (Komperød et al., 2015). Figur 7.7 viser kildene til årsdosen.
 
@@ -307,7 +307,7 @@ Når det radioaktive stoffet er inne i kroppen, hjelper ikke avstand og skjermin
 
 Overskrifter om stråling bruker ofte ord som «farlige nivåer» uten å oppgi tall, enhet eller sammenlikning. Tenk deg at en nettside skriver at det er målt «1200 Bq» i en matvare. Før du vurderer saken, må du vite hva tallet gjelder. Er det per kilogram, per liter eller for hele produktet? Hvilket stoff er målt, og hvor mye av matvaren spiser en person i løpet av et år? Aktivitet i becquerel må regnes om til effektiv dose i sievert før vi kan si noe om helserisikoen.
 
-DSA understreker at lave doser fra små mengder radioaktive stoffer i mat eller miljø ikke bør gi grunn til bekymring, og at det er mengden som avgjør om risikoen er vesentlig (DSA, 2024a). Samtidig er det ingen nedre grense der risikoen er nøyaktig null. En god vurdering setter derfor tallet i sammenheng med den årlige bakgrunnsdosen på 5,2 mSv og med de nivåene der skader er dokumentert.
+DSA understreker at lave doser fra små mengder radioaktive stoffer i mat eller miljø ikke bør gi grunn til bekymring, og at det er mengden som avgjør om risikoen er vesentlig (DSA, 2024a). Samtidig er det ingen nedre grense der risikoen er nøyaktig null. En god vurdering setter derfor tallet i sammenheng med den gjennomsnittlige årlige stråledosen i Norge på 5,2 mSv og med de nivåene der skader er dokumentert.
 
 - Hvilke tre opplysninger trenger du for å vurdere en påstand om «farlige strålingsnivåer»?
 - Finn en kilde som oppgir et tall for radon eller stråling i mat, og vurder om kilden forklarer enheten og usikkerheten.
@@ -378,6 +378,7 @@ Punktene sammenfatter forklaringene og kildene i underkapitlene.
 | Aktivitet | Antall henfall per sekund, målt i becquerel (Bq). |
 | Henfallsskjema | Diagram som viser henfallet fra morkjerne til datterkjerne og strålingen som sendes ut. |
 | Absorbert dose | Strålingsenergi tatt opp per kilogram, målt i gray (Gy = J/kg). |
+| Ekvivalent dose | Absorbert dose i et organ, vektet for strålingstypen. Måles i sievert (Sv). |
 | Effektiv dose | Beregnet mål på risikoen for hele kroppen, målt i sievert (Sv). |
 | Bakgrunnsstråling | Stråling fra naturlige kilder rundt oss og i kroppen. |
 | Radon | Radioaktiv edelgass som dannes fra uran i berggrunnen. |
