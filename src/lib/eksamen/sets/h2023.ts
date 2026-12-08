@@ -158,14 +158,15 @@ export const h2023: ExamSet = {
     {
       number: 21,
       title: "Varmeutveksling mellom hav og atmosfære",
-      kind: "interaktiv",
+      kind: "skrive",
       needsFigure: true,
       prompt: "REA3043 Geofag 2\nOppgave 21\nOppgave 21: Varmeutveksling mellom hav og atmosfære\n\nI denne oppgaven finner du fem figurer. Det er tre deloppgaver som skal besvares direkte i tekstboksene nedenfor. Det kan være lurt å lese gjennom alle deloppgavene før du begynner å svare. \n\nFigur 1: Varmeutveksling\nFigur 2: Atmosfæretemperatur\nFigur 3: Havtemperatur\nFigur 4: Vindstyrke\nFigur 5: Fuktighet\n\nFigur 1 viser netto varmeutveksling mellom havet og atmosfæren. I denne figuren betyr positive verdier at varmen går fra atmosfære til hav, og negative verdier betyr at varmen går fra hav til atmosfære.\n\n \n\nDe svarte boksene markerer områder med vestlige grensestrømmer (vestlig forsterkning av havstrømmer).\n\nGS = Golfstrømmen\n\nKOE = Kuroshiostrømmen\n\nARC = Agulhas-strømmen\n\nEAC = Østaustralske strøm\n\nBMC = Brasilstrømmen og Falklandsstrømmen møtes\n\n \n\n \n\nKilde: Hentet den 15. april 2023 fra https://oaflux.whoi.edu/heat-flux/heat-flux-plots/ \nForrige\nPDF\n\tSide 1 av 5\nNeste\na)\nTa utgangspunkt i figur 1.\nBeskriv hvor vi finner områder med størst varmeutveksling mellom hav og atmosfære, både varmeutveksling fra hav til atmosfære og omvendt.",
+      supplement: "- Fig. 2 lufttemperatur 2 m og fig. 3 havtemperatur (jan/jul, 2–26+ °C): varmest i tropene; varme tunger ved Golfstrømmen og Kuroshio; havet varmere enn lufta ved vestlige randstrømmer om vinteren.\n- Fig. 4 vind 10 m (1–12+ m/s): sterkest 40–60°N om vinteren og 40–60°S hele året, monsun i Arabiahavet i juli; svakest ved ekvator.\n- Fig. 5 spesifikk fuktighet 2 m (2–18+ g/kg): høyest i tropene, lavest polart.\n- 21b Forklar hvordan vindstyrke, havtemperatur, lufttemperatur og luftfuktighet påvirker varmeutvekslingen (fig. 2–5).\n- 21c Gjør rede for årsakene til sterk varmeavgivelse fra hav til atmosfære ved Kuroshio og Golfstrømmen.",
     },
     {
       number: 22,
       title: "Klimaendringer, permafrost og metan",
-      kind: "interaktiv",
+      kind: "skrive",
       needsFigure: false,
       prompt: "REA3043 Geofag 2\nOppgave 22\nOppgave 22: Klimaendringer, permafrost og metan\n\na) Gjør rede for ulike faktorer som påvirker utbredelsen av permafrost.\n\nb) Gjør rede for hvorfor forskerne er svært bekymret for strålingspådrivet som metan utgjør.\n\nc) Forklar hvordan permafrost kan brukes som en klimaindikator.\n\nd) Det frigjøres hele tiden metan fra myrer som ikke ligger i permafrostområder. Forklar hvorfor vi er mindre bekymret for dette metanet enn vi er for metan som frigjøres ved tining av myrer i permafrostområder, sett i lys av global oppvarming.\n\ne) Vurder mulige bærekraftige løsninger for å redusere utslipp fra forskjellige kilder til metan.\n\nPå neste side skal du laste opp svarene til oppgave 22.\n\nJeg bekrefter at jeg besvarer denne oppgaven i et dokument som jeg laster opp i den siste oppgaven.",
     },
