@@ -146,9 +146,9 @@ const def: Def<S> = {
         </g>
         <g opacity={op(s.sikr)}>
           {steiner.map(([x, y], i) => (
-            <path
+            <polygon
               key={i}
-              d={korn(x, y, 5, 7, rnd)}
+              points={korn(x, y, 5, 7, rnd)}
               fill="#9ca3af"
               stroke="#374151"
               strokeWidth={1}
