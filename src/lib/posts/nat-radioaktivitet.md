@@ -477,7 +477,7 @@ c. Forklar hvorfor resultatene varierer mer mot slutten av simuleringen enn i st
 
 ### 6. Bakgrunnsstråling og medisinske undersøkelser
 
-a. Bruk tabellen over bakgrunnsstråling. Hvor stor andel av årsdosen kommer fra radon og thoron til sammen?
+a. Bruk tabellen over stråledoser i Norge. Hvor stor andel av årsdosen kommer fra radon og thoron til sammen?
 
 b. En CT-undersøkelse gir 10 mSv. Hvor mange års naturlig bakgrunnsstråling tilsvarer dette, når den naturlige delen av årsdosen er 4,1 mSv?
 
