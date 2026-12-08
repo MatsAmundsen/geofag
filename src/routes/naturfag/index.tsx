@@ -2,7 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { NATURFAG_KAPITLER, NATURFAG_PLANLAGT, naturfagAksentStil } from "@/lib/naturfag-kapitler";
+import {
+  NATURFAG_BILDER,
+  NATURFAG_KAPITLER,
+  NATURFAG_PLANLAGT,
+  naturfagAksentStil,
+} from "@/lib/naturfag-kapitler";
 import { topicHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/naturfag/")({
@@ -37,14 +42,21 @@ function NaturfagOversikt() {
       </a>
       <SiteHeader />
       <main className="flex-1">
-        <section className="relative isolate overflow-hidden">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(242,201,76,0.16),transparent_60%)]"
+        <section className="relative isolate min-h-[64vh] overflow-hidden">
+          {/* Banner: midlertidig plassholder-SVG til DesignBOT leverer naturfag-banner.svg (samme filnavn). */}
+          <img
+            src={NATURFAG_BILDER.banner}
+            alt=""
+            width={1792}
+            height={1008}
+            loading="eager"
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="relative mx-auto flex min-h-[44vh] max-w-6xl flex-col justify-end px-4 pb-14 pt-28 sm:px-6">
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
+          <div className="relative mx-auto flex min-h-[64vh] max-w-6xl flex-col justify-end px-4 pb-16 pt-28 sm:px-6">
             <p className="text-xs font-medium uppercase tracking-wider text-primary">
-              Naturfag · Vg1 studieforberedende · LK20
+              Naturfag · NAT01-05 · Vg1 studieforberedende · LK20
             </p>
             <h1 className="mt-3 max-w-3xl font-display text-4xl font-medium tracking-tight sm:text-6xl">
               Fra atomkjernen til livets byggesteiner.
@@ -88,6 +100,17 @@ function NaturfagOversikt() {
                     params={{ kapittel: rad.kap.path }}
                     className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/40"
                   >
+                    <div className="relative aspect-photo overflow-hidden">
+                      <img
+                        src={rad.kap.kortbilde}
+                        alt={rad.kap.kortbildeAlt}
+                        width={1600}
+                        height={900}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
+                    </div>
                     <div aria-hidden="true" className="h-1 bg-[var(--kap-aksent)]" />
                     <div className="flex flex-1 flex-col gap-2 p-5">
                       <p className="text-xs uppercase tracking-wider text-muted-foreground">

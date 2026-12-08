@@ -10,6 +10,7 @@ import { NaturfagInnhold } from "@/components/naturfag/innhold-nav";
 import { sliceGeografiUnderkapittel } from "@/lib/geografi-seksjon";
 import { KILDER_NATURFAG } from "@/lib/kilder-naturfag";
 import {
+  NATURFAG_BILDER,
   NATURFAG_KAPITLER,
   naturfagAksentStil,
   naturfagHeadingAliases,
@@ -95,12 +96,20 @@ export function NaturfagKapittelSide({
       </a>
       <SiteHeader />
       <main id="innhold" className="flex-1">
-        <header className="relative isolate overflow-hidden">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,color-mix(in_srgb,var(--kap-aksent)_22%,transparent),transparent_65%)]"
+        <header className="relative isolate min-h-[23rem] overflow-hidden sm:min-h-[27rem]">
+          {/* Banner: midlertidig plassholder-SVG til DesignBOT leverer naturfag-banner.svg (samme filnavn).
+              Samme overlegg som Geografi-kapitlene, så tittelen er lesbar i både lyst og mørkt tema. */}
+          <img
+            src={NATURFAG_BILDER.banner}
+            alt=""
+            width={1792}
+            height={1008}
+            loading="eager"
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="relative mx-auto flex min-h-[18rem] max-w-4xl flex-col px-4 pb-10 pt-3 sm:min-h-[20rem] sm:px-6 sm:pt-4">
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/75 to-background/25 lys:from-background lys:from-25% lys:via-background/88 lys:to-background/30" />
+          <div className="relative mx-auto flex min-h-[23rem] max-w-4xl flex-col px-4 pb-12 pt-3 sm:min-h-[27rem] sm:px-6 sm:pt-4">
             <div className="flex shrink-0 justify-end">
               <ThemeToggle />
             </div>

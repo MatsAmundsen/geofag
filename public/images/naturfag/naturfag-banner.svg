@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1792" height="1008" viewBox="0 0 1792 1008" role="img" aria-label="Midlertidig plassholder for Naturfag-banneret">
+  <defs>
+    <radialGradient id="g" cx="78%" cy="25%" r="80%">
+      <stop offset="0" stop-color="#4a5a24"/>
+      <stop offset="0.5" stop-color="#1f2d24"/>
+      <stop offset="1" stop-color="#0b1014"/>
+    </radialGradient>
+  </defs>
+  <rect width="1792" height="1008" fill="url(#g)"/>
+  <g fill="none" stroke="#f2c94c" stroke-opacity="0.5" stroke-width="6">
+    <ellipse cx="1390" cy="300" rx="300" ry="115"/>
+    <ellipse cx="1390" cy="300" rx="300" ry="115" transform="rotate(60 1390 300)"/>
+    <ellipse cx="1390" cy="300" rx="300" ry="115" transform="rotate(120 1390 300)"/>
+  </g>
+  <circle cx="1390" cy="300" r="40" fill="#f2c94c" fill-opacity="0.8"/>
+  <g font-family="system-ui, sans-serif">
+    <rect x="1180" y="790" width="540" height="140" rx="18" fill="#0b1014" fill-opacity="0.55" stroke="#f2c94c" stroke-opacity="0.7" stroke-width="4" stroke-dasharray="18 12"/>
+    <text x="1450" y="850" font-size="44" font-weight="700" fill="#f2c94c" text-anchor="middle">MIDLERTIDIG PLASSHOLDER</text>
+    <text x="1450" y="902" font-size="34" fill="#e8eef2" text-anchor="middle">Naturfag – banner 1792×1008 (16:9)</text>
+  </g>
+</svg>

@@ -1,10 +1,25 @@
 /**
  * Kapittelmetadata for Naturfag Vg1 studieforberedende (LK20).
  *
- * Kompetansemålkodene er fra NAT01-05, som erstattet NAT01-04. Ordlyden i målene for
- * Vg1 studieforberedende er den samme i begge versjonene (KM13882 i NAT01-05 = KM817 i NAT01-04).
+ * Læreplan: NAT01-05, gjeldende fra 1.8.2026 (NAT01-04 gjaldt 1.8.2020–31.7.2026 og er utgått).
+ * Fagkode for Naturfag vg1 studieforberedende: NAT1007 (udir.no/lk20/fagkoder/nat1007).
+ * Kompetansemålkodene er fra NAT01-05. Ordlyden i målene for Vg1 studieforberedende er den samme
+ * som i NAT01-04 (KM13882 i NAT01-05 = KM817 i NAT01-04).
  * Planen for alle kapitlene står i /workspace/naturfag/PLAN-naturfag.md.
  */
+
+/**
+ * Bildestier for Naturfag. Filene i public/images/naturfag/ er midlertidige plassholder-SVG-er
+ * (tydelig merket) til DesignBOT leverer de endelige bildene med samme filnavn.
+ * - naturfag-kort.svg: forsidekortet på / (stående 9:16, 1008×1792)
+ * - naturfag-banner.svg: banner på /naturfag og kapittelsidene (16:9, 1792×1008)
+ * - kap07-radioaktivitet-kort.svg: kortbilde for kap. 7 på /naturfag og CMS-thumbnail (16:9, 1600×900,
+ *   vises i 4:3 med object-cover, så motivet må ligge i den midtre 4:3-sonen)
+ */
+export const NATURFAG_BILDER = {
+  forsidekort: "/images/naturfag/naturfag-kort.svg",
+  banner: "/images/naturfag/naturfag-banner.svg",
+} as const;
 
 import type { CSSProperties } from "react";
 import { slugifyHeading } from "./chapter-scan.ts";
@@ -32,6 +47,9 @@ export type NaturfagKapittel = {
   readonly ingress: string;
   /** Aksentfarge: mørk tone for lyst tema, lys tone for mørkt tema (minst 4,5:1). */
   readonly aksent: { readonly lys: string; readonly mork: string };
+  /** Kortbilde øverst på kapittelkortet på /naturfag. */
+  readonly kortbilde: string;
+  readonly kortbildeAlt: string;
   readonly status: "utkast" | "ferdig";
   /** Har fagtekst på branchen. */
   readonly tekstKlar?: boolean;
@@ -67,6 +85,8 @@ export const NATURFAG_KAPITLER: readonly NaturfagKapittel[] = [
     ingress:
       "Radioaktive stoffer finnes i berggrunnen, i maten og i lufta vi puster inn. I dette kapitlet skal vi forstå hva som skjer i atomkjernen, hvordan vi måler stråling, og hvordan strålingen brukes og vernes mot.",
     aksent: { lys: "#7a5a00", mork: "#f2c94c" },
+    kortbilde: "/images/naturfag/kap07-radioaktivitet-kort.svg",
+    kortbildeAlt: "",
     status: "utkast",
   },
 ] as const;

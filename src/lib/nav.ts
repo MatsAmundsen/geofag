@@ -316,8 +316,8 @@ export const NAT_THEMES = [
     to: "/naturfag/radioaktivitet",
     title: "Radioaktivitet",
     kicker: "Stråling",
-    image: "/images/hero-earth.jpg",
-    alt: "Jorda sett fra lav bane over hav og skyer",
+    image: "/images/naturfag/kap07-radioaktivitet-kort.svg",
+    alt: "",
     blurb:
       "Isotoper, alfa-, beta- og gammastråling, halveringstid og C-14-datering, stråledoser og radon i Norge, og stråling i medisinen.",
     maal: ["KM13882"],
