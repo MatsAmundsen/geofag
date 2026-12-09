@@ -53,7 +53,8 @@ const lagEtiketter = (aar: string, naturfag = false): Lab[][] => [
       : L("datterisotop", 220, 470, { color: GT.datter, size: 14, badge: [220, 470] }),
   ],
   [L("etter 2: 16 igjen, en fjerdedel", ax(2) + 14, ay(0.25) - 18, { color: GT.tekst, size: 13, anchor: "start", at: [ax(2), ay(0.25)], badge: [ax(2) + 40, ay(0.25) - 30] })],
-  [L("etter 3: 8 igjen, en åttendedel", ax(3) + 12, ay(0.125) - 26, { color: GT.tekst, size: 13, anchor: "start", at: [ax(3), ay(0.125)], badge: [ax(3) + 30, ay(0.125) - 40] })],
+  // Høyrestilt ved x = 950, så etiketten ikke kuttes i høyre kant av viewBox (960) (N2, gjelder også Geofag 1).
+  [L("etter 3: 8 igjen, en åttendedel", 950, ay(0.125) - 26, { color: GT.tekst, size: 13, anchor: "end", at: [ax(3), ay(0.125)], badge: [ax(3) + 30, ay(0.125) - 40] })],
   [
     L("etter 4: 4 igjen", ax(4) - 6, ay(0.0625) - 40, { color: GT.tekst, size: 13, anchor: "end", at: [ax(4), ay(0.0625)], badge: [ax(4) - 10, ay(0.0625) - 50] }),
     L("kurven flater ut, men når aldri null", 690, 100, { color: GT.dempet, size: 13, weight: 600, badge: [690, 100] }),
@@ -119,9 +120,9 @@ const lagDef = (aar: string, naturfag = false): Def<S> => ({
         {[1, 0.5, 0.25, 0.125].map((a) => (
           <g key={a}>
             <line x1={AX - 6} x2={AX + AW} y1={r1(ay(a))} y2={r1(ay(a))} stroke={GT.skala} strokeWidth={a === 1 ? 1 : 0.8} strokeDasharray="3 5" opacity={0.5} />
-            <text x={AX - 10} y={r1(ay(a) + 6)} textAnchor="end" fontSize={17} fontWeight={700} fill={GT.skala}>
+            <Aarstall x={AX - 10} y={r1(ay(a) + 6)} naturfag={naturfag} size={17} anchor="end" weight={700} fill={GT.skala}>
               {String(a * 100).replace(".", ",")}
-            </text>
+            </Aarstall>
           </g>
         ))}
         <Aarstall x={AX - 10} y={AY - AH - 22} naturfag={naturfag} size={15} anchor="end" weight={700} fill={GT.skala}>
@@ -180,8 +181,11 @@ function Aarstall({
   fill?: string;
 }) {
   const skala = useContext(FigureScale);
+  // Naturfag: figureFont kan gi 11,98 px etter avrunding; rund opp så teksten er minst 12,0 CSS-piksler (N3).
+  let fs = figureFont(size, skala);
+  if (skala > 0 && fs * skala < 12) fs = Math.ceil((12 / skala) * 10 - 1e-6) / 10;
   return (
-    <text x={x} y={y} textAnchor={anchor} fontSize={naturfag ? figureFont(size, skala) : size} fontWeight={weight} fill={fill}>
+    <text x={x} y={y} textAnchor={anchor} fontSize={naturfag ? fs : size} fontWeight={weight} fill={fill}>
       {children}
     </text>
   );

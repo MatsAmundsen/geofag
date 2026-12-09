@@ -224,8 +224,8 @@ function HalveringSmal({
           <T
             scale={scale}
             x={r1(smx(n))}
-            y={SM.ay + 54}
-            anchor="middle"
+            y={SM.ay + (n === 4 ? 76 : 54)}
+            anchor={n === 4 ? "end" : "middle"}
             size={16}
             weight={600}
             fill={GT.dempet}
@@ -237,7 +237,7 @@ function HalveringSmal({
       <T
         scale={scale}
         x={SM.ax + SM.aw / 2}
-        y={SM.ay + 84}
+        y={SM.ay + 106}
         anchor="middle"
         size={15}
         weight={700}
@@ -315,8 +315,8 @@ function HalveringSmalFigur({
       faser={H_FASER}
       status={hStatus(aar)}
       bilder={H_BILDER}
-      bred="0 0 360 820"
-      smal="0 0 360 820"
+      bred="0 0 360 842"
+      smal="0 0 360 842"
       etiketter={hEtiketter(aar)}
       keys={[
         { text: "morisotop", color: GT.mor, kind: "fill" },
