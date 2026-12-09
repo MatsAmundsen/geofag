@@ -76,7 +76,7 @@ Historien viser hvordan en uventet observasjon kan bli starten på et helt nytt 
 
 ### Innblikk: Stabile isotoper som klimaarkiv
 
-Ikke alle isotoper er radioaktive. Oksygen har for eksempel de stabile isotopene oksygen-16 og oksygen-18. Vann med det lette oksygen-16 fordamper lettest fra havet, og det lette oksygenet anrikes derfor i isbreene. Under istider blir det dermed forholdsvis mer oksygen-18 igjen i havet (Mangerud, 2024). Forskere måler forholdet mellom de to isotopene i kalkskall fra borkjerner i dyphavet og bruker det til å følge vekslingen mellom istider og mellomistider (Mangerud, 2024). Figuren under er hentet fra Geofag 2 og viser hvordan de to isotopene fordeles.
+Ikke alle isotoper er radioaktive. Oksygen har for eksempel de stabile isotopene oksygen-16 og oksygen-18. Vann med det lette oksygen-16 fordamper lettest fra havet, og det lette oksygenet anrikes derfor i isbreene. Under istider blir det dermed forholdsvis mer oksygen-18 igjen i havet (Mangerud, 2024). Forskere måler forholdet mellom de to isotopene i kalkskall fra borkjerner i dyphavet og bruker det til å følge vekslingen mellom istider og mellomistider (Mangerud, 2024). Figuren under viser hvordan de to isotopene fordeles mellom hav og is.
 
 ```widget
 NatOksygenIsotop
