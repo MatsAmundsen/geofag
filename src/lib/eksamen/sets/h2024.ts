@@ -131,7 +131,7 @@ export const h2024: ExamSet = {
       kind: "interaktiv",
       needsFigure: true,
       prompt: "",
-      supplement: "Figuren nedenfor er hentet fra cryo.met.no og viser temperaturfordelingen nedover i bakken for alle år fra 1999 til våren 2023 ved stasjonen Janssonhaugen på Svalbard. Stasjonen ligger 275 moh.\n\n> *Figurplass: temperaturfordeling nedover i bakken ved Janssonhaugen, 1999–2023. Udir har ingen bildetekst eller kildelinje her.*\n\nHvilke påstander nedenfor er sanne og usanne?\n\nDu må lage opptil 4 koblinger\n\n- Permafrosten hadde maksimal dybde på 30 meter i 1999.\n- De laveste temperaturene er målt nær overflaten.\n- Det aktive laget er mindre enn 10 meter tykt.\n- Det har vært en oppvarming til over 90 meters dyp i hele perioden.",
+      supplement: "Figuren nedenfor er hentet fra cryo.met.no og viser temperaturfordelingen nedover i bakken for alle år fra 1999 til våren 2023 ved stasjonen Janssonhaugen på Svalbard. Stasjonen ligger 275 moh.\n\n> *Figurplass: temperaturfordeling nedover i bakken ved Janssonhaugen, 1999–2023.*\n\nHvilke påstander nedenfor er sanne og usanne?\n\nDu må lage opptil 4 koblinger\n\n- Permafrosten hadde maksimal dybde på 30 meter i 1999.\n- De laveste temperaturene er målt nær overflaten.\n- Det aktive laget er mindre enn 10 meter tykt.\n- Det har vært en oppvarming til over 90 meters dyp i hele perioden.",
     },
     {
       number: 17,
