@@ -91,7 +91,7 @@ export const NATURFAG_KAPITLER: readonly NaturfagKapittel[] = [
     aksent: { lys: "#0b5e7a", mork: "#7dd3fc" },
     kortbilde: "/images/naturfag/kap06-bolger-kort.svg",
     kortbildeAlt: "",
-    status: "utkast",
+    status: "ferdig",
   },
   {
     path: "radioaktivitet",
