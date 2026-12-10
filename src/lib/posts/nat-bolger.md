@@ -42,7 +42,7 @@ En bølge begynner alltid med en svingning et sted. Vi ser derfor først på svi
 
 Tenk på en huske som henger i ro. Den stillingen kaller vi **likevektsstillingen**. Når noen gir husken et dytt, svinger den fram og tilbake rundt likevektsstillingen. Avstanden fra likevektsstillingen til husken på et bestemt tidspunkt kaller vi **utslaget**. Det største utslaget til hver side kalles **amplituden** (Ormestad og Hofstad, 2024).
 
-Tiden det tar fra husken er i en ytterstilling til den er tilbake i den samme ytterstillingen, kalles **perioden**, T. Antallet perioder per sekund kalles **frekvensen**, f (Ormestad og Hofstad, 2024). Enheten for frekvens er hertz (Hz), og 1 Hz betyr én svingning per sekund. Frekvensen og perioden er omvendt av hverandre («Frekvens», u.å.):
+**Perioden**, T, er tiden husken bruker fra en ytterstilling til den er tilbake i den samme ytterstillingen. Antallet perioder per sekund kaller vi **frekvensen**, f (Ormestad og Hofstad, 2024). Enheten for frekvens er hertz (Hz), og 1 Hz betyr én svingning per sekund. Frekvensen og perioden er omvendt av hverandre («Frekvens», u.å.):
 
 f = 1/T
 
@@ -60,7 +60,7 @@ Figur 6.1 viser sammenhengen trinn for trinn: fra én svingende hånd, via perio
 NatBolge
 ```
 
-**Bølgelengden**, λ (den greske bokstaven lambda), er avstanden fra ett punkt på bølgen til det nærmeste punktet som er i samme svingetilstand, for eksempel fra en bølgetopp til den neste (Ormestad, 2025). I løpet av én periode flytter bølgen seg nøyaktig én bølgelengde (Grøn, u.å.). Farten til bølgen er derfor bølgelengden delt på perioden. Siden f = 1/T, kan vi skrive
+**Bølgelengden**, λ (den greske bokstaven lambda), er avstanden fra ett punkt på bølgen til det nærmeste punktet i samme svingetilstand. Det kan for eksempel være avstanden fra en bølgetopp til den neste (Ormestad, 2025). I løpet av én periode flytter bølgen seg nøyaktig én bølgelengde (Grøn, u.å.). Farten til bølgen er derfor bølgelengden delt på perioden. Siden f = 1/T, kan vi skrive
 
 v = f · λ
 
@@ -126,7 +126,7 @@ E = h · f
 
 Her er h Plancks konstant, 6,626 · 10⁻³⁴ J/Hz (Hansen og Linder, u.å.). Kvantefysikken viser at fotoner verken er rene bølger eller rene partikler. De viser egenskaper fra begge deler, avhengig av forsøket. Vi kaller det partikkel-bølge-dualitet (Hansen og Linder, u.å.).
 
-For deg som elev på Vg1 er det viktigste poenget dette: Jo høyere frekvensen er, desto mer energi har hvert foton. Det får betydning i underkapitlet om det elektromagnetiske spekteret. Der skal vi se at fotonenergien avgjør om strålingen kan ionisere.
+Det viktigste poenget her er at jo høyere frekvensen er, desto mer energi har hvert foton. Det får betydning i underkapitlet om det elektromagnetiske spekteret, der vi skal se at fotonenergien avgjør om strålingen kan ionisere.
 
 - Hvorfor har et foton med høy frekvens mer energi enn et foton med lav frekvens?
 - Regn ut energien til et foton fra en wifi-ruter med frekvensen 2,4 GHz.
@@ -143,7 +143,7 @@ Det samme gjelder bølger. Lyd blir svakere når den går gjennom luft og vegger
 
 ### Bølgekilder og bølgefronter
 
-En **bølgekilde** er det som svinger og setter i gang bølgen. Det kan være en stein som faller i vannet, en høyttaler eller en antenne. Hvordan energien sprer seg, avhenger av formen på kilden og av hvor mange retninger bølgen kan gå i. Vi tegner ofte bølgene som **bølgefronter**, linjer gjennom alle punkter der bølgen er i samme svingetilstand, for eksempel alle bølgetoppene. Vi skiller mellom tre typer:
+En **bølgekilde** er det som svinger og setter i gang bølgen. Det kan være en stein som faller i vannet, en høyttaler eller en antenne. Hvordan energien sprer seg, avhenger av formen på kilden og av hvor mange retninger bølgen kan gå i. Vi tegner ofte bølgene som **bølgefronter**, altså linjer gjennom alle punkter der bølgen er i samme svingetilstand, for eksempel alle bølgetoppene. Etter formen på bølgefrontene skiller vi mellom tre typer bølger:
 
 | Bølgetype | Hvordan den oppstår | Eksempel |
 |---|---|---|
@@ -159,7 +159,7 @@ Tenk deg en liten kilde som sender like mye energi i alle retninger. Energien fo
 
 I = P / (4π · r²)
 
-Her er P effekten til kilden i watt. Dobler du avstanden, blir arealet fire ganger så stort, og intensiteten blir en firedel. Tredobler du avstanden, blir intensiteten en nidel. Vi sier at intensiteten avtar med kvadratet av avstanden, og kaller sammenhengen **den inverse kvadratloven** (Nave, u.å.). Den gjelder lys, lyd og annen stråling fra en punktkilde (Nave, u.å.). Figur 6.4 viser hvorfor.
+Her er P effekten til kilden i watt. Dobler vi avstanden, blir arealet fire ganger så stort, og intensiteten blir en firedel. Tredobler vi avstanden, blir intensiteten en nidel. Vi sier at intensiteten avtar med kvadratet av avstanden, og kaller sammenhengen **den inverse kvadratloven** (Nave, u.å.). Ordet invers betyr «omvendt». Den gjelder lys, lyd og annen stråling fra en punktkilde (Nave, u.å.). Figur 6.4 viser hvorfor.
 
 ```widget
 NatIntensitet
@@ -167,7 +167,7 @@ NatIntensitet
 
 ### Regneeksempel: lyd fra en høyttaler
 
-En liten høyttaler sender ut lyd med effekten 0,10 W likt i alle retninger. Tallene er konstruert for å vise utregningen. Hva er intensiteten 2,0 m unna?
+En liten høyttaler sender ut lyd med effekten 0,10 W likt i alle retninger. Tallene er konstruert for å vise utregningen. Hva er intensiteten 2,0 m unna? Vi regner først ut arealet av kuleflaten og deler så effekten på det.
 
 I = 0,10 W / (4π · (2,0 m)²) = 0,10 W / 50,3 m² ≈ 0,0020 W/m²
 
@@ -179,7 +179,7 @@ En **basestasjon** er en mast eller en antenne på et tak som mobiltelefonene ko
 
 Den inverse kvadratloven forklarer mye av dette. Den er likevel en forenklet modell for en basestasjon. Antennene sender mest i bestemte retninger, og bygninger og terreng tar opp og reflekterer signalene. Modellen gir derfor en god forklaring på hvorfor signalet avtar, men ikke nøyaktige tall for hvert sted.
 
-Det samme gjelder mobilen din. Den skrur opp sendestyrken automatisk når dekningen er dårlig, fordi den må nå en basestasjon som er langt unna. Med god dekning sender den svakere (DSA, 2026b).
+Mobilen din tilpasser seg også avstanden. Den skrur opp sendestyrken automatisk når dekningen er dårlig, fordi den må nå en basestasjon som er langt unna. Med god dekning sender den svakere (DSA, 2026b).
 
 - Hvorfor kan to personer som står like langt fra den samme masten, likevel måle ulik signalstyrke?
 - Hvorfor er det ikke grunn til å tro at intensiteten fra en basestasjon er lik i alle retninger?
@@ -202,13 +202,15 @@ En blank flate, som et speil eller en stille vannflate, sender alle strålene ti
 
 ### Brytning
 
-Når en bølge går fra ett stoff til et annet der farten er en annen, kan den endre retning. Det kaller vi **brytning** (Holtsmark og Skaar, u.å.). Brytningen skjer fordi farten endres. Frekvensen er den samme på begge sider av grenseflaten, så når farten minker, blir også bølgelengden kortere. Treffer bølgefronten grenseflaten på skrå, kommer den ene enden inn i det nye stoffet først og bremses først. Hele bølgefronten svinger derfor (Holtsmark og Skaar, u.å.). Tenk deg en rekke elever som går arm i arm skrått inn i dyp snø. De som kommer først inn i snøen, går saktere, og hele rekka svinger. Figur 6.6 viser hvordan det skjer.
+Når en bølge går fra ett stoff til et annet der farten er en annen, kan den endre retning. Det kaller vi **brytning** (Holtsmark og Skaar, u.å.). Brytningen skjer fordi farten endres. Frekvensen er den samme på begge sider av grenseflaten, så når farten minker, blir også bølgelengden kortere. Treffer bølgefronten grenseflaten på skrå, kommer den ene enden inn i det nye stoffet først og bremses først. Hele bølgefronten svinger derfor (Holtsmark og Skaar, u.å.).
+
+Tenk deg en rekke elever som går arm i arm skrått inn i dyp snø. De som kommer først inn i snøen, går saktere, og hele rekka svinger. Figur 6.6 viser hvordan det skjer.
 
 ```widget
 NatBrytning
 ```
 
-Hvor mye lys brytes i et stoff, beskrives med **brytningsindeksen**, n. Den er lysfarten i vakuum delt på lysfarten i stoffet, n = c/v. For vann er n = 1,333, og for vanlig kronglass er n = 1,5–1,6 (Skaar, 2019). Lyset går altså omtrent 1,5 ganger saktere i glass enn i vakuum. Det er derfor en blyant ser knekt ut når den står på skrå i et vannglass (Holtsmark og Skaar, u.å.).
+Hvor mye lys brytes i et stoff, beskrives med **brytningsindeksen**, n. Den er lysfarten i vakuum delt på lysfarten i stoffet, n = c/v. For vann er n = 1,333, og for vanlig kronglass er n = 1,5–1,6 (Skaar, 2019). Lyset går altså omtrent 1,5 ganger saktere i glass enn i vakuum. Brytning er også grunnen til at en blyant ser knekt ut når den står på skrå i et vannglass (Holtsmark og Skaar, u.å.).
 
 Vannbølger brytes også. For lange havbølger avhenger farten av vanndypet. Når bølgen kommer inn på grunnere vann, går den saktere og får kortere bølgelengde («Tsunami», u.å.). Kommer bølgefrontene skrått inn mot land, bremses den delen som når grunt vann først. Bølgefrontene svinger da og legger seg mer parallelt med stranda. Det er grunnen til at bølgene som regel ruller rett inn mot stranda, selv om de kom skrått inn ute på havet.
 
@@ -226,7 +228,7 @@ Bøyning forklarer hvorfor du kan høre noen som står rundt et hjørne, selv om
 
 Når en bølge går gjennom et stoff, kan stoffet ta opp noe av energien. Vi kaller det **absorpsjon**. Energien blir som regel til varme. En mikrobølgeovn bruker dette med vilje. Mikrobølger med frekvens rundt 2,45 GHz får vannmolekylene i maten til å bevege seg, og maten blir varm (Myren, u.å.). Vann tar også opp mye infrarød stråling (Holtebekk mfl., u.å.). Ulike stoffer absorberer altså ulike deler av spekteret.
 
-Spredning betyr at bølgen sendes ut i mange retninger når den treffer små ujevnheter eller partikler. Både absorpsjon og spredning gjør at mindre energi når fram i den retningen vi ønsker. For trådløs kommunikasjon betyr det at vegger, møbler og mennesker kan svekke signalet på veien. Wifi har en rekkevidde som som regel er 10–100 meter (Øverby, u.å.-c). Hvor langt signalet når i praksis, avhenger av hva det må gjennom.
+Spredning betyr at bølgen sendes ut i mange retninger når den treffer små ujevnheter eller partikler. Både absorpsjon og spredning gjør at mindre energi når fram i den retningen vi ønsker. For trådløs kommunikasjon betyr det at vegger, møbler og mennesker kan svekke signalet på veien. Wifi har som regel en rekkevidde på 10–100 meter (Øverby, u.å.-c). Hvor langt signalet når i praksis, avhenger av hva det må gjennom.
 
 ### Interferens
 
@@ -252,11 +254,11 @@ Prinsippet er enklest å få til ved lave frekvenser, som brummingen fra vifter 
 
 ## Det elektromagnetiske spekteret
 
-Lys, radiobølger og røntgenstråling ser svært forskjellige ut i hverdagen. Fysisk sett er de likevel samme fenomen: elektromagnetiske bølger. Det som skiller dem, er frekvensen og bølgelengden (Sandstad og Skaar, 2025).
+Lys, radiobølger og røntgenstråling brukes til svært ulike ting i hverdagen. Fysisk sett er de likevel samme fenomen: elektromagnetiske bølger. Det som skiller dem, er frekvensen og bølgelengden (Sandstad og Skaar, 2025).
 
 ### Hva er en elektromagnetisk bølge?
 
-En elektromagnetisk bølge består av et elektrisk felt og et magnetisk felt som svinger vinkelrett på hverandre og på retningen bølgen går i (Ormestad, 2025). Bølgen oppstår når elektrisk ladning akselererer, for eksempel når elektroner svinger fram og tilbake i en antenne (Sandstad og Skaar, 2025). Elektromagnetiske bølger trenger ikke noe stoff. I vakuum går de alle med lysfarten, c = 299 792 458 m/s (Linder og Skaar, 2026). Formelen fra 6.1 gjelder derfor med c i stedet for v:
+En elektromagnetisk bølge består av et elektrisk felt og et magnetisk felt som svinger vinkelrett på hverandre og på retningen bølgen går i (Ormestad, 2025). Bølgen oppstår når elektrisk ladning akselererer, for eksempel når elektroner svinger fram og tilbake i en antenne (Sandstad og Skaar, 2025). Elektromagnetiske bølger trenger ikke noe stoff. I vakuum går de alle med lysfarten, c = 299 792 458 m/s (Linder og Skaar, 2026). Bølgeformelen fra første underkapittel gjelder derfor med c i stedet for v:
 
 c = f · λ
 
@@ -350,7 +352,7 @@ All kommunikasjon, fra vetene til mobilnettet, kan beskrives med tre ledd:
 2. **Informasjonsbæreren** frakter signalet. I trådløs kommunikasjon er det som regel elektromagnetisk stråling, for eksempel radiobølger eller lys.
 3. **Mottakeren** fanger opp signalet og gjør det om til informasjon igjen.
 
-I en radiomottaker velges riktig kanal ved at en krets stilles inn på frekvensen til senderen. Kretsen slipper bare gjennom et smalt område av frekvenser rundt denne («Radio», u.å.). Mange sendere kan derfor bruke lufta samtidig, så lenge de bruker ulike frekvenser.
+I en radiomottaker velges riktig kanal ved at en krets stilles inn på frekvensen til senderen. Kretsen slipper bare gjennom et smalt område av frekvenser rundt den («Radio», u.å.). Mange sendere kan derfor bruke lufta samtidig, så lenge de bruker ulike frekvenser.
 
 ### Bærebølge og modulasjon
 
@@ -381,13 +383,13 @@ For å gjøre et analogt signal digitalt måler vi verdien med jevne mellomrom. 
 NatSampling
 ```
 
-Digitale signaler har en stor fordel. Mottakeren trenger bare å skille mellom noen få verdier, for eksempel 0 og 1. Litt støy på veien gjør derfor ikke noe så lenge mottakeren fortsatt kan skille verdiene. Digital radio i Norge sendes med DAB+, som utnytter frekvensspekteret langt bedre enn FM (Stette, 2024). Norge var tidlig ute med å slukke FM-nettet for de nasjonale radiokanalene. Nordland var først ute, 11. januar 2017, og resten av landet fulgte samme år (NRK, 2017; Stette, 2026).
+Digitale signaler har en stor fordel. Mottakeren trenger bare å skille mellom noen få verdier, for eksempel 0 og 1. Litt støy på veien gjør derfor ikke noe så lenge mottakeren fortsatt kan skille verdiene. Digital radio i Norge sendes med DAB+, som utnytter frekvensspekteret langt bedre enn FM (Stette, 2024). Norge var tidlig ute med å slukke FM-nettet for de nasjonale radiokanalene. Nordland var først, 11. januar 2017, og resten av landet fulgte samme år (NRK, 2017; Stette, 2026).
 
 ### Pakker og protokoller
 
 Når du sender et bilde fra mobilen, sendes det ikke som én lang strøm. Bildet deles opp i mange små **datapakker**. En pakke på internett er typisk mellom 64 og 1500 byte (Øverby, u.å.-b). Hver pakke har en del av informasjonen og i tillegg styringsinformasjon, blant annet adressen til mottakeren og et kontrolltall som avslører feil (Øverby, u.å.-b). Pakkene kan ta ulike veier gjennom nettet, omtrent som postpakker som sorteres på flere postkontorer (Øverby, 2026b).
 
-Reglene for hvordan datamaskiner skal sende og ta imot pakker, kalles **protokoller**. På internett brukes TCP og IP sammen, ofte skrevet TCP/IP. IP sørger for at pakkene finner veien. TCP holder orden på rekkefølgen, oppdager pakker som mangler, og ber avsenderen sende dem på nytt (Øverby, 2025). TCP og IP ble utviklet i USA på 1970-tallet og formelt tatt i bruk i 1983 (Øverby, 2025).
+Reglene for hvordan datamaskiner skal sende og ta imot pakker, kalles **protokoller**. På internett brukes TCP (Transmission Control Protocol) og IP (Internet Protocol) sammen, ofte skrevet TCP/IP. IP sørger for at pakkene finner veien. TCP holder orden på rekkefølgen, oppdager pakker som mangler, og ber avsenderen sende dem på nytt (Øverby, 2025). TCP og IP ble utviklet i USA på 1970-tallet og formelt tatt i bruk i 1983 (Øverby, 2025).
 
 ### Wifi, Bluetooth, NFC og mobilnett
 
@@ -402,7 +404,7 @@ Mange trådløse teknologier finnes side om side i hverdagen. De bruker ulike fr
 
 Kildene er NFC Forum (u.å.), Øverby (u.å.-a; u.å.-c) og Nasjonal kommunikasjonsmyndighet [Nkom] (2019). Hvor langt et mobilsignal når, avhenger av frekvens, terreng og antenne, så tabellen gir ikke et fast tall.
 
-Wifi i 5 GHz-båndet er begrenset til innendørs bruk (Øverby, u.å.-c). **RFID** er en beslektet teknologi. En mikrobrikke i eller på en gjenstand leses av trådløst med radiosignaler. Brikken kan være passiv uten egen strømforsyning, eller aktiv med eget batteri. RFID brukes i AutoPASS-brikker, betalingskort, adgangskontroll og tyverisikring (Rosvold, 2024). NFC er en form for slik kommunikasjon over svært kort avstand. Den ene siden kan også sende energi til den andre, slik at et kort uten batteri kan svare (NFC Forum, u.å.).
+Wifi i 5 GHz-båndet er begrenset til innendørs bruk (Øverby, u.å.-c). **RFID** (radio frequency identification) er en beslektet teknologi. En mikrobrikke i eller på en gjenstand leses av trådløst med radiosignaler. Brikken kan være passiv uten egen strømforsyning, eller aktiv med eget batteri. RFID brukes i AutoPASS-brikker, betalingskort, adgangskontroll og tyverisikring (Rosvold, 2024). NFC (near field communication) er en form for slik kommunikasjon over svært kort avstand. Den ene siden kan også sende energi til den andre, slik at et kort uten batteri kan svare (NFC Forum, u.å.).
 
 ### Frekvenshopping
 
@@ -416,7 +418,7 @@ Ingen kryptering er helt umulig å knekke. Med nok tid og regnekraft kan den i p
 
 ### Innblikk: Mobiltelefon og helse
 
-Mange lurer på om radiobølgene fra mobilen er farlige. DSA skriver at av vanlige trådløse kilder er det egen mobiltelefon holdt mot øret som gir mest eksponering. Nivåene er likevel under grenseverdiene (DSA, 2026b). Ekspertkomiteer og myndigheter vurderer, ut fra den samlede forskningen, at radiosignaler fra trådløs teknologi ikke gir helsefare så lenge nivåene er under grenseverdiene. Det gjelder også ved lang bruk (DSA, 2026b).
+Mange lurer på om radiobølgene fra mobilen er farlige. DSA skriver at egen mobiltelefon holdt mot øret gir mest eksponering av de vanlige trådløse kildene. Nivåene er likevel under grenseverdiene (DSA, 2026b). Ekspertkomiteer og myndigheter vurderer, ut fra den samlede forskningen, at radiosignaler fra trådløs teknologi ikke gir helsefare så lenge nivåene er under grenseverdiene. Det gjelder også ved lang bruk (DSA, 2026b).
 
 Det er ikke lov å selge mobiltelefoner som gir mer enn 2 W/kg opptatt energi i hodet (DSA, 2026b). Varmen du kan kjenne i øret etter en lang samtale, kommer fra batteriet og elektronikken, ikke fra radiosignalene (DSA, 2026b). Radiobølger er ikke-ioniserende og har altfor lite energi per foton til å rive løs elektroner (DSA, 2023a).
 
@@ -533,7 +535,7 @@ d. Hvilken av de tre strålingstypene har størst energi per foton? Begrunn svar
 
 ### 3. Den inverse kvadratloven
 
-a. Intensiteten 1,0 m fra en høyttaler er 0,080 W/m². Hva blir intensiteten 2,0 m og 4,0 m unna, når vi antar at høyttaleren er en punktkilde?
+a. Intensiteten 1,0 m fra en høyttaler er 0,080 W/m². Hva blir intensiteten 2,0 m og 4,0 m unna, når du antar at høyttaleren er en punktkilde?
 
 b. Hvor langt fra høyttaleren må du stå for at intensiteten skal bli en hundredel av verdien ved 1,0 m?
 
@@ -553,7 +555,12 @@ c. En havbølge kommer skrått inn mot en strand. Forklar hvorfor bølgefrontene
 
 ### 5. Modeller intensitet med Python
 
-Programmet under regner ut intensiteten fra en punktkilde ved ulike avstander og skriver den ut som en enkel tekstgraf. Effekten er en valgt verdi.
+Programmet under regner ut intensiteten fra en punktkilde ved ulike avstander og skriver den ut som en enkel tekstgraf. Effekten er en valgt verdi. Du trenger ikke kunne programmere for å lese koden:
+
+- P er effekten i watt, og r er avstanden i meter.
+- Linjen med for gjentar linjene under for hver avstand i listen.
+- Linjen I = P / (4 * math.pi * r**2) er formelen for intensiteten. Her betyr r**2 «r i andre».
+- Linjen med stjerner lager én stjerne for hver 0,01 W/m², så lengden på stjernerekka viser hvor stor intensiteten er.
 
 ```python
 import math
