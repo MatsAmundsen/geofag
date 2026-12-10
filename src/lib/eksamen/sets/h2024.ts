@@ -77,7 +77,7 @@ export const h2024: ExamSet = {
       kind: "interaktiv",
       needsFigure: false,
       prompt: "",
-      supplement: "Hvorfor krysser få orkaner ekvator: ikke lavtrykk / for varmt hav / for svak coriolis / for svak oppdrift / for lite salt.",
+      supplement: "Svært få tropiske orkaner krysser ekvator. Hvilken av påstandene nedenfor forklarer dette fenomenet?\n\n- Det er ikke lavtrykk der.\n- Havtemperaturen er for høy.\n- Corioliseffekten er for svak.\n- Oppdriften der er ikke sterk nok.\n- Havet er for lite salt.",
     },
     {
       number: 10,
@@ -92,7 +92,7 @@ export const h2024: ExamSet = {
       kind: "interaktiv",
       needsFigure: true,
       prompt: "",
-      supplement: "TOA juni 2019 (NASA SVS 31059). Fig. 1a utgående langbølget (85–350 W/m²): høy i varme tropeområder/Sahara, lav ved høye skyer (ITCZ) og polene, lavest Antarktis. Fig. 2a reflektert kortbølget (0–385): lav over hav, høy over skyområder, Sahara, Arktis; Antarktis mørk (polarnatt). Sant/usant: 1 mye reflektert i Antarktis gir kaldt klima og lite utstråling; 2 ingen sammenheng mellom reflektert og utgående; 3 utgående langbølget henger sammen med temperaturen der strålingen sendes ut (toppen av atmosfæren/skytopper); 4 reflektert avhenger av innstråling og mengden høye skyer.",
+      supplement: "I denne oppgaven skal du studere figurer knyttet til strålingsbalanse ved toppen av atmosfæren.\n\nFigurene viser gjennomsnittsverdier for juni 2019.\n\nStuder figurene og bruk det du kan om atmosfærefysikk til å svare på oppgaven nedenfor figurene.\n\nFigur 1a viser utgående langbølget stråling ved toppen av atmosfæren.\n\nFigur 1b viser skalaen til figur 1a forstørret.\n\n> *Figurplass: kart over utgående langbølget stråling.*\n>\n> Figur 1a Utgående langbølget stråling. Hentet 18. februar 2024, fra NASA Scientific Visualization Studio website: https://svs.gsfc.nasa.gov/31059/\n\n> *Figurplass: skala til figur 1a.*\n>\n> Figur 1b Skala for utgående langbølget stråling\n\nFigur 2a viser reflektert solstråling ved toppen av atmosfæren.\n\nFigur 2b viser skalaen til figur 2a forstørret.\n\n> *Figurplass: kart over reflektert solstråling.*\n>\n> Figur 2a Reflektert kortbølget stråling. Hentet 18. februar 2024, fra NASA Scientific Visualization Studio website: https://svs.gsfc.nasa.gov/31059/\n\n> *Figurplass: skala til figur 2a.*\n>\n> Figur 2b Skala for reflektert kortbølget stråling\n\nAvgjør hvilke påstander som er sanne og usanne for juni 2019:\n\nDu må lage opptil 4 koblinger\n\n- Det reflekteres mye solstråling i Antarktis, noe som gjør det svært kaldt, og som fører til at det sendes ut lite langbølget stråling herfra.\n- Det er ingen sammenheng mellom reflektert solstråling og utgående langbølget stråling.\n- Utgående langbølget stråling henger sammen med temperaturen i toppen av atmosfæren.\n- Mengden reflektert solstråling avhenger blant annet av hvor mye solstråling som treffer toppen av atmosfæren, og hvor mye høye skyer vi finner i området.",
     },
     {
       number: 12,
@@ -100,7 +100,7 @@ export const h2024: ExamSet = {
       kind: "interaktiv",
       needsFigure: false,
       prompt: "",
-      supplement: "Global temp synker i tre år og stiger igjen. Årsaker: 1 vulkanutbrudd; 2 mer elliptisk bane; 3 flere solflekker; 4 færre solflekker; 5 evolusjon av planter; 6 platekollisjon; 7 industriaerosoler. Alt: 2+3+7, 1+4+7, 2+3+5+6, 1+3+5.",
+      supplement: "Nedenfor er det listet opp noen årsaker til at klimaet endrer seg.\n\n1. Et kraftig vulkanutbrudd\n2. Milankovic-syklusene – jordens bane er blitt mer elliptisk\n3. Flere solflekker\n4. Færre solflekker\n5. Naturlig evolusjon av nye planter som fanger mer CO₂\n6. To litosfæreplater kolliderer\n7. Industri som har ført til at mer aerosoler har blitt sluppet ut\n\nMarker årsakene som kan forklare en tenkt situasjon der den globale temperaturen synker i en treårsperiode før den stiger igjen.\n\n- Årsak 2, 3 og 7\n- Årsak 1, 4 og 7\n- Årsak 2, 3, 5 og 6\n- Årsak 1, 3 og 5",
     },
     {
       number: 13,
@@ -113,9 +113,9 @@ export const h2024: ExamSet = {
       number: 14,
       title: "permafrost og hengebreer",
       kind: "interaktiv",
-      needsFigure: false,
+      needsFigure: true,
       prompt: "",
-      supplement: "Hengebreer Mont Blanc med permafrost, varmere og mer snø. Velg to naturfarer: infrastruktur forsvinner når breer vokser / steinsprang / tørke ved fjellfoten / isskred.",
+      supplement: "Bildet nedenfor viser hengebreer ved Mont Blanc-massivet sett fra Nord-Italia. Det er permafrost i området som er vist på bildet.\n\n> *Figurplass: bilde av hengebreer ved Mont Blanc-massivet.*\n>\n> Bildekilde: Udir\n\nOmrådet som er vist på bildet, er utsatt for kraftige klimaendringer de siste årene. Dette har ført til økning i temperatur og økt nedbør i form av snø. I denne oppgaven ser vi på naturfarer de neste ti årene.\n\nMarker de to alternativene som viser hvilke naturfarer som kan få økt hyppighet de neste ti årene i dette området:\n\nDu kan velge maksimalt 2 alternativer\n\n- Infrastruktur forsvinner når isbreene vokser\n- Steinsprang\n- Området ved foten av fjellet vil kunne oppleve økt tørke\n- Isskred fra breen",
     },
     {
       number: 15,
@@ -123,7 +123,7 @@ export const h2024: ExamSet = {
       kind: "interaktiv",
       needsFigure: false,
       prompt: "",
-      supplement: "«Global oppvarming kan føre til at polarfront-jetstrømmen …» oftere mindre buktninger / oftere større buktninger / lite endring.",
+      supplement: "Marker alternativet som gjør at setningen nedenfor blir riktig.\n\nGlobal oppvarming kan føre til at polarfront-jetstrømmen ...\n\n- ... oftere får mindre buktninger.\n- ... oftere får større buktninger.\n- ... får lite endring i bølgemønsteret.",
     },
     {
       number: 16,
@@ -131,7 +131,7 @@ export const h2024: ExamSet = {
       kind: "interaktiv",
       needsFigure: true,
       prompt: "",
-      supplement: "Janssonhaugen, Svalbard (78,18°N, 275 moh., 1999–2023, dybde 0–100 m, −25 til +20 °C): sesongsvingning øverst; under ca. 10 m −10 til −15 °C hele perioden; kald kjerne krymper fra ca. 2003; gradvis oppvarming ned mot ca. 70 m; ved 90–100 m nær uendret. Sant/usant: 1 maks dybde permafrost 30 m i 1999; 2 laveste temp nær overflaten; 3 aktivt lag under 10 m; 4 oppvarming til over 90 m dyp i hele perioden.",
+      supplement: "Figuren nedenfor er hentet fra cryo.met.no og viser temperaturfordelingen nedover i bakken for alle år fra 1999 til våren 2023 ved stasjonen Janssonhaugen på Svalbard. Stasjonen ligger 275 moh.\n\n> *Figurplass: temperaturfordeling nedover i bakken ved Janssonhaugen, 1999–2023. Udir har ingen bildetekst eller kildelinje her.*\n\nHvilke påstander nedenfor er sanne og usanne?\n\nDu må lage opptil 4 koblinger\n\n- Permafrosten hadde maksimal dybde på 30 meter i 1999.\n- De laveste temperaturene er målt nær overflaten.\n- Det aktive laget er mindre enn 10 meter tykt.\n- Det har vært en oppvarming til over 90 meters dyp i hele perioden.",
     },
     {
       number: 17,
@@ -146,7 +146,7 @@ export const h2024: ExamSet = {
       kind: "interaktiv",
       needsFigure: true,
       prompt: "",
-      supplement: "Fargede ferskvannsisbiter i saltvann og ferskvann (Glessmer, UiB): venstre glass smeltevann synker, høyre blir liggende under overflaten. Påstander 1 synker i ferskvann; 2 synker i saltvann; 3 kaldt smeltevann tettest; 4 romtemperert saltvann tettest; 5 romtemperert ferskvann tettest. Alt: 1+3, 2+3, 1+4, 2+5.",
+      supplement: "Forestill deg at du får ett glass med saltvann og ett glass med ferskvann. Begge er romtempererte, men du vet ikke hvilket glass som inneholder saltvann, og hvilket som inneholder ferskvann.\n\nDu får to isbiter som er farget med et fargestoff. Isbitene er laget av ferskvann.\n\nEtter en stund ser det ut som på bildet nedenfor, der smeltevann synker mot bunnen i ett av glassene.\n\n> *Figurplass: bilde av to glass med farget smeltevann.*\n>\n> Kilde: Mirjam Glessmer, Geofysisk institutt, UiB\n\nNedenfor finner du ulike påstander tilknyttet forsøket som du ser på bildet ovenfor. Avgjør hvilke som er sanne:\n\n1. Smeltevannet vil synke til bunns i glasset med ferskvann.\n2. Smeltevannet vil synke til bunns i glasset med saltvann.\n3. Det kalde smeltevannet har høyest tetthet.\n4. Det romtempererte saltvannet har høyest tetthet.\n5. Det romtempererte ferskvannet har høyest tetthet.\n\nMarker riktig alternativ:\n\n- Påstand 1 og 3 er sanne.\n- Påstand 2 og 3 er sanne.\n- Påstand 1 og 4 er sanne.\n- Påstand 2 og 5 er sanne.",
     },
     {
       number: 19,
@@ -154,7 +154,7 @@ export const h2024: ExamSet = {
       kind: "interaktiv",
       needsFigure: true,
       prompt: "",
-      supplement: "NAO: SLP-anomali DJF 2022/23 mot 1991–2020 (ERA5, Climate Reanalyzer, −9 til +9 hPa): +6–9 over Grønland/Island, lavere ved Azorene/Middelhavet → negativ NAO. Påstander 1 sterk negativ NAO gir varme fuktige vestavinder i Nord-Europa; 2 vinteren trolig varmere og våtere i Sør-Europa; 3 figuren viser negativ NAO; 4 figuren viser mye varmere på Grønland. Alt: 1+4, 2+4, 2+3, 1+3, 1+2, 3+4.",
+      supplement: "Den nordatlantiske oscillasjonen (NAO) er knyttet til trykkforskjeller mellom Island og Azorene.\n\nNAO-indeksen regnes som positiv hvis trykkforskjellen mellom Island og Azorene er større enn normalt, og NAO-indeksen er negativ hvis trykkforskjellen mellom Island og Azorene er mindre enn normalt.\n\nFiguren nedenfor viser anomalien i midlere lufttrykk ved havnivå for månedene desember 2022 til februar 2023. Trykkverdiene er sammenlignet med normalverdien for de samme månedene i årene 1991–2020. Negative verdier betyr lavere trykk enn normalt og positive verdier betyr høyere trykk enn normalt.\n\n> *Figurplass: kart over anomali i midlere lufttrykk ved havnivå, desember 2022–februar 2023.*\n>\n> Kilde: Climate Reanalyzer (i.d.). [Mean Sea Level Pressure Anomaly hPa]. Climate Change Institute, University of Maine. Hentet 17. februar 2024 fra https://climatereanalyzer.org/\n\nI denne oppgaven skal du vurdere og avgjøre hvilke av disse påstandene som er sanne:\n\n1. En kraftig negativ NAO vil gi varme og fuktige vinder fra vest innover Nord-Europa.\n2. Ut fra figuren kan man si at vinteren 2022–2023 var sannsynlig varmere og våtere i Sør-Europa enn normalt.\n3. Figuren viser at NAO-indeksen vinteren 2022–2023 var negativ.\n4. Figuren viser at det var mye varmere på Grønland vinteren 2022–2023 enn normalt.\n\nMarker riktig alternativ:\n\n- Påstand 1 og 4 er sanne.\n- Påstand 2 og 4 er sanne.\n- Påstand 2 og 3 er sanne.\n- Påstand 1 og 3 er sanne.\n- Påstand 1 og 2 er sanne.\n- Påstand 3 og 4 er sanne.",
     },
     {
       number: 20,
@@ -162,7 +162,7 @@ export const h2024: ExamSet = {
       kind: "skrive",
       needsFigure: true,
       prompt: "REA3043 Geofag 2\nOppgave 20 – sedimentkjerne fra havbunn\nOppgave 20 – sedimentkjerne fra havbunn \n\nI denne oppgaven skal du jobbe med en sedimentkjerne fra grensen mellom Norskehavet og Barentshavet. Sedimentkjernen har fått navnet GS14-190-01PC. \n\n \n\nFigur 1 viser kart i ulik målestokk hvor plasseringen for kjerneprøven er markert. Figur 1a viser også to andre sedimentprøvestasjoner, vi skal ikke jobbe med disse i denne oppgaven.\n\nFigur 2 viser ulike proxydata fra sedimentkjernen GS14-190-01PC.\n\nFigur 3 viser fordeling av planktonmarkører ved ulike typer sjøisdekke i nordområdene. \n\nFigur 1: Kart over forskningsområdet\nFigur 2: Proxydata fra sedimentkjernen\nFigur 3: Planktonmarkører knyttet til ulike sjøisdekker\n\nFigur 1 viser et kart over forskningsområdet. \n\n1a viser dagens topografi og geografi. Stasjoner hvor det er samlet inn havbunnsprøver, er markert med grønne stjerner. Den aktuelle kjerneprøven (GS14-190-01PC) i denne oppgaven er lokalisert i den røde firkanten markert med fig. 1b. Den beige linjen viser maksimal utbredelse av innlandsisen under Weichsel-istiden.\n\n1b er zoomet mer inn mot GS14-190-01PC og viser mer detaljert batymetri (havdybde). Den beige linjen nær 500 meters dyp viser maksimal utbredelse av innlandsisen under Weichsel-istiden. Noe informasjon i figuren er fjernet fordi det ikke er aktuelt i denne oppgaven.\n\nFiguren er hentet 22. juni 2024 hos Knies, J., Köseoğlu, D., Rise, L., Baeten, N., Bellec, V. K., Bøe, R., … Belt, S. T. (2018). «Nordic Seas polynyas and their role in preconditioning marine productivity during the Last Glacial Maximum». Nature Communications, 9(1), 3959. https://doi.org/10.1038/s41467-018-06252-8 og er redigert av Utdanningsdirektoratet.\n\nForrige\nPDF\n\tSide 1 av 3\nNeste\n\nDu ser i figur 1a og b at kjerneprøven er tatt like utenfor der det var maksimal isutbredelse under siste istid (LGM). \n\na) Gjør rede for hva forskere kan finne ut ved å ta en sedimentprøve fra havbunnen fra posisjonen der sedimentprøve GS14-190-01PC er hentet.",
-      supplement: "- Fig. 2 (16–32 ka, LGM ca. 19,8–26,5 ka): a) planktisk δ¹⁸O (akse omvendt) høy ca. 4,8–5,2 under LGM, lav ca. 2,5–3,5 (min ca. 2,4 ved ca. 17 ka) etter, også lavmål ca. 29–30 ka; b) sedimentasjonsrate høy ca. 60–100 cm/kyr under/før LGM, «Glacial growth»; c) IP25 høy ca. 2–7 ng/g under LGM, 0–2 ellers; d) dinosterol (plankton) topper ca. 60–90 under LGM.\n- Fig. 3 (IP25 / plankton): permanent flerårsis −/−; varig is vår/sommer ++/+−; stabil iskant/polynya +++/+++; sesongis +−/++; isfritt −/+++.\n- b) Forklar hva som skjer med isutbredelsen når δ¹⁸O er lavest (fig. 2a).\n- c) Studer fig. 2 og 3, velg minst to perioder og gjør kort rede for sjøisforholdene.",
+      supplement: "> *Figurplass: Figur 2: proxydata fra sedimentkjernen, fire grafer (a–d).*\n>\n> Figurtekst figur 2:\n>\n> Det er fire grafer i figuren. Den nederste grafen er markert med a, den nest nederste med b, deretter med c, og den øverste er markert med d.\n>\n> a δ¹⁸O-innholdet i en kaldtvannsforaminifer som man finner i havbunnssedimentene. Benevning er gitt i ‰.\n>\n> b Sedimentasjonsrate beregnet av modeller. Benevning er gitt i antall cm per tusen år.\n>\n> c IP₂₅-konsentrasjon i havbunnssedimentene. IP₂₅ dannes av mikroalger som lever i sjøis. Benevning er gitt i antall nanogram per gram sediment.\n>\n> d Dinosterol-konsentrasjon i havbunnssedimentene. Mengden dinosterol sier noe om hvor mye plankton det har vært i havmassene. Benevning er gitt i antall nanogram per gram sediment.\n>\n> LGM = Large Glacial Maximum, altså den perioden hvor isutbredelsen var på sitt største.\n\n> *Figurplass: Figur 3: planktonmarkører knyttet til ulike sjøisdekker.*\n>\n> Figuren er hentet 22. juni 2024 fra Belt, S. T., & Müller, J. (2013). «The Arctic sea ice biomarker IP₂₅: A review of current understanding, recommendations for future research and applications in palaeo sea ice reconstructions». Quaternary Science Reviews, 79, 9–25. https://doi.org/10.1016/j.quascirev.2012.12.001 og modifisert av Utdanningsdirektoratet.\n>\n> Figurtekst figur 3: Figuren ovenfor viser hvordan ulike sjøisdekker gir ulike blandinger i havbunnssedimentene. Isalger er markert i lyseblå farge, løsmasser som er transportert av is, med svart farge, oppblomstring av planteplankton i overflaten med grønnfarge, mens algerester (døde alger) som synker mot bunnen, også er i blått og grønt.\n\nFigur 2a viser hvordan nivåene av δ¹⁸O varierer med alderen på sedimentene fra kjerneprøven GS14-190-01PC.\n\nb) Forklar hva som skjer med isutbredelsen i området når δ¹⁸O-verdiene er lavest.\n\nc) Studer figur 2 og 3. Velg minst to ulike tidsperioder. Gjør kort rede for sjøisforholdene i de valgte tidsperiodene.",
     },
     {
       number: 21,
