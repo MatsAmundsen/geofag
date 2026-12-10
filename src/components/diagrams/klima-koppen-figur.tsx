@@ -1,5 +1,5 @@
 /**
- * Figur 4.10 (geografi kap. 4, «Temperatur og vann virker sammen»): Köppens fem hovedgrupper på et virkelig verdenskart.
+ * Figur 4.12 (geografi kap. 4, «Temperatur og vann virker sammen»): Köppens fem hovedgrupper på et virkelig verdenskart.
  *
  * Kartdata: Beck mfl. (2023), Köppen–Geiger 1991–2020, CC BY 4.0, via Wikimedia Commons. De 30 klassene er slått
  * sammen til hovedgruppene A–E og omprojisert til Equal Earth (se public/images/koppen-verden-grupper-beck-1991-2020.lisens.txt

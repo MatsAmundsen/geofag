@@ -1,5 +1,5 @@
 /**
- * Figur 4.7 (geografi kap. 4, «Orografisk nedbør»): nedbør når fjell løfter fuktig luft.
+ * Figur 4.9 (geografi kap. 4, «Orografisk nedbør»): nedbør når fjell løfter fuktig luft.
  *
  * Et konstruert tverrsnitt fra Atlanterhavet over Vestlandet og fjellet til en tørr dal på Østlandet.
  * Vestavind fører fuktig luft inn mot kysten. Fjellet tvinger lufta opp (losiden), lufta utvider seg og avkjøles

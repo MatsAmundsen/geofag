@@ -7,6 +7,7 @@
  * og Marin grense også i kapittel 5. Bør gjennomgås av Pedagog.
  * Tillegg 5.12.2026 (indre krefter, PR feat/geografi-indre-krefter-oppgradering): sju begreper for dyphavsgrop,
  * seismiske bølger, etterskjelv, silika og pyroklastisk strøm, og Landhevning også i kapittel 2. Bør gjennomgås av Pedagog.
+ * Tillegg 10.12.2026 (klima, PR feat/geografi-klima-coriolis-kyst): Corioliseffekten og Monsun. Bør gjennomgås av Pedagog.
  * Rediger bare etter avtale med Pedagog. Testen geografi-seksjon.test.ts krever at hver forklaring
  * står ordrett i Begreper-tabellen i kapitlet.
  */
@@ -47,6 +48,7 @@ export const GEOGRAFI_BEGREPSREGISTER: readonly GeografiRegisterBegrep[] = [
   { begrep: "Brundtland-definisjonen", forklaring: "Definisjonen av bærekraftig utvikling knyttet til rapporten Vår felles framtid.", kapitler: ["baerekraft"] },
   { begrep: "Bærekraftig utvikling", forklaring: "Å dekke dagens behov uten å ødelegge framtidige generasjoners muligheter.", kapitler: ["baerekraft"] },
   { begrep: "Bærekraftsmål", forklaring: "FNs 17 mål som inngår i 2030-agendaen.", kapitler: ["baerekraft"] },
+  { begrep: "Corioliseffekten", forklaring: "Avbøyning av luft i bevegelse over den roterende jorda, mot høyre på nordlig og mot venstre på sørlig halvkule.", kapitler: ["klima"] },
   { begrep: "Delta", forklaring: "Avsetning der en elv møter en innsjø eller havet.", kapitler: ["landskap"] },
   { begrep: "Demografi", forklaring: "Læren om befolkningers størrelse, sammensetning og endring.", kapitler: ["befolkning"] },
   { begrep: "Demografisk overgang", forklaring: "Modell for endring fra høye til lave fødsels- og dødsrater.", kapitler: ["befolkning"] },
@@ -160,6 +162,7 @@ export const GEOGRAFI_BEGREPSREGISTER: readonly GeografiRegisterBegrep[] = [
   { begrep: "Metamorf bergart", forklaring: "Bergart omdannet i fast tilstand, uten å smelte.", kapitler: ["indre-krefter"] },
   { begrep: "Migrasjon", forklaring: "Flytting bort fra vanlig bosted, innenfor et land eller over en landegrense.", kapitler: ["migrasjon"] },
   { begrep: "Miljøkatastrofe", forklaring: "En alvorlig hendelse med omfattende miljøskade og samfunnsmessige følger.", kapitler: ["naturfare"] },
+  { begrep: "Monsun", forklaring: "Vind som skifter retning med årstida, drevet av at land og hav varmes og kjøles ulikt.", kapitler: ["klima"] },
   { begrep: "Morene", forklaring: "Materiale avsatt av en bre, eller en landform av slikt materiale.", kapitler: ["landskap"] },
   { begrep: "Motstandskraft eller resiliens", forklaring: "Evnen til å håndtere påkjenninger, tilpasse seg og gjenopprette viktige funksjoner.", kapitler: ["naturfare"] },
   { begrep: "Målestokk", forklaring: "Forholdet mellom avstand på kartet og tilsvarende avstand i terrenget.", kapitler: ["verktoy"] },

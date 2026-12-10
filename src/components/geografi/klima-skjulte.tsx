@@ -125,7 +125,7 @@ export function GeografiTemperaturserie() {
 export function GeografiNesbyenLokator() {
   return (
     <figure className="my-6 space-y-3">
-      <h3 className="font-semibold">Figur 4.15 – Hvor ligger Nesbyen?</h3>
+      <h3 className="font-semibold">Figur 4.17 – Hvor ligger Nesbyen?</h3>
       <GeografiDatakart
         data={nesbyen as GeoJsonObject}
         center={[60.57, 9.1]}
@@ -174,7 +174,7 @@ export function GeografiBangladeshLokator() {
   return (
     <figure aria-labelledby={id} className="geo-lys-flate my-8 space-y-3 rounded-xl border p-4">
       <h3 id={id} className="text-xl font-semibold">
-        Figur 4.16 – Hvor ligger Bangladesh?
+        Figur 4.18 – Hvor ligger Bangladesh?
       </h3>
       <div className="grid gap-3 sm:grid-cols-[2fr_1fr]">
         <svg

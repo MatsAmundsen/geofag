@@ -71,7 +71,7 @@ export function GeografiKlimadiagram() {
 }
 
 export function GeografiKlimaScenario() {
-  return <Diagram title="To kvalitative utslippsscenarioer og en forsterkende tilbakekopling" heading="Figur 4.14 – Valg endrer utviklingen"
+  return <Diagram title="To kvalitative utslippsscenarioer og en forsterkende tilbakekopling" heading="Figur 4.16 – Valg endrer utviklingen"
     caption="Dette er kvalitative årsakskjeder, ikke temperaturkurver eller beregnede IPCC-baner. Lavere framtidige utslipp gir mindre oppvarming enn høyere utslipp. Tilbakekoplingen nederst viser hvordan tap av reflekterende snø og is kan forsterke oppvarming. Hvert scenario har usikkerhet, og ingen sannsynlighet for politiske valg er angitt (IPCC, 2023; Lindsey, 2009)." viewBox="0 0 900 440" wide scroll>
     {(m) => <>
       {[{ x: 35, name: "Lavere utslipp", next: "Mindre tilleggsoppvarming", color: C.teal }, { x: 465, name: "Høyere utslipp", next: "Større tilleggsoppvarming", color: C.warm }].map(({ x, name, next, color }) => <g key={name}>
