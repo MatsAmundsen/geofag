@@ -395,9 +395,11 @@ export function nivaa(v: number, [lav, hoy]: [string, string]) {
  * Smal figur? Måler bredden på omslaget (ikke vinduet), så figuren bytter til mobiloppsett
  * (nummererte merker, stablet layout) når selve figuren er smalere enn NARROW_FIGURE_PX.
  */
-export function useFigurSmal(): [ReturnType<typeof useBoxWidth<HTMLDivElement>>[0], boolean] {
+export function useFigurSmal(
+  grense: number = NARROW_FIGURE_PX,
+): [ReturnType<typeof useBoxWidth<HTMLDivElement>>[0], boolean] {
   const [ref, width] = useBoxWidth<HTMLDivElement>();
   const smallWindow = useNarrow();
   const inner = width - (smallWindow ? 18 : 42);
-  return [ref, width > 0 ? inner < NARROW_FIGURE_PX : smallWindow];
+  return [ref, width > 0 ? inner < grense : smallWindow];
 }

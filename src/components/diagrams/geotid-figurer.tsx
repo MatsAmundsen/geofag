@@ -672,17 +672,71 @@ function aarTekst(aar: number) {
 }
 const brok = (n: number) => (n === 0 ? "alt" : `1/${2 ** n}`);
 
-export function HalveringstidFigur({ heading = "Halveringstid: hvor mye er igjen?" }: { heading?: string }) {
+/** Hevet skrift for n i «(1/2)ⁿ». */
+const HEVET = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+const hevet = (n: number) => String(n).replace(/\d/g, (d) => HEVET[Number(d)]);
+/** Tall med desimalkomma og så mange desimaler som trengs (0,0625). */
+const desimal = (v: number) => String(Math.round(v * 1e4) / 1e4).replace(".", ",");
+const HT_ANTALL = [16, 64, 256] as const;
+const HT_MALT = "#7dd3fc";
+
+/** Liten deterministisk PRNG (mulberry32). Samme frø gir samme forsøk på server og klient. */
+function htPrng(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * Ett forsøk med tilfeldig henfall: for hver kjerne trekkes det i hvert halveringstid-steg om den henfaller
+ * (sannsynlighet ½). Svaret er antall steg kjernen overlever (9 = overlever alle åtte stegene i figuren).
+ */
+function htForsok(antall: number, seed: number): number[] {
+  const r = htPrng(seed);
+  return Array.from({ length: antall }, () => {
+    let steg = 1;
+    while (steg <= 8 && r() >= 0.5) steg += 1;
+    return steg;
+  });
+}
+
+export function HalveringstidFigur({
+  heading = "Halveringstid: hvor mye er igjen?",
+  tilfeldig = false,
+  seed = 1,
+}: {
+  heading?: string;
+  /** Viser bryteren «Jevn modell / Tilfeldig henfall» (naturfag). Standard av: figuren er som før. */
+  tilfeldig?: boolean;
+  /** Frøet for første forsøk i tilfeldig modus. Fast standard, så server og klient tegner det samme. */
+  seed?: number;
+}) {
   const [n, setN] = useState(0);
   const [step, setStep] = useState(1);
+  const [modell, setModell] = useState(1);
+  const [antallValg, setAntallValg] = useState(3);
+  const [frø, setFrø] = useState(seed);
   const [wrapRef, small] = useFigurSmal();
+  const tilf = tilfeldig && modell === 2;
+  const antall = HT_ANTALL[antallValg - 1];
+  const forsok = tilf ? htForsok(antall, frø) : null;
+  const igjenMalt = (k: number) => (forsok ? forsok.filter((liv) => liv > k).length : 0);
   const m = HT_METODER[step - 1];
   const igjen = N_ATOM / 2 ** n;
   const aar = n * m.aar;
   const prosent = 100 / 2 ** n;
   const forGammel = aar > JORD_AAR;
-  const status =
-    m.aar === 5730 && n === 8
+  const teori = `Teoretisk: ${antall} · (1/2)${hevet(n)} = ${desimal(antall / 2 ** n)}`;
+  const status = tilf
+    ? n === 0
+      ? `Tilfeldig henfall med ${antall} kjerner. Hver kjerne har sannsynligheten ½ for å henfalle i hver halveringstid. Dra i skyveren, og trykk «Nytt forsøk» for å trekke på nytt.`
+      : `Etter ${n} halveringstid${n > 1 ? "er" : ""} er ${igjenMalt(n)} av ${antall} kjerner igjen i dette forsøket. ${teori}. Med ${m.knapp.toLowerCase()} er det ${aarTekst(aar)}.`
+    : m.aar === 5730 && n === 8
       ? "Etter 8 halveringstider (ca. 46 000 år) er bare ca. 0,4 % igjen. Derfor er grensen for C-14-datering ca. 50 000 år."
       : n === 0
       ? `Et nytt mineral med ${m.mor}: Bare morisotop, ingen datterisotop ennå. Halveringstiden for ${m.knapp.toLowerCase()} er ${m.tekst}.`
@@ -696,14 +750,50 @@ export function HalveringstidFigur({ heading = "Halveringstid: hvor mye er igjen
   const gx = (k: number) => n1(g.x + (k / 8) * g.w);
   const gy = (f: number) => n1(g.y + g.h - f * g.h);
   const kurve = Array.from({ length: 81 }, (_, k) => `${gx(k / 10)} ${gy(2 ** -(k / 10))}`).join(" L");
+  const keys: Key[] = [
+    { text: `Morisotop ${m.mor}`, color: "#f0b27a", kind: "fill" },
+    { text: `Datterisotop ${m.datter}`, color: C.teal, kind: "fill" },
+  ];
+  if (tilf) keys.push({ text: "målt (tilfeldig)", color: HT_MALT, kind: "dot" }, { text: "teoretisk", color: "#f0b27a", kind: "line" });
   return (
     <div ref={wrapRef}>
       <IsbreFigur
-        title="Halveringstid: 256 atomer av en morisotop brytes ned til datterisotop. Etter hver halveringstid er halvparten av det som var igjen, brutt ned. Kurven til høyre viser andelen som er igjen"
+        title={
+          tilf
+            ? `Tilfeldig henfall: ${antall} atomkjerner av en morisotop. I hver halveringstid henfaller hver kjerne med sannsynligheten ½. Etter ${n} halveringstider er ${igjenMalt(n)} av ${antall} igjen i dette forsøket, mens modellen gir ${desimal(antall / 2 ** n)}. Kurven til høyre viser de målte punktene som sirkler og den teoretiske kurven som strek`
+            : "Halveringstid: 256 atomer av en morisotop brytes ned til datterisotop. Etter hver halveringstid er halvparten av det som var igjen, brutt ned. Kurven til høyre viser andelen som er igjen"
+        }
         heading={heading}
         caption="Dra i skyveren og se hvordan mengden morisotop halveres for hver halveringstid. Mengden avtar stadig langsommere, så halveringstiden er ikke halve tiden det tar før alt er borte. Velg metode for å se hvor mange år det tilsvarer."
         toolbar={
           <>
+            {tilfeldig ? (
+              <div className="flex w-full flex-wrap items-center gap-x-4 gap-y-2">
+                <StegRamme small={small}>
+                  <StegVelger labels={["Jevn modell", "Tilfeldig henfall"]} step={modell} onStep={setModell} label="Modell" />
+                </StegRamme>
+                {tilf ? (
+                  <>
+                    <span className="inline-flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-semibold text-muted-foreground" aria-hidden="true">
+                        Antall kjerner
+                      </span>
+                      <StegRamme small={small}>
+                        <StegVelger labels={HT_ANTALL.map(String)} step={antallValg} onStep={setAntallValg} label="Antall kjerner" />
+                      </StegRamme>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setFrø(Math.floor(Math.random() * 2147483647) + 1)}
+                      aria-label={`Nytt forsøk: ${heading}`}
+                      className={`rounded-full border border-border/80 bg-muted/60 px-2.5 py-1 font-semibold text-foreground hover:bg-muted ${small ? "text-sm" : "text-xs"}`}
+                    >
+                      ↻ Nytt forsøk
+                    </button>
+                  </>
+                ) : null}
+              </div>
+            ) : null}
             <StegRamme small={small}>
               <StegVelger labels={HT_METODER.map((x) => x.knapp)} step={step} onStep={setStep} label="Velg metode" />
             </StegRamme>
@@ -715,20 +805,91 @@ export function HalveringstidFigur({ heading = "Halveringstid: hvor mye er igjen
               value={n}
               onChange={setN}
               valueLabel={String(n)}
-              valueText={`${n} ${n === 1 ? "halveringstid" : "halveringstider"}, ${brok(n)} igjen`}
+              valueText={
+                tilf
+                  ? `${n} ${n === 1 ? "halveringstid" : "halveringstider"}, ${igjenMalt(n)} av ${antall} igjen`
+                  : `${n} ${n === 1 ? "halveringstid" : "halveringstider"}, ${brok(n)} igjen`
+              }
             />
           </>
         }
         status={status}
-        keys={[
-          { text: `Morisotop ${m.mor}`, color: "#f0b27a", kind: "fill" },
-          { text: `Datterisotop ${m.datter}`, color: C.teal, kind: "fill" },
-        ]}
-        notes={["Modell med 256 atomer", "Et lukket system: ingen isotoper inn eller ut"]}
+        keys={keys}
+        notes={
+          tilf
+            ? [`Modell med ${antall} atomer`, "Hver kjerne henfaller med sannsynligheten ½ per halveringstid", "Et lukket system: ingen isotoper inn eller ut"]
+            : ["Modell med 256 atomer", "Et lukket system: ingen isotoper inn eller ut"]
+        }
         viewBox="0 0 960 470"
         narrowViewBox="0 0 480 860"
       >
-        {({ scale }) => (
+        {({ scale }) =>
+          forsok ? (
+            <g data-figur="halveringstid" data-n={n} data-step={step} data-modell="tilfeldig" data-antall={antall} data-igjen={igjenMalt(n)}>
+              <rect x={grid.x - 10} y={grid.y - 10} width={16 * grid.cell + 20} height={16 * grid.cell + 20} rx="10" fill="#141d24" />
+              <g data-nocheck="">
+                {forsok.map((liv, k) => {
+                  const side = Math.round(Math.sqrt(antall));
+                  const celle = (16 * grid.cell) / side;
+                  const mor = liv > n;
+                  const cx = n1(grid.x + (k % side) * celle + celle / 2);
+                  const cy = n1(grid.y + Math.floor(k / side) * celle + celle / 2);
+                  return (
+                    <circle
+                      key={k}
+                      cx={cx}
+                      cy={cy}
+                      r={n1(celle * (mor ? 0.36 : 0.28))}
+                      fill={mor ? "#f0b27a" : C.teal}
+                      opacity={mor ? 1 : 0.75}
+                      stroke={antall < 256 ? P.halo : undefined}
+                      strokeWidth={antall < 256 ? 2 : undefined}
+                    />
+                  );
+                })}
+              </g>
+              {/* kurve: teoretisk strek og målte punkter */}
+              <rect x={g.x} y={g.y} width={g.w} height={g.h} fill="#141d24" />
+              {[0.25, 0.5, 0.75, 1].map((f) => (
+                <line key={f} x1={g.x} y1={gy(f)} x2={g.x + g.w} y2={gy(f)} stroke={C.dim} strokeWidth="1" />
+              ))}
+              <path d={`M${kurve}`} fill="none" stroke="#f0b27a" strokeWidth="3" />
+              <line x1={gx(n)} y1={g.y} x2={gx(n)} y2={g.y + g.h} stroke={C.fg} strokeWidth="1.5" strokeDasharray="4 4" />
+              {Array.from({ length: n + 1 }, (_, k) => (
+                <circle
+                  key={k}
+                  cx={gx(k)}
+                  cy={gy(igjenMalt(k) / antall)}
+                  r={k === n ? 8 : 6}
+                  fill={k === n ? HT_MALT : "#141d24"}
+                  stroke={HT_MALT}
+                  strokeWidth="2.5"
+                />
+              ))}
+              <line x1={g.x} y1={g.y + g.h} x2={g.x + g.w} y2={g.y + g.h} stroke={C.muted} strokeWidth="2" />
+              <line x1={g.x} y1={g.y} x2={g.x} y2={g.y + g.h} stroke={C.muted} strokeWidth="2" />
+              {[0, 2, 4, 6, 8].map((k) => (
+                <T key={k} x={gx(k)} y={g.y + g.h + 26} scale={scale} anchor="middle" size={14} fill={C.muted}>
+                  {k}
+                </T>
+              ))}
+              <T x={g.x - 10} y={g.y + 6} scale={scale} anchor="end" size={14} fill={C.muted}>
+                100 %
+              </T>
+              <T x={g.x - 10} y={gy(0.5) + 5} scale={scale} anchor="end" size={14} fill={C.muted}>
+                50 %
+              </T>
+              <T x={g.x + g.w / 2} y={g.y + g.h + 54} scale={scale} anchor="middle" size={14} fill={C.muted}>
+                Antall halveringstider
+              </T>
+              <T x={g.x + g.w} y={g.y - 38} scale={scale} anchor="end" size={16} weight={800} fill={HT_MALT}>
+                {`Igjen: ${igjenMalt(n)} av ${antall}`}
+              </T>
+              <T x={g.x + g.w} y={g.y - 14} scale={scale} anchor="end" size={15} weight={700} fill="#f0b27a">
+                {teori}
+              </T>
+            </g>
+          ) : (
           <g data-figur="halveringstid" data-n={n} data-step={step}>
             <rect x={grid.x - 10} y={grid.y - 10} width={16 * grid.cell + 20} height={16 * grid.cell + 20} rx="10" fill="#141d24" />
             <g data-nocheck="">
@@ -768,7 +929,8 @@ export function HalveringstidFigur({ heading = "Halveringstid: hvor mye er igjen
               {`Igjen: ${n === 0 ? "alt" : brok(n)}`}
             </T>
           </g>
-        )}
+          )
+        }
       </IsbreFigur>
     </div>
   );

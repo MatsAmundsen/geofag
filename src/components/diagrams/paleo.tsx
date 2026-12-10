@@ -455,11 +455,16 @@ export function Sommersol65NDiagram() {
  * 3. OxygenIsotopeDiagram
  * Forklarer δ¹⁸O i is vs i marine sedimenter (foraminiferer).
  */
-export function OxygenIsotopeDiagram() {
+export function OxygenIsotopeDiagram({
+  heading = "δ¹⁸O: Samme isotop, to motsatte arkiver",
+}: {
+  /** Valgfri overskrift (naturfag bruker sin egen). Standard er Geofag 2-overskriften. */
+  heading?: string;
+} = {}) {
   return (
     <Diagram
       title="Oksygenisotoper (δ¹⁸O): fraksjonering og to motsatte arkiver i is og havbunn"
-      heading="δ¹⁸O: Samme isotop, to motsatte arkiver"
+      heading={heading}
       caption="Vann med lett oksygen (¹⁶O) fordamper lettere fra havet enn vann med tung oksygen (¹⁸O). Når skyer driver mot polene, regner det tunge ¹⁸O ut først. Under en istid blir det lette ¹⁶O-vannet låst i enorme innlandsisdekker på land. Dette skaper to motsatte arkivsignaler: 1) Iskjernene i Antarktis og på Grønland får ekstra lav δ¹⁸O (mye lett ¹⁶O). 2) Havet tømmes for ¹⁶O og blir anriket på tung ¹⁸O, slik at kalkskall (foraminiferer) i havbunnen får høy δ¹⁸O. Huskeregel: Lav δ¹⁸O i is = kaldt. Høy δ¹⁸O i havbunn = kaldt."
       viewBox="0 0 900 480"
     >

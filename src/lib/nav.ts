@@ -4,6 +4,7 @@ export const NAV_HUB = [
   { to: "/geofag-1", label: "Geofag 1" },
   { to: "/geofag-2", label: "Geofag 2" },
   { to: "/geografi", label: "Geografi" },
+  { to: "/naturfag", label: "Naturfag" },
   { to: "/poster", label: "Poster" },
 ] as const;
 
@@ -289,6 +290,7 @@ export const NAV_GEO = [
   { to: "/geografi/befolkning", label: "Befolkning" },
   { to: "/geografi/migrasjon", label: "Migrasjon" },
   { to: "/geografi/feltarbeid", label: "Felt" },
+  { to: "/naturfag", label: "Naturfag" },
   { to: "/geografi/begreper", label: "Begreper" },
   { to: "/poster", label: "Poster" },
 ] as const;
@@ -302,13 +304,48 @@ export const NAV_GEO_GROUPS: readonly NavGroup[] = [
   { label: "Ressurser og bærekraft", items: NAV_GEO.slice(7, 9) },
   { label: "Samfunn", items: NAV_GEO.slice(9, 12) },
   { label: "Feltarbeid", items: NAV_GEO.slice(12, 13) },
-  { label: "Annet", items: NAV_GEO.slice(13) },
+  { label: "Naturfag", items: NAV_GEO.slice(13, 14) },
+  { label: "Annet", items: NAV_GEO.slice(14) },
+];
+
+/** Naturfag Vg1 (NAT01-05) — kapittelkort/CMS-poster. Metadata for sidene står i naturfag-kapitler.ts. */
+export const NAT_THEMES = [
+  {
+    slug: "nat-radioaktivitet",
+    pathSlug: "radioaktivitet",
+    to: "/naturfag/radioaktivitet",
+    title: "Radioaktivitet",
+    kicker: "Stråling",
+    image: "/images/naturfag/kap07-radioaktivitet-kort.svg",
+    alt: "",
+    blurb:
+      "Isotoper, alfa-, beta- og gammastråling, halveringstid og C-14-datering, stråledoser og radon i Norge, og stråling i medisinen.",
+    maal: ["KM13882"],
+    status: "utkast" as const,
+  },
+] as const;
+
+export const NAV_NAT = [
+  { to: "/", label: "Forside" },
+  { to: "/naturfag", label: "Oversikt" },
+  { to: "/naturfag/radioaktivitet", label: "Radioaktivitet" },
+  { to: "/geografi", label: "Geografi" },
+  { to: "/poster", label: "Poster" },
+] as const;
+
+export const NAV_NAT_ROWS = [NAV_NAT] as const;
+
+export const NAV_NAT_GROUPS: readonly NavGroup[] = [
+  { label: "Start", items: NAV_NAT.slice(0, 2) },
+  { label: "Kapitler", items: NAV_NAT.slice(2, 3) },
+  { label: "Annet", items: NAV_NAT.slice(3) },
 ];
 
 export function navGroupsForPath(pathname: string): readonly NavGroup[] {
   if (pathname === "/") return NAV_HUB_GROUPS;
   if (pathname.startsWith("/geofag-1")) return NAV_GF1_GROUPS;
   if (pathname.startsWith("/geografi")) return NAV_GEO_GROUPS;
+  if (pathname.startsWith("/naturfag")) return NAV_NAT_GROUPS;
   return NAV_GF2_GROUPS;
 }
 
@@ -319,6 +356,7 @@ export function navForPath(pathname: string) {
   if (pathname === "/") return NAV_HUB;
   if (pathname.startsWith("/geofag-1")) return NAV_GF1;
   if (pathname.startsWith("/geografi")) return NAV_GEO;
+  if (pathname.startsWith("/naturfag")) return NAV_NAT;
   return NAV_GF2;
 }
 
@@ -328,6 +366,9 @@ export function brandForPath(pathname: string) {
   }
   if (pathname.startsWith("/geografi")) {
     return { title: "Geografi", sub: "Sted, landskap og samfunn" };
+  }
+  if (pathname.startsWith("/naturfag")) {
+    return { title: "Naturfag", sub: "Vg1 studieforberedende" };
   }
   if (
     pathname.startsWith("/geofag-2") ||
@@ -820,7 +861,9 @@ export function allThemePaths(): string[] {
     ...GF2_THEMES.map((t) => t.to),
     ...KLIMA_SUBTHEMES.map((t) => t.to),
     ...GEO_THEMES.map((t) => t.to),
+    ...NAT_THEMES.map((t) => t.to),
     "/geografi",
+    "/naturfag",
     "/tema/kryosfare",
     "/tema/klima/jetstrommer-atmosfaeriske-elver",
   ];
