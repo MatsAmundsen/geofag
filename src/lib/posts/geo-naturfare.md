@@ -130,7 +130,7 @@ Figur 5.7 lar deg følge denne kjeden i seks trinn, fra leiren avsettes i sjøen
 
 **Flom** er forholdsvis stor vannføring i et vassdrag, som kan føre til oversvømmelser og erosjon. **Vannføring** er volumet av vann som passerer et punkt per tidsenhet, ofte angitt i kubikkmeter per sekund. Flom kan skyldes mye regn, snøsmelting eller en kombinasjon av disse vannkildene (Varsom, u.å.-a). Derfor trenger vi opplysninger om både vannmengder, tidsforløp og området som leverer vann til vassdraget.
 
-Et **nedbørfelt** er området som bidrar med vann til et bestemt vassdrag eller punkt i vassdraget. En **hydrograf** viser hvordan vannføringen endrer seg over tid, og **flomtoppen** er den høyeste vannføringen i hendelsen (Varsom, u.å.-a). Regnflom og snøsmelteflom kan ha ulike tidsforløp, avhengig av vannet som tilføres og forholdene i feltet. Vi skal ikke bruke én skjematisk kurve som en nøyaktig beskrivelse av alle flommer.
+Et **nedbørsfelt** er området som bidrar med vann til et bestemt vassdrag eller punkt i vassdraget. En **hydrograf** viser hvordan vannføringen endrer seg over tid, og **flomtoppen** er den høyeste vannføringen i hendelsen (Varsom, u.å.-a). Regnflom og snøsmelteflom kan ha ulike tidsforløp, avhengig av vannet som tilføres og forholdene i feltet. Vi skal ikke bruke én skjematisk kurve som en nøyaktig beskrivelse av alle flommer.
 
 ```widget
 GeoNaturfareHydrogram
@@ -148,7 +148,7 @@ Ved fortetting må vi derfor undersøke hvor vannet kan renne, og hvor det kan h
 GeoNaturfareFlomOvervann
 ```
 
-Figur 5.9 setter disse begrepene sammen i ett nedbørfelt. I skog og myr trenger mye av regnet ned, mens asfalt og tak sender vannet videre på overflaten. Samtidig kan elven gå over breddene, slik at overvann og flom i vassdraget rammer det samme tettstedet. Tiltakene virker ved å gi vannet plass, ikke ved å fjerne regnet.
+Figur 5.9 setter disse begrepene sammen i ett nedbørsfelt. I skog og myr trenger mye av regnet ned, mens asfalt og tak sender vannet videre på overflaten. Samtidig kan elven gå over breddene, slik at overvann og flom i vassdraget rammer det samme tettstedet. Tiltakene virker ved å gi vannet plass, ikke ved å fjerne regnet.
 
 ### En hundreårsflom følger ingen kalender
 
@@ -250,7 +250,7 @@ En geografisk undersøkelse skal forklare forbindelsen mellom sted, årsaker, he
 
 ### Innblikk: Hva forklarte Gjerdrumutvalget?
 
-Gjerdrumutvalgets rapport fra 2021 er en etterfølgende årsaksundersøkelse, ikke et varsel skrevet før skredet. Utvalget peker på kvikkleire og dårlig stabilitet i skråningen vest for Holmen, ved Tistilbekken (Gjerdrumutvalget, 2021, s. 8–10). Bekken hadde erodert i foten over tid, slik at stabiliteten gradvis ble dårligere. Menneskelige endringer i nedbørfeltet og en ødelagt bekkelukking bidro etter utvalgets vurdering til den uheldige utviklingen.
+Gjerdrumutvalgets rapport fra 2021 er en etterfølgende årsaksundersøkelse, ikke et varsel skrevet før skredet. Utvalget peker på kvikkleire og dårlig stabilitet i skråningen vest for Holmen, ved Tistilbekken (Gjerdrumutvalget, 2021, s. 8–10). Bekken hadde erodert i foten over tid, slik at stabiliteten gradvis ble dårligere. Menneskelige endringer i nedbørsfeltet og en ødelagt bekkelukking bidro etter utvalgets vurdering til den uheldige utviklingen.
 
 Den våte og uvanlig milde høsten ga i tillegg forhold som svekket stabiliteten ytterligere. Utvalget vurderte dette som den mest sannsynlige direkte utløsende faktoren for de første utglidningene (Gjerdrumutvalget, 2021, s. 10). Skredet forplantet seg deretter bakover og sideveis, og rammet blant annet boligområdet Nystulia. Forklaringen er altså en kjede med grunnforhold, terreng, erosjon, menneskelig påvirkning og vær, ikke bare én enkelt årsak.
 

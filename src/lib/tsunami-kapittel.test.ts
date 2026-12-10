@@ -206,8 +206,8 @@ describe("tsunami models", () => {
     order(injected, m3Before, "TsunamiM3", m3After);
     // En eldre tekst uten innledningene får likevel modellene på samme faglige sted.
     const older = stripped
-      .replace(/I modell M1 kan du følge[^\n]*\n\n/, "")
-      .replace(/Bruk modell M3 til å skille[^\n]*\n\n/, "");
+      .replace(/I figur 5\.2 kan du følge[^\n]*\n\n/, "")
+      .replace(/Bruk figur 5\.4 til å skille[^\n]*\n\n/, "");
     const olderInjected = injectPosterWidgets(older);
     order(olderInjected, "har alle noe å si for hvor stor tsunamien kan bli", "TsunamiM1", m1After);
     order(olderInjected, "er hvor langt inn over land vannet går, målt vannrett.", "TsunamiM3", m3After);

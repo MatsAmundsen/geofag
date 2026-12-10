@@ -5,7 +5,7 @@ import { ModelFrame, ModelPanel, ModelTab, ModelNote } from "./model-chrome";
 
 type SystemTab = "silicate_weathering" | "volcanic_climate" | "sphere_matrix";
 
-export function EarthSystemsModel() {
+export function EarthSystemsModel({ heading }: { heading?: string } = {}) {
   const slowTitleId = useId();
   const slowDescId = useId();
   const volcanoTitleId = useId();
@@ -79,7 +79,7 @@ export function EarthSystemsModel() {
   return (
     <ModelFrame
       kicker="Interaktiv jordsystem-modell"
-      title="Dynamiske koblinger og tilbakekoblinger i jordsystemene"
+      title={heading ?? "Dynamiske koblinger og tilbakekoblinger i jordsystemene"}
       lead="Utforsk hvordan karbon, vann og gass flytter seg mellom geosfæren, hydrosfæren og atmosfæren. Endre bryterne og se hvordan den trege sløyfen demper en endring. Tallene er skjematiske og regnet ut av enkle formler i modellen, ikke målinger."
       toolbar={
         <>

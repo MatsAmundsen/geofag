@@ -1,7 +1,7 @@
 import { GeoMap } from "@/components/geo-map";
 
 /** Nøkkelstedene i Norges geologiske historie (flyttet fra ruten til en widget, figurplanen F7). */
-export function NorgesGeodynamikkKart() {
+export function NorgesGeodynamikkKart({ heading }: { heading?: string } = {}) {
   return (
     <GeoMap
       center={[65, -3]}
@@ -45,7 +45,7 @@ export function NorgesGeodynamikkKart() {
             "Lurøy/Rana (omtrentlig plassering) – jordskjelvet ved Lurøy i 1819 (magnitude ca. 5,8). Landhevingen kan bidra til spenningene i skorpa",
         },
       ]}
-      heading="Norges geodynamiske nøkkelsteder"
+      heading={heading ?? "Norges geodynamiske nøkkelsteder"}
       caption="Kartet viser stedene i kapitlet: det eldste grunnfjellet i Sør-Varanger, ofiolitten på Leka, skyvedekkene i Jotunheimen, riftdalen i Oslofeltet, vulkanen Beerenberg på Jan Mayen og jordskjelvområdet ved Lurøy og Rana. Punktet for Lurøy er omtrentlig."
     />
   );

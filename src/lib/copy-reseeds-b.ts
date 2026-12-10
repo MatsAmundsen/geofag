@@ -7,22 +7,33 @@ import type { CopyReseed } from "@/lib/copy-reseed";
 export const COPY_RESEEDS_B: CopyReseed[] = [
   // Geofag 1 kapittel 7 Geologisk tid: nye trinnfigurer 7.1–7.7 (tidsskala, døgn, korrelasjon, diskordans, snitt, halveringstid, relativ og absolutt), figurnumre i teksten, masseutryddelser, lateral kontinuitet, bakt kant, faunasuksesjon og korrelasjon.
   { flag: "g1-geologisk-tid-trinnfigurer-kap7-2026-12-05", slug: "geologisk-tid", stale: ["prinsippene brukes sammen (figur 1)"] },
+  // Geofag 1 kapittel 1 Jordsystemene: nye trinnfigurer (løsmasser og jordsmonn, isbreen som kobling, vulkanen på to klokker, tidsskalaer), figurnumre 1.1–1.7 og tekst om energikildene og jordsmonn.
+  { flag: "g1-jordsystemene-trinnfigurer-kap1-2026-12-08", slug: "jordsystemene", stale: ["\nSpheresDiagram\n"] },
   // Geofag 1 Jordskjelv: nye trinnfigurer (spenning og tilbakefjæring, seismiske bølger, episenter, magnitude og intensitet, grunnforhold, tidlig varsling) og tekst om grunnforhold og varsling.
   { flag: "g1-jordskjelv-trinnfigurer-2026-12-05", slug: "jordskjelv", stale: ["\nElasticRebound\n"] },
+  // Geofag 1 kapittel 5 Tsunami: to nye trinnfigurer (vindbølge og tsunami, Storeggaskredet), figurnumre 5.1–5.9 for modellene M1–M7 og tekst om konturitt, skredmekanisme og datering av Storegga.
+  { flag: "g1-tsunami-trinnfigurer-kap5-2026-12-08", slug: "jordskjelv-naturfare", stale: ["I modell M1 kan du følge"] },
   // Geofag 1 Vulkaner: nye trinnfigurer (vulkanske farer og overvåking med fargekoder) og tekst om askefall, gass og varslingsnivåer.
   { flag: "g1-vulkaner-trinnfigurer-2026-12-05", slug: "vulkaner", stale: ["\nVolcanicHazards\n"] },
+  { flag: "g1-norges-geologi-trinnfigurer-kap8-2026-12-08", slug: "norges-geologi", stale: ["\nOfiolittSnitt\n"] },
   // Geografi kapittel 2: nye trinnfigurer (jordas indre og konveksjon, rygg, subduksjon, kollisjon, transform, jordskjelv, vulkan, varmeflekk og Norge), figurnumre 2.1–2.17 og tekst om P- og S-bølger, silika, landhevning og jordskjelv i Norge.
   { flag: "geo-indre-krefter-trinnfigurer-kap2-2026-12-05", slug: "geo-indre-krefter", stale: ["Fartskontrollen regner om"] },
+  { flag: "g1-landformer-trinnfigurer-kap9-2026-12-08", slug: "landformer", stale: ["\nForvitringsformer\n"] },
   // Geografi kapittel 6: nye trinnfigurer (strøm, bestand og lager, fiskeforvaltning, mineraler, petroleum, vannkraft, jordvern), figurnumre 6.1–6.12 og tekst om jordvern og vannkraft.
   { flag: "geo-ressurser-trinnfigurer-kap6-2026-12-05", slug: "geo-ressurser", stale: ["deler forklaringen i fem trinn"] },
+  { flag: "g1-isbreer-trinnfigurer-kap10-2026-12-08", slug: "isbreer-og-landformer", stale: ["i Geofag 2.\n\n### Hvordan beveger isen seg?"] },
   // Geografi kapittel 5: nye trinnfigurer (risiko, skredtyper, fjellskred, snøskred, kvikkleire, flom og overvann), figurnumre 5.2–5.12 og tekst om overvåking og klimaendringer i Norge.
   { flag: "geo-naturfare-trinnfigurer-kap5-2026-12-03", slug: "geo-naturfare", stale: ["lokatorkart i fire trinn"] },
+  { flag: "g1-vann-og-flom-trinnfigurer-kap11-2026-12-08", slug: "vann-og-flom", stale: ["\nKretslop\n"] },
   // Geografi kapittel 4: trykk og lokale vinder, nytt vindsystem, tre nedbørtyper og klimadiagram for kyst og innland.
   { flag: "geo-klima-nedbortyper-vindsystem-kap4-2026-12-03", slug: "geo-klima", stale: ["en virkelig målestasjon med stasjonsnummer"] },
+  { flag: "g1-skred-trinnfigurer-kap12-2026-12-08", slug: "skred", stale: ["\nSkredKrefter\n"] },
   // Geografi: feltarbeid flyttet sist (kapittel 11); figurnumrene i kapittel 2–10 er forskjøvet.
   { flag: "geo-baerekraft-feltarbeid-sist-2026-12-03", slug: "geo-baerekraft", stale: ["Figur 8.3 viser d"] },
+  { flag: "g1-ressurser-trinnfigurer-kap13-2026-12-08", slug: "geologiske-ressurser", stale: ["\nPetroleumSystem\n"] },
   { flag: "geo-befolkning-feltarbeid-sist-2026-12-03", slug: "geo-befolkning", stale: [" år i figur 10.8"] },
   { flag: "geo-indre-krefter-feltarbeid-sist-2026-12-03", slug: "geo-indre-krefter", stale: ["len i figur 3.5"] },
+  { flag: "g1-feltarbeid-trinnfigurer-kap14-2026-12-08", slug: "feltarbeid", stale: ["\nFieldworkIllustration\n"] },
   { flag: "geo-landskap-feltarbeid-sist-2026-12-03", slug: "geo-landskap", stale: ["024). Figur 4.1"] },
   { flag: "geo-migrasjon-feltarbeid-sist-2026-12-03", slug: "geo-migrasjon", stale: ["under figur 11.3"] },
   { flag: "geo-naering-feltarbeid-sist-2026-12-03", slug: "geo-naering", stale: ["Figur 9.2 viser e"] },

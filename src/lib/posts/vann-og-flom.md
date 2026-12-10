@@ -17,7 +17,7 @@
 >
 > **I dette kapitlet lærer du om**
 >
-> vannets kretsløp, akviferer og grunnvann, hydrogram, flomtyper og 100-årsflom, ekstremværet Hans, hvordan byer, drenering, vannkraft og grunnvannsuttak endrer kretsløpet, og bærekraftig bruk av ferskvann i Norge og i verden.
+> vannets kretsløp, nedbørtyper, nedbørsfelt og vannskiller, vannbalanse, akviferer og grunnvann, hydrogram, flomtyper og 100-årsflom, ekstremværet Hans, hvordan byer, drenering, vannkraft og grunnvannsuttak endrer kretsløpet, og bærekraftig bruk av ferskvann i Norge og i verden.
 
 > **Hva tror du?**
 >
@@ -31,16 +31,50 @@ Vann fordamper mest fra havet, men også fra bakken, elver og innsjøer. Planter
 
 Overflatevannet renner i bekker og elver ut i havet. Vann som infiltrerer, tas opp av røtter eller lagres som grunnvann. Noe grunnvann kommer raskt ut igjen i kilder, elver og innsjøer. Noe blir liggende under bakken, eller renner ut i havet (NGU, u.å.-g).
 
+I figur 11.1 kan du følge vannet trinn for trinn gjennom kretsløpet.
+
 ```widget
-Kretslop
+VfKretslop
 ```
 
-Figuren er en modell av de samme lagrene: snø, mark, grunnvann, innsjø og elv. Pilene viser tilførsel, lagring og tap til lufta og til havet. Modellen kan også skrives som et regnestykke, en *vannbalanse*: Nedbøren i et område er lik avrenningen pluss fordampningen pluss endringen i lagrene (Dingman, 2015).
+Figur 11.1 er en modell av de samme lagrene: snø, mark, grunnvann, innsjø og elv. Pilene viser tilførsel, lagring og tap til lufta og til havet. Modellen kan også skrives som et regnestykke, en *vannbalanse*: Nedbøren i et område er lik avrenningen pluss fordampningen pluss endringen i lagrene (Dingman, 2015).
 
 Lite av vannet på jorda er ferskvann vi kan bruke. Ca. 97 prosent av vannet er saltvann, nesten alt i havet (96,5 prosent). Bare ca. 2,5 prosent er ferskvann. Av ferskvannet er over 68 prosent bundet i is og breer og ca. 30 prosent er grunnvann. Elver og innsjøer utgjør bare en liten brøkdel, men det er likevel derfra vi henter mye av vannet vi bruker. USAs geologiske undersøkelse (USGS) har beregnet disse andelene (USGS, u.å.). Is og snø regner vi i dette nettstedet til kryosfæren, se kapitlet [Jordsystemene](/geofag-1/jordsystemene).
 
 ```widget
 YtMaria28
+```
+
+## Hvordan dannes nedbøren?
+
+Nedbør er vann i flytende eller fast form som faller til jordoverflaten, for eksempel regn, snø, sludd og hagl (Dannevig, Holm og Sivle, 2026). For at det skal bli nedbør, må fuktig luft løftes. Luft som stiger, kjøles ned, og da øker den relative fuktigheten. Ved 100 prosent relativ fuktighet kondenserer vanndampen til små dråper eller iskrystaller, som kan vokse til nedbør (Sivle, 2026). Hvordan lufta løftes, gir tre hovedtyper nedbør. Figur 11.2 viser dem trinn for trinn.
+
+- **Frontnedbør.** I en front presses varm luft opp over kald luft. Ved en varmfront gir det som regel et jevnt, grått skydekke med nedbør over et stort område i lang tid. Ved en kaldfront kommer nedbøren mer plutselig og varer kortere (Sivle, 2026).
+- **Orografisk nedbør.** Fjellet tvinger fuktig luft til å stige. Lufta kjøles ned, det dannes skyer, og nedbøren faller på luvsiden. På lesiden synker lufta igjen. Den blir varmere og tørrere, fordi mye av vannet er lagt igjen på luvsiden (MetLex, 2026a). Det nedbørfattige området på lesiden kalles *regnskygge*. I Ottadalen er årsnedbøren ned mot 200 mm, mens det bare få kilometer unna, på Jostedalsbreen, faller omkring 3000 mm i året (SNL, 2026).
+- **Byger.** Når lufta nær bakken blir varmet opp, stiger den og danner bygeskyer. Byger er kortvarige og lokale, og nedbøren kan komme plutselig og svært kraftig. Kraftige byger, *styrtregn*, kan gi lokale oversvømmelser (Dannevig, Bjørndalen og Sivle, 2026).
+
+For hele Norge er gjennomsnittet ca. 1400 mm nedbør i året. De største nedbørsummene over ett døgn eller mer kommer på Vestlandet, mens de mest intense bygene ofte kommer på Østlandet (Dannevig, Holm og Sivle, 2026). Nedbørtypen har betydning for flommen. Langvarig frontnedbør og orografisk nedbør kan fylle opp store nedbørsfelt over flere dager, mens byger gir raske flommer i små bekker og overvann i byer. Mer om skyer og nedbør står i kapitlet [Skyer, nedbør og klimasoner](/tema/skyer-nedbor-klimasoner).
+
+```widget
+VfNedbortyper
+```
+
+## Hva er et nedbørsfelt?
+
+Et *nedbørsfelt* er et område med felles avrenning til et vassdrag, en innsjø eller en fjord. Nedbørsfeltene er avgrenset fra hverandre av *vannskiller* (Heggstad og Rosvold, 2026). I liten skala følger vannskillet de høyeste punktene på et høydedrag. Regn som faller på hver side av et vannskille, renner i hver sin retning, havner i ulike bekker og elver og kan til slutt ende i ulike hav (MetLex, 2026b). Figur 11.3 viser et konstruert nedbørsfelt trinn for trinn.
+
+I Sør-Norge går et stort vannskille langs Langfjella og Jotunheimen, mellom Vestlandet og Østlandet. Nedbør som faller øst for det, følger vassdragene mot Oslofjorden og Skagerrak, mens nedbør vest for det renner mot Vestlandet. I Nordland og Troms følger vannskillet grovt sett riksgrensa. Elvene på norsk side renner ut i Norskehavet, og elvene på svensk side renner ut i Østersjøen (MetLex, 2026b). Glommavassdraget har Norges største nedbørsfelt, 41 970 km², og 422 km² av det ligger i Sverige. Den norske delen utgjør 12,8 prosent av arealet på fastlandet (Thorsnæs, 2026).
+
+*Årsavrenningen* fra et nedbørsfelt er den delen av nedbøren som ikke fordamper eller blir lagret i feltet som markvann, grunnvann, snø, is eller i vegetasjonen (Heggstad og Rosvold, 2026). Det er vannbalansen fra figur 11.1 brukt på ett felt:
+
+**nedbør = avrenning + fordampning ± endring i lagrene**
+
+Over mange år jevner endringene i lagrene seg ut. Da er avrenningen omtrent lik nedbøren minus fordampningen (Dingman, 2015). Avrenningen oppgis for eksempel i m³/s, eller som *spesifikk avrenning*, det vil si avrenning per arealenhet, for eksempel i l/(s · km²). I Mellom-Europa er avrenningen i elvene ofte bare en tredjedel til halvparten av nedbøren. I Norge kan det til og med måles mer avrenning enn nedbør, særlig på Vestlandet og i Nordland. Det skyldes at nedbøren oftest måles i de lavere delene av feltet, der det kommer mindre nedbør enn i fjellet, og at målerne ikke fanger opp all nedbøren når det blåser, særlig når den kommer som snø (Heggstad og Rosvold, 2026).
+
+NVE har delt vassdragene i Norge inn i nedbørsfelt. I karttjenesten NEVINA kan alle få beregnet nedbørsfeltet for et valgfritt punkt i et norsk vassdrag (Heggstad og Rosvold, 2026). Hvor stort og bratt feltet er, og hvor mye vann det kan lagre, avgjør hvor fort og hvor høyt vannføringen stiger etter et regnvær. Det ser du i hydrogrammene i figur 11.5.
+
+```widget
+VfNedborfelt
 ```
 
 ## Hva er en akvifer?
@@ -52,6 +86,12 @@ AkviferForklaring
 Grunnvann er vann som fyller og strømmer gjennom porer og sprekker i undergrunnen. Overflaten kalles *grunnvannsspeilet*: flaten der grunnvannstrykket er lik lufttrykket. Under speilet er sonen mettet. Over speilet, i markvannssonen, er hulrommene bare delvis fylt med vann (NGU, u.å.-d). En *akvifer* er berg eller løsmasse som kan lagre grunnvann og slippe det fra seg. NGU kaller grunnvann en geologisk ressurs som ligger skjult i bakken (NGU, u.å.-b).
 
 Hvor mye vann bakken kan holde, følger *porøsiteten*, andelen hulrom. I norske løsmasser og bergarter går den fra nærmest null i *krystalline bergarter* (hardt, krystallinsk grunnfjell uten porer) til 50 prosent i løsmasser (NGU, u.å.-d). Om vannet kan strømme, følger *permeabiliteten*. Løst pakket, godt sortert grus og sand har store, sammenhengende hulrom og høy permeabilitet. Silt og leire har små korn, er tett pakket og har lav permeabilitet. Usortert materiale har også lav permeabilitet, fordi de små kornene fyller hulrommene mellom de store. I fjell styres permeabiliteten av sprekker, med unntak av sandstein og kalkbergarter (NGU, u.å.-c). Leire kan altså ha høy total porøsitet og likevel slippe lite vann gjennom, mens sand har høyere effektiv porøsitet og permeabilitet (Freeze og Cherry, 1979).
+
+Figur 11.4 sammenligner sand og grus, leire, usortert morene og oppsprukket fjell som akviferer.
+
+```widget
+VfAkvifer
+```
 
 De beste akviferene i Norge er ofte sand og grus som smeltevannet sorterte da innlandsisen smeltet. De fleste løsmassene våre er knyttet til innlandsisen, som morene, breelvavsetninger og marine sedimenter (NGU, u.å.-e). Siste istid sluttet for ca. 11 700 år siden (Cohen mfl., 2026), så de store grunnvannsmagasinene i løsmasser ligger i avsetninger fra isavsmeltingen.
 
@@ -71,10 +111,12 @@ YtMaria30
 
 ## Hva er et hydrogram?
 
-Vannføring er vannvolumet som strømmer forbi et punkt i en elv per tidsenhet, ofte målt i m³/s, slik varslingstjenesten Varsom (NVE) definerer det (Varsom, u.å.-a). Et *hydrogram* (hydro = vann, gram = noe skrevet) viser den vannføringen mot tid. Hydrogrammet er en modell av hvordan nedbørfeltet svarer på regn og snøsmelting.
+Vannføring er vannvolumet som strømmer forbi et punkt i en elv per tidsenhet, ofte målt i m³/s, slik varslingstjenesten Varsom (NVE) definerer det (Varsom, u.å.-a). Et *hydrogram* (hydro = vann, gram = noe skrevet) viser den vannføringen mot tid. Hydrogrammet er en modell av hvordan nedbørsfeltet svarer på regn og snøsmelting.
+
+Figur 11.5 viser to slike hydrogram.
 
 ```widget
-Hydrograph
+VfHydrogram
 ```
 
 Figuren setter to kurver ved siden av hverandre. Den ene er en spiss regnflom. Den andre er en bred snøsmelteflom. NVE skriver at regnværsflommer gjerne treffer de mindre sidevassdragene, og at de er vanskeligere å varsle enn vårflom i de store vassdragene (NVE, u.å.-g). I en vårflom kan vannføringen øke til det mangedobbelte på få dager (Varsom, u.å.-b). Mellom flommene holder grunnvannet vannføringen oppe.
@@ -116,6 +158,12 @@ Ekstremværet Hans lå over Sør-Norge fra 7. til 9. august 2023. Mest nedbør f
 
 Nedbøren falt over et uvanlig stort område. Det ga mye vann i de mange sideelvene som til slutt renner ut i noen få hovedelver, og derfor ble flommene så store (MET, 2023). MET skriver at klimaendringer kan forsterke en slik nedbørhendelse (MET, 2023).
 
+Figur 11.6 sammenligner nedbøren over tre døgn ved Geilo og Vang i Valdres under Hans med rekordene fra 1938.
+
+```widget
+VfHans
+```
+
 Målt i forsikringserstatninger for bygninger og innbo er Hans det dyreste ekstremværet i Norsk Naturskadepools historie, med et anslag på ca. 3,1 milliarder kroner (Norsk Naturskadepool, 2025). NVE omtaler Hans som den dyreste naturkatastrofen som har rammet Norge. I løpet av 2023 sendte NVE ut 124 jordskredvarsler og 174 flomvarsler på gult, oransje eller rødt nivå (NVE, 2024).
 
 ```widget
@@ -128,9 +176,17 @@ Vi mennesker er ikke bare tilskuere til kretsløpet. Vi bygger byer, grøfter jo
 
 ### Tette flater og overvann
 
-Asfalt, tak og betong er *tette flater*: vannet kan ikke trenge ned i bakken. Når et nedbørfelt bygges ut, øker andelen tette flater. Da blir det mer overflateavrenning, mindre infiltrasjon og mindre fordampning, og grunnvannstanden kan synke. Avrenningen går raskere, og flomtoppen blir større enn før utbyggingen (NVE, u.å.-h). Den største flomintensiteten som var målt i Norge fram til 2006, kom i et lite urbant felt, Vestre Vika i Oslo, 13. juli 1984. Der rant det 10 m³ vann per sekund vekk fra hver km² (NVE, u.å.-h).
+Asfalt, tak og betong er *tette flater*: vannet kan ikke trenge ned i bakken. Når et nedbørsfelt bygges ut, øker andelen tette flater. Da blir det mer overflateavrenning, mindre infiltrasjon og mindre fordampning, og grunnvannstanden kan synke. Avrenningen går raskere, og flomtoppen blir større enn før utbyggingen (NVE, u.å.-h). Den største flomintensiteten som var målt i Norge fram til 2006, kom i et lite urbant felt, Vestre Vika i Oslo, 13. juli 1984. Der rant det 10 m³ vann per sekund vekk fra hver km² (NVE, u.å.-h).
 
 Overvann kan også oppstå når bakken er frossen, eller når regnet er så intenst at bakken ikke rekker å ta det opp (NVE, u.å.-e). Det beste tiltaket er god arealplanlegging med trygge flomveier, og å dempe flomtoppene ved å la vannet infiltrere og holdes tilbake, slik naturen selv gjør (NVE, u.å.-e).
+
+Mange kommuner planlegger etter *tretrinnsstrategien*, som bransjeforeningen Norsk Vann introduserte i 2008. Små regnskyll, under ca. 20 mm, skal infiltrere der regnet treffer bakken, eller fordampe. Ved 20–40 mm på kort tid skal overskuddsvannet forsinkes i naturlige forsenkninger eller i anlegg som er laget for det. Ved mer enn 40 mm er det viktigste å få vannet trygt unna, og da skal flomveier på overflaten lede det til nærmeste bekk eller sjø (Torgersen, 2026). Før ca. 1970 ble mange bekker i byene lagt i betongrør, såkalt bekkelukking. Nå blir flere av dem åpnet igjen. En åpen bekk kan ta unna mer vann ved styrtregn enn en bekk i en betongkulvert, og den gir bedre levevilkår for fugler, fisk og insekter (Torgersen, 2026).
+
+Figur 11.7 viser hva som skjer med vannet når skog og myr blir by, og hvordan tiltakene virker.
+
+```widget
+VfTetteFlater
+```
 
 ### Drenering av myr og jord
 
@@ -141,6 +197,12 @@ Myr og annen våtmark virker som en svamp. Intakte våtmarker holder vann tilbak
 Vannkraft står for om lag 89 prosent av den norske normalårsproduksjonen av strøm. Vi har over 1800 vannkraftverk og rundt 1100 magasiner (Energidepartementet, u.å.). En *vassdragsregulering* lagrer vann i magasiner, slik at strømmen kan produseres når vi trenger den mest, for eksempel om vinteren (NVE, u.å.-a). Reguleringen flytter altså vann i tid: Mindre vann renner i elva når magasinene fylles, og mer når de tappes.
 
 Magasinene kan også dempe flom. Har magasinet ledig plass når flommen kommer, blir flomtoppen nedstrøms lavere. Effekten blir mindre jo større flommen er (NVE, 2023). Under vårflommen i 2023 styrte kraftverkene som regulerer magasinet (*regulantene*) vannføringen aktivt. Flommen i Sør-Norge ble da mindre enn fryktet (NVE, 2024). Elvestrekninger nedenfor en demning kan få så lite vann at fisk og annet liv tar skade. Derfor setter NVE ofte vilkår om *minstevannføring*: en viss mengde vann som alltid skal slippes forbi (NVE, u.å.-d).
+
+Figur 11.8 viser hvordan et magasin med ledig plass demper en flom, og hva minstevannføring betyr.
+
+```widget
+VfMagasin
+```
 
 ### Grunnvannsuttak og forurensning
 
@@ -202,6 +264,16 @@ SjekkVannOgFlom5
 
 **Vannbalanse:** Nedbør = avrenning + fordampning + endring i lagrene.
 
+**Frontnedbør:** Nedbør som dannes i en front, der varm luft presses opp over kald luft.
+
+**Orografisk nedbør:** Nedbør som utløses når terrenget tvinger fuktig luft til å stige.
+
+**Regnskygge:** Nedbørfattig område på lesiden av et fjell, der lufta synker og blir tørrere.
+
+**Nedbørsfelt:** Område med felles avrenning til et vassdrag, en innsjø eller en fjord.
+
+**Vannskille:** Grensen mellom to nedbørsfelt, ofte langs de høyeste punktene i terrenget.
+
 **Grunnvann:** Vann som fyller og strømmer gjennom porer og sprekker under bakken.
 
 **Grunnvannsspeil:** Flaten der grunnvannstrykket er lik lufttrykket. Under den er sonen mettet.
@@ -223,6 +295,10 @@ SjekkVannOgFlom5
 **Overvann:** Vann som samler seg og renner av på tette flater, særlig i tettbygde områder.
 
 **Regnflom, snøsmelteflom og regn- og snøsmelteflom:** Flom som skyldes bare regn, bare snøsmelting, eller begge deler sammen.
+
+**Tretrinnsstrategien:** Plan for overvann i tre trinn: infiltrere små regnskyll, forsinke større regnskyll og lede de største trygt bort i flomveier.
+
+**Flomvei:** Trygg vei på overflaten der overvannet kan renne til en bekk eller sjø uten å gjøre skade.
 
 **Vassdragsregulering:** Inngrep som lagrer vann i magasiner og styrer vannføringen, for eksempel for vannkraft.
 

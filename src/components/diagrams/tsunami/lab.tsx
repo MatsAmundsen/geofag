@@ -192,6 +192,7 @@ export function Lab({
   id,
   index,
   title,
+  heading,
   question,
   children,
   assume,
@@ -201,6 +202,8 @@ export function Lab({
   id: string;
   index: string;
   title: string;
+  /** Nummerert figuroverskrift («Figur 5.2 – …»). Når den er satt, erstatter den «Modell M1» og tittelen. */
+  heading?: string;
   /** Intern merknad om hvilken eldre modell som erstattes. Vises ikke for elevene. */
   replaces?: string;
   question: string;
@@ -221,9 +224,9 @@ export function Lab({
       className="tsunami-pakke scroll-mt-24 border-t border-line py-8"
     >
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <p className="font-display text-sm tracking-wide text-sea">Modell {index}</p>
+        {heading ? null : <p className="font-display text-sm tracking-wide text-sea">Modell {index}</p>}
         <h3 id={headingId} className="font-display text-2xl font-medium tracking-tight text-ink sm:text-3xl">
-          {title}
+          {heading ?? title}
         </h3>
       </div>
       <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink">{question}</p>
