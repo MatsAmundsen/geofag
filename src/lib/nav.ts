@@ -311,6 +311,19 @@ export const NAV_GEO_GROUPS: readonly NavGroup[] = [
 /** Naturfag Vg1 (NAT01-05) — kapittelkort/CMS-poster. Metadata for sidene står i naturfag-kapitler.ts. */
 export const NAT_THEMES = [
   {
+    slug: "nat-bolger",
+    pathSlug: "bolger",
+    to: "/naturfag/bolger",
+    title: "Bølger og trådløs kommunikasjon",
+    kicker: "Bølger",
+    image: "/images/naturfag/kap06-bolger-kort.svg",
+    alt: "",
+    blurb:
+      "Svingninger og bølger, energi og intensitet, refleksjon, brytning og interferens, det elektromagnetiske spekteret og hvordan trådløs kommunikasjon virker.",
+    maal: ["KM13883", "KM13890"],
+    status: "utkast" as const,
+  },
+  {
     slug: "nat-radioaktivitet",
     pathSlug: "radioaktivitet",
     to: "/naturfag/radioaktivitet",
@@ -328,6 +341,7 @@ export const NAT_THEMES = [
 export const NAV_NAT = [
   { to: "/", label: "Forside" },
   { to: "/naturfag", label: "Oversikt" },
+  { to: "/naturfag/bolger", label: "Bølger og trådløs kommunikasjon" },
   { to: "/naturfag/radioaktivitet", label: "Radioaktivitet" },
   { to: "/geografi", label: "Geografi" },
   { to: "/poster", label: "Poster" },
@@ -337,8 +351,8 @@ export const NAV_NAT_ROWS = [NAV_NAT] as const;
 
 export const NAV_NAT_GROUPS: readonly NavGroup[] = [
   { label: "Start", items: NAV_NAT.slice(0, 2) },
-  { label: "Kapitler", items: NAV_NAT.slice(2, 3) },
-  { label: "Annet", items: NAV_NAT.slice(3) },
+  { label: "Kapitler", items: NAV_NAT.slice(2, 4) },
+  { label: "Annet", items: NAV_NAT.slice(4) },
 ];
 
 export function navGroupsForPath(pathname: string): readonly NavGroup[] {
