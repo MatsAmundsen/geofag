@@ -1,5 +1,5 @@
 /**
- * Figur 4.9 (geografi kap. 4, «Konvektiv nedbør»): byger som dannes når sola varmer bakken kraftig.
+ * Figur 4.11 (geografi kap. 4, «Konvektiv nedbør»): byger som dannes når sola varmer bakken kraftig.
  *
  * Et forenklet tverrsnitt over et innlandslandskap en varm sommerdag. Sola varmer bakken, og noen flater blir
  * varmere enn andre. Varm luft stiger i bobler (konveksjon), avkjøles og blir mettet, og det dannes cumulusskyer.

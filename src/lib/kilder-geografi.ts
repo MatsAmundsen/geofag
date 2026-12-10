@@ -758,6 +758,12 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
       href: "https://snl.no/front_-_meteorologi",
     },
     {
+      prefix: "Dannevig, P. (2026, 14. september). ",
+      italic: "Monsun",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/monsun",
+    },
+    {
       prefix: "Dannevig, P., & Harstveit, K. (2026, 12. juni). ",
       italic: "Klima i Norge",
       suffix: ". I Store norske leksikon.",
@@ -768,6 +774,12 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
       italic: "Nedbør",
       suffix: ". I Store norske leksikon. Hentet 6. november 2026.",
       href: "https://snl.no/nedb%C3%B8r",
+    },
+    {
+      prefix: "Encyclopaedia Britannica. (u.å.). ",
+      italic: "Madagascar: Land",
+      suffix: ". Hentet 10. desember 2026.",
+      href: "https://www.britannica.com/place/Madagascar/Climate",
     },
     {
       prefix: "Europakommisjonen. (u.å.). ",

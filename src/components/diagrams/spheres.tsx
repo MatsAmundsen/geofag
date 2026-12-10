@@ -134,7 +134,7 @@ export function CarbonCycleDiagram({ geografi = false }: { geografi?: boolean } 
   return (
     <Diagram
       title="Det globale karbonkretsløpet"
-      heading={geografi ? "Figur 4.13 – Karbon flyttes mellom lagre" : "Raske biologiske og langsomme geologiske kretsløp"}
+      heading={geografi ? "Figur 4.15 – Karbon flyttes mellom lagre" : "Raske biologiske og langsomme geologiske kretsløp"}
       caption={geografi ? "Karbon finnes i luft, levende organismer, jordsmonn, hav og berggrunn. Fotosyntese tar opp CO₂. Celleånding, nedbrytning og forbrenning kan sende karbon tilbake til lufta. Figuren viser utvalgte lagre og overføringer, uten tall eller fullstendig karbonregnskap. Pilbreddene angir ikke mengder (Riebeek, 2011)." : "Karbon sirkulerer mellom sfærene. Det biologiske kretsløpet (fotosyntese, respirasjon og havutveksling) flytter store mengder karbon på år–tiår. Det geologiske kretsløpet (regn som løser berg, kalkstein og vulkanutbrudd) styrer jordas langsiktige termostat over millioner av år. Menneskelig forbrenning av fossilt karbon tilførte om lag 10,3 GtC i 2024 (Friedlingstein mfl., 2026). Atmosfærelageret (ca. 870 GtC (2019)) er fra IPCC (2021), AR6 WG1 kap. 5."}
       scroll={geografi}
       viewBox="0 0 860 480"

@@ -636,7 +636,7 @@ describe("Geografi kapittel 3: ytre krefter og landskap", () => {
 describe("Geografi kapittel 4: vær, klima og klimaendringer", () => {
   const md = read("posts/geo-klima.md");
   const sources = read("kilder-geografi.ts").split('"geo-klima": [')[1].split('"geo-naturfare"')[0];
-  const widgets = ["GeoKlimaTrykk", "GeoKlimaPalandsvind", "GeoKlimaDiagram", "GeoKlimaVindceller", "GeoKlimaCoriolis", "GeoKlimaHav", "GeoKlimaOrografisk", "GeoKlimaFront", "GeoKlimaKonvektiv", "GeoKlimaSoner", "GeoKlimaFon", "GeoKlimaStraling", "GeoKlimaKarbon", "GeoKlimaScenario"];
+  const widgets = ["GeoKlimaTrykk", "GeoKlimaPalandsvind", "GeoKlimaDiagram", "GeoKlimaVindceller", "GeoKlimaCoriolis", "GeoKlimaVindKart", "GeoKlimaKystprofil", "GeoKlimaHav", "GeoKlimaOrografisk", "GeoKlimaFront", "GeoKlimaKonvektiv", "GeoKlimaSoner", "GeoKlimaFon", "GeoKlimaStraling", "GeoKlimaKarbon", "GeoKlimaScenario"];
 
   it("dekker ti underkapitler og hele den pedagogiske malen", () => {
     for (const title of ["Vær og klima", "Globale sirkulasjoner", "Tre typer nedbør", "Klimasoner", "Norges klima", "Drivhuseffekten", "Klimaendringer nå", "Klimaendringer i Norge", "Klimaendringer globalt", "Kutt og tilpasning", "Læringsmål", "Oppsummering", "Begreper", "Spørsmål", "Hva tror du?", "Oppgaver", "Quiz"])
@@ -649,7 +649,7 @@ describe("Geografi kapittel 4: vær, klima og klimaendringer", () => {
     assert.doesNotMatch(md, /## Status|## Planlagte underkapitler|under arbeid|[!<]/i);
   });
 
-  it("har sytten figurer (4.0–4.16), alle registrert, og ingen skjulte markører", () => {
+  it("har nitten figurer (4.0–4.18), alle registrert, og ingen skjulte markører", () => {
     assert.deepEqual([...md.matchAll(/^\[figur-5-(\d+)\]: # \(FIGURPLASSHOLDER/gm)].map((m) => Number(m[1])).sort((a, b) => a - b), []);
     for (const id of widgets) {
       assert.ok(md.includes(["```widget", id, "```"].join("\n")), id);
@@ -667,8 +667,26 @@ describe("Geografi kapittel 4: vær, klima og klimaendringer", () => {
     assert.match(read("copy-reseeds-b.ts"), /flag: "geo-klima-lavtrykk-hoytrykk-setning-kap5-2026-11-11", slug: "geo-klima", stale: \["lenger unna\. Denne delen"\]/);
   });
 
-  it("registrerer 37 eksterne kilder uten bibliotek eller lærebok i elevteksten", () => {
-    assert.equal((sources.match(/href: /g) ?? []).length, 37);
+  it("viser hva avbøyde globale vinder gjør når de møter land (figur 4.6 og 4.7), med eksempler og skjematisk merking", () => {
+    const reg = read("../components/poster-widget-renderer.tsx");
+    assert.ok(md.includes("### Når den avbøyde vinden møter land"));
+    const pos = (w: string) => md.indexOf(["```widget", w, "```"].join("\n"));
+    assert.ok(pos("GeoKlimaCoriolis") > 0 && pos("GeoKlimaCoriolis") < pos("GeoKlimaVindKart") && pos("GeoKlimaVindKart") < pos("GeoKlimaKystprofil") && pos("GeoKlimaKystprofil") < pos("GeoKlimaHav"));
+    assert.match(reg, /GeoKlimaVindKart: \(\) => <KlimaVindkystKartFigur heading="Figur 4\.6 – Fra trykkforskjell til vind mot kysten" caption="Skjematisk kart\./);
+    assert.match(reg, /GeoKlimaKystprofil: \(\) => <KlimaKystprofilFigur heading="Figur 4\.7 – To kyster, samme årsakskjede" caption="Skjematisk tverrsnitt/);
+    assert.match(reg, /GeoKlimaHav: \(\) => <KlimaAmocFigur heading="Figur 4\.8 /);
+    assert.match(reg, /GeoKlimaOrografisk: \(\) => <KlimaOrografiskFigur heading="Figur 4\.9 /);
+    for (const phrase of ["Vestlandet er det kjente eksemplet", "Madagaskar viser samme kjede", "Maroantsetra", "nær 3 800 mm", "Sommermonsunen i Sør-Asia", "tre til fem måneder", "Encyclopaedia Britannica, u.å.", "Dannevig, 2026", "skjematiske, ikke kart over bestemte steder"])
+      assert.ok(md.includes(phrase), phrase);
+    assert.ok(md.includes("Figur 4.8 viser prinsippet med overflatestrøm"));
+    assert.ok(!md.includes("Figur 4.6 viser prinsippet med overflatestrøm"));
+    assert.match(read("copy-reseeds-b.ts"), /flag: "geo-klima-coriolis-kyst-kap4-2026-12-10", slug: "geo-klima", stale: \["Figur 4\.6 viser prinsippet med overflatestrøm"\]/);
+    assert.ok(sources.includes("https://snl.no/monsun") && sources.includes("britannica.com/place/Madagascar"));
+    assert.ok(md.includes("| Corioliseffekten |") && md.includes("| Monsun |"));
+  });
+
+  it("registrerer 39 eksterne kilder uten bibliotek eller lærebok i elevteksten", () => {
+    assert.equal((sources.match(/href: /g) ?? []).length, 39);
     assert.ok(sources.includes("https://doi.org/10.1038/s41597-023-02549-6"), "Beck mfl. (2023)");
     for (const domain of ["ipcc.ch", "met.no", "nve.no", "snl.no", "science.nasa.gov", "scied.ucar.edu", "metoffice.gov.uk", "noaa.gov", "kartverket.no", "worldbank.org", "regjeringen.no", "ec.europa.eu", "miljodirektoratet.no", "udir.no"])
       assert.ok(sources.includes(domain), domain);
@@ -690,14 +708,15 @@ describe("Geografi kapittel 4: vær, klima og klimaendringer", () => {
     assert.doesNotMatch(md, /13 millioner|9 prosent av|1\.1 °C|hele august skyldtes bare/);
   });
 
-  it("bruker lastede modeller for figur 4.1–4.14 uten tall, og en detaljert geografimodell av vindsystemet", () => {
+  it("bruker lastede modeller for figur 4.1–4.16 uten tall, og en detaljert geografimodell av vindsystemet", () => {
     const reg = read("../components/poster-widget-renderer.tsx");
     for (const [widget, komp, fil] of [
       ["GeoKlimaTrykk", "KlimaTrykkFigur", "klima-trykk-figur"], ["GeoKlimaPalandsvind", "KlimaSjobrisFigur", "klima-sjobris-figur"],
       ["GeoKlimaOrografisk", "KlimaOrografiskFigur", "klima-orografisk-figur"], ["GeoKlimaFront", "KlimaFrontFigur", "klima-front-figur"],
       ["GeoKlimaKonvektiv", "KlimaKonvektivFigur", "klima-konvektiv-figur"],
       ["GeoKlimaVindceller", "KlimaVindcellerFigur", "klima-vindceller-figur"],
-      ["GeoKlimaCoriolis", "KlimaCoriolisFigur", "klima-coriolis-figur"], ["GeoKlimaHav", "KlimaAmocFigur", "klima-amoc-figur"],
+      ["GeoKlimaCoriolis", "KlimaCoriolisFigur", "klima-coriolis-figur"],
+      ["GeoKlimaVindKart", "KlimaVindkystKartFigur", "klima-vindkyst-kart-figur"], ["GeoKlimaKystprofil", "KlimaKystprofilFigur", "klima-kystprofil-figur"], ["GeoKlimaHav", "KlimaAmocFigur", "klima-amoc-figur"],
       ["GeoKlimaSoner", "KlimaKoppenFigur", "klima-koppen-figur"], ["GeoKlimaFon", "KlimaFonFigur", "klima-fon-figur"],
       ["GeoKlimaStraling", "KlimaDrivhusFigur", "klima-drivhus-figur"], ["GeoKlimaKarbon", "KlimaKarbonFigur", "klima-karbon-figur"],
       ["GeoKlimaScenario", "KlimaScenarioFigur", "klima-scenario-figur"],

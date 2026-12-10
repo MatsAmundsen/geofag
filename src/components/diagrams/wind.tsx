@@ -847,7 +847,7 @@ export function SurfaceWindsDiagram() {
  */
 export function GlobalClimateZonesDiagram({ geografi = false }: { geografi?: boolean } = {}) {
   if (geografi) return (
-    <Diagram title="Köppens fem hovedgrupper bygger på temperatur og nedbør" heading="Figur 4.10 – Klimasoner er mer enn breddegrader"
+    <Diagram title="Köppens fem hovedgrupper bygger på temperatur og nedbør" heading="Figur 4.12 – Klimasoner er mer enn breddegrader"
       caption="Dette er en oversikt, ikke et kart eller nøyaktige sonegrenser. Köppens hovedgrupper bruker temperatur og nedbør i sammenheng med vegetasjon. Høyde, hav og vind gir avvik fra enkle breddegradsbelter. Samme breddegrad betyr derfor ikke nødvendigvis samme klimasone (Mamen, u.å.; Dannevig & Harstveit, 2026)." viewBox="0 0 900 430" wide scroll>
       {() => <>
         {[

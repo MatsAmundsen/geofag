@@ -311,6 +311,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     ]
   },
   {
+    "begrep": "Corioliseffekten",
+    "forklaring": "Avbøyning av luft i bevegelse over den roterende jorda, mot høyre på nordlig og mot venstre på sørlig halvkule.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "globale-sirkulasjoner"
+      }
+    ]
+  },
+  {
     "begrep": "Delta",
     "forklaring": "Avsetning der en elv møter en innsjø eller havet.",
     "steder": [
@@ -1575,6 +1586,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
         "kapittel": "naturfare",
         "kapittelNr": 5,
         "under": "miljokatastrofer"
+      }
+    ]
+  },
+  {
+    "begrep": "Monsun",
+    "forklaring": "Vind som skifter retning med årstida, drevet av at land og hav varmes og kjøles ulikt.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "globale-sirkulasjoner"
       }
     ]
   },
