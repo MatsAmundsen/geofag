@@ -30,10 +30,8 @@ export function NedtrekkPrompt({ text, className }: { text: string; className?: 
             <span key={k} role="listitem" className="flex items-baseline gap-2">
               <span
                 aria-hidden="true"
-                className="inline-flex h-[1.05em] w-[1.05em] shrink-0 translate-y-[0.12em] items-center justify-center rounded-[3px] border border-muted-foreground text-[0.7em] leading-none text-muted-foreground"
-              >
-                ▾
-              </span>
+                className="inline-flex h-[1.05em] w-[1.05em] shrink-0 translate-y-[0.12em] items-center justify-center rounded-[3px] border border-muted-foreground text-[0.7em] leading-none text-muted-foreground before:content-['▾']"
+              />
               <span className="min-w-0">{l}</span>
               {k < antall - 1 ? "\n" : null}
             </span>

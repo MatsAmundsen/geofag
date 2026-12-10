@@ -232,7 +232,7 @@ function figurkortNavnMap(md: string, base?: string): Map<number, string> {
   const seen = new Map<string, number>();
   const out = new Map<number, string>();
   for (const b of blocks) {
-    let name = b.text || "Figurplass";
+    let name = (b.text || "Figurplass").replace(/\.+$/, "");
     if ((counts.get(b.text) ?? 0) > 1) {
       const k = (seen.get(b.text) ?? 0) + 1;
       seen.set(b.text, k);
