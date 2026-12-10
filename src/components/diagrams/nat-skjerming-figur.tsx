@@ -10,7 +10,7 @@ const HEADING = "Figur 7.2 – Alfa, beta og gamma: rekkevidde og skjerming";
 const CAPTION =
   "Alfastråling stoppes av et papirark, betastråling av noen millimeter aluminium, mens gammastråling bare svekkes gradvis av tykke lag med bly eller betong (DSA, 2023b; NRC, 2020).";
 const TITLE =
-  "Tre rader med stråling fra en kilde til venstre mot tre sperrer til høyre: papir, aluminium på noen millimeter, og bly eller betong. Alfastråling, en heliumkjerne med 2 protoner og 2 nøytroner og ladning +2, stoppes av papiret og ytterste hudlag og når noen centimeter i luft. Betastråling, et elektron fra kjernen med ladning −1, går gjennom papiret, men stoppes av noen millimeter aluminium og når noen centimeter til et par meter i luft. Gammastråling, et foton med høy energi uten ladning og masse, går gjennom papir og aluminium og svekkes gradvis av tykt bly, betong eller vann, men stoppes aldri helt. Gammabølgen blir lavere og blekere inne i blyet og fortsetter svakt bak det.";
+  "Tre rader med stråling fra en kilde merket «Kilde» til venstre mot tre sperrer til høyre: papir, aluminium på noen millimeter, og bly eller betong. Alfastråling, en heliumkjerne med 2 protoner og 2 nøytroner og ladning +2, stoppes av papiret og ytterste hudlag og når noen centimeter i luft. Betastråling, et elektron fra kjernen med ladning −1, går gjennom papiret, men stoppes av noen millimeter aluminium og når noen centimeter til et par meter i luft. Gammastråling, et foton med høy energi uten ladning og masse, går gjennom papir og aluminium og svekkes gradvis av tykt bly, betong eller vann, men stoppes aldri helt. Gammabølgen blir lavere og blekere inne i blyet og fortsetter svakt bak det.";
 
 type Rad = {
   id: "a" | "b" | "g";
@@ -152,6 +152,9 @@ function Bred({ ctx, ids }: { ctx: NatCtx; ids: Ids }) {
       >
         Bly eller betong
       </T>
+      <T x={g.kildeX} y={52} size={17} weight={700} anchor="middle" scale={scale}>
+        Kilde
+      </T>
       {/* kilden */}
       <Kilde x={g.kildeX} y0={96} y1={492} ids={ids} />
       {RADER.map((r, i) => {
@@ -192,6 +195,9 @@ function Smal({ ctx, ids }: { ctx: NatCtx; ids: Ids }) {
   const g: Geo = { kildeX: 26, papir: 152, al: [216, 228], bly: [278, 330], slutt: 356 };
   return (
     <>
+      <T x={g.kildeX} y={30} size={15} weight={700} anchor="middle" scale={scale}>
+        Kilde
+      </T>
       <T x={g.papir} y={30} size={15} weight={700} anchor="middle" scale={scale}>
         Papir
       </T>

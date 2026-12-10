@@ -194,7 +194,7 @@ export function NatStegFigur<S extends Record<string, number>>({
   smal: string;
   /**
    * Valgfrie etiketter per bilde (som i StegFigur): på bred skjerm tekst med leder, på smal skjerm nummermerker
-   * i figuren og en nummerert forklaringsliste under. Brukes av naturfag-varianten av figur 7.3.
+   * i figuren og en nummerert forklaringsliste under. Brukes av naturfag-varianten av figur 7.4.
    */
   etiketter?: Lab[][];
   keys?: Key[];

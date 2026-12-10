@@ -1,12 +1,12 @@
 /**
- * Figur 7.8 (Naturfag, kapittel 7 Radioaktivitet): dosestige på logaritmisk skala fra 0,001 til 10 000 mSv.
+ * Figur 7.9 (Naturfag, kapittel 7 Radioaktivitet): dosestige på logaritmisk skala fra 0,001 til 10 000 mSv.
  * Markører og soner er ordrett fra figurbestillingen (DSA, 2024a, 2024b, 2024c; strålevernforskriften, 2016).
  * Hvert trinn på aksen er ti ganger større enn det forrige. Etikettene spres så de ikke overlapper, med en leder
  * til riktig punkt på aksen.
  */
 import { Linjer, NAT, NatFigur, T } from "./nat-kit";
 
-const HEADING = "Figur 7.8 – Dosestige fra tannrøntgen til akutte skader";
+const HEADING = "Figur 7.9 – Dosestige fra tannrøntgen til akutte skader";
 const CAPTION =
   "Stråledoser spenner over mange tierpotenser. Hvert trinn på aksen er ti ganger større enn det forrige (DSA, 2024a, 2024b, 2024c; Strålevernforskriften, 2016).";
 const TITLE =

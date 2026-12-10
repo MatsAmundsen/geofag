@@ -1,16 +1,16 @@
 /**
- * Figur 7.9 (Naturfag, kapittel 7 Radioaktivitet): PET – fra positron til bilde (stegfigur, 3 trinn).
+ * Figur 7.11 (Naturfag, kapittel 7 Radioaktivitet): PET – fra positron til bilde (stegfigur, 3 trinn).
  * Etikettene i tekstpanelet er ordrett fra figurbestillingen. Tverrsnittet med detektorring er uten tekst,
- * så det kan skaleres på mobil. Antall prikker og linjer er bare illustrasjon (Borthne & Kløw, 2025).
+ * så det kan skaleres på mobil. Antall prikker og linjer er bare illustrasjon (Borthne og Kløw, 2025).
  */
 import { useId, type ReactNode } from "react";
 import { NAT, NatStegFigur, Pil, T } from "./nat-kit";
 import { nuklide } from "./nat-nuklide";
 import { prng } from "./prosess-kit";
 
-const HEADING = "Figur 7.9 – PET: fra positron til bilde";
+const HEADING = "Figur 7.11 – PET: fra positron til bilde";
 const CAPTION =
-  "I PET henfaller fluor-18 og sender ut positroner. Hvert positron og et elektron blir til to gammafotoner som går i motsatt retning, og detektorringen finner hvor de kom fra (Borthne & Kløw, 2025).";
+  "I PET henfaller fluor-18 og sender ut positroner. Hvert positron og et elektron blir til to gammafotoner som går i motsatt retning, og detektorringen finner hvor de kom fra (Borthne og Kløw, 2025).";
 const TITLE =
   "Tverrsnitt av en pasient på en benk inne i en ring av detektorer. Trinn 1: Sporstoff: fluor-18 bundet til sukker sprøytes inn; svulster med høyt stoffskifte tar opp mye sukker. ¹⁸₉F → ¹⁸₈O + positron (β⁺), T½ ≈ 110 min. Trinn 2: Positronet møter et elektron, begge forsvinner, og det blir to gammafotoner i motsatt retning. Trinn 3: Detektorringen registrerer fotonpar. Der linjene krysser, er sporstoffet. PET kombineres ofte med CT.";
 
