@@ -12,6 +12,7 @@
  * Bildestier for Naturfag. Filene i public/images/naturfag/ er ferdige SVG-bilder.
  * - naturfag-kort.svg: forsidekortet på / (stående 9:16, 1008×1792)
  * - naturfag-banner.svg: banner på /naturfag og kapittelsidene (16:9, 1792×1008)
+ * - kap06-bolger-kort.svg: kortbilde for kap. 6 (samme format som kap. 7)
  * - kap07-radioaktivitet-kort.svg: kortbilde for kap. 7 på /naturfag og CMS-thumbnail (16:9, 1600×900,
  *   vises i 4:3 med object-cover, så motivet må ligge i den midtre 4:3-sonen)
  */
@@ -56,6 +57,43 @@ export type NaturfagKapittel = {
 
 export const NATURFAG_KAPITLER: readonly NaturfagKapittel[] = [
   {
+    path: "bolger",
+    slug: "nat-bolger",
+    nr: 6,
+    tekstKlar: true,
+    title: "Bølger og trådløs kommunikasjon",
+    navLabel: "Bølger og trådløs kommunikasjon",
+    kicker: "Bølger",
+    blurb:
+      "Svingninger og bølger, energi og intensitet, refleksjon, brytning og interferens, det elektromagnetiske spekteret og hvordan trådløs kommunikasjon virker.",
+    maal: ["KM13883", "KM13890", "KM13882", "KM13879"],
+    maalHoved: "KM13883",
+    laeringsmaal: [
+      "forklare svingninger og bølger og regne med v = f · λ og f = 1/T",
+      "skille mellom tversbølger og langsbølger, mekaniske og elektromagnetiske bølger, og forklare resonans",
+      "forklare at bølger frakter energi, og regne med den inverse kvadratloven",
+      "beskrive refleksjon, brytning, bøyning, absorpsjon og interferens med eksempler",
+      "plassere strålingstypene i det elektromagnetiske spekteret og skille mellom ikke-ioniserende og ioniserende stråling",
+      "forklare sender, bærebølge, modulasjon, bits, sampling, pakker og kryptering i trådløs kommunikasjon",
+    ],
+    underkapitler: [
+      { id: "svingninger-og-boelger", title: "Svingninger og bølger" },
+      { id: "boelger-frakter-energi", title: "Bølger frakter energi" },
+      {
+        id: "refleksjon-brytning-boeyning-og-interferens",
+        title: "Refleksjon, brytning, bøyning og interferens",
+      },
+      { id: "det-elektromagnetiske-spekteret", title: "Det elektromagnetiske spekteret" },
+      { id: "tradloes-kommunikasjon", title: "Trådløs kommunikasjon" },
+    ],
+    ingress:
+      "Lyd, lys, wifi og mobilsignaler er bølger. I dette kapitlet skal vi forstå hvordan bølger oppfører seg, hva som skiller strålingstypene i det elektromagnetiske spekteret, og hvordan en bølge kan bære informasjon gjennom lufta.",
+    aksent: { lys: "#0b5e7a", mork: "#7dd3fc" },
+    kortbilde: "/images/naturfag/kap06-bolger-kort.svg",
+    kortbildeAlt: "",
+    status: "ferdig",
+  },
+  {
     path: "radioaktivitet",
     slug: "nat-radioaktivitet",
     nr: 7,
@@ -97,7 +135,6 @@ export const NATURFAG_PLANLAGT: readonly { nr: number; title: string; maal: read
   { nr: 3, title: "Karbonforbindelser", maal: ["KM13881"] },
   { nr: 4, title: "Miljøgifter", maal: ["KM13886"] },
   { nr: 5, title: "Ernæring og helse", maal: ["KM13888", "KM13889"] },
-  { nr: 6, title: "Bølger og trådløs kommunikasjon", maal: ["KM13883", "KM13890", "KM13882"] },
   { nr: 8, title: "Arv og evolusjon", maal: ["KM13884"] },
   { nr: 9, title: "Bioteknologi og genteknologi", maal: ["KM13885"] },
   { nr: 10, title: "Universets historie", maal: ["KM13887"] },

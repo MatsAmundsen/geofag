@@ -6,6 +6,12 @@ import { lazyWithReload as lazy } from "@/lib/lazy-with-reload";
  * Figurene står som widget-blokker i src/lib/posts/nat-*.md. Spres inn i POSTER_WIDGETS i
  * poster-widget-renderer.tsx. Selve figurkomponentene er uendret.
  *
+ * Kap. 6 Bølger og trådløs kommunikasjon:
+ * - NatTversLangs → G1SkjelvBolgerFigur (Geofag 1, figur 4.4), her figur 6.2. Komponenten er uendret.
+ * - NatStralingsbalanse → KlimaDrivhusFigur (Geografi, figur 4.14), her figur 6.10. Komponenten er uendret.
+ * - Nye figurer: nat-bolge-figur, nat-resonans-figur, nat-intensitet-figur, nat-refleksjon-figur, nat-brytning-figur,
+ *   nat-boyning-figur, nat-interferens-figur, nat-spekter-figur, nat-kommunikasjon-figur og nat-sampling-figur.
+ *
  * Kap. 7 Radioaktivitet:
  * - NatHalvering → GtHalveringFigur (Geofag 1, figur 7.6), her figur 7.4.
  * - NatHalveringstidLab → HalveringstidFigur (geotid-figurer.tsx), her figur 7.5.
@@ -72,6 +78,43 @@ const NatStralevernFigur = lazy(() =>
   })),
 );
 
+const G1SkjelvBolgerFigur = lazy(() =>
+  import("@/components/diagrams/g1-skjelv-bolger-figur").then((m) => ({ default: m.G1SkjelvBolgerFigur })),
+);
+const KlimaDrivhusFigur = lazy(() =>
+  import("@/components/diagrams/klima-drivhus-figur").then((m) => ({ default: m.KlimaDrivhusFigur })),
+);
+const NatBolgeFigur = lazy(() =>
+  import("@/components/diagrams/nat-bolge-figur").then((m) => ({ default: m.NatBolgeFigur })),
+);
+const NatResonansFigur = lazy(() =>
+  import("@/components/diagrams/nat-resonans-figur").then((m) => ({ default: m.NatResonansFigur })),
+);
+const NatIntensitetFigur = lazy(() =>
+  import("@/components/diagrams/nat-intensitet-figur").then((m) => ({ default: m.NatIntensitetFigur })),
+);
+const NatRefleksjonFigur = lazy(() =>
+  import("@/components/diagrams/nat-refleksjon-figur").then((m) => ({ default: m.NatRefleksjonFigur })),
+);
+const NatBrytningFigur = lazy(() =>
+  import("@/components/diagrams/nat-brytning-figur").then((m) => ({ default: m.NatBrytningFigur })),
+);
+const NatBoyningFigur = lazy(() =>
+  import("@/components/diagrams/nat-boyning-figur").then((m) => ({ default: m.NatBoyningFigur })),
+);
+const NatInterferensFigur = lazy(() =>
+  import("@/components/diagrams/nat-interferens-figur").then((m) => ({ default: m.NatInterferensFigur })),
+);
+const NatSpekterFigur = lazy(() =>
+  import("@/components/diagrams/nat-spekter-figur").then((m) => ({ default: m.NatSpekterFigur })),
+);
+const NatKommunikasjonFigur = lazy(() =>
+  import("@/components/diagrams/nat-kommunikasjon-figur").then((m) => ({ default: m.NatKommunikasjonFigur })),
+);
+const NatSamplingFigur = lazy(() =>
+  import("@/components/diagrams/nat-sampling-figur").then((m) => ({ default: m.NatSamplingFigur })),
+);
+
 export const POSTER_WIDGETS_NAT: Record<string, () => JSX.Element> = {
   NatHalvering: () => (
     <GtHalveringFigur
@@ -98,4 +141,26 @@ export const POSTER_WIDGETS_NAT: Record<string, () => JSX.Element> = {
   NatDosestige: () => <NatDosestigeFigur />,
   NatUranserie: () => <NatUranserieFigur />,
   NatStralevern: () => <NatStralevernFigur />,
+  NatBolge: () => <NatBolgeFigur />,
+  NatTversLangs: () => (
+    <G1SkjelvBolgerFigur
+      heading="Figur 6.2 – Tversbølger og langsbølger: P- og S-bølger"
+      caption="P-bølgen er en langsbølge: Berget presses sammen og strekkes i samme retning som bølgen går. S-bølgen er en tversbølge: Berget rister på tvers av bølgeretningen. Trinn 3–5 viser overflatebølger og et seismogram fra Geofag 1. Bevegelsene er sterkt overdrevet (Ormestad, 2025)."
+    />
+  ),
+  NatStralingsbalanse: () => (
+    <KlimaDrivhusFigur
+      heading="Figur 6.10 – Jordas strålingsbalanse: sollys inn og varmestråling ut"
+      caption="Bakken tar opp sollys og sender energien ut igjen som infrarød stråling, altså varmestråling. Drivhusgasser tar opp og sender ut varmestråling i flere retninger. Når jorda sender ut like mye energi som den tar opp, er den i strålingsbalanse. Figuren viser prosesser uten energitall, og pilbreddene er ikke mål på energimengder (Lindsey, 2009; Holtebekk mfl., u.å.)."
+    />
+  ),
+  NatResonans: () => <NatResonansFigur />,
+  NatIntensitet: () => <NatIntensitetFigur />,
+  NatRefleksjon: () => <NatRefleksjonFigur />,
+  NatBrytning: () => <NatBrytningFigur />,
+  NatBoyning: () => <NatBoyningFigur />,
+  NatInterferens: () => <NatInterferensFigur />,
+  NatSpekter: () => <NatSpekterFigur />,
+  NatKommunikasjon: () => <NatKommunikasjonFigur />,
+  NatSampling: () => <NatSamplingFigur />,
 };
