@@ -259,7 +259,14 @@ export function Markdown({
             <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm">{children}</code>
           ),
           // Lange kodeblokker ruller inne i blokken, så siden ikke ruller sideveis på smale skjermer.
-          pre: ({ children }) => <pre className="max-w-full overflow-x-auto">{children}</pre>,
+          pre: ({ children }) => <pre
+            tabIndex={0}
+            role="region"
+            aria-label="Programkode"
+            className="max-w-full overflow-x-auto rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            {children}
+          </pre>,
           img: MarkdownImage,
           hr: () => <hr className="border-border" />,
           table: ({ children }: { children?: ReactNode }) => {

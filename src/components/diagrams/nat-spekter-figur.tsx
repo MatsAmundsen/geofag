@@ -9,6 +9,7 @@
  */
 import { useId } from "react";
 import { NatFigur, T, type NatCtx } from "./nat-kit";
+import { figureFont } from "./isbre-kit";
 import { BK, r1 } from "./nat-bolge-util";
 
 const HEADING = "Figur 6.9 – Det elektromagnetiske spekteret";
@@ -41,10 +42,11 @@ const LAMBDA_MERKER: [number, string][] = [
   [-12, "1 pm"],
 ];
 // Eksponenten tegnes med <tspan> i stedet for Unicode-hevet skrift, så alle eksponentene får samme skrift og vekt.
-const potens = (n: number) => (
+// Eksponenten er minst 12 CSS-piksler: figureFont løfter størrelsen når figuren er smal, og ellers er den 0,7 av grunnfonten.
+const potens = (n: number, fs: number, scale: number) => (
   <>
     10
-    <tspan baselineShift="super" fontSize="0.65em">
+    <tspan baselineShift="super" fontSize={figureFont(fs * 0.7, scale)}>
       {n}
     </tspan>
   </>
@@ -131,7 +133,7 @@ function Bred({ ctx, rid }: { ctx: NatCtx; rid: string }) {
           <g key={n}>
             <line x1={x} y1={fY - 14} x2={x} y2={fY - 24} stroke={BK.akse} strokeWidth={1.5} />
             <T x={x} y={fY + 10} size={fs} scale={scale} fill={BK.gul} anchor="middle">
-              {potens(n)}
+              {potens(n, fs, scale)}
             </T>
           </g>
         );
