@@ -63,7 +63,7 @@ function NaturfagOversikt() {
             <p className="mt-5 max-w-2xl text-base text-foreground/90 sm:text-lg">
               Naturfag handler om å forstå naturen med modeller, målinger og forsøk. Her bygger vi opp
               kapitler for Naturfag Vg1 med fagtekst, figurer, Innblikk-bokser og oppgaver med fasit.
-              Vi starter med radioaktivitet, og flere kapitler kommer.
+              Kapitlene om bølger og radioaktivitet er klare, og flere kommer.
             </p>
           </div>
         </section>
