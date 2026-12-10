@@ -2,6 +2,8 @@
  * Figur 6.6 (Naturfag, kapittel 6): brytning når bølgefarten endres (stegfigur, 3 trinn).
  * Bølgefrontene kommer skrått inn med θ₁ = 40° mot innfallsloddet. I stoff 2 er farten 0,6 av farten i stoff 1, så
  * bølgelengden blir kortere og sin θ₂ = 0,6 · sin θ₁, θ₂ ≈ 23° (Holtsmark og Skaar, u.å.). Tallene er valgt for figuren.
+ * FD1-puss: stoff 2 har i tillegg til den mørkere flaten et svakt prikkmønster, så forskjellen ikke bare vises med farge,
+ * og bakgrunnen bak etikettene følger tekstlengden.
  */
 import { useId } from "react";
 import { NatStegFigur, Pil, T, type NatStegCtx } from "./nat-kit";
@@ -65,14 +67,19 @@ function Tegning({ ctx, g, uid }: { ctx: NatStegCtx<S>; g: Geo; uid: string }) {
     const ey = ned ? g.B + r * Math.cos(th) : g.B - r * Math.cos(th);
     return "M" + r1(sx) + " " + r1(sy) + " A" + r + " " + r + " 0 0 " + (ned ? 0 : 0) + " " + r1(ex) + " " + r1(ey);
   };
-  const etikett = (x: number, y: number, tekst: string, farge: string, anchor: "start" | "end" = "start", w = 0) => (
+  // Bakgrunnen bak etiketten følger tekstlengden (omtrent 0,44 em per tegn i halvfet tekst, med figureFont-minstestørrelsen).
+  const fsEff = Math.max(fs, 12 / scale);
+  const etikett = (x: number, y: number, tekst: string, farge: string, anchor: "start" | "end" = "start", _w = 0) => {
+    const w = Math.ceil(tekst.length * fsEff * 0.44);
+    return (
     <g>
       <rect x={anchor === "start" ? x - 8 : x - w - 8} y={y - fs - 4} width={w + 16} height={fs + 14} rx={6} fill={BK.flate} opacity={0.9} />
       <T x={x} y={y} size={fs} scale={scale} fill={farge} anchor={anchor} weight={700}>
         {tekst}
       </T>
     </g>
-  );
+    );
+  };
   return (
     <>
       <defs>
@@ -82,9 +89,15 @@ function Tegning({ ctx, g, uid }: { ctx: NatStegCtx<S>; g: Geo; uid: string }) {
         <clipPath id={uid + "-2"}>
           <rect x={16} y={g.B} width={g.W - 32} height={g.bunn - g.B} />
         </clipPath>
+        <pattern id={uid + "-prikk"} width={14} height={14} patternUnits="userSpaceOnUse">
+          <circle cx={3.5} cy={3.5} r={1.6} fill={BK.sum} opacity={0.3} />
+          <circle cx={10.5} cy={10.5} r={1.6} fill={BK.sum} opacity={0.3} />
+        </pattern>
       </defs>
       <Panel x={8} y={g.top} w={g.W - 16} h={g.B - g.top} />
       <rect x={8} y={g.B} width={g.W - 16} height={g.bunn - g.B} rx={12} fill="#1d3140" stroke={BK.kant} strokeWidth={1.5} />
+      {/* svakt prikkmønster i stoff 2: forskjellen vises ikke bare med farge */}
+      <rect x={9} y={g.B + 1} width={g.W - 18} height={g.bunn - g.B - 2} rx={11} fill={"url(#" + uid + "-prikk)"} />
       <g clipPath={"url(#" + uid + "-1)"} opacity={r1(s.inn)}>
         <Fronter g={g} th={TH1} lam={g.lam} t={t} fra={-14} til={-1} />
       </g>

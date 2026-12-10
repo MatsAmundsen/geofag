@@ -53,7 +53,7 @@ const BRED: Geo = {
   gy0: 370,
   trinn: 40,
   n: 10,
-  binY: 420,
+  binY: 432,
   pakker: { x: 628, y: 76, w: 304, h: 148, dy: 176, dx: 0 },
   panelV: { x: 8, y: 16, w: 600, h: 468 },
 };
@@ -66,7 +66,7 @@ const SMAL: Geo = {
   gy0: 330,
   trinn: 36,
   n: 8,
-  binY: 380,
+  binY: 392,
   pakker: { x: 16, y: 470, w: 328, h: 140, dy: 160, dx: 0 },
   panelV: { x: 8, y: 8, w: 344, h: 426 },
 };

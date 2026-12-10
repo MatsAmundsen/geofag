@@ -2,6 +2,7 @@
  * Figur 6.11 (Naturfag, kapittel 6): fra sender til mottaker med bærebølge, AM og FM (stegfigur, 4 trinn).
  * Modulasjon etter «Modulasjon» (u.å.) og Stette (2025). Kurvene er konstruerte; ekte bærebølger har mange tusen
  * ganger høyere frekvens enn lydsignalet.
+ * FD1-puss: senderen og mottakeren har enkle ikoner (mikrofon og antenne, antenne og høyttaler) over tekstene.
  */
 import { NatStegFigur, Pil, T, type NatStegCtx } from "./nat-kit";
 import { Panel } from "./nat-bolge-kit";
@@ -42,15 +43,15 @@ type Geo = {
 };
 const BRED: Geo = {
   W: 960,
-  H: 600,
+  H: 620,
   fs: 18,
   gx0: 250,
   gx1: 930,
-  rader: [244, 366, 500],
+  rader: [264, 386, 520],
   A: 36,
   lamS: 340,
   lamC: 24,
-  kjede: { y: 16, h: 130, sx: 24, mx: 736, bw: 200 },
+  kjede: { y: 16, h: 170, sx: 24, mx: 736, bw: 200 },
 };
 const SMAL: Geo = {
   W: 360,
@@ -58,12 +59,57 @@ const SMAL: Geo = {
   fs: 15,
   gx0: 20,
   gx1: 340,
-  rader: [262, 432, 620],
+  rader: [278, 448, 636],
   A: 34,
   lamS: 210,
   lamC: 15,
-  kjede: { y: 8, h: 150, sx: 8, mx: 236, bw: 116 },
+  kjede: { y: 8, h: 166, sx: 8, mx: 236, bw: 116 },
 };
+
+/** Enkle strekikoner for kjeden (u = høyde i enheter, top = øverste kant). */
+type Ikon = { cx: number; top: number; u: number; sw: number };
+function Mikrofon({ cx, top, u, sw }: Ikon) {
+  return (
+    <g stroke={BK.sum} strokeWidth={sw} fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <rect x={r1(cx - 0.17 * u)} y={top} width={r1(0.34 * u)} height={r1(0.56 * u)} rx={r1(0.17 * u)} />
+      <path d={"M" + r1(cx - 0.3 * u) + " " + r1(top + 0.36 * u) + " a" + r1(0.3 * u) + " " + r1(0.3 * u) + " 0 0 0 " + r1(0.6 * u) + " 0"} />
+      <line x1={cx} y1={r1(top + 0.66 * u)} x2={cx} y2={r1(top + 0.92 * u)} />
+      <line x1={r1(cx - 0.2 * u)} y1={r1(top + 0.95 * u)} x2={r1(cx + 0.2 * u)} y2={r1(top + 0.95 * u)} />
+    </g>
+  );
+}
+function Antenne({ cx, top, u, sw }: Ikon) {
+  const ty = top + 0.14 * u;
+  return (
+    <g stroke={BK.sum} strokeWidth={sw} fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <path d={"M" + r1(cx - 0.22 * u) + " " + r1(top + u) + " L" + cx + " " + r1(ty) + " L" + r1(cx + 0.22 * u) + " " + r1(top + u)} />
+      <path d={"M" + r1(cx - 0.13 * u) + " " + r1(top + 0.6 * u) + " H" + r1(cx + 0.13 * u) + " M" + r1(cx - 0.17 * u) + " " + r1(top + 0.8 * u) + " H" + r1(cx + 0.17 * u)} />
+      {[0.16, 0.3].map((r) => (
+        <path
+          key={r}
+          d={
+            "M" + r1(cx - r * u * 0.7) + " " + r1(ty - r * u * 0.7) + " a" + r1(r * u) + " " + r1(r * u) + " 0 0 0 0 " + r1(r * u * 1.4) +
+            " M" + r1(cx + r * u * 0.7) + " " + r1(ty - r * u * 0.7) + " a" + r1(r * u) + " " + r1(r * u) + " 0 0 1 0 " + r1(r * u * 1.4)
+          }
+          stroke={BK.bolge}
+        />
+      ))}
+      <circle cx={cx} cy={r1(ty)} r={r1(0.06 * u)} fill={BK.gul} stroke="none" />
+    </g>
+  );
+}
+function Hoyttaler({ cx, top, u, sw }: Ikon) {
+  const x0 = cx - 0.3 * u;
+  return (
+    <g stroke={BK.sum} strokeWidth={sw} fill="none" strokeLinecap="round" strokeLinejoin="round">
+      <rect x={r1(x0)} y={r1(top + 0.36 * u)} width={r1(0.16 * u)} height={r1(0.28 * u)} />
+      <path d={"M" + r1(x0 + 0.16 * u) + " " + r1(top + 0.36 * u) + " L" + r1(x0 + 0.4 * u) + " " + r1(top + 0.12 * u) + " V" + r1(top + 0.88 * u) + " L" + r1(x0 + 0.16 * u) + " " + r1(top + 0.64 * u)} />
+      {[0.14, 0.27].map((r) => (
+        <path key={r} d={"M" + r1(x0 + 0.5 * u) + " " + r1(top + 0.5 * u - r * u) + " a" + r1(r * u) + " " + r1(r * u) + " 0 0 1 0 " + r1(2 * r * u)} stroke={BK.bolge2} />
+      ))}
+    </g>
+  );
+}
 
 function Tegning({ ctx, g }: { ctx: NatStegCtx<S>; g: Geo }) {
   const { scale, s, sek, small } = ctx;
@@ -100,28 +146,35 @@ function Tegning({ ctx, g }: { ctx: NatStegCtx<S>; g: Geo }) {
   const radH = small ? 132 : 110;
   const midtX = (k.sx + k.bw + k.mx) / 2;
   const bueR = small ? [16, 30, 44] : [24, 48, 72];
+  // plassering av tittel, ikoner og tekstlinjer i boksene for sender og mottaker
+  const ty = small ? { tittel: 34, l1: 114, l2: 136 } : { tittel: 42, l1: 124, l2: 148 };
+  const ik = small ? { top: 46, u: 40, dx: 24, sw: 2 } : { top: 54, u: 46, dx: 34, sw: 2.5 };
   return (
     <>
       {/* kjeden sender – informasjonsbærer – mottaker */}
       <Panel x={8} y={k.y} w={g.W - 16} h={k.h} />
       <rect x={k.sx + 6} y={k.y + 14} width={k.bw - 12} height={k.h - 28} rx={10} fill={BK.flate2} stroke={BK.kant} />
       <rect x={k.mx + 6} y={k.y + 14} width={k.bw - 12} height={k.h - 28} rx={10} fill={BK.flate2} stroke={BK.kant} />
-      <T x={k.sx + k.bw / 2} y={k.y + 46} size={fs + 1} scale={scale} anchor="middle" weight={700}>
+      <T x={k.sx + k.bw / 2} y={k.y + ty.tittel} size={fs + 1} scale={scale} anchor="middle" weight={700}>
         Sender
       </T>
-      <T x={k.sx + k.bw / 2} y={k.y + 72} size={fs} scale={scale} anchor="middle" fill={BK.dempet}>
+      <Mikrofon cx={k.sx + k.bw / 2 - ik.dx} top={k.y + ik.top} u={ik.u} sw={ik.sw} />
+      <Antenne cx={k.sx + k.bw / 2 + ik.dx} top={k.y + ik.top} u={ik.u} sw={ik.sw} />
+      <T x={k.sx + k.bw / 2} y={k.y + ty.l1} size={fs} scale={scale} anchor="middle" fill={BK.dempet}>
         mikrofon
       </T>
-      <T x={k.sx + k.bw / 2} y={k.y + 94} size={fs} scale={scale} anchor="middle" fill={BK.dempet}>
+      <T x={k.sx + k.bw / 2} y={k.y + ty.l2} size={fs} scale={scale} anchor="middle" fill={BK.dempet}>
         og antenne
       </T>
-      <T x={k.mx + k.bw / 2} y={k.y + 46} size={fs + 1} scale={scale} anchor="middle" weight={700}>
+      <T x={k.mx + k.bw / 2} y={k.y + ty.tittel} size={fs + 1} scale={scale} anchor="middle" weight={700}>
         Mottaker
       </T>
-      <T x={k.mx + k.bw / 2} y={k.y + 72} size={fs} scale={scale} anchor="middle" fill={BK.dempet}>
+      <Antenne cx={k.mx + k.bw / 2 - ik.dx} top={k.y + ik.top} u={ik.u} sw={ik.sw} />
+      <Hoyttaler cx={k.mx + k.bw / 2 + ik.dx} top={k.y + ik.top} u={ik.u} sw={ik.sw} />
+      <T x={k.mx + k.bw / 2} y={k.y + ty.l1} size={fs} scale={scale} anchor="middle" fill={BK.dempet}>
         antenne og
       </T>
-      <T x={k.mx + k.bw / 2} y={k.y + 94} size={fs} scale={scale} anchor="middle" fill={BK.dempet}>
+      <T x={k.mx + k.bw / 2} y={k.y + ty.l2} size={fs} scale={scale} anchor="middle" fill={BK.dempet}>
         høyttaler
       </T>
       {/* bølgebuer */}

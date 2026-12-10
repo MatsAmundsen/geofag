@@ -2,10 +2,12 @@
  * Figur 6.7 (Naturfag, kapittel 6): bøyning (diffraksjon) gjennom en åpning (stegfigur, 2 trinn).
  * Når åpningen er liten sammenliknet med bølgelengden, brer bølgen seg ut nesten som en sirkelbølge bak åpningen
  * (Diffraksjon, u.å.). Figuren er forenklet og viser ikke interferensmønsteret bak åpningen.
+ * FD1-puss: λ-markering ved den smale åpningen i bred utforming, og etikettene «plane bølger inn» og «vegg» har
+ * en mørk bakgrunn så bølgefrontene ikke går gjennom teksten.
  */
 import { useId } from "react";
 import { NatStegFigur, T, type NatStegCtx } from "./nat-kit";
-import { Panel } from "./nat-bolge-kit";
+import { Maal, Panel } from "./nat-bolge-kit";
 import { BK, r1 } from "./nat-bolge-util";
 
 const HEADING = "Figur 6.7 – Bøyning: bølger brer seg ut bak en åpning";
@@ -59,6 +61,16 @@ function Tegning({ ctx, g, uid }: { ctx: NatStegCtx<S>; g: Geo; uid: string }) {
     });
   }
   const tekstX = small ? 16 : g.vx + 24;
+  // Mørk bakgrunn bak korte etiketter (omtrent 0,44 em per tegn, med figureFont-minstestørrelsen).
+  const fsEff = Math.max(fs, 12 / scale);
+  const bakgrunn = (x: number, y: number, tekst: string, anchor: "start" | "end") => {
+    const w = Math.ceil(tekst.length * fsEff * 0.44) + 12;
+    return <rect x={anchor === "start" ? x - 6 : x - w + 6} y={y - fsEff - 2} width={w} height={fsEff + 10} rx={5} fill={BK.flate} opacity={0.92} />;
+  };
+  // λ-markering mellom de to planfrontene nærmest veggen (følger frontene når de beveger seg)
+  const lamA = g.vx - g.lam * (2 - frac);
+  const lamB = g.vx - g.lam * (1 - frac);
+  const lamY = g.cy + 4;
   return (
     <>
       <defs>
@@ -83,12 +95,20 @@ function Tegning({ ctx, g, uid }: { ctx: NatStegCtx<S>; g: Geo; uid: string }) {
       {/* veggen */}
       <rect x={g.vx - 9} y={g.top} width={18} height={r1(g.cy - halv - g.top)} fill="#64748b" />
       <rect x={g.vx - 9} y={r1(g.cy + halv)} width={18} height={r1(g.bunn - g.cy - halv)} fill="#64748b" />
+      {bakgrunn(small ? 16 : 30, g.top + (small ? 26 : 36), "plane bølger inn", "start")}
       <T x={small ? 16 : 30} y={g.top + (small ? 26 : 36)} size={fs} scale={scale} fill={BK.sum} weight={700}>
-        {small ? "plane bølger inn" : "plane bølger inn"}
+        plane bølger inn
       </T>
+      {bakgrunn(g.vx - 16, g.bunn - (small ? 12 : 16), "vegg", "end")}
       <T x={g.vx - 16} y={g.bunn - (small ? 12 : 16)} size={fs} scale={scale} fill={BK.dempet} anchor="end">
         vegg
       </T>
+      {!small ? (
+        <g opacity={r1(s.smal)}>
+          <rect x={r1(lamA + 6)} y={lamY - 34} width={r1(lamB - lamA - 12)} height={46} rx={5} fill={BK.flate} opacity={0.92} />
+          <Maal x1={r1(lamA)} y1={lamY} x2={r1(lamB)} y2={lamY} farge={BK.gul} tekst="λ" scale={scale} size={fs} tx={r1((lamA + lamB) / 2)} ty={lamY - 12} />
+        </g>
+      ) : null}
       {/* forklaring under/ved figuren */}
       <g opacity={r1(1 - s.smal)}>
         <T x={tekstX} y={small ? g.bunn + 34 : g.H - 8} size={fs} scale={scale} fill={BK.gul} weight={700}>

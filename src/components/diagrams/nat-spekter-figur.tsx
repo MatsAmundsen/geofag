@@ -4,6 +4,8 @@
  * infrarød 0,7 µm–1 mm (Holtebekk mfl., u.å.), synlig ca. 400–750 nm (Grøn, u.å.), UV ca. 4–400 nm (Holtebekk, u.å.-c),
  * røntgen 0,01–10 nm og gamma under ca. 0,01 nm (Holtebekk og Linder, u.å.). Frekvens f = c / λ (Linder og Skaar, 2026).
  * Grensen for ionisering er tegnet mellom UV og røntgen slik DSA (2023a) deler inn; NASA (2010) regner også noe UV som ioniserende.
+ * FD1-puss: den stiplede ioniseringslinjen er brutt bak etiketten «10 nm» i bred utforming, og etikettene i den smale
+ * utformingen har litt mer luft mellom linjene.
  */
 import { useId } from "react";
 import { NatFigur, T, type NatCtx } from "./nat-kit";
@@ -131,7 +133,9 @@ function Bred({ ctx, rid }: { ctx: NatCtx; rid: string }) {
         frekvens f i hertz (Hz)
       </T>
       {/* ioniseringsgrense */}
-      <line x1={X(IONGRENSE)} y1={by - 16} x2={X(IONGRENSE)} y2={fY + 66} stroke={BK.rod} strokeWidth={2.5} strokeDasharray="8 6" />
+      {/* linjen er brutt bak etiketten «10 nm» på bølgelengdeaksen */}
+      <line x1={X(IONGRENSE)} y1={by - 16} x2={X(IONGRENSE)} y2={aksY - 12} stroke={BK.rod} strokeWidth={2.5} strokeDasharray="8 6" />
+      <line x1={X(IONGRENSE)} y1={aksY + 20} x2={X(IONGRENSE)} y2={fY + 66} stroke={BK.rod} strokeWidth={2.5} strokeDasharray="8 6" />
       <T x={X(IONGRENSE) - 10} y={fY + 62} size={fs} scale={scale} fill={BK.rod} anchor="end" weight={700}>
         ikke-ioniserende
       </T>
@@ -175,18 +179,18 @@ function Smal({ ctx, rid }: { ctx: NatCtx; rid: string }) {
   const vis = (Y(Math.log10(7.5e-7)) + Y(Math.log10(4e-7))) / 2;
   const tekster: { y: number; t: string; farge: string; vekt?: number }[] = [
     { y: Y(2.4), t: "Radiobølger", farge: BK.sum, vekt: 700 },
-    { y: Y(2.4) + 20, t: "radio, TV,", farge: BK.dempet },
-    { y: Y(2.4) + 40, t: "mobil, wifi", farge: BK.dempet },
+    { y: Y(2.4) + 22, t: "radio, TV,", farge: BK.dempet },
+    { y: Y(2.4) + 44, t: "mobil, wifi", farge: BK.dempet },
     { y: Y(-1.6) + 5, t: "mikrobølger", farge: BK.bolge },
     { y: Y(-4.6), t: "Infrarød", farge: BK.sum, vekt: 700 },
-    { y: Y(-4.6) + 20, t: "varmestråling", farge: BK.dempet },
-    { y: vis + 5, t: "Synlig lys", farge: BK.sum, vekt: 700 },
-    { y: Y(-6.85), t: "UV", farge: BK.sum, vekt: 700 },
-    { y: Y(-6.85) + 18, t: "sollys, solarium", farge: BK.dempet },
+    { y: Y(-4.6) + 22, t: "varmestråling", farge: BK.dempet },
+    { y: vis + 3, t: "Synlig lys", farge: BK.sum, vekt: 700 },
+    { y: Y(-6.85) + 2, t: "UV", farge: BK.sum, vekt: 700 },
+    { y: Y(-6.85) + 22, t: "sollys, solarium", farge: BK.dempet },
     { y: Y(-9.3), t: "Røntgen", farge: BK.sum, vekt: 700 },
-    { y: Y(-9.3) + 20, t: "røntgenbilder", farge: BK.dempet },
+    { y: Y(-9.3) + 22, t: "røntgenbilder", farge: BK.dempet },
     { y: Y(-11.5), t: "Gamma", farge: BK.sum, vekt: 700 },
-    { y: Y(-11.5) + 20, t: "radioaktive stoffer", farge: BK.dempet },
+    { y: Y(-11.5) + 22, t: "radioaktive stoffer", farge: BK.dempet },
   ];
   return (
     <>
@@ -223,7 +227,7 @@ function Smal({ ctx, rid }: { ctx: NatCtx; rid: string }) {
         </T>
       ))}
       <line x1={bx - 2} y1={Y(IONGRENSE)} x2={352} y2={Y(IONGRENSE)} stroke={BK.rod} strokeWidth={2.5} strokeDasharray="8 6" />
-      <T x={352} y={Y(IONGRENSE) - 8} size={fs} scale={scale} fill={BK.rod} anchor="end" weight={700}>
+      <T x={352} y={Y(IONGRENSE) - 10} size={fs} scale={scale} fill={BK.rod} anchor="end" weight={700}>
         ikke-ioniserende ↑
       </T>
       <T x={352} y={Y(IONGRENSE) + 22} size={fs} scale={scale} fill={BK.rod} anchor="end" weight={700}>
