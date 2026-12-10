@@ -6,6 +6,7 @@
  * en mørk bakgrunn så bølgefrontene ikke går gjennom teksten.
  */
 import { useId } from "react";
+import { figureFont } from "./isbre-kit";
 import { NatStegFigur, T, type NatStegCtx } from "./nat-kit";
 import { Maal, Panel } from "./nat-bolge-kit";
 import { BK, r1 } from "./nat-bolge-util";
@@ -62,7 +63,8 @@ function Tegning({ ctx, g, uid }: { ctx: NatStegCtx<S>; g: Geo; uid: string }) {
   }
   const tekstX = small ? 16 : g.vx + 24;
   // Mørk bakgrunn bak korte etiketter (omtrent 0,44 em per tegn, med figureFont-minstestørrelsen).
-  const fsEff = Math.max(fs, 12 / scale);
+  // figureFont gir fs når skalaen er 0 (serverrendring), så bakgrunnsrektanglene ikke får ±Infinity.
+  const fsEff = figureFont(fs, scale);
   const bakgrunn = (x: number, y: number, tekst: string, anchor: "start" | "end", ekstraVenstre = 0) => {
     const w = Math.ceil(tekst.length * fsEff * 0.44) + 12 + ekstraVenstre;
     return <rect x={anchor === "start" ? x - 6 : x - w + 6} y={y - fsEff - 2} width={w} height={fsEff + 10} rx={5} fill={BK.flate} opacity={0.92} />;
