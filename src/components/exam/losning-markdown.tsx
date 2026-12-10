@@ -16,6 +16,7 @@ export function LosningMarkdown({
   skipTitle = false,
   tableLabel,
   headingShift = 0,
+  figurkort = false,
 }: {
   markdown: string;
   baseLevel?: 2 | 3;
@@ -29,6 +30,8 @@ export function LosningMarkdown({
   skipTitle?: boolean;
   /** Grunnlag for tilgjengelig navn på tabeller, f.eks. «Oppgave 5». */
   tableLabel?: string;
+  /** Vis blockquote som et lite figurkort (figurplass med Udirs bildetekst og kilde). */
+  figurkort?: boolean;
 }) {
   const level = (depth: number) => Math.min(6, Math.max(2, baseLevel + depth - 2));
   const heading = (depth: number) =>
@@ -66,6 +69,15 @@ export function LosningMarkdown({
               {children}
             </a>
           ),
+          ...(figurkort
+            ? {
+                blockquote: ({ children }: { children?: ReactNode }) => (
+                  <blockquote className="my-1 space-y-2 rounded-lg border border-dashed border-border bg-background/60 px-3 py-2 text-sm leading-relaxed text-foreground/90 [overflow-wrap:anywhere]">
+                    {children}
+                  </blockquote>
+                ),
+              }
+            : {}),
           ul: ({ children }) => <ul className="list-disc space-y-1.5 pl-6">{children}</ul>,
           ol: ({ children, start }) => (
             <ol className="list-decimal space-y-1.5 pl-6" start={start}>

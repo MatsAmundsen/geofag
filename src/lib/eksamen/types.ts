@@ -11,10 +11,16 @@ export type ExamTask = {
   /** «md»: prompt er markdown (avskrift med tabeller og lister). Standard er ren tekst. */
   format?: "md";
   /**
-   * Resten av oppgaven gjengitt i egne ord (ikke Udirs ordlyd), ordrett fra GeoBOT2s
-   * oppgaveoversikt. Vises i en egen, merket boks under oppgaveteksten.
+   * Udirs ordrette oppgavetekst (markdown) som ikke ligger i `prompt`. Vises i en egen boks under
+   * oppgaveteksten med kilden «Utdanningsdirektoratet, eksamen REA3043 <semester år>». Figurplasser er
+   * blockquote: kursiv beskrivelse, så Udirs bildetekst og kildelinje.
    */
   supplement?: string;
+  /**
+   * Om supplement er hele oppgaveteksten («hel») eller resten etter `prompt` («rest»). Standard:
+   * «hel» når `prompt` er tom, ellers «rest».
+   */
+  supplementPart?: "hel" | "rest";
   /** Innledning til et nytt tema, vist øverst i første oppgave i temaet (markdown). */
   themeIntro?: string;
 };

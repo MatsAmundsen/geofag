@@ -173,6 +173,7 @@ function ExamSetPage() {
                   <TaskCard
                     key={task.number}
                     slug={set.slug}
+                    setLabel={set.label}
                     officialUrl={set.officialUrl}
                     task={task}
                     solution={solutions[task.number]}
@@ -202,6 +203,7 @@ function ExamSetPage() {
                   <SolutionCard
                     key={task.number}
                     slug={set.slug}
+                    setLabel={set.label}
                     officialUrl={set.officialUrl}
                     task={task}
                     solution={solutions[task.number]}
@@ -219,12 +221,14 @@ function ExamSetPage() {
 
 function TaskCard({
   slug,
+  setLabel,
   officialUrl,
   task,
   solution,
   losningMd,
 }: {
   slug: string;
+  setLabel: string;
   officialUrl: string;
   task: ExamTask;
   solution: Solution | undefined;
@@ -263,7 +267,7 @@ function TaskCard({
       ) : null}
       <TaskMeta slug={slug} task={task} heading={heading} />
       <TaskPrompt slug={slug} task={task} officialUrl={officialUrl} />
-      <TaskSupplement task={task} />
+      <TaskSupplement task={task} sourceLabel={setLabel} />
       <div className="mt-5">
         <Button
           id={buttonId}
@@ -354,21 +358,22 @@ function TaskPrompt({ slug, task, officialUrl }: { slug: string; task: ExamTask;
   );
 }
 
-function TaskSupplement({ task }: { task: ExamTask }): ReactNode {
+function TaskSupplement({ task, sourceLabel }: { task: ExamTask; sourceLabel: string }): ReactNode {
   if (!task.supplement) return null;
+  const whole = task.supplementPart ? task.supplementPart === "hel" : !task.prompt.trim();
+  const heading = whole ? "Oppgaveteksten fra Udir" : "Resten av oppgaveteksten fra Udir";
   return (
-    <section
-      className="mt-5 rounded-xl border border-dashed border-border bg-muted/40 px-4 py-3"
-      aria-label={task.prompt.trim() ? "Resten av oppgaven, gjengitt i egne ord" : "Oppgaven, gjengitt i egne ord"}
-    >
-      <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-        {task.prompt.trim() ? "Resten av oppgaven, gjengitt i egne ord" : "Oppgaven, gjengitt i egne ord"}
-      </p>
+    <section className="mt-5 rounded-xl border border-border bg-muted/40 px-4 py-3" aria-label={heading}>
+      <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{heading}</p>
       <p className="mt-1 text-xs text-muted-foreground">
-        Sammendrag av Udirs oppgave, ikke Udirs ordlyd. Tall er omtrentlige avlesninger fra
-        figurene. Originalen åpner du hos Udir.
+        Kilde: Utdanningsdirektoratet, eksamen REA3043 {sourceLabel}
       </p>
-      <p className="mt-3 whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-sm leading-relaxed text-foreground/95">{task.supplement}</p>
+      <LosningMarkdown
+        markdown={task.supplement}
+        figurkort
+        className="mt-3 text-sm [overflow-wrap:anywhere]"
+        tableLabel={`oppgave ${task.number}`}
+      />
     </section>
   );
 }
@@ -377,11 +382,13 @@ const FIGURE_MARKER = "{{figur}}";
 
 function SolutionCard({
   slug,
+  setLabel,
   officialUrl,
   task,
   solution,
 }: {
   slug: string;
+  setLabel: string;
   officialUrl: string;
   task: ExamTask;
   solution: Solution | undefined;
@@ -393,7 +400,7 @@ function SolutionCard({
     <li className="rounded-2xl border border-border bg-card p-5 sm:p-6">
       <TaskMeta slug={slug} task={task} heading={heading} />
       <TaskPrompt slug={slug} task={task} officialUrl={officialUrl} />
-      <TaskSupplement task={task} />
+      <TaskSupplement task={task} sourceLabel={setLabel} />
       <SolutionBlock solution={solution} />
     </li>
   );
