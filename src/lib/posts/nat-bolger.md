@@ -11,7 +11,7 @@ Tenk deg at du ligger på rommet og hører på musikk. Musikken kommer fra en st
 
 I dette lille eksemplet bruker du bølger på minst fire måter. Wifi og Bluetooth er radiobølger, en type elektromagnetiske bølger (Grøn, 2025). Musikken som når øret, er lydbølger i lufta (Gjestland, u.å.). Støydempingen virker ved at hodetelefonene lager en ny lydbølge som svekker støyen (Gjestland, 2026b). Ingen av bølgene flytter stoff fra ruteren til øret ditt. De flytter energi og informasjon.
 
-Hvordan kan en usynlig bølge bære med seg en hel sang? Hvorfor kommer signalet gjennom veggen, men ikke like godt gjennom flere vegger? Og hvorfor er radiobølgene fra mobilen ufarlige på en måte som UV-strålingen fra sola ikke er? I dette kapitlet bygger vi opp svarene steg for steg. Vi starter med svingninger og ender med trådløs kommunikasjon.
+Hvordan kan en usynlig bølge bære med seg en hel sang? Hvorfor kommer signalet gjennom veggen, men ikke like godt gjennom flere vegger? Og hvorfor virker radiobølgene fra mobilen annerledes på kroppen enn UV-strålingen fra sola? I dette kapitlet bygger vi opp svarene steg for steg. Vi starter med svingninger og ender med trådløs kommunikasjon.
 
 ## Læringsmål
 
@@ -404,7 +404,7 @@ Mange trådløse teknologier finnes side om side i hverdagen. De bruker ulike fr
 
 Kildene er NFC Forum (u.å.), Øverby (u.å.-a; u.å.-c) og Nasjonal kommunikasjonsmyndighet [Nkom] (2019). Hvor langt et mobilsignal når, avhenger av frekvens, terreng og antenne, så tabellen gir ikke et fast tall.
 
-Wifi i 5 GHz-båndet er begrenset til innendørs bruk (Øverby, u.å.-c). **RFID** (radio frequency identification) er en beslektet teknologi. En mikrobrikke i eller på en gjenstand leses av trådløst med radiosignaler. Brikken kan være passiv uten egen strømforsyning, eller aktiv med eget batteri. RFID brukes i AutoPASS-brikker, betalingskort, adgangskontroll og tyverisikring (Rosvold, 2024). NFC (near field communication) er en form for slik kommunikasjon over svært kort avstand. Den ene siden kan også sende energi til den andre, slik at et kort uten batteri kan svare (NFC Forum, u.å.).
+Deler av 5 GHz-båndet for wifi er bare tillatt innendørs (Øverby, u.å.-c). **RFID** (radio frequency identification) er en beslektet teknologi. En mikrobrikke i eller på en gjenstand leses av trådløst med radiosignaler. Brikken kan være passiv uten egen strømforsyning, eller aktiv med eget batteri. RFID brukes i AutoPASS-brikker, betalingskort, adgangskontroll og tyverisikring (Rosvold, 2024). NFC (near field communication) er en form for slik kommunikasjon over svært kort avstand. Den ene siden kan også sende energi til den andre, slik at et kort uten batteri kan svare (NFC Forum, u.å.).
 
 ### Frekvenshopping
 
@@ -420,7 +420,7 @@ Ingen kryptering er helt umulig å knekke. Med nok tid og regnekraft kan den i p
 
 Mange lurer på om radiobølgene fra mobilen er farlige. DSA skriver at egen mobiltelefon holdt mot øret gir mest eksponering av de vanlige trådløse kildene. Nivåene er likevel under grenseverdiene (DSA, 2026b). Ekspertkomiteer og myndigheter vurderer, ut fra den samlede forskningen, at radiosignaler fra trådløs teknologi ikke gir helsefare så lenge nivåene er under grenseverdiene. Det gjelder også ved lang bruk (DSA, 2026b).
 
-Det er ikke lov å selge mobiltelefoner som gir mer enn 2 W/kg opptatt energi i hodet (DSA, 2026b). Varmen du kan kjenne i øret etter en lang samtale, kommer fra batteriet og elektronikken, ikke fra radiosignalene (DSA, 2026b). Radiobølger er ikke-ioniserende og har altfor lite energi per foton til å rive løs elektroner (DSA, 2023a).
+Det er ikke lov å selge mobiltelefoner der hodet tar opp mer enn 2 watt per kilo vev (DSA, 2026b). Dette målet kalles SAR-verdien (spesifikk absorpsjonsrate). Varmen du kan kjenne i øret etter en lang samtale, kommer fra batteriet og elektronikken, ikke fra radiosignalene (DSA, 2026b). Radiobølger er ikke-ioniserende og har altfor lite energi per foton til å rive løs elektroner (DSA, 2023a).
 
 - Hvorfor sender mobilen sterkere signaler der dekningen er dårlig?
 - Hvordan ville du svart en venn som mener at 5G er farlig fordi frekvensen er høyere enn for 4G? Bruk E = h · f og spekteret i svaret.
@@ -560,7 +560,7 @@ Programmet under regner ut intensiteten fra en punktkilde ved ulike avstander og
 - P er effekten i watt, og r er avstanden i meter.
 - Linjen med for gjentar linjene under for hver avstand i listen.
 - Linjen I = P / (4 * math.pi * r**2) er formelen for intensiteten. Her betyr r**2 «r i andre».
-- Linjen med stjerner lager én stjerne for hver 0,01 W/m², så lengden på stjernerekka viser hvor stor intensiteten er.
+- Linjen med stjerner lager én stjerne for hver 0,01 W/m², så lengden på stjernerekken viser hvor stor intensiteten er.
 
 ```python
 import math
