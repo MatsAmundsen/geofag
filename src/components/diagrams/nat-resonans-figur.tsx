@@ -87,7 +87,7 @@ function Tegning({ ctx }: { ctx: NatCtx }) {
           </T>
         </>
       ) : (
-        <T x={xr(1) + 16} y={gy1 + 22} size={fs} scale={scale} fill={BK.gul} weight={700}>
+        <T x={xr(1) + 32} y={gy1 + 14} size={fs} scale={scale} fill={BK.gul} weight={700}>
           resonans: dyttene i takt med egenfrekvensen f₀
         </T>
       )}

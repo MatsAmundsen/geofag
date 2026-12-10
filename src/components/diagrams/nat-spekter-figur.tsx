@@ -40,8 +40,15 @@ const LAMBDA_MERKER: [number, string][] = [
   [-10, "0,1 nm"],
   [-12, "1 pm"],
 ];
-const SUP: Record<string, string> = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
-const potens = (n: number) => "10" + String(n).split("").map((c) => SUP[c]).join("");
+// Eksponenten tegnes med <tspan> i stedet for Unicode-hevet skrift, så alle eksponentene får samme skrift og vekt.
+const potens = (n: number) => (
+  <>
+    10
+    <tspan baselineShift="super" fontSize="0.65em">
+      {n}
+    </tspan>
+  </>
+);
 const F_MERKER = [4, 6, 8, 10, 12, 14, 16, 18, 20];
 const LOG_C = Math.log10(2.998e8);
 const IONGRENSE = -8;

@@ -12,7 +12,7 @@
  * Bildestier for Naturfag. Filene i public/images/naturfag/ er ferdige SVG-bilder.
  * - naturfag-kort.svg: forsidekortet på / (stående 9:16, 1008×1792)
  * - naturfag-banner.svg: banner på /naturfag og kapittelsidene (16:9, 1792×1008)
- * - kap06-bolger-kort.svg: kortbilde for kap. 6 (plassholder til DesignBOT leverer, samme format som kap. 7)
+ * - kap06-bolger-kort.svg: kortbilde for kap. 6 (samme format som kap. 7)
  * - kap07-radioaktivitet-kort.svg: kortbilde for kap. 7 på /naturfag og CMS-thumbnail (16:9, 1600×900,
  *   vises i 4:3 med object-cover, så motivet må ligge i den midtre 4:3-sonen)
  */

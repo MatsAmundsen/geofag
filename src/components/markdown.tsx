@@ -258,6 +258,8 @@ export function Markdown({
           code: ({ children }) => (
             <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-sm">{children}</code>
           ),
+          // Lange kodeblokker ruller inne i blokken, så siden ikke ruller sideveis på smale skjermer.
+          pre: ({ children }) => <pre className="max-w-full overflow-x-auto">{children}</pre>,
           img: MarkdownImage,
           hr: () => <hr className="border-border" />,
           table: ({ children }: { children?: ReactNode }) => {

@@ -63,8 +63,8 @@ function Tegning({ ctx, g, uid }: { ctx: NatStegCtx<S>; g: Geo; uid: string }) {
   const tekstX = small ? 16 : g.vx + 24;
   // Mørk bakgrunn bak korte etiketter (omtrent 0,44 em per tegn, med figureFont-minstestørrelsen).
   const fsEff = Math.max(fs, 12 / scale);
-  const bakgrunn = (x: number, y: number, tekst: string, anchor: "start" | "end") => {
-    const w = Math.ceil(tekst.length * fsEff * 0.44) + 12;
+  const bakgrunn = (x: number, y: number, tekst: string, anchor: "start" | "end", ekstraVenstre = 0) => {
+    const w = Math.ceil(tekst.length * fsEff * 0.44) + 12 + ekstraVenstre;
     return <rect x={anchor === "start" ? x - 6 : x - w + 6} y={y - fsEff - 2} width={w} height={fsEff + 10} rx={5} fill={BK.flate} opacity={0.92} />;
   };
   // λ-markering mellom de to planfrontene nærmest veggen (følger frontene når de beveger seg)
@@ -99,7 +99,9 @@ function Tegning({ ctx, g, uid }: { ctx: NatStegCtx<S>; g: Geo; uid: string }) {
       <T x={small ? 16 : 30} y={g.top + (small ? 26 : 36)} size={fs} scale={scale} fill={BK.sum} weight={700}>
         plane bølger inn
       </T>
-      {bakgrunn(g.vx - 16, g.bunn - (small ? 12 : 16), "vegg", "end")}
+      {/* Bred utforming: bakgrunnen er utvidet mot venstre, så den venstre kanten av bakgrunnen (og bølgefronten over)
+          har god klaring til «vegg» ved 768 px. */}
+      {bakgrunn(g.vx - 16, g.bunn - (small ? 12 : 16), "vegg", "end", small ? 0 : 14)}
       <T x={g.vx - 16} y={g.bunn - (small ? 12 : 16)} size={fs} scale={scale} fill={BK.dempet} anchor="end">
         vegg
       </T>

@@ -6,6 +6,7 @@
  * og bakgrunnen bak etikettene følger tekstlengden.
  */
 import { useId } from "react";
+import { figureFont } from "./isbre-kit";
 import { NatStegFigur, Pil, T, type NatStegCtx } from "./nat-kit";
 import { Panel } from "./nat-bolge-kit";
 import { BK, r1 } from "./nat-bolge-util";
@@ -68,7 +69,8 @@ function Tegning({ ctx, g, uid }: { ctx: NatStegCtx<S>; g: Geo; uid: string }) {
     return "M" + r1(sx) + " " + r1(sy) + " A" + r + " " + r + " 0 0 " + (ned ? 0 : 0) + " " + r1(ex) + " " + r1(ey);
   };
   // Bakgrunnen bak etiketten følger tekstlengden (omtrent 0,44 em per tegn i halvfet tekst, med figureFont-minstestørrelsen).
-  const fsEff = Math.max(fs, 12 / scale);
+  // figureFont gir fs når skalaen er 0 (serverrendring), så bakgrunnsrektanglene ikke får ±Infinity.
+  const fsEff = figureFont(fs, scale);
   const etikett = (x: number, y: number, tekst: string, farge: string, anchor: "start" | "end" = "start", _w = 0) => {
     const w = Math.ceil(tekst.length * fsEff * 0.44);
     return (

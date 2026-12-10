@@ -28,6 +28,12 @@ const BILDER: S[] = [
 
 type Geo = { W: number; H: number; fs: number; gx0: number; gx1: number; rader: number[]; A: number; lam: number; lx: number; tittelOver: boolean };
 const BRED: Geo = { W: 960, H: 540, fs: 18, gx0: 270, gx1: 930, rader: [96, 250, 420], A: 40, lam: 165, lx: 34, tittelOver: false };
+// y-intervaller for hjelpelinjen i smal utforming: linjen stopper over etiketten i panel 2 og 3 og fortsetter under.
+const SMAL_BRUDD: [number, number][] = [
+  [47, 201],
+  [237, 401],
+  [437, 569],
+];
 const SMAL: Geo = { W: 360, H: 640, fs: 15, gx0: 28, gx1: 336, rader: [112, 300, 500], A: 36, lam: 102, lx: 20, tittelOver: true };
 
 function Tegning({ ctx, g }: { ctx: NatStegCtx<S>; g: Geo }) {
@@ -53,7 +59,7 @@ function Tegning({ ctx, g }: { ctx: NatStegCtx<S>; g: Geo }) {
           <Panel x={8} y={y0 - radH / 2 - (small ? 22 : 0)} w={g.W - 16} h={radH + (small ? 22 : 0)} fill={i === 2 ? BK.flate2 : BK.flate} />
           <line x1={g.gx0} y1={y0} x2={g.gx1} y2={y0} stroke={BK.akse} strokeWidth={1.5} strokeDasharray="4 6" />
           {small ? (
-            <T x={g.lx} y={y0 - radH / 2 + 2} size={fs} scale={scale} fill={farger[i]} weight={700}>
+            <T x={g.lx} y={y0 - radH / 2 + (i === 2 ? -6 : 2)} size={fs} scale={scale} fill={farger[i]} weight={700}>
               {navn[i]}
               {i === 2 ? ": " + forklaring : ""}
             </T>
@@ -85,16 +91,20 @@ function Tegning({ ctx, g }: { ctx: NatStegCtx<S>; g: Geo }) {
         fill="none"
       />
       {/* stiplet hjelpelinje som viser at punktene legges sammen */}
-      <line
-        x1={g.gx0 + g.lam * 0.25}
-        y1={g.rader[0] - radH / 2 + (small ? 10 : 6)}
-        x2={g.gx0 + g.lam * 0.25}
-        y2={g.rader[2] + radH / 2 - 6}
-        stroke={BK.gul}
-        strokeWidth={1.5}
-        strokeDasharray="3 6"
-        opacity={0.8}
-      />
+      {/* I smal utforming er hjelpelinjen brutt ved panelettikettene i panel 2 og 3, så den ikke går gjennom teksten. */}
+      {(small ? SMAL_BRUDD : [[g.rader[0] - radH / 2 + 6, g.rader[2] + radH / 2 - 6]]).map(([ya, yb], i) => (
+        <line
+          key={i}
+          x1={g.gx0 + g.lam * 0.25}
+          y1={ya}
+          x2={g.gx0 + g.lam * 0.25}
+          y2={yb}
+          stroke={BK.gul}
+          strokeWidth={1.5}
+          strokeDasharray="3 6"
+          opacity={0.8}
+        />
+      ))}
       <T x={small ? g.W / 2 : g.lx} y={small ? g.H - 10 : g.rader[0] + 34} size={fs} scale={scale} fill={BK.dempet} anchor={small ? "middle" : "start"}>
         {small ? "summen = bølge 1 + bølge 2 i hvert punkt" : "legg sammen punkt for punkt"}
       </T>

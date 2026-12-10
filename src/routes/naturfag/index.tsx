@@ -90,7 +90,7 @@ function NaturfagOversikt() {
             </p>
           </div>
 
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2">
+          <ul className="mt-10 grid items-start gap-5 sm:grid-cols-2">
             {alle.map((rad) =>
               rad.kap ? (
                 <li key={rad.kap.path} className="geo-aksent" style={naturfagAksentStil(rad.kap)}>
