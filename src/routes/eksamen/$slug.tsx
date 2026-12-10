@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { V2026TaskFigure } from "@/components/exam/v2026/task-figure";
 import { H2026_FIGURE_TASKS, H2026TaskFigureLazy } from "@/components/exam/h2026";
 import { LosningMarkdown } from "@/components/exam/losning-markdown";
+import { NedtrekkPrompt } from "@/components/exam/nedtrekk-prompt";
 import "@/components/exam/losning-panel.css";
 import { displayPrompt, taskHeading } from "@/lib/eksamen/display";
 import { loadExamSet } from "@/lib/eksamen/load";
@@ -348,11 +349,20 @@ function TaskPrompt({ slug, task, officialUrl }: { slug: string; task: ExamTask;
       </>
     );
   }
+  const preClass =
+    "mt-4 whitespace-pre-wrap break-words [overflow-wrap:anywhere] font-sans text-sm leading-relaxed text-foreground/95";
+  // V2024 oppgave 2: nedtrekksalternativene vises som en tydelig valgliste (bare visning, teksten er uendret).
+  if (slug === "v2024" && task.number === 2 && displayPrompt(task.prompt).includes("\nla stå tom\n")) {
+    return (
+      <>
+        <NedtrekkPrompt text={displayPrompt(task.prompt)} className={preClass} />
+        <TaskFigure slug={slug} task={task} officialUrl={officialUrl} />
+      </>
+    );
+  }
   return (
     <>
-      <pre className="mt-4 whitespace-pre-wrap break-words [overflow-wrap:anywhere] font-sans text-sm leading-relaxed text-foreground/95">
-        {displayPrompt(task.prompt)}
-      </pre>
+      <pre className={preClass}>{displayPrompt(task.prompt)}</pre>
       <TaskFigure slug={slug} task={task} officialUrl={officialUrl} />
     </>
   );
@@ -363,7 +373,10 @@ function TaskSupplement({ task, sourceLabel }: { task: ExamTask; sourceLabel: st
   const whole = task.supplementPart ? task.supplementPart === "hel" : !task.prompt.trim();
   const heading = whole ? "Oppgaveteksten fra Udir" : "Resten av oppgaveteksten fra Udir";
   return (
-    <section className="mt-5 rounded-xl border border-border bg-muted/40 px-4 py-3" aria-label={heading}>
+    <section
+      className="mt-5 rounded-xl border border-border bg-muted/40 px-4 py-3"
+      aria-label={`${heading}, oppgave ${task.number}`}
+    >
       <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{heading}</p>
       <p className="mt-1 text-xs text-muted-foreground">
         Kilde: Utdanningsdirektoratet, eksamen REA3043 {sourceLabel}

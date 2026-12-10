@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { TableScroll } from "@/components/scroll-frame";
@@ -50,6 +50,7 @@ export function LosningMarkdown({
     };
   const source = skipTitle ? markdown.replace(/^#\s[^\n]*\n+/, "") : markdown;
   const tableNames = tableCaptionMap(source, tableLabel);
+  const figurkortNavn = figurkort ? figurkortNavnMap(source, tableLabel) : new Map<number, string>();
   return (
     <div className={cn("losning-md space-y-3 text-[0.95rem] leading-relaxed text-foreground/95", className)}>
       <ReactMarkdown
@@ -71,10 +72,10 @@ export function LosningMarkdown({
           ),
           ...(figurkort
             ? {
-                blockquote: ({ children }: { children?: ReactNode }) => (
-                  <blockquote className="my-1 space-y-2 rounded-lg border border-dashed border-border bg-background/60 px-3 py-2 text-sm leading-relaxed text-foreground/90 [overflow-wrap:anywhere]">
+                blockquote: ({ children, node }: { children?: ReactNode; node?: MdNode }) => (
+                  <Figurkort figurkortNavn={figurkortNavn} forsteLinje={firstParagraphLine(node)}>
                     {children}
-                  </blockquote>
+                  </Figurkort>
                 ),
               }
             : {}),
@@ -147,5 +148,98 @@ function tableCaptionMap(md: string, base?: string): Map<number, string> {
   // Hvis flere tabeller deler navn, får også den første nummeret (1).
   const multi = new Set([...counts.entries()].filter(([, n]) => n > 1).map(([k]) => k));
   for (const [line, name] of out) if (multi.has(name)) out.set(line, `${name} (1)`);
+  return out;
+}
+
+/**
+ * Figurplass i Udir-boksen: et figurkort (role="figure") med tilgjengelig navn fra den første
+ * linjen i kortet («Figurplass: …»), så skjermleseren sier «figur» i stedet for «sitat».
+ * Den stiplede kanten bruker muted-foreground (≥ 3:1 mot boksens bakgrunn).
+ * Synlig tekst er uendret.
+ */
+function Figurkort({
+  children,
+  figurkortNavn,
+  forsteLinje,
+}: {
+  children?: ReactNode;
+  figurkortNavn: Map<number, string>;
+  forsteLinje?: number;
+}) {
+  const id = useId();
+  const line = forsteLinje;
+  const name = (line !== undefined && figurkortNavn.get(line)) || "Figurplass";
+  const captionId = `${id}-bildetekst`;
+  return (
+    <div
+      role="figure"
+      aria-labelledby={captionId}
+      className="my-1 space-y-2 rounded-lg border border-dashed border-muted-foreground bg-background/60 px-3 py-2 text-sm leading-relaxed text-foreground/90 [overflow-wrap:anywhere]"
+    >
+      <span id={captionId} className="sr-only">
+        {name}
+      </span>
+      {children}
+    </div>
+  );
+}
+
+type MdNode = {
+  position?: { start?: { line?: number } };
+  children?: { type?: string; position?: { start?: { line?: number } } }[];
+};
+
+/** Linjenummeret i markdown der det første avsnittet i blockquote starter. */
+function firstParagraphLine(node?: MdNode): number | undefined {
+  const p = node?.children?.find((c) => c.type === "paragraph") ?? node?.children?.[0];
+  return p?.position?.start?.line ?? node?.position?.start?.line;
+}
+
+/**
+ * Tilgjengelig navn for hvert figurkort: første tekstlinje i blockquote («Figurplass: …»)
+ * pluss oppgaven (tableLabel, f.eks. «oppgave 21»). Like kort i samme oppgave nummereres (1), (2) …
+ * Nøkkelen er linjenummeret der det første avsnittet i blockquote starter.
+ */
+function figurkortNavnMap(md: string, base?: string): Map<number, string> {
+  const blocks: { line: number; text: string }[] = [];
+  let cur: string[] | null = null;
+  let curStart = 0;
+  const flush = () => {
+    if (!cur) return;
+    const idx = cur.findIndex((l) => l.replace(/^>\s?/, "").trim());
+    if (idx >= 0) {
+      const text = cur[idx]
+        .replace(/^>\s?/, "")
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+        .replace(/[*_`]/g, "")
+        .trim();
+      blocks.push({ line: curStart + idx, text });
+    }
+    cur = null;
+  };
+  md.split("\n").forEach((line, i) => {
+    if (/^\s*>/.test(line)) {
+      if (!cur) {
+        cur = [];
+        curStart = i + 1;
+      }
+      cur.push(line.trimStart());
+    } else flush();
+  });
+  flush();
+  const counts = new Map<string, number>();
+  for (const b of blocks) counts.set(b.text, (counts.get(b.text) ?? 0) + 1);
+  const seen = new Map<string, number>();
+  const out = new Map<number, string>();
+  for (const b of blocks) {
+    let name = b.text || "Figurplass";
+    if ((counts.get(b.text) ?? 0) > 1) {
+      const k = (seen.get(b.text) ?? 0) + 1;
+      seen.set(b.text, k);
+      name = `${name} (${k})`;
+    }
+    if (base) name = `${name}, ${base}`;
+    out.set(b.line, name);
+  }
   return out;
 }
