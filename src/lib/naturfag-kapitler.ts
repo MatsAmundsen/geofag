@@ -124,7 +124,7 @@ export const NATURFAG_KAPITLER: readonly NaturfagKapittel[] = [
     aksent: { lys: "#7a5a00", mork: "#f2c94c" },
     kortbilde: "/images/naturfag/kap07-radioaktivitet-kort.svg",
     kortbildeAlt: "",
-    status: "utkast",
+    status: "ferdig",
   },
 ] as const;
 
