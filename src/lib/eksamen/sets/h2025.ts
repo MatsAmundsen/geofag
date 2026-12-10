@@ -76,7 +76,7 @@ export const h2025: ExamSet = {
       kind: "interaktiv",
       needsFigure: true,
       prompt: "",
-      supplement: "Klimadiagram for stjerne ved ca. 45–47°S på Argentinas østkyst (Patagonia, øst for Andes). A: 6 moh., ET, 4,5 °C, 4895 mm/år; temp ca. 0,5 (jul)–9 (feb), nedbør 350–480 mm/mnd. B: 22 moh., BSk, 9,9 °C, 239 mm/år; temp 3,5 (jul)–15,5 (jan), nedbør 16–25 mm/mnd. Hvilket passer? A/B.",
+      supplement: "Se på kartet over Sør-Amerika nedenfor. Den svarte, heltrukne linjen markerer ekvator. Den stiplede linjen markerer 45 grader sørlig breddegrad.\n\n> *Figurplass: kart over Sør-Amerika med ekvator, 45° S og rød stjerne.*\n>\n> Kilde: Free Maps. Hentet 23. april 2025 fra http://free-maps.org.\n\nDe to klimadiagrammene nedenfor viser temperatur (venstre akse og rød graf) og nedbør (høyre akse og blå søyler) i løpet av et år. Førsteaksen viser måned, der 01 betyr januar, 02 betyr februar, 03 betyr mars, og så videre. Andreaksen i rødt på venstre side viser temperatur i grader celsius, mens andreaksen i blått på høyre side viser nedbør i mm.\n\nKlimadiagram A\n\n> *Figurplass: klimadiagram A.*\n>\n> Kilde: Climate-data.org.\n\nKlimadiagram B\n\n> *Figurplass: klimadiagram B.*\n>\n> Kilde: Climate-data.org.\n\nHvilket av klimadiagrammene viser klimaet som er markert med rød stjerne i kartet?\n\n- klimadiagram A\n- klimadiagram B",
     },
     {
       number: 10,
@@ -91,7 +91,7 @@ export const h2025: ExamSet = {
       kind: "interaktiv",
       needsFigure: false,
       prompt: "",
-      supplement: "Havnivå ved smelting av Grønlandsisen: a) sentrale Stillehav/Atlanterhav mest pga. salinitet b) rundt Grønland mest pga. smeltevann c) rundt Grønland minst pga. redusert gravitasjon fra isen d) ved ekvator mest pga. svak coriolis.",
+      supplement: "Hvis innlandsisen på Grønland smelter, vil dette påvirke havnivået ulikt avhengig av hvor du er på kloden.\n\nHvilken av påstandene om havnivået er riktig?\n\n- Havområdene i det sentrale Stillehavet og Atlanterhavet vil stige mest fordi der har vannet høyest salinitet.\n- Havområdene rundt Grønland vil stige mest, siden det er dit smeltevannet vil renne.\n- Havområdene rundt Grønland vil stige minst på grunn av redusert gravitasjon fra innlandsisen.\n- Havområdene rundt ekvator vil stige mest fordi der er corioliseffekten minst, noe som fører til en opphopning av vann i disse områdene.",
     },
     {
       number: 12,
@@ -99,7 +99,7 @@ export const h2025: ExamSet = {
       kind: "interaktiv",
       needsFigure: false,
       prompt: "",
-      supplement: "Inversjon i fjellområde i desember (dalbunn / 200 m høyere): a) +3/−12 b) +3/+3 c) −12/+3 d) −12/−12.",
+      supplement: "Hvilket alternativ beskriver en inversjon i et fjellområde i desember?\n\n- Temperaturen i dalbunnen er +3 °C. Temperaturen 200 meter høyere enn dalbunnen er –12 °C.\n- Temperaturen i dalbunnen og temperaturen 200 meter høyere enn dalbunnen er begge +3 °C.\n- Temperaturen i dalbunnen er –12 °C. Temperaturen 200 meter høyere enn dalbunnen er +3 °C.\n- Temperaturen i dalbunnen og temperaturen 200 meter høyere enn dalbunnen er begge –12 °C.",
     },
     {
       number: 13,
@@ -114,7 +114,7 @@ export const h2025: ExamSet = {
       kind: "interaktiv",
       needsFigure: true,
       prompt: "",
-      supplement: "Trykksystem, to satellittbilder (windy.com): 1 på sørlige halvkule (Sørishavet, ved Macquarie Island), stor skyspiral; 2 på nordlige halvkule over Atlanterhavet ved Iberia/Madeira, syklonal kommaform med «øye». a) 1 L, 2 H b) 1 H, 2 L c) begge H d) begge L.",
+      supplement: "Bildene nedenfor viser to trykksystemer. Trykksystem 1 er et trykksystem på den sørlige halvkule. Trykksystem 2 er et trykksystem på den nordlige halvkule. Det hvite er skyer, det blå er hav. Grønne områder er land.\n\n> *Figurplass: to satellittbilder av trykksystemer, 1 og 2.*\n>\n> Hentet 8. mars 2025 fra www.windy.com.\n\nHva slags trykksystem viser bildene?\n\n- Trykksystem 1 er et lavtrykk, mens trykksystem 2 er et høytrykk.\n- Trykksystem 1 er et høytrykk, mens trykksystem 2 er et lavtrykk.\n- Begge trykksystemene er høytrykk.\n- Begge trykksystemene er lavtrykk.",
     },
     {
       number: 15,
@@ -122,7 +122,7 @@ export const h2025: ExamSet = {
       kind: "interaktiv",
       needsFigure: false,
       prompt: "",
-      supplement: "Hvorfor mer varme i havet enn atmosfæren? a) høyere varmekapasitet b) større tetthet c) større total masse d) alle tre.",
+      supplement: "Hvorfor inneholder havene mye mer varmeenergi enn atmosfæren?\n\n- Vann har høyere varmekapasitet enn luft.\n- Vann har større massetetthet enn luft.\n- Den totale massen av havvann er større enn den totale massen av luft.\n- Alle de tre andre alternativene er riktige.",
     },
     {
       number: 16,
@@ -130,7 +130,7 @@ export const h2025: ExamSet = {
       kind: "interaktiv",
       needsFigure: false,
       prompt: "",
-      supplement: "Skyer i modeller: a) for små til å bety noe b) kan gi både positiv og negativ tilbakekobling avhengig av høyde og type c) hindrer vanndamp i å bidra d) usikkerheten er løst.",
+      supplement: "Hvordan kan usikkerheten knyttet til skyenes påvirkning på klimasystemet komplisere klimamodeller?\n\n- Skyene er så små at de har minimal innflytelse på globale klimamodeller.\n- Skyer kan fungere som både positive og negative tilbakekoblinger, avhengig av høyde og type.\n- Skyer forhindrer all vanndamp i å bidra til drivhuseffekten.\n- Usikkerheten er kraftig redusert, fordi klimaforskerne har løst problemet med skyenes påvirkning.",
     },
     {
       number: 17,
@@ -145,7 +145,7 @@ export const h2025: ExamSet = {
       kind: "interaktiv",
       needsFigure: false,
       prompt: "",
-      supplement: "Økt havtemperatur og vindmønstre: a) færre tropiske sykloner b) svakere jetstrømmer fordi pol–tropekontrasten minker c) mer stabilt vær d) svakere passat pga. mindre fordamping.",
+      supplement: "Hvilken av påstandene nedenfor beskriver hvordan økt havtemperatur kan påvirke globale vindmønstre?\n\n- Økt havtemperatur kan redusere dannelsen av tropiske sykloner, siden varmere hav reduserer kontrasten mellom luftmasser.\n- Økt havtemperatur kan svekke jetstrømmene, fordi temperaturforskjellen mellom polare og tropiske områder reduseres.\n- Økt havtemperatur kan føre til mer stabile værmønstre, siden oppvarming av havet demper atmosfærisk konveksjon.\n- Økt havtemperatur kan redusere styrken til passatvindene, fordi oppvarmingen forårsaker mindre fordampning over tropiske havområder.",
     },
     {
       number: 19,
@@ -153,7 +153,7 @@ export const h2025: ExamSet = {
       kind: "interaktiv",
       needsFigure: true,
       prompt: "",
-      supplement: "Geostrofi og friksjon (figur: isobarer, lavere trykk over, trykkgradientkraft opp, corioliskraft ned, vind mot høyre parallelt med isobarene): a) friksjon reduserer styrke, ikke retning b) friksjon reduserer styrke, svakere coriolis, vinden går på skrå inn mot lavere trykk c) friksjon påvirker ikke styrken.",
+      supplement: "Geostrofisk vind er den vinden som oppstår i balanse mellom trykkgradientkraften og corioliskraften. Jo nærmere bakken vi befinner oss, jo mer vil friksjonen påvirke vinden. Den geostrofiske vinden følger isobarene, som vist i figuren nedenfor.\n\n> *Figurplass: krefter som påvirker geostrofisk vind.*\n>\n> Utdanningsdirektoratet. Alt-tekst: «Figur som viser hvilke krefter som påvirker geostrofisk vind. Visuell oppgave. Kandidater som er oppmeldt til eksamen tilpasset blinde og svaksynte, får eget oppgavesett.»\n\nHvilken påstand om påvirkningen friksjonen har på vindretning og vindstyrke, er riktig?\n\n- Friksjonen vil redusere vindstyrken (vindhastigheten), men har ingen påvirkning på vindretningen. Vinden vil følge isobarene, med lavere trykk på venstre side og høyere trykk på høyre side av vindretningen.\n- Friksjonen vil redusere vindstyrken (vindhastigheten), noe som fører til at corioliskraften blir svakere, og da blir vindretningen på skrå over isobarene, skrånende inn mot lavere trykk.\n- Friksjonen vil ikke påvirke vindstyrken (vindhastigheten), da denne er styrt av trykkforskjellene, og verdiene på lufttrykket vil ikke påvirkes av at det er friksjon mellom luft og jordoverflate.",
     },
     {
       number: 20,
@@ -168,7 +168,7 @@ export const h2025: ExamSet = {
       kind: "skrive",
       needsFigure: true,
       prompt: "REA3043 Geofag 2\nOppgave 21\nOppgave 21 – strålingsbalansen og karbonkretsløpet\n\n \n\nDenne oppgaven er knyttet til vedlegget i starten av eksamenssettet.\n\n \n\nOppgaven består av en kortsvarsoppgave og en langsvarsoppgave. \n\nKortsvarsoppgave – strålingsbalansen\nKilde: Bjerknes Centre for Climate Research. Hentet 30. april 2025 fra https://bjerknes.uib.no/laer-om-klima-2/faktasider/drivhuseffekten-og-jordens-klima.\n\nFiguren ovenfor illustrerer strålingsbalansen i en stabil tilstand. Ta utgangspunkt i denne figuren og gjør rede for hvilke prosesser i strålingsbalansen som endres under global oppvarming.",
-      supplement: "b (langsvar): Ta utgangspunkt i prosessene i figuren (Understanding Global Change 2018, UC, oversatt av Udir) og vurder hvilke hurtige endringer i karbonkretsløpet som kan føre til langvarige klimaendringer. Figurbokser: rød (menneskeskapt/geologisk): vulkanisme, avskoging/skogplanting, landbruk og arealbruk, forbrenning av fossilt brensel, ressursutvinning. Gul (biologisk): celleånding, fotosyntese land og hav, forvitring. Blå: drivhusgasser, CO₂ i havet, havforsuring, biologisk produksjon/biomasse, brann, jordkvalitet, sedimentering, erosjon, deponering; oppløsning mellom atmosfære og hav; havbunn med sediment og magma.",
+      supplement: "**Langsvarsoppgave – karbonkretsløpet**\n\nFiguren nedenfor viser ulike prosesser som inngår i karbonkretsløpet.\n\n> *Figurplass: karbonkretsløpet.*\n>\n> Karbonkretsløpet. Kilde: Understanding Global Change (2018) University of California. Oversatt til bokmål av Utdanningsdirektoratet.\n\nTa utgangspunkt i prosessene vist i figuren ovenfor.\n\nVurder hvilke hurtige endringer i karbonkretsløpet som kan føre til langvarige klimaendringer.",
     },
     {
       number: 22,
@@ -176,7 +176,7 @@ export const h2025: ExamSet = {
       kind: "skrive",
       needsFigure: true,
       prompt: "Oppgave 22 – permafrost \n\n \n\nDenne oppgaven består av to kortsvarsoppgaver. \n\nKortsvarsoppgave – konsekvenser av tining av permafrost\n\nI deler av de arktiske områdene tiner permafrosten som en konsekvens av global oppvarming. I figur 1 nedenfor ser man hvilke områder som har permafrost i dag (blå og grønn farge), og hvilke områder som kan beholde permafrosten fram mot 2060 (grønn farge).\n\nFigur 1. Fordeling av målt permafrost (2000–2014) i blått og modellert framskriving (RCP4,5)(2041–2060) i grønt. Her er også borehull vist som sirkler farget etter temperatur ved bakkeoverflaten (MAGT). To områder markert med svarte streker er forstørret for å illustrere detaljer. Kilde: https://www.nature.com/articles/s41467-018-07557-4/figures/1.\n \n\nFigur 2 nedenfor er et forstørret utsnitt av figur 1 og viser et område nord i Russland. På figuren er det tegnet på fire ulike bosetninger, merket med kryss og bokstavene A–D. Disse bosetningene eksisterer kanskje ikke i virkeligheten, men de er plassert der av hensyn til denne oppgaven.\n\nA = bosetning på kysten i blått område\nB = bosetning på kysten i grønt område\nC = bosetning i innlandet i blått område\nD = bosetning i innlandet i grønt område\n\nFigur 2. Utsnitt av figur 1. Fordeling av målt permafrost (2000–2014) i blått og modellert framskriving (RCP4,5)(2041–2060) i grønt. Hvitt markerer havområder. Fire tenkte bosetninger er markert med x og bokstavene A–D. Kilde: https://www.nature.com/articles/s41467-018-07557-4/figures/1.\n\nVurder hver av de fire påstandene nedenfor, og avgjør om den er sann, usann eller umulig å avgjøre ut fra de tilgjengelige opplysningene. \n\nBegrunn alle vurderingene med geofaglig argumentasjon.\n\nDe som bor i A, må gjøre større tiltak med tanke på naturfarer de neste 30 årene enn de som bor i B.\nDe som bor i A, må gjøre større tiltak med tanke på naturfarer de neste 30 årene enn de som bor i C.\nDet er like stor fare for naturfarer i C og D de neste 30 årene.\nSjøisutbredelsen i Arktis har ingen betydning for hyppigheten av naturfarer i A.\nNår vi snakker om naturfarer i denne oppgaven, er det naturfarer knyttet til havet, atmosfæren og kryosfæren, altså naturfarer som er aktuelle i geofag 2.",
-      supplement: "b (kortsvar): Du er klimaforsker og modellen bak figur 1 mangler hvordan tinende permafrost påvirker klimaet. Gjør rede for geofaglige prosesser du må legge til, og beskriv hvordan de vil endre figur 1.",
+      supplement: "**Kortsvarsoppgave – permafrost og klimamodeller**\n\nForestill deg at du er klimaforsker og har jobbet med å utvikle en klimamodell i flere år.\n\nAnta at modellresultatene i figur 1 har kommet fra den modellen du har laget. Du vet at modellen har en stor svakhet, den mangler hvordan tinende permafrost vil påvirke framtidens klima. Du skal nå videreutvikle modellen ved å inkludere tinende permafrost.\n\nGjør rede for geofaglige prosesser du må legge til når du videreutvikler modellen, og beskriv hvordan disse prosessene vil endre figur 1.",
     },
     {
       number: 23,
@@ -184,7 +184,7 @@ export const h2025: ExamSet = {
       kind: "skrive",
       needsFigure: true,
       prompt: "Oppgave 23 – sirkulasjon i atmosfære og hav\n \n\nDenne oppgaven består av to kortsvarsoppgaver. \n\nKortsvarsoppgave – havstrømmene i Sørishavet\n\nFigur 1 nedenfor viser overflatestrømmene i Sørishavet. Nærmest Antarktis finner vi Den antarktiske kyststrømmen (på figuren er den kalt «East Wind Drift»), og litt lenger nord ligger strømmen som kalles enten Sørishavsstrømmen eller Den antarktiske sirkumpolare strøm (på figuren er den kalt «Antartic Circumpolar Current (West Wind drift)»). \n\nFigur 1: Antarctic: Ocean Circulation. (u.å.). Dive and Discover. Hentet 12. februar 2025 fra https://divediscover.whoi.edu/polar-regions/antarctic-ocean-circulation/. Modifisert av Utdanningsdirektoratet.\n\nGjør rede for hvordan den globale atmosfæriske sirkulasjonen påvirker overflatestrømmene i Sørishavet.",
-      supplement: "b (kortsvar): Figur 2 (NASA NEO, klorofyll Aqua/MODIS jan. 2023, 0,01–60 mg/m³ log): lavt i subtropiske gyrer (0,01–0,05), høyere langs kyster, ekvator og høye bredder, svært høyt kystnært (3–30). Rød oval i Sørishavet ca. 45–60°S fra Patagonia til sør for Australia: relativt høyt (0,3–1, lokalt mer). Gjør rede for hvorfor det er så mye primærproduksjon i Sørishavet ved ca. 60°S.",
+      supplement: "**Kortsvarsoppgave – primærproduksjon**\n\nPrimærproduksjon i havet er prosessen der marine planktonalger og andre fotosyntetiske organismer omdanner sollys og næringsstoffer som nitrogen og fosfor til organisk materiale gjennom fotosyntese.\n\nFigur 2 nedenfor viser klorofyllet i verdenshavene i januar 2023, med skala nede til høyre. Mye klorofyll viser at det er høy primærproduksjon, lite klorofyll viser at det er liten primærproduksjon. Studer området i Sørishavet som er merket med en rød oval.\n\n> *Figurplass: klorofyllkonsentrasjon i verdenshavene i januar 2023, med et område i Sørishavet markert med rød oval.*\n>\n> Figur 2: NASA. (2025, 12. februar). Chlorophyll Concentration (1 month—Aqua/MODIS) | NASA [Text.Article]. Chlorophyll Concentration (1 Month–Aqua/MODIS) | NASA; NASA Earth Observations (NEO). https://neo.gsfc.nasa.gov/.\n\nGjør rede for hvorfor det er så mye primærproduksjon i Sørishavet på ca. 60° S.\n\nHusk at besvarelsen skal vise din geofaglige kompetanse.",
     },
   ],
 };
