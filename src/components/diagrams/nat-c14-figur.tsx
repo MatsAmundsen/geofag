@@ -1,7 +1,7 @@
 /**
- * Figur 7.5 (Naturfag, kapittel 7 Radioaktivitet): C-14 – dannelse, opptak og henfall (stegfigur, 3 trinn).
+ * Figur 7.6 (Naturfag, kapittel 7 Radioaktivitet): C-14 – dannelse, opptak og henfall (stegfigur, 3 trinn).
  * Etikettene i tekstpanelet er ordrett fra figurbestillingen. Landskapet til venstre (øverst på mobil) er uten tekst,
- * så det kan skaleres. Tallene i søylene er 100, 50, 25 og 12,5 % etter 0, 5730, 11 460 og 17 190 år (Mangerud, 2025).
+ * så det kan skaleres. Søylene viser andelen som er igjen (alt, 1/2, 1/4 og 1/8) etter 0, 5730, 11 460 og 17 190 år (Mangerud, 2025).
  * Antallet prikker i stokken og molekylene i lufta er bare illustrasjon.
  */
 import { useId, type ReactNode } from "react";
@@ -9,11 +9,11 @@ import { KuleGradient, Kjerne, NAT, NatStegFigur, Pil, T } from "./nat-kit";
 import { nuklide } from "./nat-nuklide";
 import { prng } from "./prosess-kit";
 
-const HEADING = "Figur 7.5 – C-14: dannelse, opptak og henfall";
+const HEADING = "Figur 7.6 – C-14: dannelse, opptak og henfall";
 const CAPTION =
   "Karbon-14 dannes når nøytroner fra kosmisk stråling treffer nitrogen. Levende organismer tar opp C-14 gjennom fotosyntese og mat. Etter døden halveres andelen omtrent hvert 5730. år (Mangerud, 2025).";
 const TITLE =
-  "Et landskap med himmel, et tre, en sau og et menneske, og en stokk i jorda. Trinn 1, dannelse: Kosmisk stråling gir et nøytron høyt oppe i atmosfæren. Nøytronet treffer en nitrogen-14-kjerne: ¹⁴₇N + ¹₀n → ¹⁴₆C + ¹₁p. Trinn 2, opptak: C-14 blir del av CO₂ i lufta, planter tar det opp ved fotosyntese, og dyr og mennesker får det gjennom maten. Levende organismer har omtrent samme andel C-14 som atmosfæren. Trinn 3, henfall etter døden: Ikke noe nytt karbon tas opp. ¹⁴₆C → ¹⁴₇N + ⁰₋₁e + antinøytrino (β⁻). Søyler: 0 år: 100 %, 5730 år: 50 %, 11 460 år: 25 %, 17 190 år: 12,5 %. Grense ca. 50 000 år.";
+  "Et landskap med himmel, et tre, en sau og et menneske, og en stokk i jorda. Trinn 1, dannelse: Kosmisk stråling gir et nøytron høyt oppe i atmosfæren. Nøytronet treffer en nitrogen-14-kjerne: ¹⁴₇N + ¹₀n → ¹⁴₆C + ¹₁p. Trinn 2, opptak: C-14 blir del av CO₂ i lufta, planter tar det opp ved fotosyntese, og dyr og mennesker får det gjennom maten. Levende organismer har omtrent samme andel C-14 som atmosfæren. Trinn 3, henfall etter døden: Ikke noe nytt karbon tas opp. ¹⁴₆C → ¹⁴₇N + ⁰₋₁e + antinøytrino (β⁻). Søyler for andelen som er igjen: 0 år: alt, 5730 år: 1/2, 11 460 år: 1/4, 17 190 år: 1/8. Grense ca. 50 000 år.";
 
 const FASER = ["Dannelse", "Opptak", "Henfall etter døden"];
 const STATUS = [
@@ -506,10 +506,10 @@ function Panel({ fase, scale, id }: { fase: number; scale: number; id: string })
     );
   else {
     const rader = [
-      { t: "0 år: 100 %", a: 1 },
-      { t: "5730 år: 50 %", a: 0.5 },
-      { t: "11 460 år: 25 %", a: 0.25 },
-      { t: "17 190 år: 12,5 %", a: 0.125 },
+      { t: "0 år: alt", a: 1 },
+      { t: "5730 år: 1/2", a: 0.5 },
+      { t: "11 460 år: 1/4", a: 0.25 },
+      { t: "17 190 år: 1/8", a: 0.125 },
     ];
     innhold = (
       <>

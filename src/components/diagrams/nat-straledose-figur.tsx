@@ -1,17 +1,17 @@
 /**
- * Figur 7.7 (Naturfag, kapittel 7 Radioaktivitet): hvor kommer stråledosen fra?
- * Gjennomsnittlig effektiv dose per person i Norge, ca. 5,2 mSv per år, fordelt på kilder (Komperød et al., 2015).
+ * Figur 7.8 (Naturfag, kapittel 7 Radioaktivitet): hvor kommer stråledosen fra?
+ * Gjennomsnittlig effektiv dose per person i Norge, ca. 5,2 mSv per år, fordelt på kilder (Komperød mfl., 2015).
  * Tallene er ordrett fra figurbestillingen og tabellen i teksten. Søylen er i målestokk (mSv), største kilde først.
  * «Andre stoffer i luft og forurensning» er under 0,01 mSv og tegnes som en hårstrek.
  */
 import { Linjer, NAT, NatFigur, T } from "./nat-kit";
 
-const HEADING = "Figur 7.7 – Hvor kommer stråledosen fra?";
+const HEADING = "Figur 7.8 – Hvor kommer stråledosen fra?";
 const CAPTION =
-  "Gjennomsnittlig effektiv dose per person i Norge er ca. 5,2 mSv per år. Nesten halvparten kommer fra radon i inneluft (Komperød et al., 2015; Statens strålevern, 2015).";
+  "Gjennomsnittlig effektiv dose per person i Norge er ca. 5,2 mSv per år. Nesten halvparten kommer fra radon i inneluft (Komperød mfl., 2015; Statens strålevern, 2015).";
 const MERKNAD = "Gjennomsnitt. Radondosen varierer svært mye fra bolig til bolig.";
 const TITLE =
-  "Stablet søyle for gjennomsnittlig effektiv dose per person i Norge, sum ca. 5,2 mSv per år, største kilde først: radon i inneluft 2,5 mSv (ca. 48 %), medisinske undersøkelser 1,1 mSv, mat og drikke 0,53 mSv, gammastråling fra bakken og bygninger 0,47 mSv, kosmisk stråling inkludert flyreiser 0,35 mSv, thoron (radon-220) i inneluft 0,22 mSv og andre stoffer i luft og forurensning under 0,01 mSv. Hver kilde har et eget symbol: hus med kjeller, sykehus, eple, fjell med hus, fly, hus og fabrikkpipe.";
+  "Stablet søyle for gjennomsnittlig effektiv dose per person i Norge, sum ca. 5,2 mSv per år, største kilde først: radon i inneluft 2,5 mSv (ca. 48 prosent), medisinske undersøkelser 1,1 mSv, mat og drikke 0,53 mSv, gammastråling fra bakken og bygninger 0,47 mSv, kosmisk stråling inkludert flyreiser 0,35 mSv, thoron (radon-220) i inneluft 0,22 mSv og andre stoffer i luft og forurensning under 0,01 mSv. Hver kilde har et eget symbol: hus med kjeller, sykehus, eple, fjell med hus, fly, hus og fabrikkpipe.";
 
 type Ikon = "radon" | "medisin" | "mat" | "bakke" | "fly" | "thoron" | "andre";
 type Kilde = {
@@ -276,7 +276,7 @@ export function NatStraledoseFigur({
               ))}
               <T
                 x={bx + bw / 2}
-                y={top + 2.5 * per * 0.5 + 6}
+                y={top + 2.5 * per * 0.5 - 4}
                 size={14}
                 weight={800}
                 anchor="middle"
@@ -284,7 +284,19 @@ export function NatStraledoseFigur({
                 halo="#c4a5f5"
                 scale={scale}
               >
-                ca. 48 %
+                ca. 48
+              </T>
+              <T
+                x={bx + bw / 2}
+                y={top + 2.5 * per * 0.5 + 14}
+                size={14}
+                weight={800}
+                anchor="middle"
+                fill="#1e1035"
+                halo="#c4a5f5"
+                scale={scale}
+              >
+                prosent
               </T>
               {seg.map((s, i) => (
                 <g key={`l-${s.navn}`}>
@@ -389,7 +401,7 @@ export function NatStraledoseFigur({
               halo="#c4a5f5"
               scale={scale}
             >
-              ca. 48 %
+              ca. 48 prosent
             </T>
             {/* skala i mSv */}
             <line

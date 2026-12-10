@@ -1,6 +1,6 @@
 /**
  * Etiketter som følger tidslinjen i stegfigurer (flyttet ikke ut av steg-figur.tsx; kopi for naturfag-varianten
- * av figur 7.3, så steg-figur.tsx og Geofag-figurene står urørt). Ren hjelpefil uten komponenter.
+ * av figur 7.4, så steg-figur.tsx og Geofag-figurene står urørt). Ren hjelpefil uten komponenter.
  */
 import type { Lab } from "./isbre-figur";
 import { clamp, lerp, smooth } from "./isbre-kit";

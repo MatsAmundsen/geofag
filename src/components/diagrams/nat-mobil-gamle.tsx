@@ -1,6 +1,6 @@
 /**
  * Naturfag-mobilvariant av to gjenbrukte figurer (M1/M2 i QC av kapittel 7):
- * - figur 7.3 `GtHalveringFigur` (Geofag 1)
+ * - figur 7.4 `GtHalveringFigur` (Geofag 1)
  * - δ¹⁸O-diagrammet `OxygenIsotopeDiagram` (Geofag 2)
  *
  * De gamle figurene har bare én bred utforming (960 og 900 enheter), så teksten blir 3–5 px på mobil.
@@ -20,7 +20,7 @@ import { op } from "./klima-modell-geo";
 import { C } from "./svg-kit";
 
 /* ------------------------------------------------------------------ */
-/* Figur 7.3 – Halveringstid                                           */
+/* Figur 7.4 – Halveringstid                                           */
 /* ------------------------------------------------------------------ */
 
 const H_REKKE = Array.from({ length: 64 }, (_, i) => (i * 37 + 11) % 64);
@@ -329,7 +329,7 @@ function HalveringSmalFigur({
   );
 }
 
-/** Figur 7.3 i naturfag: gammel figur når den er bred, ny smal utforming på mobil. */
+/** Figur 7.4 i naturfag: gammel figur når den er bred, ny smal utforming på mobil. */
 export function NatHalveringMobil({
   heading = "Halveringstid: hvor mye er igjen?",
   caption,

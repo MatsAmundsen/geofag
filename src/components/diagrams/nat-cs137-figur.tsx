@@ -1,16 +1,16 @@
 /**
- * Figur 7.6 (Naturfag, kapittel 7 Radioaktivitet): henfallsskjema for cesium-137.
+ * Figur 7.7 (Naturfag, kapittel 7 Radioaktivitet): henfallsskjema for cesium-137.
  * Klassisk energinivådiagram: energi oppover (uten skala), atomnummeret Z øker mot høyre ved β⁻.
- * Etiketter og tall er ordrett fra figurbestillingen. Tykkelsen på β⁻-pilene viser andelen (ca. 95 % og ca. 5 %).
+ * Etiketter og tall er ordrett fra figurbestillingen. Tykkelsen på β⁻-pilene viser andelen (ca. 95 og ca. 5 prosent).
  */
 import { NAT, NatFigur, Pil, T } from "./nat-kit";
 import { nuklide } from "./nat-nuklide";
 
-const HEADING = "Figur 7.6 – Henfallsskjema for cesium-137";
+const HEADING = "Figur 7.7 – Henfallsskjema for cesium-137";
 const CAPTION =
   "Cesium-137 henfaller ved betahenfall. Omtrent 95 prosent går via den eksiterte tilstanden barium-137m, som sender ut et gammafoton på 662 keV (IAEA Nuclear Data Section, u.å.).";
 const TITLE =
-  "Energinivådiagram med energi oppover. Øverst til venstre står nivået for cesium-137, Z = 55, med halveringstid ca. 30 år. Til høyre, med Z = 56, står to nivåer: barium-137m, en eksitert tilstand med halveringstid ca. 2,6 minutter, og under det grunnnivået barium-137, som er stabilt. En tykk skrå pil merket β⁻ ca. 95 % går fra cesium til barium-137m. En tynn skrå pil merket β⁻ ca. 5 % går direkte til grunnnivået. Fra barium-137m går en loddrett bølget pil ned til grunnnivået, merket γ 662 keV.";
+  "Energinivådiagram med energi oppover. Øverst til venstre står nivået for cesium-137, Z = 55, med halveringstid ca. 30 år. Til høyre, med Z = 56, står to nivåer: barium-137m, en eksitert tilstand med halveringstid ca. 2,6 minutter, og under det grunnnivået barium-137, som er stabilt. En tykk skrå pil merket β⁻ ca. 95 prosent går fra cesium til barium-137m. En tynn skrå pil merket β⁻ ca. 5 prosent går direkte til grunnnivået. Fra barium-137m går en loddrett bølget pil ned til grunnnivået, merket γ 662 keV.";
 
 const NIVAA = "#e8eef2";
 
@@ -124,10 +124,10 @@ export function NatCs137Figur({
             <Pil x1={150} y1={126} x2={212} y2={294} farge={NAT.beta} bredde={6} spiss={16} />
             <Pil x1={140} y1={126} x2={196} y2={464} farge={NAT.beta} bredde={2.5} spiss={11} />
             <T x={192} y={200} size={16} weight={800} fill={NAT.beta} scale={scale}>
-              β⁻ ca. 95 %
+              β⁻ ca. 95 prosent
             </T>
             <T x={160} y={392} size={16} weight={800} anchor="end" fill={NAT.beta} scale={scale}>
-              β⁻ ca. 5 %
+              β⁻ ca. 5 prosent
             </T>
             {/* γ */}
             <Bolge x={232} y1={306} y2={464} amp={7} farge={NAT.gamma} bredde={3} />
@@ -201,10 +201,10 @@ export function NatCs137Figur({
             <Pil x1={334} y1={125} x2={612} y2={266} farge={NAT.beta} bredde={7} spiss={20} />
             <Pil x1={322} y1={125} x2={604} y2={398} farge={NAT.beta} bredde={2.8} spiss={13} />
             <T x={500} y={176} size={19} weight={800} fill={NAT.beta} scale={scale}>
-              β⁻ ca. 95 %
+              β⁻ ca. 95 prosent
             </T>
             <T x={470} y={300} size={19} weight={800} anchor="end" fill={NAT.beta} scale={scale}>
-              β⁻ ca. 5 %
+              β⁻ ca. 5 prosent
             </T>
             {/* γ */}
             <Bolge x={660} y1={280} y2={398} amp={8} farge={NAT.gamma} bredde={3.4} />

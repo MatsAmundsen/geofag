@@ -188,6 +188,11 @@ export const KILDER_NATURFAG: Record<string, readonly Kilde[]> = {
       href: "https://www.nrc.gov/about-nrc/radiation/health-effects/radiation-basics",
     },
     {
+      prefix: "U.S. Nuclear Regulatory Commission. (2026, 14. september). ",
+      italic: "Minimize your exposure",
+      href: "https://www.nrc.gov/about-nrc/radiation/protects-you/protection-principles.html",
+    },
+    {
       prefix: "U.S. Nuclear Regulatory Commission. (u.å.). ",
       italic: "Backgrounder on smoke detectors",
       suffix: ". Hentet 8. desember 2026.",
