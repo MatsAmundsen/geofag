@@ -155,8 +155,8 @@ function tableCaptionMap(md: string, base?: string): Map<number, string> {
  * Figurplass i Udir-boksen: et figurkort (role="figure"), så skjermleseren sier «figur» i stedet
  * for «sitat». Navnet kommer fra den synlige første linjen i kortet («Figurplass: …»), med et
  * visuelt skjult tillegg («, oppgave N», og «(1)», «(2)» … når like kort står i samme oppgave).
- * Den synlige linjen skjules for skjermleseren med aria-hidden, slik at den bare leses én gang,
- * som navnet på figuren.
+ * Den synlige linjen (med tillegget inni) skjules for skjermleseren med aria-hidden, slik at den
+ * bare leses én gang, som navnet på figuren. aria-labelledby bruker også aria-hidden innhold.
  * Den stiplede kanten bruker muted-foreground (≥ 3:1 mot boksens bakgrunn).
  * Synlig tekst er uendret.
  */
@@ -172,27 +172,35 @@ function Figurkort({
   const id = useId();
   const tillegg = (forsteLinje !== undefined && figurkortTillegg.get(forsteLinje)) || "";
   const synligId = `${id}-synlig`;
-  const tilleggId = `${id}-tillegg`;
   let fant = false;
   const innhold = Children.map(children, (child) => {
     if (!fant && isValidElement(child)) {
       fant = true;
-      return cloneElement(child as ReactElement<{ id?: string; "aria-hidden"?: boolean }>, {
-        id: synligId,
-        "aria-hidden": true,
-      });
+      const el = child as ReactElement<{ id?: string; "aria-hidden"?: boolean; children?: ReactNode }>;
+      return cloneElement(
+        el,
+        { id: synligId, "aria-hidden": true },
+        el.props.children,
+        tillegg ? (
+          <span key="tillegg" className="sr-only">
+            {tillegg}
+          </span>
+        ) : null,
+      );
     }
     return child;
   });
   return (
     <div
       role="figure"
-      aria-labelledby={fant ? `${synligId} ${tilleggId}` : tilleggId}
+      aria-labelledby={synligId}
       className="my-1 space-y-2 rounded-lg border border-dashed border-muted-foreground bg-background/60 px-3 py-2 text-sm leading-relaxed text-foreground/90 [overflow-wrap:anywhere]"
     >
-      <span id={tilleggId} className="sr-only">
-        {fant ? tillegg : `Figurplass${tillegg}`}
-      </span>
+      {fant ? null : (
+        <span id={synligId} className="sr-only">
+          Figurplass{tillegg}
+        </span>
+      )}
       {innhold}
     </div>
   );
