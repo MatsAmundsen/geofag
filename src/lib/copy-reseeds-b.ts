@@ -229,4 +229,6 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   },
   // Geofag 1 Bergartenes kretsløp: nye trinnfigurer (krystallisasjon, sediment og diagenese, metamorfose med trykk og temperatur, kretsløpet, platetektonikk), figurnumre 6.1–6.13 og tekst om kornstørrelse, sortering, metamorfe facies, eklogitt og migmatitt.
   { flag: "g1-bergarter-trinnfigurer-2026-12-05", slug: "bergarter", stale: ["\nRockCycle\n"] },
+  // Naturfag kapittel 7 Radioaktivitet: ny figur 7.3 (uran-238-serien) og 7.10 (tid, avstand og skjerming), omnummerering 7.3–7.11, tekst om nedbrytningsserier og husstil.
+  { flag: "nat-radioaktivitet-kvalitet-2026-12-10", slug: "nat-radioaktivitet", stale: ["Figur 7.3 viser hvordan 64"] },
 ];
