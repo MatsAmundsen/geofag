@@ -27,6 +27,7 @@ export const v2024: ExamSet = {
       title: "Drivhusgasser",
       kind: "interaktiv",
       needsFigure: false,
+      promptFormat: "nedtrekk",
       prompt: "REA 3043 Geofag 2\nOppgave 2 Drivhusgasser\nOppgave 2: Drivhusgasser\nTeksten nedenfor handler om drivhusgasser. Velg riktig ord i nedtrekksmenyene slik at den fullstendige teksten blir geofaglig korrekt.\n\n \nla stå tom\nCO₂\nN₂O\nCH₄\n  har i millioner av år blitt fjernet fra atmosfæren gjennom prosesser som dypvannsdannelse og nedslamming av organisk materiale på havbunnen. Ved nedbryting eller brenning av organisk materiale med liten tilgang på oksygen, kan vi få dannet\nla stå tom\nO₃\nCH₄\nO₂\n, som er den nest viktigste klimagassen fra menneskelig aktivitet. Av drivhusgassene CO₂, CH₄ og H₂O, har\nla stå tom\nCO₂\nCH₄\nH₂O\n  kortest levetid i atmosfæren.",
     },
     {

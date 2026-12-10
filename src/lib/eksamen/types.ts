@@ -11,6 +11,11 @@ export type ExamTask = {
   /** «md»: prompt er markdown (avskrift med tabeller og lister). Standard er ren tekst. */
   format?: "md";
   /**
+   * «nedtrekk»: prompt er ren tekst der alternativene i nedtrekksmenyer (gruppene som starter med
+   * «la stå tom») vises som en tydelig valgliste. Bare visning. Ingen tekst endres.
+   */
+  promptFormat?: "nedtrekk";
+  /**
    * Udirs ordrette oppgavetekst (markdown) som ikke ligger i `prompt`. Vises i en egen boks under
    * oppgaveteksten med kilden «Utdanningsdirektoratet, eksamen REA3043 <semester år>». Figurplasser er
    * blockquote: kursiv beskrivelse, så Udirs bildetekst og kildelinje.

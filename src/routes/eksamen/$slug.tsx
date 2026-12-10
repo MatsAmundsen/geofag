@@ -352,7 +352,7 @@ function TaskPrompt({ slug, task, officialUrl }: { slug: string; task: ExamTask;
   const preClass =
     "mt-4 whitespace-pre-wrap break-words [overflow-wrap:anywhere] font-sans text-sm leading-relaxed text-foreground/95";
   // V2024 oppgave 2: nedtrekksalternativene vises som en tydelig valgliste (bare visning, teksten er uendret).
-  if (slug === "v2024" && task.number === 2 && displayPrompt(task.prompt).includes("\nla stå tom\n")) {
+  if (task.promptFormat === "nedtrekk") {
     return (
       <>
         <NedtrekkPrompt text={displayPrompt(task.prompt)} className={preClass} />
@@ -432,7 +432,8 @@ function TaskMeta({ slug, task, heading }: { slug: string; task: ExamTask; headi
     <>
       <p className="text-xs uppercase tracking-wider text-muted-foreground">
         Oppgave {task.number}
-        {task.kind === "skrive" ? " · skrive" : " · interaktiv"}
+        {/* Nedtrekksoppgaven vises her bare som statisk valgliste, så «interaktiv» utelates. */}
+        {task.promptFormat === "nedtrekk" ? "" : task.kind === "skrive" ? " · skrive" : " · interaktiv"}
         {figureNote}
       </p>
       <h2 className="mt-1 font-display text-2xl font-medium tracking-tight">{heading}</h2>
