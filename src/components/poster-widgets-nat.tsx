@@ -7,8 +7,9 @@ import { lazyWithReload as lazy } from "@/lib/lazy-with-reload";
  * poster-widget-renderer.tsx. Selve figurkomponentene er uendret.
  *
  * Kap. 7 Radioaktivitet:
- * - NatHalvering → GtHalveringFigur (Geofag 1, figur 7.6), her figur 7.3.
- * - NatHalveringstidLab → HalveringstidFigur (geotid-figurer.tsx), her figur 7.4.
+ * - NatHalvering → GtHalveringFigur (Geofag 1, figur 7.6), her figur 7.4.
+ * - NatHalveringstidLab → HalveringstidFigur (geotid-figurer.tsx), her figur 7.5.
+ * - NatUranserie (figur 7.3) og NatStralevern (figur 7.10) er egne naturfagfigurer.
  * - NatOksygenIsotop → OxygenIsotopeDiagram (Geofag 2, paleo.tsx), uten nummer i Innblikk-boksen
  *   «Stabile isotoper som klimaarkiv» i 7.1, med naturfag-overskrift (A2).
  */
@@ -59,17 +60,29 @@ const NatPetFigur = lazy(() =>
   import("@/components/diagrams/nat-pet-figur").then((m) => ({ default: m.NatPetFigur })),
 );
 
+const NatUranserieFigur = lazy(() =>
+  import("@/components/diagrams/nat-uranserie-figur").then((m) => ({
+    default: m.NatUranserieFigur,
+  })),
+);
+
+const NatStralevernFigur = lazy(() =>
+  import("@/components/diagrams/nat-stralevern-figur").then((m) => ({
+    default: m.NatStralevernFigur,
+  })),
+);
+
 export const POSTER_WIDGETS_NAT: Record<string, () => JSX.Element> = {
   NatHalvering: () => (
     <GtHalveringFigur
-      heading="Figur 7.3 – Halveringstid: hvor mye er igjen?"
+      heading="Figur 7.4 – Halveringstid: hvor mye er igjen?"
       aarEtikett="år"
       caption="For hver halveringstid blir halvparten av de radioaktive kjernene som er igjen, til datterkjerner: 64, 32, 16, 8 og 4. Andelen følger N = N₀ · (1/2)ⁿ. Hvilke kjerner som henfaller, er tilfeldig. Regneeksemplet bruker halveringstiden 5730 år for C-14 og gir en alder før kalibrering (Mangerud, 2025)."
     />
   ),
   NatHalveringstidLab: () => (
     <HalveringstidFigur
-      heading="Figur 7.4 – Utforsk halveringstid for fire dateringsmetoder"
+      heading="Figur 7.5 – Utforsk halveringstid for fire dateringsmetoder"
       tilfeldig
     />
   ),
@@ -83,4 +96,6 @@ export const POSTER_WIDGETS_NAT: Record<string, () => JSX.Element> = {
   NatPet: () => <NatPetFigur />,
   NatStraledoseKilder: () => <NatStraledoseFigur />,
   NatDosestige: () => <NatDosestigeFigur />,
+  NatUranserie: () => <NatUranserieFigur />,
+  NatStralevern: () => <NatStralevernFigur />,
 };
