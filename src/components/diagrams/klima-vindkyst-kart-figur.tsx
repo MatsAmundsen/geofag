@@ -78,8 +78,29 @@ const ARMER_B: Arm[] = [
   { a: 205, d: 55, R: 130 },
 ];
 
+/** Kubisk bézier, brukt for vindbanene på vestsiden av havhøytrykket. */
+function kubisk(p0: P, p1: P, p2: P, p3: P, n = 40): P[] {
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const t = i / n;
+    const u = 1 - t;
+    const x = u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0];
+    const y = u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1];
+    return [Math.round(x * 10) / 10, Math.round(y * 10) / 10] as P;
+  });
+}
+
+/**
+ * Vestsiden av havhøytrykket: lufta går sørover ut fra høytrykket, svinger vestover og kommer inn mot kysten
+ * fra sør til sørøst (med klokka rundt H). Egne bézier-baner i stedet for spiralen, som ga vind fra øst.
+ */
+const KYST_B_KURVER: P[][] = [
+  kubisk([705, 335], [640, 470], [620, 450], [566, 355]),
+  kubisk([712, 338], [640, 470], [560, 500], [566, 430]),
+];
 const BANER_A = ARMER_A.map((a) => bane(CA, a));
-const BANER_B = ARMER_B.map((a) => bane(CB, a, (p) => p[0] <= xKyst(KYST_V, p[1]) + 4));
+const BANER_B = ARMER_B.map((a, i) =>
+  i === 4 || i === 5 ? KYST_B_KURVER[i - 4] : bane(CB, a, (p) => p[0] <= xKyst(KYST_V, p[1]) + 4),
+);
 const RETT_A = ARMER_A.map((a) => [pol(CA, a.a, R0), pol(CA, a.a, Math.min(a.R, 150))] as P[]);
 const RETT_B = ARMER_B.map((a) => [pol(CB, a.a, R0), pol(CB, a.a, Math.min(a.R, 150))] as P[]);
 /** Sirkelpil med klokka rundt høytrykkssenteret. */
@@ -219,7 +240,7 @@ const def: Def<S> = {
         { navn: "A: fuktighet i lufta", verdi: s.aF, farge: TORR, tekst: "kald og tørr" },
         { navn: "B: fuktighet i lufta", verdi: s.bF, farge: FUKT, tekst: fase <= 2 ? "luft over havet" : fase === 3 ? "tar opp vanndamp" : "fuktig" },
         { navn: "A: nedbør ved kysten", verdi: s.aN, farge: "#93c5fd", tekst: fase <= 3 ? "ikke vist ennå" : "lite" },
-        { navn: "B: nedbør ved vestkysten", verdi: s.bN, farge: "#93c5fd", tekst: fase <= 3 ? "ikke vist ennå" : "mye" },
+        { navn: "B: nedbør på kysten vest for høytrykket", verdi: s.bN, farge: "#93c5fd", tekst: fase <= 3 ? "ikke vist ennå" : "mye" },
       ]}
     />
   ),

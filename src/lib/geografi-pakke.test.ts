@@ -676,7 +676,7 @@ describe("Geografi kapittel 4: vær, klima og klimaendringer", () => {
     assert.match(reg, /GeoKlimaKystprofil: \(\) => <KlimaKystprofilFigur heading="Figur 4\.7 – To kyster, samme årsakskjede" caption="Skjematisk tverrsnitt/);
     assert.match(reg, /GeoKlimaHav: \(\) => <KlimaAmocFigur heading="Figur 4\.8 /);
     assert.match(reg, /GeoKlimaOrografisk: \(\) => <KlimaOrografiskFigur heading="Figur 4\.9 /);
-    for (const phrase of ["Vestlandet er det kjente eksemplet", "Madagaskar viser samme kjede", "Maroantsetra", "nær 3 800 mm", "Sommermonsunen i Sør-Asia", "tre til fem måneder", "Encyclopaedia Britannica, u.å.", "Dannevig, 2026", "skjematiske, ikke kart over bestemte steder", "Høytrykk over land.", "Høytrykk over hav.", "Sibirhøytrykket", "Azorhøytrykket", "Li et al., 2011", "med klokka"])
+    for (const phrase of ["Vestlandet er det kjente eksemplet", "Madagaskar viser samme kjede", "Maroantsetra", "nær 3 800 mm", "Sommermonsunen i Sør-Asia", "tre til fem måneder", "Encyclopaedia Britannica, u.å.", "Dannevig, 2026", "skjematiske, ikke kart over bestemte steder", "Høytrykk over land.", "Høytrykk over hav.", "Sibirhøytrykket", "Azorhøytrykket", "Li mfl., 2011", "med klokka"])
       assert.ok(md.includes(phrase), phrase);
     assert.ok(md.includes("Figur 4.8 viser prinsippet med overflatestrøm"));
     assert.ok(!md.includes("Figur 4.6 viser prinsippet med overflatestrøm"));
