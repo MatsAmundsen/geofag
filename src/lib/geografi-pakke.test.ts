@@ -672,21 +672,23 @@ describe("Geografi kapittel 4: vær, klima og klimaendringer", () => {
     assert.ok(md.includes("### Når den avbøyde vinden møter land"));
     const pos = (w: string) => md.indexOf(["```widget", w, "```"].join("\n"));
     assert.ok(pos("GeoKlimaCoriolis") > 0 && pos("GeoKlimaCoriolis") < pos("GeoKlimaVindKart") && pos("GeoKlimaVindKart") < pos("GeoKlimaKystprofil") && pos("GeoKlimaKystprofil") < pos("GeoKlimaHav"));
-    assert.match(reg, /GeoKlimaVindKart: \(\) => <KlimaVindkystKartFigur heading="Figur 4\.6 – Fra trykkforskjell til vind mot kysten" caption="Skjematisk kart\./);
+    assert.match(reg, /GeoKlimaVindKart: \(\) => <KlimaVindkystKartFigur heading="Figur 4\.6 – Høytrykk over land og høytrykk over hav" caption="Skjematisk kart over nordlig halvkule\./);
     assert.match(reg, /GeoKlimaKystprofil: \(\) => <KlimaKystprofilFigur heading="Figur 4\.7 – To kyster, samme årsakskjede" caption="Skjematisk tverrsnitt/);
     assert.match(reg, /GeoKlimaHav: \(\) => <KlimaAmocFigur heading="Figur 4\.8 /);
     assert.match(reg, /GeoKlimaOrografisk: \(\) => <KlimaOrografiskFigur heading="Figur 4\.9 /);
-    for (const phrase of ["Vestlandet er det kjente eksemplet", "Madagaskar viser samme kjede", "Maroantsetra", "nær 3 800 mm", "Sommermonsunen i Sør-Asia", "tre til fem måneder", "Encyclopaedia Britannica, u.å.", "Dannevig, 2026", "skjematiske, ikke kart over bestemte steder"])
+    for (const phrase of ["Vestlandet er det kjente eksemplet", "Madagaskar viser samme kjede", "Maroantsetra", "nær 3 800 mm", "Sommermonsunen i Sør-Asia", "tre til fem måneder", "Encyclopaedia Britannica, u.å.", "Dannevig, 2026", "skjematiske, ikke kart over bestemte steder", "Høytrykk over land.", "Høytrykk over hav.", "Sibirhøytrykket", "Azorhøytrykket", "Li et al., 2011", "med klokka"])
       assert.ok(md.includes(phrase), phrase);
     assert.ok(md.includes("Figur 4.8 viser prinsippet med overflatestrøm"));
     assert.ok(!md.includes("Figur 4.6 viser prinsippet med overflatestrøm"));
     assert.match(read("copy-reseeds-b.ts"), /flag: "geo-klima-coriolis-kyst-kap4-2026-12-10", slug: "geo-klima", stale: \["Figur 4\.6 viser prinsippet med overflatestrøm"\]/);
-    assert.ok(sources.includes("https://snl.no/monsun") && sources.includes("britannica.com/place/Madagascar"));
+    assert.ok(sources.includes("https://snl.no/monsun") && sources.includes("britannica.com/place/Madagascar") && sources.includes("britannica.com/science/Siberian-anticyclone") && sources.includes("subtropical-high") && sources.includes("10.1175/2010JCLI3829.1") && sources.includes("snl.no/h%C3%B8ytrykk"));
+    assert.match(read("copy-reseeds-b.ts"), /flag: "geo-klima-hoytrykk-land-hav-kap4-2026-12-10", slug: "geo-klima", stale: \["Figur 4\.6 følger vinden fra trykkforskjell til kyst"\]/);
+    assert.ok(!md.includes("Figur 4.6 følger vinden fra trykkforskjell til kyst"));
     assert.ok(md.includes("| Corioliseffekten |") && md.includes("| Monsun |"));
   });
 
-  it("registrerer 39 eksterne kilder uten bibliotek eller lærebok i elevteksten", () => {
-    assert.equal((sources.match(/href: /g) ?? []).length, 39);
+  it("registrerer 43 eksterne kilder uten bibliotek eller lærebok i elevteksten", () => {
+    assert.equal((sources.match(/href: /g) ?? []).length, 43);
     assert.ok(sources.includes("https://doi.org/10.1038/s41597-023-02549-6"), "Beck mfl. (2023)");
     for (const domain of ["ipcc.ch", "met.no", "nve.no", "snl.no", "science.nasa.gov", "scied.ucar.edu", "metoffice.gov.uk", "noaa.gov", "kartverket.no", "worldbank.org", "regjeringen.no", "ec.europa.eu", "miljodirektoratet.no", "udir.no"])
       assert.ok(sources.includes(domain), domain);

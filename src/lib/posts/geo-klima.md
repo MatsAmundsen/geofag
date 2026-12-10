@@ -23,7 +23,7 @@ Etter kapitlet kan vi
 - forklare forskjellen på vær og klima og lese klimadiagrammer
 - forklare hvordan lavtrykk og høytrykk dannes, og hvorfor det blir pålandsvind og fralandsvind
 - forklare det globale vindsystemet med trykkbelter, vindceller og vindbelter
-- forklare hvordan avbøyde globale vinder gir nedbør på losiden av kyster og fjell, og regnskygge på lesiden
+- forklare hvordan avbøyde vinder rundt høytrykk over land og over hav gir ulikt vær, og hvordan det gir nedbør på losiden av kyster og fjell og regnskygge på lesiden
 - forklare hvordan vind og havstrømmer fordeler varme og påvirker klimasonene
 - forklare orografisk nedbør, frontnedbør og konvektiv nedbør
 - forklare kystklima, innlandsklima, fjellnedbør og fønvind i Norge
@@ -111,13 +111,19 @@ GeoKlimaCoriolis
 
 ### Når den avbøyde vinden møter land
 
-Figur 4.6 følger vinden fra trykkforskjell til kyst. Lufta strømmer fra høytrykkene rundt 30° mot lavtrykkene ved ekvator og rundt 60°. Jordrotasjonen svinger bevegelsen av, og dermed får vi nordøstpassat og sørøstpassat mot ekvator og vestavind på midlere breddegrader. Vinden får navn etter retningen den kommer fra, så en vestavind blåser mot øst (UCAR, u.å.-b; Met Office, u.å.).
+Vinden blåser ut fra et høytrykk, men jordrotasjonen svinger den av. På nordlig halvkule går lufta i en spiral med klokka ut fra høytrykket, og på sørlig halvkule går den mot klokka (Velle, 2026; Encyclopaedia Britannica, u.å.-c). Samme avbøyning ga passat og vestavind i figur 4.4. Hva vinden bringer med seg, avhenger av hvor høytrykket ligger. Figur 4.6 sammenlikner to høytrykk på nordlig halvkule: ett over land og ett over hav.
 
 ```widget
 GeoKlimaVindKart
 ```
 
-Følgen kommer når vinden treffer land. I vestavindsbeltet er det vestkysten av kontinentene som ligger mot vinden, og i passatbeltene er det østkysten. Der er hovedretningen over tid en pålandsvind. Den er ikke det samme som sjøbrisen i figur 4.2. Sjøbrisen skyldes ulik oppvarming av land og hav og varer en del av døgnet, mens passaten og vestavinden følger den store sirkulasjonen og gjelder som et mønster over tid.
+**Høytrykk over land.** Om vinteren kjøles kontinentene sterkt, og lufta nær bakken blir kald og tung. Slik dannes Sibirhøytrykket over nordøstlige Sibir, som holder seg i den kalde halvdelen av året (Encyclopaedia Britannica, u.å.-b). Lufta synker og blir relativt tørr (Velle, 2026). Den strømmer ut avbøyd mot høyre og blåser som tørr fralandsvind. Det er en av drivkreftene bak vintermonsunen i Asia, der nordlige og nordøstlige vinder fører tørr luft ut mot kysten og havet i sør og sørøst (Dannevig, 2026; Encyclopaedia Britannica, u.å.-b). Resultatet er klart vær og lite nedbør.
+
+**Høytrykk over hav.** De subtropiske høytrykkene ligger som belter ved omtrent 30 grader nord og sør, med tydelige sentre over havene. Azorhøytrykket og Stillehavshøytrykket er eksempler (Velle, 2026). Midt i et slikt høytrykk synker lufta og gir tørt vær, men vindene rundt det følger havoverflaten og tar opp vanndamp. På vestsiden av høytrykket kommer fuktig luft inn mot kysten som pålandsvind. Sørøstkysten av USA er et eksempel. Om sommeren fører vindene langs vestkanten av det nordatlantiske høytrykket varm og fuktig luft fra Mexicogulfen inn over området og gir nedbør. Flytter høytrykket seg slik at området havner under nedsynkende luft, blir det tørrere (Li et al., 2011). På sørlig halvkule går sirkulasjonen mot klokka, og sørøstpassaten som treffer Madagaskars østkyst, blåser ut fra høytrykksbeltet i subtropene mot ekvator (Met Office, u.å.). Det kommer vi tilbake til nedenfor.
+
+På østsiden av høytrykket over havet er nedsynkingen sterkere. Vinden går der langs kysten, og kalde havstrømmer ved kysten forsterker avkjølingen av de laveste luftlagene. Vestkysten av kontinentene i subtropene er derfor ofte tørre og har mye tåke (Encyclopaedia Britannica, u.å.-c). Sahara er et kjent eksempel på ørkenklima der værforholdene preges av nær permanente høytrykk (Velle, 2026).
+
+Vi kan også se mønsteret i det globale vindsystemet. I vestavindsbeltet treffer vinden vestkysten av kontinentene, og i passatbeltene treffer den østkysten. Der er hovedretningen over tid en pålandsvind. Den er ikke det samme som sjøbrisen i figur 4.2. Sjøbrisen skyldes ulik oppvarming av land og hav og varer en del av døgnet, mens passaten og vestavinden følger den store sirkulasjonen og gjelder som et mønster over tid.
 
 Lufta har fulgt havoverflaten og er fuktig når den når land. Møter den fjell, gjentas kjeden fra avsnittet om orografisk nedbør: lufta tvinges opp på losiden, avkjøles, og vanndampen kondenserer til skyer og nedbør (Dannevig et al., u.å.). Figur 4.7 setter en østkyst og en vestkyst side om side. Vindretningen er ulik, men årsakskjeden er den samme. Fuktig havluft løftes og gir nedbør på losiden, og lesiden havner i regnskygge.
 
@@ -127,9 +133,9 @@ GeoKlimaKystprofil
 
 Vestlandet er det kjente eksemplet i Norge. Landet ligger i vestavindsbeltet, så luft fra Atlanterhavet treffer fjellene langs kysten. Tallene fra Bergen og Skjåk i avsnittet om orografisk nedbør viser forskjellen mellom losiden og regnskyggen. Havluften bidrar også til det milde kystklimaet (Dannevig & Harstveit, 2026).
 
-Madagaskar viser samme kjede på en østkyst i passatbeltet på sørlig halvkule. Sørøstpassaten blåser inn fra Indiahavet, og østkysten ligger mot vinden. Ved Maroantsetra på nordøstkysten er nedbøren nær 3 800 mm i året. Når vinden har krysset høylandet i midten, har den mistet mye av fuktigheten. Vestsiden ligger i regnskygge, og sørvest på øya er det nesten ørken. I den varme og våte årstida, fra november til april, kommer også en nordvestlig monsun inn over øya, så vindmønsteret er ikke like enkelt hele året (Encyclopaedia Britannica, u.å.).
+Madagaskar viser samme kjede på en østkyst i passatbeltet på sørlig halvkule. Sørøstpassaten blåser inn fra Indiahavet, og østkysten ligger mot vinden. Ved Maroantsetra på nordøstkysten er nedbøren nær 3 800 mm i året. Når vinden har krysset høylandet i midten, har den mistet mye av fuktigheten. Vestsiden ligger i regnskygge, og sørvest på øya er det nesten ørken. I den varme og våte årstida, fra november til april, kommer også en nordvestlig monsun inn over øya, så vindmønsteret er ikke like enkelt hele året (Encyclopaedia Britannica, u.å.-a).
 
-Sommermonsunen i Sør-Asia viser hva avbøyningen kan gjøre med vind som krysser ekvator. Om sommeren blåser passaten fra sør over ekvator, blir avbøyd mot høyre og kommer inn over Asia fra sør til sørvest. Lufta er svært fuktig og gir en regntid på tre til fem måneder. Monsunen drives også av at land varmes raskere enn hav, så avbøyningen er bare en del av forklaringen (Dannevig, 2026).
+Sommermonsunen i Sør-Asia viser hva avbøyningen kan gjøre med vind som krysser ekvator. Om sommeren blåser passaten fra sør over ekvator, blir avbøyd mot høyre og kommer inn over Asia fra sør til sørvest. Lufta er svært fuktig og gir en regntid på tre til fem måneder. Om vinteren er det motsatt, som høytrykket over land i figur 4.6 viser: tørr luft blåser ut fra kontinentet. Monsunen drives også av at land varmes raskere enn hav, så avbøyningen er bare en del av forklaringen (Dannevig, 2026).
 
 Figur 4.6 og 4.7 viser hovedmønsteret og er skjematiske, ikke kart over bestemte steder. Kystlinjer, fjell, havstrømmer og årstidene endrer vindretningen, og været en bestemt dag kan avvike mye fra mønsteret (Met Office, u.å.).
 
@@ -372,6 +378,7 @@ I lokalsamfunnet kan vi starte med å undersøke hvor vann samler seg, og hvilke
 - Stigende luft gir lavtrykk, skyer og nedbør. Synkende luft gir høytrykk og oppholdsvær. Vinden blåser fra høytrykk mot lavtrykk.
 - Land varmes og kjøles raskere enn havet. Det gir pålandsvind om dagen og fralandsvind om natta.
 - Solenergi fordeles ujevnt, og luft og hav flytter varme. Tre celler på hver halvkule gir trykkbelter, og jordrotasjonen avbøyer vinden til passatvind, vestavind og polar østavind.
+- Vinden går med klokka rundt høytrykk på nordlig halvkule. Et høytrykk over avkjølt land gir tørr fralandsvind, mens vestsiden av et høytrykk over hav kan gi fuktig pålandsvind og nedbør.
 - Passaten treffer østkyster, og vestavinden treffer vestkyster. Fuktig havluft som tvinges opp gir nedbør på losiden og regnskygge på lesiden, som på Vestlandet og Madagaskar.
 - Nedbør krever at lufta løftes. Fjell gir orografisk nedbør, fronter gir frontnedbør, og oppvarming fra bakken gir konvektiv nedbør.
 - Klimasoner bygger på temperatur og nedbør, ikke bare breddegrad. Vegetasjon og arealbruk må undersøkes sammen.
@@ -419,7 +426,7 @@ Oppsummeringen bygger på kildene brukt i de tilsvarende underkapitlene, særlig
 | Utslippskutt | Reduksjon av menneskers utslipp av drivhusgasser. |
 | Klimakvote | Rett til et bestemt utslipp; i EUs system ett tonn CO₂-ekvivalenter. |
 
-Definisjonene er forenklet fra de forklarte fagavsnittene og deres kilder, særlig NASA (u.å.-a, u.å.-b), UCAR (u.å.-a, u.å.-b), Seter (2024), Met Office (u.å.), Dannevig et al. (u.å.), Dannevig (2026), Encyclopaedia Britannica (u.å.), Bjørndalen og Sivle (2024), Mamen (u.å.), Harstveit (2024), Riebeek (2011), IPCC (2023) og Europakommisjonen (u.å.).
+Definisjonene er forenklet fra de forklarte fagavsnittene og deres kilder, særlig NASA (u.å.-a, u.å.-b), UCAR (u.å.-a, u.å.-b), Seter (2024), Met Office (u.å.), Dannevig et al. (u.å.), Dannevig (2026), Encyclopaedia Britannica (u.å.-a, u.å.-b, u.å.-c), Velle (2026), Li et al. (2011), Bjørndalen og Sivle (2024), Mamen (u.å.), Harstveit (2024), Riebeek (2011), IPCC (2023) og Europakommisjonen (u.å.).
 
 ## Spørsmål
 
@@ -443,7 +450,8 @@ Definisjonene er forenklet fra de forklarte fagavsnittene og deres kilder, særl
 18. Hva er en forsterkende tilbakekopling, og hvorfor betyr den ikke nødvendigvis ubegrenset oppvarming?
 19. Hvorfor må vi undersøke sårbarhet når vi sammenlikner konsekvenser av klimaendringer?
 20. Hva skiller utslippskutt, klimatilpasning og karbonfjerning?
-21. Hvorfor treffer passatvinden østkysten og vestavinden vestkysten av kontinentene, og hva skjer med nedbøren på hver side av et fjell?
+21. Hvorfor gir et høytrykk over land tørr fralandsvind, mens vestsiden av et høytrykk over hav kan gi fuktig pålandsvind og nedbør?
+22. Hvorfor treffer passatvinden østkysten og vestavinden vestkysten av kontinentene, og hva skjer med nedbøren på hver side av et fjell?
 
 ## Hva tror du?
 
@@ -472,7 +480,9 @@ b. Bruk figur 4.1 og 4.4 til å lage en årsakskjede fra ujevn soloppvarming til
 
 c. Bruk figur 4.8 og Barthel (u.å.) til å forklare hvorfor Golfstrømmen, norske atlanterhavsstrømmer og AMOC ikke er utskiftbare navn.
 
-d. Bruk figur 4.6 og 4.7 til å forklare hvorfor østkysten av Madagaskar får mye nedbør og vestsiden lite. Marker hva som er forenklet i modellen, og hva som er målt (Encyclopaedia Britannica, u.å.).
+d. Bruk figur 4.6 til å sammenlikne et høytrykk over land med et høytrykk over hav. Forklar hvorfor vinden blir tørr i det ene tilfellet og fuktig i det andre (Velle, 2026; Dannevig, 2026).
+
+e. Bruk figur 4.6 og 4.7 til å forklare hvorfor østkysten av Madagaskar får mye nedbør og vestsiden lite. Marker hva som er forenklet i modellen, og hva som er målt (Encyclopaedia Britannica, u.å.-a).
 
 ### 3. Sammenlikn kyst, innland og fjell
 
@@ -525,8 +535,9 @@ c. Skriv et kort, tenkt kommunalt beslutningsnotat med anbefaling og motargument
 5. Klimatilpasning gjør utslippskutt unødvendige.
 6. En kaldfront gir vanligvis langvarig, jevnt regn over et stort område.
 7. Passatvinden kommer fra vest og gir derfor mest nedbør på vestkysten av kontinentene.
+8. Et høytrykk gir alltid tørt vær overalt rundt seg.
 
-**Svar med begrunnelse:** 1 er fakta: normalen er en referanse, ikke en omskriving av målingene. 2 er fleip: høyre i nord og venstre i sør må forstås i bevegelsesretningen. 3 er fleip: nedsynking og oppvarming kan også skje uten regn på losiden. 4 er fakta: resultatet avhenger av scenarioets forutsetninger. 5 er fleip: tilpasning har begrensninger og stanser ikke videre oppvarming fra nye utslipp. 6 er fleip: langvarig, jevnt regn hører oftest til varmfronten, mens kaldfronten oftere gir kraftige, kortvarige byger (Meteorologisk institutt, 2021b; UCAR, u.å.-b; Harstveit, 2024; IPCC, 2023; Bjørndalen & Sivle, 2024). 7 er fleip: passaten kommer fra øst og treffer østkysten, mens vestavinden treffer vestkysten (UCAR, u.å.-b; Met Office, u.å.).
+**Svar med begrunnelse:** 1 er fakta: normalen er en referanse, ikke en omskriving av målingene. 2 er fleip: høyre i nord og venstre i sør må forstås i bevegelsesretningen. 3 er fleip: nedsynking og oppvarming kan også skje uten regn på losiden. 4 er fakta: resultatet avhenger av scenarioets forutsetninger. 5 er fleip: tilpasning har begrensninger og stanser ikke videre oppvarming fra nye utslipp. 6 er fleip: langvarig, jevnt regn hører oftest til varmfronten, mens kaldfronten oftere gir kraftige, kortvarige byger (Meteorologisk institutt, 2021b; UCAR, u.å.-b; Harstveit, 2024; IPCC, 2023; Bjørndalen & Sivle, 2024). 7 er fleip: passaten kommer fra øst og treffer østkysten, mens vestavinden treffer vestkysten (UCAR, u.å.-b; Met Office, u.å.). 8 er fleip: nedsynkingen gir tørt vær i høytrykkets sentrum, men vinden på vestsiden av et høytrykk over hav kan føre fuktig luft inn mot en kyst og gi nedbør (Li et al., 2011; Velle, 2026).
 
 ### En skal ut
 

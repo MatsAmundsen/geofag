@@ -1,46 +1,91 @@
 /**
- * Figur 4.6 (geografi kap. 4, «Når den avbøyde vinden når land»): fra trykkforskjell til vind mot kysten.
+ * Figur 4.6 (geografi kap. 4, «Når den avbøyde vinden møter land»): høytrykk over land og høytrykk over hav.
  *
- * Et konstruert kart over to kontinenter med et hav mellom. Trykkbeltene ligger som i den forenklede modellen i
- * figur 4.4: lavtrykk ved ca. 60° og ved ekvator, høytrykk ved ca. 30° (Met Office, u.å.). Luft strømmer fra
- * høytrykk mot lavtrykk (stiplede piler), men jordrotasjonen avbøyer bevegelsen mot høyre på nordlig og mot venstre
- * på sørlig halvkule (UCAR, u.å.-b). Resultatet er passatvind med østlig komponent mot ekvator og vestavind mot
- * høyere breddegrader. Vestavinden treffer vestkysten av kontinentet i øst, og passaten treffer østkysten av
- * kontinentet i vest. Konstruert kart, ikke et bestemt sted, og vindbanene er kvalitative.
+ * Et konstruert kart over nordlig halvkule med to høytrykk side om side. Til venstre (A) et høytrykk som dannes
+ * over et avkjølt kontinent om vinteren (Sibirhøytrykket er eksemplet): kald luft synker og samler seg, strømmer
+ * ut avbøyd mot høyre (med klokka), og blåser som tørr fralandsvind. Til høyre (B) et subtropisk høytrykk over
+ * havet (Azorhøytrykket/Bermudahøytrykket): lufta følger havet og blir fuktig, og på vestsiden av høytrykket
+ * kommer den inn mot kysten som pålandsvind, løftes og gir nedbør. På østsiden er nedsynkingen sterkere, og
+ * vinden går langs kysten med tørt klima. Sirkulasjonen går med klokka rundt høytrykk på nordlig halvkule og
+ * mot klokka på sørlig (SNL, Velle, 2026; Britannica, u.å.-b, u.å.-c). Konstruert og kvalitativt: ingen tall.
  */
 import { memo } from "react";
 import { type Def, type Lab } from "./steg-figur";
 import { lagFigur } from "./steg-kit";
-import { KlimaDefs, Pil, Sky, Strom } from "./klima-modell-kit";
-import { K, bue, langsPkt, op, type P } from "./klima-modell-geo";
+import { KlimaDefs, Maalere, Pil, Sky, Sol, Strom } from "./klima-modell-kit";
+import { K, glatt, langsPkt, op, type P } from "./klima-modell-geo";
 
 const ID = "kvk";
+const TORR = "#f2c46d";
+const FUKT = "#5eead4";
+const NYTRAL = "#e2e8f0";
+const ROT = "#fde68a";
 
-/** Breddegradene (y): 60° N, 30° N, ekvator, 30° S, 60° S. */
-const Y = { n60: 70, n30: 170, ekv: 270, s30: 370, s60: 470 } as const;
+type C = { cx: number; cy: number };
+const CA: C = { cx: 115, cy: 300 };
+const CB: C = { cx: 730, cy: 300 };
+const R0 = 42;
+const rad = (g: number) => (g * Math.PI) / 180;
+const pol = (c: C, g: number, r: number): P => [Math.round((c.cx + r * Math.cos(rad(g))) * 10) / 10, Math.round((c.cy + r * Math.sin(rad(g))) * 10) / 10];
 
-const PASSAT = "#5eead4";
-const VEST = "#7cc4ff";
+/** Kystlinjer (y mot x). */
+const KYST_A: P[] = [[222, 44], [238, 130], [228, 220], [242, 300], [232, 390], [248, 470], [238, 540]];
+const KYST_V: P[] = [[552, 44], [568, 120], [560, 200], [562, 262], [574, 330], [572, 400], [556, 450], [556, 500], [564, 540]];
+const KYST_O: P[] = [[920, 44], [904, 120], [916, 200], [928, 270], [912, 340], [900, 420], [914, 480], [920, 540]];
 
-/** Hver vindbane: en bue med avbøyning, og så rett fram mot kysten. */
-const lag = (a: P, k: P, b: P, c: P): P[] => [...bue(a, k, b, 14), c];
-const BANER = {
-  nPassat: lag([430, 182], [430, 252], [350, 252], [252, 252]),
-  sPassat: lag([430, 358], [430, 288], [350, 288], [252, 288]),
-  nVest: lag([540, 158], [540, 90], [630, 90], [734, 90]),
-  sVest: lag([540, 382], [540, 450], [630, 450], [734, 450]),
-};
-/** Retningen uten avbøyning: rett fra høytrykk mot lavtrykk. */
-const RETT: P[][] = [
-  [[430, 182], [430, 256]],
-  [[430, 358], [430, 284]],
-  [[540, 158], [540, 84]],
-  [[540, 382], [540, 456]],
+function xKyst(kyst: P[], y: number): number {
+  for (let i = 1; i < kyst.length; i++) {
+    if (y <= kyst[i][1]) {
+      const [x0, y0] = kyst[i - 1];
+      const [x1, y1] = kyst[i];
+      return x0 + ((x1 - x0) * (y - y0)) / (y1 - y0);
+    }
+  }
+  return kyst[kyst.length - 1][0];
+}
+
+/** En vindbane som spiraler ut fra høytrykket: vinkelen (grader, med klokka på skjermen) øker med avstanden. */
+type Arm = { a: number; d: number; R: number };
+function bane(c: C, arm: Arm, stopp?: (p: P) => boolean, n = 30): P[] {
+  const pts: P[] = [];
+  for (let i = 0; i <= n; i++) {
+    const r = R0 + ((arm.R - R0) * i) / n;
+    const p = pol(c, arm.a + (arm.d * (r - R0)) / (arm.R - R0), r);
+    pts.push(p);
+    if (i > 0 && stopp && stopp(p)) break;
+  }
+  return pts;
+}
+
+const ARMER_A: Arm[] = [
+  { a: -100, d: 40, R: 100 },
+  { a: -55, d: 40, R: 215 },
+  { a: -20, d: 40, R: 215 },
+  { a: 20, d: 40, R: 125 },
+  { a: 75, d: 40, R: 105 },
+  { a: 130, d: 40, R: 95 },
+  { a: 185, d: 40, R: 95 },
+  { a: 240, d: 40, R: 95 },
+];
+const ARMER_B: Arm[] = [
+  { a: -80, d: 55, R: 150 },
+  { a: -35, d: 55, R: 150 },
+  { a: 10, d: 55, R: 150 },
+  { a: 55, d: 55, R: 150 },
+  { a: 95, d: 55, R: 235 },
+  { a: 130, d: 55, R: 235 },
+  { a: 165, d: 55, R: 140 },
+  { a: 205, d: 55, R: 130 },
 ];
 
-const lengde = (pts: P[]) => pts.reduce((s, p, i) => (i ? s + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0), 0);
-/** Andel av hele banen som er selve avbøyningen (buen). */
-const F_BUE = lengde(BANER.nPassat.slice(0, 15)) / lengde(BANER.nPassat);
+const BANER_A = ARMER_A.map((a) => bane(CA, a));
+const BANER_B = ARMER_B.map((a) => bane(CB, a, (p) => p[0] <= xKyst(KYST_V, p[1]) + 4));
+const RETT_A = ARMER_A.map((a) => [pol(CA, a.a, R0), pol(CA, a.a, Math.min(a.R, 150))] as P[]);
+const RETT_B = ARMER_B.map((a) => [pol(CB, a.a, R0), pol(CB, a.a, Math.min(a.R, 150))] as P[]);
+/** Sirkelpil med klokka rundt høytrykkssenteret. */
+const rotPil = (c: C): P[] => Array.from({ length: 19 }, (_, i) => pol(c, -150 + i * 15, 29));
+const ROT_A = rotPil(CA);
+const ROT_B = rotPil(CB);
 
 /** Den første delen av en bane, opp til andelen t av lengden. */
 function del(pts: P[], t: number): P[] {
@@ -58,38 +103,30 @@ function del(pts: P[], t: number): P[] {
   return ut;
 }
 
-const VENSTRE_LAND =
-  "M0 0 L206 0 Q228 60 212 112 Q202 160 230 204 Q242 240 224 276 Q216 322 234 362 Q242 410 216 452 Q202 500 222 540 L0 540 Z";
-const HOYRE_LAND =
-  "M960 0 L764 0 Q744 70 758 122 Q772 172 746 216 Q738 262 752 302 Q762 352 744 396 Q732 440 750 482 Q760 522 746 540 L960 540 Z";
+const LAND_A = glatt(KYST_A) + " L0 540 L0 44 Z";
+const LAND_V = glatt(KYST_V) + " L480 540 L480 44 Z";
+const LAND_O = glatt(KYST_O) + " L960 540 L960 44 Z";
+
+function Hoy({ c }: { c: C }) {
+  return (
+    <g data-nocheck="">
+      <circle cx={c.cx} cy={c.cy} r={15} fill="#9a3412" stroke="#fdba74" strokeWidth={2} />
+      <text x={c.cx} y={c.cy + 6} textAnchor="middle" fontSize={17} fontWeight={800} fill="#ffedd5">H</text>
+    </g>
+  );
+}
 
 const Kart = memo(function Kart() {
   return (
     <g aria-hidden="true">
-      <rect x={0} y={0} width={960} height={540} fill={`url(#${ID}-hav)`} data-nocheck="" />
-      {[Y.n60, Y.n30, Y.ekv, Y.s30, Y.s60].map((y) => (
-        <line key={y} x1={0} y1={y} x2={960} y2={y} stroke="#e2e8f0" strokeOpacity={0.22} strokeDasharray="3 9" strokeWidth={1.4} data-nocheck="" />
-      ))}
-      {[Y.n60, Y.ekv, Y.s60].map((y) => (
-        <rect key={y} x={252} y={y - 18} width={476} height={36} rx={18} fill="#3b82f6" opacity={0.2} data-nocheck="" />
-      ))}
-      {[Y.n30, Y.s30].map((y) => (
-        <rect key={y} x={252} y={y - 18} width={476} height={36} rx={18} fill="#ff7a45" opacity={0.2} data-nocheck="" />
-      ))}
-      {[Y.n60, Y.ekv, Y.s60].map((y) => (
-        <g key={y} data-nocheck="">
-          <circle cx={490} cy={y} r={15} fill="#1e3a8a" stroke="#93c5fd" strokeWidth={2} />
-          <text x={490} y={y + 6} textAnchor="middle" fontSize={17} fontWeight={800} fill="#e0f2fe">L</text>
-        </g>
-      ))}
-      {[Y.n30, Y.s30].map((y) => (
-        <g key={y} data-nocheck="">
-          <circle cx={490} cy={y} r={15} fill="#9a3412" stroke="#fdba74" strokeWidth={2} />
-          <text x={490} y={y + 6} textAnchor="middle" fontSize={17} fontWeight={800} fill="#ffedd5">H</text>
-        </g>
-      ))}
-      <path d={VENSTRE_LAND} fill={`url(#${ID}-land)`} stroke="#0b141d" strokeOpacity={0.55} strokeWidth={2} data-nocheck="" />
-      <path d={HOYRE_LAND} fill={`url(#${ID}-land)`} stroke="#0b141d" strokeOpacity={0.55} strokeWidth={2} data-nocheck="" />
+      <rect x={0} y={0} width={960} height={540} fill="#0b1520" data-nocheck="" />
+      <rect x={0} y={44} width={478} height={496} fill={"url(#" + ID + "-hav)"} data-nocheck="" />
+      <rect x={482} y={44} width={478} height={496} fill={"url(#" + ID + "-hav)"} data-nocheck="" />
+      <path d={LAND_A} fill={"url(#" + ID + "-kald)"} stroke="#0b141d" strokeOpacity={0.55} strokeWidth={2} data-nocheck="" />
+      <path d={LAND_V} fill={"url(#" + ID + "-land)"} stroke="#0b141d" strokeOpacity={0.55} strokeWidth={2} data-nocheck="" />
+      <path d={LAND_O} fill={"url(#" + ID + "-torr)"} stroke="#0b141d" strokeOpacity={0.55} strokeWidth={2} data-nocheck="" />
+      <Hoy c={CA} />
+      <Hoy c={CB} />
     </g>
   );
 });
@@ -101,128 +138,144 @@ const Fjellkjede = memo(function Fjellkjede({ x, fra, til }: { x: number; fra: n
     <g aria-hidden="true" data-nocheck="">
       {Array.from({ length: n + 1 }, (_, i) => {
         const y = fra + i * 30;
-        const dx = Math.sin(i * 1.7) * 8;
-        return <polygon key={i} points={`${x + dx - 11},${y + 9} ${x + dx},${y - 10} ${x + dx + 11},${y + 9}`} fill="#cbd5c0" stroke="#2b3a2c" strokeOpacity={0.7} strokeWidth={1.2} />;
+        const dx = Math.sin(i * 1.7) * 6;
+        return <polygon key={i} points={x + dx - 10 + "," + (y + 9) + " " + (x + dx) + "," + (y - 10) + " " + (x + dx + 10) + "," + (y + 9)} fill="#cbd5c0" stroke="#2b3a2c" strokeOpacity={0.7} strokeWidth={1.2} />;
       })}
     </g>
   );
 });
 
-type S = { rett: number; boy: number; lang: number; kyst: number; fjell: number };
+type S = { rett: number; boy: number; lang: number; kol: number; rot: number; sky: number; fjell: number; sol: number; aF: number; bF: number; aN: number; bN: number };
+const NULL: S = { rett: 0, boy: 0, lang: 0, kol: 0, rot: 0, sky: 0, fjell: 0, sol: 0, aF: 0.15, bF: 0.4, aN: 0, bN: 0 };
 
-const L = (text: string, x: number, y: number, extra: Partial<Lab> = {}): Lab => ({ text, x, y, anchor: "middle", color: K.tekst, weight: 700, size: 14, halo: "#10283a", ...extra });
-const BREDDE = [
-  L("60° N", 940, Y.n60 - 14, { anchor: "end", color: K.dempet, size: 12, weight: 600, narrowHide: true }),
-  L("30° N", 940, Y.n30 - 14, { anchor: "end", color: K.dempet, size: 12, weight: 600, narrowHide: true }),
-  L("ekvator", 940, Y.ekv - 14, { anchor: "end", color: K.dempet, size: 12, weight: 600, narrowHide: true }),
-  L("30° S", 940, Y.s30 - 14, { anchor: "end", color: K.dempet, size: 12, weight: 600, narrowHide: true }),
-  L("60° S", 940, Y.s60 - 14, { anchor: "end", color: K.dempet, size: 12, weight: 600, narrowHide: true }),
+const L = (text: string, x: number, y: number, extra: Partial<Lab> = {}): Lab => ({ text, x, y, anchor: "middle", color: K.tekst, weight: 700, size: 13, halo: "#10283a", ...extra });
+const LA = (text: string, x: number, y: number, at: P, extra: Partial<Lab> = {}): Lab => L(text, x, y, { at, badge: [at[0] - 22, at[1] - 22], ...extra });
+const HDR: Lab[] = [
+  L("A  Høytrykk over land, vinter", 240, 28, { size: 14, color: "#fde68a", badge: [240, 28] }),
+  L("B  Høytrykk over hav, subtropene", 725, 28, { size: 14, color: "#99f6e4", badge: [725, 28] }),
 ];
 
 const etiketter: Lab[][] = [
   [
-    ...BREDDE,
-    L("lavtrykk ved polarfronten, stigende luft", 640, Y.n60 - 36, { color: "#93c5fd", size: 13, at: [505, Y.n60], badge: [600, Y.n60 - 36] }),
-    L("høytrykk i subtropene, synkende luft", 640, Y.n30 + 36, { color: "#fdba74", size: 13, at: [505, Y.n30], badge: [600, Y.n30 + 36] }),
-    L("lavtrykk ved ekvator, stigende luft", 640, Y.ekv + 38, { color: "#93c5fd", size: 13, at: [505, Y.ekv], badge: [600, Y.ekv + 38] }),
-    L("uten rotasjon: rett fra høytrykk mot lavtrykk", 330, 128, { color: "#e2e8f0", size: 13, at: [430, 218], badge: [330, 128] }),
+    ...HDR,
+    LA("kald luft synker og samler seg", 118, 140, [115, 284], { color: TORR }),
+    LA("synkende luft i høytrykksbeltet ved 30°", 735, 104, [730, 284], { color: FUKT }),
+    LA("uten rotasjon: rett utover", 125, 506, [54, 373], { color: NYTRAL, size: 12 }),
   ],
   [
-    ...BREDDE,
-    L("mot høyre på nordlig halvkule", 330, 128, { color: K.tekst, size: 13, at: [372, 252], badge: [330, 128] }),
-    L("mot venstre på sørlig halvkule", 330, 412, { color: K.tekst, size: 13, at: [372, 288], badge: [330, 412] }),
-    L("stiplet: retning uten avbøyning", 700, 232, { color: "#e2e8f0", size: 12, at: [542, 120], badge: [700, 232] }),
+    ...HDR,
+    LA("avbøyd mot høyre: med klokka", 118, 140, [115, 271], { color: ROT }),
+    LA("avbøyd mot høyre: med klokka", 735, 104, [730, 271], { color: ROT }),
+    LA("stiplet: uten avbøyning", 125, 506, [54, 373], { color: NYTRAL, size: 12 }),
   ],
   [
-    ...BREDDE,
-    L("nordøstpassat", 336, 226, { color: PASSAT, size: 14, at: [300, 252], badge: [336, 226] }),
-    L("sørøstpassat", 336, 316, { color: PASSAT, size: 14, at: [300, 288], badge: [336, 316] }),
-    L("vestavind fra sørvest", 640, Y.n60 - 36, { color: VEST, size: 14, at: [640, 90], badge: [640, Y.n60 - 36] }),
-    L("vestavind fra nordvest", 640, 486, { color: VEST, size: 14, at: [640, 450], badge: [640, 486] }),
+    ...HDR,
+    LA("kald, tørr luft fra land", 118, 140, [211, 228], { color: TORR }),
+    LA("tar opp vanndamp fra havet", 700, 494, [654, 417], { color: FUKT }),
   ],
   [
-    ...BREDDE,
-    L("østkysten tar imot passaten", 118, 214, { color: PASSAT, size: 13, at: [238, 252], badge: [118, 214] }),
-    L("f.eks. Madagaskars østkyst", 118, 326, { color: PASSAT, size: 13, at: [238, 288], badge: [118, 326] }),
-    L("vestkysten tar imot vestavinden", 850, Y.n60 + 62, { color: VEST, size: 13, at: [752, 90], badge: [850, Y.n60 + 62] }),
-    L("f.eks. Vestlandet", 850, Y.n60 - 36, { color: VEST, size: 13, at: [752, 78], badge: [850, Y.n60 - 36] }),
-    L("fjell fanger fuktig havluft, lesiden blir tørr", 480, 514, { color: "#fde68a", size: 13, at: [840, 330], badge: [480, 514] }),
+    ...HDR,
+    LA("tørr fralandsvind, klart vær", 335, 132, [316, 238], { color: TORR }),
+    L("f.eks. Sibirhøytrykket om vinteren", 240, 506, { size: 12, color: "#fde68a", badge: [240, 506] }),
+    LA("pålandsvind: løft og nedbør", 620, 520, [546, 440], { color: FUKT }),
+    L("f.eks. sørøstkysten av USA", 630, 486, { size: 12, color: "#99f6e4", badge: [630, 486] }),
+    LA("østsiden: langs kysten, tørt", 845, 520, [908, 400], { color: TORR, size: 12 }),
   ],
 ];
 
 const def: Def<S> = {
   id: "klima-vindkyst-kart",
   tekst: {
-    heading: "Fra trykkforskjell til vind mot kysten",
+    heading: "Høytrykk over land og høytrykk over hav",
     title:
-      "Konstruert kart sett ovenfra med to kontinenter og et hav mellom. Høytrykk ligger ved omtrent 30 grader nord og sør, lavtrykk ved ekvator og ved omtrent 60 grader. Luft strømmer fra høytrykk mot lavtrykk. Jordrotasjonen avbøyer bevegelsen mot høyre på nordlig halvkule og mot venstre på sørlig. Det gir nordøstpassat og sørøstpassat mot ekvator og vestavind på høyere breddegrader. Passaten treffer østkysten av kontinentet i vest, og vestavinden treffer vestkysten av kontinentet i øst. Kvalitativt, ikke et bestemt sted.",
+      "Konstruert kart over nordlig halvkule med to høytrykk side om side. Til venstre et høytrykk over et avkjølt kontinent om vinteren: kald luft synker, strømmer ut avbøyd mot høyre med klokka, og blåser som tørr fralandsvind med klart vær og lite nedbør. Til høyre et subtropisk høytrykk over havet: lufta følger havet og tar opp vanndamp, og på vestsiden av høytrykket kommer den inn mot kysten som pålandsvind, løftes ved fjellet og gir nedbør. På østsiden går vinden langs kysten, og klimaet er tørt. Kvalitativt, ikke et bestemt sted.",
     caption: "",
   },
-  faser: ["Trykkforskjell", "Avbøyning", "Vindretning", "Vinden møter land"],
+  faser: ["Høytrykk dannes", "Avbøyning", "Vind og luftmasse", "Møter kysten"],
   status: [
-    "1. Høytrykk ved omtrent 30° og lavtrykk ved ekvator og ved omtrent 60° setter lufta i bevegelse. Uten jordrotasjon ville vinden gått rett fra høytrykk mot lavtrykk.",
-    "2. Jordrotasjonen avbøyer lufta mot høyre på nordlig halvkule og mot venstre på sørlig, sett i bevegelsesretningen.",
-    "3. Avbøyningen gir nordøstpassat og sørøstpassat mot ekvator og vestavind på midlere breddegrader. Vinden får navn etter retningen den kommer fra.",
-    "4. Passaten treffer østkysten av kontinentet i vest, og vestavinden treffer vestkysten av kontinentet i øst. Begge kystene tar imot fuktig luft fra havet.",
+    "1. Til venstre kjøles landet sterkt om vinteren, og kald luft synker og samler seg i et høytrykk over land. Til høyre ligger et subtropisk høytrykk over havet, der luft synker i høytrykksbeltet ved omtrent 30°. Uten jordrotasjon ville lufta strømmet rett ut fra sentrum.",
+    "2. Jordrotasjonen avbøyer utstrømningen mot høyre på nordlig halvkule, så vinden går i en spiral med klokka rundt høytrykket. På sørlig halvkule går den mot klokka.",
+    "3. Vindretningen er den samme i begge, men luftmassen er ulik. Lufta over land er kald og tørr. Lufta over havet tar opp vanndamp fra overflaten.",
+    "4. Til venstre blåser tørr luft ut fra land som fralandsvind, med klart vær og lite nedbør. Til høyre treffer fuktig luft kysten på vestsiden av høytrykket som pålandsvind, løftes og gir nedbør. På østsiden går vinden langs kysten, og nedsynkingen gir tørt klima.",
   ],
   bilder: [
-    { rett: 0, boy: 0, lang: 0, kyst: 0, fjell: 0 },
-    { rett: 1, boy: 0, lang: 0, kyst: 0, fjell: 0 },
-    { rett: 0.5, boy: 1, lang: F_BUE, kyst: 0, fjell: 0 },
-    { rett: 0.3, boy: 1, lang: 1, kyst: 0, fjell: 0 },
-    { rett: 0, boy: 1, lang: 1, kyst: 1, fjell: 1 },
+    NULL,
+    { ...NULL, rett: 1 },
+    { ...NULL, rett: 0.45, boy: 1, lang: 1, rot: 1 },
+    { ...NULL, rett: 0, boy: 1, lang: 1, rot: 1, kol: 1, bF: 0.8 },
+    { ...NULL, rett: 0, boy: 1, lang: 1, rot: 1, kol: 1, sky: 1, fjell: 1, sol: 1, bF: 0.9, aN: 0.08, bN: 0.9 },
   ],
   etiketter,
   keys: [
-    { text: "uten avbøyning", color: "#e2e8f0", kind: "dash" },
-    { text: "passat", color: PASSAT, kind: "line" },
-    { text: "vestavind", color: VEST, kind: "line" },
+    { text: "uten rotasjon", color: NYTRAL, kind: "dash" },
+    { text: "tørr luft", color: TORR, kind: "line" },
+    { text: "fuktig luft", color: FUKT, kind: "line" },
   ],
-  notes: ["Konstruert kart, ikke et bestemt havområde", "Kvalitativt: ingen vindstyrker eller trykktall"],
+  notes: ["Konstruert kart over nordlig halvkule, ikke et bestemt sted", "Kvalitativt: ingen vindstyrker, temperaturer eller trykktall"],
   viewBox: "0 0 960 540",
+  under: (s, fase) => (
+    <Maalere
+      rader={[
+        { navn: "A: fuktighet i lufta", verdi: s.aF, farge: TORR, tekst: "kald og tørr" },
+        { navn: "B: fuktighet i lufta", verdi: s.bF, farge: FUKT, tekst: fase <= 2 ? "luft over havet" : fase === 3 ? "tar opp vanndamp" : "fuktig" },
+        { navn: "A: nedbør ved kysten", verdi: s.aN, farge: "#93c5fd", tekst: fase <= 3 ? "ikke vist ennå" : "lite" },
+        { navn: "B: nedbør ved vestkysten", verdi: s.bN, farge: "#93c5fd", tekst: fase <= 3 ? "ikke vist ennå" : "mye" },
+      ]}
+    />
+  ),
   tegn: (s, { sek }) => {
     const f = (sek * 0.06) % 1;
-    const alle = [
-      { b: BANER.nPassat, c: PASSAT },
-      { b: BANER.sPassat, c: PASSAT },
-      { b: BANER.nVest, c: VEST },
-      { b: BANER.sVest, c: VEST },
-    ];
     return (
       <>
         <KlimaDefs id={ID}>
-          <linearGradient id={`${ID}-hav`} x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={ID + "-hav"} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#1c5a7d" />
             <stop offset="100%" stopColor="#0d3350" />
           </linearGradient>
-          <linearGradient id={`${ID}-land`} x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={ID + "-land"} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#4b6b45" />
             <stop offset="50%" stopColor="#7d8a52" />
             <stop offset="100%" stopColor="#4d6b46" />
           </linearGradient>
+          <linearGradient id={ID + "-kald"} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#7f95a3" />
+            <stop offset="100%" stopColor="#a9bcc6" />
+          </linearGradient>
+          <linearGradient id={ID + "-torr"} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#b9a26b" />
+            <stop offset="100%" stopColor="#d3bd85" />
+          </linearGradient>
         </KlimaDefs>
         <Kart />
-        <g opacity={op(s.fjell * 0.4)} aria-hidden="true" data-nocheck="">
-          <rect x={0} y={0} width={110} height={540} fill="#e8c36a" />
-          <rect x={850} y={0} width={110} height={540} fill="#e8c36a" />
-        </g>
         <g opacity={op(s.fjell)}>
-          <Fjellkjede x={152} fra={30} til={510} />
-          <Fjellkjede x={812} fra={30} til={510} />
+          <Fjellkjede x={514} fra={230} til={520} />
         </g>
-        {RETT.map((p, i) => (
-          <Pil key={i} pts={p} farge="#e2e8f0" w={4} dash="9 8" opacity={s.rett} />
+        {RETT_A.concat(RETT_B).map((p, i) => (
+          <Pil key={"r" + i} pts={p} farge={NYTRAL} w={3.5} dash="8 7" opacity={s.rett} />
         ))}
-        {alle.map(({ b, c }, i) => (
-          <Pil key={i} pts={del(b, s.lang)} farge={c} w={6} opacity={s.boy} />
+        {BANER_A.map((b, i) => (
+          <g key={"a" + i}>
+            <Pil pts={del(b, s.lang)} farge={NYTRAL} w={5} opacity={s.boy * (1 - s.kol)} />
+            <Pil pts={del(b, s.lang)} farge={TORR} w={5} opacity={s.boy * s.kol} />
+          </g>
         ))}
-        {alle.map(({ b, c }, i) => (
-          <Strom key={i} pts={b} farge={c} fase={(f + i * 0.17) % 1} antall={5} r={4} opacity={s.lang > 0.99 ? 0.9 : 0} />
+        {BANER_B.map((b, i) => (
+          <g key={"b" + i}>
+            <Pil pts={del(b, s.lang)} farge={NYTRAL} w={5} opacity={s.boy * (1 - s.kol)} />
+            <Pil pts={del(b, s.lang)} farge={FUKT} w={5} opacity={s.boy * s.kol} />
+          </g>
         ))}
-        <Sky id={ID} x={200} y={238} s={0.5} opacity={Math.max(0.001, s.kyst)} regn={s.kyst} fase={sek} mork={0.7} />
-        <Sky id={ID} x={200} y={308} s={0.5} opacity={Math.max(0.001, s.kyst)} regn={s.kyst} fase={sek + 0.4} mork={0.7} />
-        <Sky id={ID} x={786} y={104} s={0.5} opacity={Math.max(0.001, s.kyst)} regn={s.kyst} fase={sek + 0.2} mork={0.7} />
-        <Sky id={ID} x={786} y={436} s={0.5} opacity={Math.max(0.001, s.kyst)} regn={s.kyst} fase={sek + 0.6} mork={0.7} />
+        {BANER_A.map((b, i) => (
+          <Strom key={"sa" + i} pts={b} farge={TORR} fase={(f + i * 0.13) % 1} antall={3} r={3.5} opacity={s.kol > 0.99 ? 0.9 : 0} />
+        ))}
+        {BANER_B.map((b, i) => (
+          <Strom key={"sb" + i} pts={b} farge={FUKT} fase={(f + i * 0.13) % 1} antall={3} r={3.5} opacity={s.kol > 0.99 ? 0.9 : 0} />
+        ))}
+        <Pil pts={ROT_A} farge={ROT} w={3.5} opacity={s.rot} />
+        <Pil pts={ROT_B} farge={ROT} w={3.5} opacity={s.rot} />
+        <Sol id={ID} x={196} y={96} r={20} opacity={s.sol} />
+        <Sky id={ID} x={534} y={360} s={0.5} opacity={Math.max(0.001, s.sky)} regn={s.sky} fase={sek} mork={0.7} />
+        <Sky id={ID} x={534} y={432} s={0.5} opacity={Math.max(0.001, s.sky)} regn={s.sky} fase={sek + 0.4} mork={0.7} />
       </>
     );
   },

@@ -776,10 +776,22 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
       href: "https://snl.no/nedb%C3%B8r",
     },
     {
-      prefix: "Encyclopaedia Britannica. (u.å.). ",
+      prefix: "Encyclopaedia Britannica. (u.å.-a). ",
       italic: "Madagascar: Land",
       suffix: ". Hentet 10. desember 2026.",
       href: "https://www.britannica.com/place/Madagascar/Climate",
+    },
+    {
+      prefix: "Encyclopaedia Britannica. (u.å.-b). ",
+      italic: "Siberian anticyclone",
+      suffix: ". Hentet 10. desember 2026.",
+      href: "https://www.britannica.com/science/Siberian-anticyclone",
+    },
+    {
+      prefix: "Encyclopaedia Britannica. (u.å.-c). ",
+      italic: "Subtropical high",
+      suffix: ". Hentet 10. desember 2026.",
+      href: "https://kids.britannica.com/scholars/article/subtropical-high/70115",
     },
     {
       prefix: "Europakommisjonen. (u.å.). ",
@@ -816,6 +828,12 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
       italic: "Landbris",
       suffix: ". (2023, 26. januar). I Store norske leksikon.",
       href: "https://snl.no/landbris",
+    },
+    {
+      prefix: "Li, W., Li, L., Fu, R., Deng, Y., & Wang, H. (2011). Changes to the North Atlantic subtropical high and its role in the intensification of summer rainfall variability in the southeastern United States. ",
+      italic: "Journal of Climate, 24",
+      suffix: "(5), 1499–1506.",
+      href: "https://doi.org/10.1175/2010JCLI3829.1",
     },
     {
       prefix: "Lindsey, R. (2009, 14. januar). ",
@@ -942,6 +960,12 @@ export const KILDER_GEOGRAFI: Record<string, readonly Kilde[]> = {
       italic: "Geografi (GEO01-02): Kompetansemål og vurdering",
       suffix: ". Hentet 6. november 2026.",
       href: "https://www.udir.no/lk20/geo01-02/kompetansemaal-og-vurdering/kv49",
+    },
+    {
+      prefix: "Velle, M. (2026, 14. september). ",
+      italic: "Høytrykk",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/h%C3%B8ytrykk",
     },
     {
       prefix: "Verdensbanken. (2022, 31. oktober). ",
