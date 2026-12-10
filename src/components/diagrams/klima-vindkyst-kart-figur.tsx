@@ -78,6 +78,17 @@ const ARMER_B: Arm[] = [
   { a: 205, d: 55, R: 130 },
 ];
 
+/** Kvadratisk bézier: én jevn bue uten løkke. */
+function kvadratisk(p0: P, p1: P, p2: P, n = 40): P[] {
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const t = i / n;
+    const u = 1 - t;
+    const x = u * u * p0[0] + 2 * u * t * p1[0] + t * t * p2[0];
+    const y = u * u * p0[1] + 2 * u * t * p1[1] + t * t * p2[1];
+    return [Math.round(x * 10) / 10, Math.round(y * 10) / 10] as P;
+  });
+}
+
 /** Kubisk bézier, brukt for vindbanene på vestsiden av havhøytrykket. */
 function kubisk(p0: P, p1: P, p2: P, p3: P, n = 40): P[] {
   return Array.from({ length: n + 1 }, (_, i) => {
@@ -94,8 +105,8 @@ function kubisk(p0: P, p1: P, p2: P, p3: P, n = 40): P[] {
  * fra sør til sørøst (med klokka rundt H). Egne bézier-baner i stedet for spiralen, som ga vind fra øst.
  */
 const KYST_B_KURVER: P[][] = [
-  kubisk([705, 335], [640, 470], [620, 450], [566, 355]),
-  kubisk([712, 338], [640, 470], [560, 500], [566, 430]),
+  kvadratisk([700, 332], [600, 430], [575, 365]),
+  kvadratisk([724, 340], [590, 510], [566, 430]),
 ];
 const BANER_A = ARMER_A.map((a) => bane(CA, a));
 const BANER_B = ARMER_B.map((a, i) =>
