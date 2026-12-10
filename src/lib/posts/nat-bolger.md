@@ -404,7 +404,7 @@ Mange trådløse teknologier finnes side om side i hverdagen. De bruker ulike fr
 
 Kildene er NFC Forum (u.å.), Øverby (u.å.-a; u.å.-c) og Nasjonal kommunikasjonsmyndighet [Nkom] (2019). Hvor langt et mobilsignal når, avhenger av frekvens, terreng og antenne, så tabellen gir ikke et fast tall.
 
-Deler av 5 GHz-båndet for wifi er bare tillatt innendørs (Øverby, u.å.-c). **RFID** (radio frequency identification) er en beslektet teknologi. En mikrobrikke i eller på en gjenstand leses av trådløst med radiosignaler. Brikken kan være passiv uten egen strømforsyning, eller aktiv med eget batteri. RFID brukes i AutoPASS-brikker, betalingskort, adgangskontroll og tyverisikring (Rosvold, 2024). NFC (near field communication) er en form for slik kommunikasjon over svært kort avstand. Den ene siden kan også sende energi til den andre, slik at et kort uten batteri kan svare (NFC Forum, u.å.).
+**RFID** (radio frequency identification) er en beslektet teknologi. En mikrobrikke i eller på en gjenstand leses av trådløst med radiosignaler. Brikken kan være passiv uten egen strømforsyning, eller aktiv med eget batteri. RFID brukes i AutoPASS-brikker, betalingskort, adgangskontroll og tyverisikring (Rosvold, 2024). NFC (near field communication) er en form for slik kommunikasjon over svært kort avstand. Den ene siden kan også sende energi til den andre, slik at et kort uten batteri kan svare (NFC Forum, u.å.).
 
 ### Frekvenshopping
 
