@@ -1,4 +1,4 @@
-import { Children, cloneElement, isValidElement, useId, type ReactElement, type ReactNode } from "react";
+import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { TableScroll } from "@/components/scroll-frame";
@@ -73,7 +73,7 @@ export function LosningMarkdown({
           ...(figurkort
             ? {
                 blockquote: ({ children, node }: { children?: ReactNode; node?: MdNode }) => (
-                  <Figurkort figurkortTillegg={figurkortNavn} forsteLinje={firstParagraphLine(node)}>
+                  <Figurkort figurkortNavn={figurkortNavn} forsteLinje={firstParagraphLine(node)}>
                     {children}
                   </Figurkort>
                 ),
@@ -153,54 +153,36 @@ function tableCaptionMap(md: string, base?: string): Map<number, string> {
 
 /**
  * Figurplass i Udir-boksen: et figurkort (role="figure"), så skjermleseren sier «figur» i stedet
- * for «sitat». Navnet kommer fra den synlige første linjen i kortet («Figurplass: …»), med et
- * visuelt skjult tillegg («, oppgave N», og «(1)», «(2)» … når like kort står i samme oppgave).
- * Den synlige linjen (med tillegget inni) skjules for skjermleseren med aria-hidden, slik at den
- * bare leses én gang, som navnet på figuren. aria-labelledby bruker også aria-hidden innhold.
- * Den stiplede kanten bruker muted-foreground (≥ 3:1 mot boksens bakgrunn).
- * Synlig tekst er uendret.
+ * for «sitat». Navnet (aria-label) er den synlige første linjen i kortet («Figurplass: …») uten
+ * avsluttende punktum, pluss «(1)», «(2)» … når like kort står i samme oppgave, og «, oppgave N».
+ * Den synlige første linjen skjules for skjermleseren med aria-hidden, slik at den bare leses én
+ * gang, som navnet på figuren. Den stiplede kanten bruker muted-foreground (≥ 3:1 mot boksens
+ * bakgrunn). Synlig tekst er uendret.
  */
 function Figurkort({
   children,
-  figurkortTillegg,
+  figurkortNavn,
   forsteLinje,
 }: {
   children?: ReactNode;
-  figurkortTillegg: Map<number, string>;
+  figurkortNavn: Map<number, string>;
   forsteLinje?: number;
 }) {
-  const id = useId();
-  const tillegg = (forsteLinje !== undefined && figurkortTillegg.get(forsteLinje)) || "";
-  const synligId = `${id}-synlig`;
+  const navn = (forsteLinje !== undefined && figurkortNavn.get(forsteLinje)) || "Figurplass";
   let fant = false;
   const innhold = Children.map(children, (child) => {
     if (!fant && isValidElement(child)) {
       fant = true;
-      const el = child as ReactElement<{ id?: string; "aria-hidden"?: boolean; children?: ReactNode }>;
-      return cloneElement(
-        el,
-        { id: synligId, "aria-hidden": true },
-        el.props.children,
-        tillegg ? (
-          <span key="tillegg" className="sr-only">
-            {tillegg}
-          </span>
-        ) : null,
-      );
+      return cloneElement(child as ReactElement<{ "aria-hidden"?: boolean }>, { "aria-hidden": true });
     }
     return child;
   });
   return (
     <div
       role="figure"
-      aria-labelledby={synligId}
+      aria-label={navn}
       className="my-1 space-y-2 rounded-lg border border-dashed border-muted-foreground bg-background/60 px-3 py-2 text-sm leading-relaxed text-foreground/90 [overflow-wrap:anywhere]"
     >
-      {fant ? null : (
-        <span id={synligId} className="sr-only">
-          Figurplass{tillegg}
-        </span>
-      )}
       {innhold}
     </div>
   );
@@ -261,7 +243,7 @@ function figurkortNavnMap(md: string, base?: string): Map<number, string> {
       tillegg = ` (${k})`;
     }
     if (base) tillegg = `${tillegg}, ${base}`;
-    out.set(b.line, tillegg);
+    out.set(b.line, `${b.text.replace(/[\s.:;,]+$/, "")}${tillegg}`);
   }
   return out;
 }
