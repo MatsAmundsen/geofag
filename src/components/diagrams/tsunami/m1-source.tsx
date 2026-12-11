@@ -65,7 +65,7 @@ function load(sim: Linear1D, bedDisp: Float64Array, p: FaultParams, deformed: bo
   sim.u[N] = 0;
 }
 
-export function ModelSource() {
+export function ModelSource({ heading }: { heading?: string } = {}) {
   const [kind, setKind] = useState<Kind>("skyv");
   const [slip, setSlip] = useState(PRESET.skyv.slip);
   const [dip, setDip] = useState(PRESET.skyv.dip);
@@ -583,6 +583,7 @@ export function ModelSource() {
     <Lab
       id="m1"
       index="M1"
+      heading={heading}
       title="Havbunnen flytter vannet"
       question="Hva må skjelvet gjøre med havbunnen for at det skal bli en tsunami?"
       assume={`Tenkt subduksjonssone, ikke et bestemt jordskjelv. Bruddet ligger på plategrensa og er uendelig langt langs grøfta. Løft og senkning er en forenklet elastisk form med like stort areal opp og ned, ikke en full beregning. Vannet følger havbunnen med én gang og brer seg deretter som en lang bølge med fart √(g · d). Bølgen stopper ved kysten i modellen. Oppskylling på land er ikke med.`}

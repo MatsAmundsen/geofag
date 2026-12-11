@@ -311,6 +311,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     ]
   },
   {
+    "begrep": "Corioliseffekten",
+    "forklaring": "Avbøyning av luft i bevegelse over den roterende jorda, mot høyre på nordlig og mot venstre på sørlig halvkule.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "globale-sirkulasjoner"
+      }
+    ]
+  },
+  {
     "begrep": "Delta",
     "forklaring": "Avsetning der en elv møter en innsjø eller havet.",
     "steder": [
@@ -1579,6 +1590,17 @@ export const GEOGRAFI_BEGREPER: readonly GeografiBegrep[] = [
     ]
   },
   {
+    "begrep": "Monsun",
+    "forklaring": "Vind som skifter retning med årstida, drevet av at land og hav varmes og kjøles ulikt.",
+    "steder": [
+      {
+        "kapittel": "klima",
+        "kapittelNr": 4,
+        "under": "globale-sirkulasjoner"
+      }
+    ]
+  },
+  {
     "begrep": "Morene",
     "forklaring": "Materiale avsatt av en bre, eller en landform av slikt materiale.",
     "steder": [
@@ -2585,7 +2607,7 @@ export const GEOGRAFI_UNDER_BESKRIVELSE: Readonly<Record<string, string>> = {
   "klima/kutt-og-tilpasning": "Et lokalt prosjekt kan ha flere virkninger, og da må vi undersøke dem hver for seg. Bedre transportløsninger kan inngå i utslippskutt, mens sikring av utsatt…",
   "naturfare/risiko-og-sarbarhet": "En naturfare er et naturfenomen eller en naturlig prosess som kan føre til skade. Det kan for eksempel være et jordskjelv, en flom eller et skred som truer…",
   "naturfare/skred-i-norge": "Et skred er en massebevegelse der tyngdekraften bidrar til å flytte stein, løsmasser, snø eller is. Norges vassdrags- og energidirektorat (NVE) deler skred…",
-  "naturfare/flom-og-overvann": "Et nedbørfelt er området som bidrar med vann til et bestemt vassdrag eller punkt i vassdraget. En hydrograf viser hvordan vannføringen endrer seg over tid, og…",
+  "naturfare/flom-og-overvann": "Et nedbørsfelt er området som bidrar med vann til et bestemt vassdrag eller punkt i vassdraget. En hydrograf viser hvordan vannføringen endrer seg over tid,…",
   "naturfare/stormer-orkaner-og-tornadoer": "Sterk vind kan inngå i forskjellige værsystemer, og vi må skille vindstyrke fra typen værsystem. Lavtrykk i vår del av verden utvikles blant annet i…",
   "naturfare/torke-og-skogbrann": "Lite tilførsel av vann over tid kan ramme jordbruk, vannforsyning, kraftproduksjon og økosystemer (Gjelten et al., 2024). Konsekvensene avhenger blant annet…",
   "naturfare/miljokatastrofer": "En miljøkatastrofe bruker vi her om en alvorlig hendelse med omfattende skade på miljøet og følger for samfunnet. Store oljeutslipp, farlig forurensning og…",

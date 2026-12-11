@@ -36,6 +36,12 @@ En isbre kan deles i to deler. Øverst ligger næringsområdet (akkumulasjonsomr
 
 Forholdet mellom det som kommer til og det som smelter, kalles breens massebalanse (mass balance). Kommer det til mer enn det smelter, vokser breen, og isfronten kan rykke fram. Smelter det mer enn det kommer til, trekker fronten seg tilbake. Massebalanse og klima går vi grundigere inn på i Geofag 2.
 
+Figur 10.1 viser breen i lengdesnitt. Med skyveren kan du endre massebalansen og se hvordan isfronten flytter seg.
+
+```widget
+IbLengdesnitt
+```
+
 ### Hvordan beveger isen seg?
 
 Is virker hard og sprø, men i en tykk isbre er trykket så stort at isen oppfører seg som en seig, plastisk masse. Isen deformeres derfor sakte og siger nedover dalen (SNL, u.å.-b). I tillegg kan breen gli på underlaget, særlig der det er smeltevann ved bunnen, slik Nasjonal digital læringsarena (NDLA) beskriver det (NDLA, u.å.). Setter vi sammen bilder av en bre over flere år, ser vi at den flyter nedover nesten som ei elv (NDLA, u.å.).
@@ -55,6 +61,12 @@ Isen fryser fast i sprekker og løsner blokker, og breen river dem med seg når 
 ### Skuring
 
 Steinene i *bresålen*, det vil si undersiden av breen, blir presset mot berget under isen. Breen virker da som et sandpapir og sliper underlaget ned. Dette kalles skuring (abrasion) (NDLA, u.å.).
+
+Figur 10.2 viser hvordan skuring og plukking virker på hver sin side av en bergknaus. Formen som blir igjen, er et rundsva, som du kan lese mer om under erosjonsformer.
+
+```widget
+IbErosjon
+```
 
 ### Usortert transport
 
@@ -76,6 +88,12 @@ Før istidene rant elvene i V-formede daler. Innlandsisen fulgte disse dalene og
 
 Sidedalene hadde mindre is og ble ikke gravd like dypt som hoveddalen. Når isen smeltet, ble de liggende igjen høyt oppe i dalsiden som hengende sidedaler (Bryhni og Lilleøren, 2024).
 
+I figur 10.3 kan du følge hvordan en V-dal blir til en U-dal, og hvordan en U-dal under havnivå blir en fjord.
+
+```widget
+IbUdal
+```
+
 ### Fjord
 
 Der isen grov dalbunnen ned under havnivå, ble dalen fylt med sjø da isen smeltet. En fjord er derfor en U-dal under havnivå. Fjord og dal er altså samme type landform, men med ulik vannstand. Sognefjorden er typeeksempelet på en dyp U-dal under havet (NGU, u.å.-a).
@@ -89,6 +107,12 @@ I høyfjellet har mindre, lokale breer arbeidet seg inn i fjellsidene. Det begyn
 Når to breer sliper på hver sin side av et fjell, blir det igjen en skarp rygg mellom de to botnene. Den kalles egg (arête). Når isen har gravd fra flere sider, blir det stående igjen en spiss topp som minner om en pyramide. Den kalles tind (horn) (NDLA, u.å.). Jotunheimen og Sunnmørsalpene er typeområder for slike alpine former.
 
 Der isen har smeltet bort, står botnene, eggene og tindene igjen. Da er de fossile former, slik du kan lese om under aktive og fossile landformer lenger ned. Når breen er borte, kan det samle seg vann i bunnen av botnen, slik at det blir et lite vann der (Lilleøren, 2025).
+
+Figur 10.4 viser hvordan botner, egger og tinder blir formet når breer graver fra flere sider.
+
+```widget
+IbBotn
+```
 
 ![Romsdalseggen, en smal fjellrygg mellom to daler](/images/isbre-romsdalseggen.jpg)
 
@@ -124,6 +148,12 @@ Når breen smelter, blir steinene den har fraktet, lagt igjen på tilfeldige ste
 
 Der breelvene møtte havet eller en innsjø, mistet vannet farten, og sanden og grusen ble avsatt som deltaer eller vifter (NGU, u.å.-c). Hauerseter og Gardermoen på Romerike er et slikt breelvdelta. Formen ligner et vanlig elvedelta, men det var smeltevann ved isfronten som bygde det, og i dag er det fossilt. Sand og grus i breelvdeltaer og eskere er dessuten viktige grunnvannsmagasiner.
 
+Figur 10.5 samler avsetningsformene og viser hvor de legges igjen: ved isfronten, under isen og der smeltevannet møter vann.
+
+```widget
+IbAvsetning
+```
+
 ### Erosjonsformer og avsetningsformer side om side
 
 | Egenskap | Erosjonsformer | Avsetningsformer |
@@ -150,6 +180,12 @@ Forvitring betyr at berget brytes ned der det ligger, uten at det blir fraktet b
 
 Når vann fryser til is, øker volumet. Vann som har trengt inn i sprekker i berget, presser derfor sprekkene utover når det fryser. Skjer dette mange ganger, kiles biter av berget løs. Dette kalles frostsprengning (frost wedging) (SNL, u.å.-a). I naturen sprekker berget likevel oftest fordi tynne islag vokser i sprekken. Slike islag kaller vi *islinser*. Vann trekkes mot isen i sprekken, og isen vokser og presser sprekken videre ved temperaturer like under frysepunktet, ca. −3 til −6 °C. Derfor betyr mange fryse–tine-sykluser og tilgang på vann mer enn sterk kulde (Murton mfl., 2006). Prosessen krever vann, frost og sprekker i berget, altså at hydrosfæren, atmosfæren og geosfæren virker sammen.
 
+Figur 10.6 viser frostsprengningen i fire steg, fra vann i en sprekk til en bit som løsner og faller ned i ura.
+
+```widget
+IbFrost
+```
+
 ### Ur
 
 Steinene som løsner ved frostsprengning, faller ned og hoper seg opp under bratte fjellsider. En kjegle av kantet stein under et stup kalles ur (talus) (SNL, u.å.-a). Frostsprengning er også en av årsakene til steinsprang. Les mer om steinsprang i kapitlet [Skred](/geofag-1/skred).
@@ -163,6 +199,12 @@ Når en tykk isbre smelter bort, forsvinner vekten som presset på berget. Berge
 ## Isostasi: landet som hever seg etter isen
 
 Under siste istid, som varte fra om lag 117 000 til 11 700 år siden, lå en tykk innlandsis over Norge (Mangerud, 2025; NGU, u.å.-c). Isen var så tung at den presset landet ned. Da isen smeltet, lå mange kystnære områder under havnivå, og havet gikk langt inn over det som i dag er land. Etter hvert som vekten forsvant, begynte landet å heve seg igjen. Jordskorpa og den øvre, stive mantelen (*litosfæren*) ligger i likevekt på den mykere astenosfæren under. Denne likevekten kaller vi *isostasi*. Landhevingen etter isen er isostasi i praksis (NGU, u.å.-a).
+
+Figur 10.7 viser hvordan isen presser landet ned, og hvordan landet hever seg igjen når isen smelter.
+
+```widget
+IbIsostasi
+```
 
 ### Marin grense
 
@@ -200,6 +242,14 @@ Den marine leira som landhevingen har løftet opp på land, er godt jordbrukslan
 
 Mennesket påvirker også isbreene selv. Norske breer er blitt 14 prosent mindre siden 1999–2006 (NVE, 2022). NVE venter at alle breer vil minke kraftig, og at mange kan bli helt borte (NVE, u.å.). Når en bre trekker seg tilbake, blir det liggende ferske morener og breelvavsetninger foran den, og det kan dannes nye bresjøer.
 
+En bresjø er en innsjø som er dannet av smeltevann fra en isbre. Vannet er som regel grønnaktig fordi det inneholder steinmel, fint knust berg fra breen (Hagen, 2026). Noen bresjøer blir demt opp av en morenerygg foran breen. Begynner vannet å renne over eller gjennom ryggen, kan smelting og erosjon utvide kanalen raskt, og sjøen kan tømmes i løpet av timer eller dager. En slik plutselig flom kalles *jøkullaup*, og slike flommer har ført til store skader. En vanlig metode for å hindre jøkullaup er å lage tunneler som drenerer bresjøen eller senker vannstanden. I Norge er det blant annet gjort ved Demmevatnet ved Hardangerjøkulen og ved Austerdalsisen i Svartisen (SNL, 2026).
+
+Figur 10.8 viser hvordan en bre som trekker seg tilbake, legger igjen landformer, og hvordan det kan dannes en bresjø bak en morenerygg.
+
+```widget
+IbTilbake
+```
+
 ```widget
 SjekkIsbre4
 ```
@@ -213,6 +263,8 @@ SjekkIsbre4
 **Botn:** Skålformet fordypning med bratt bakvegg, gravd ut av en liten bre.
 
 **Breelvmateriale:** Sand og grus som smeltevann fra breen har sortert og avsatt.
+
+**Bresjø:** Innsjø dannet av smeltevann fra en isbre, ofte grønnaktig av steinmel.
 
 **Drumlin:** Strømlinjeformet haug avsatt under isen, parallelt med isbevegelsen.
 
@@ -235,6 +287,8 @@ SjekkIsbre4
 **Hengende sidedal:** Sidedal som ligger høyt over bunnen av hoveddalen fordi den ble gravd mindre ut av isen.
 
 **Isostasi:** Likevekt mellom litosfæren (jordskorpa og den øvre, stive mantelen) og astenosfæren under. Etter istida hever landet seg fordi vekten av isen er borte.
+
+**Jøkullaup:** Plutselig flom når en bredemt sjø tømmes, for eksempel når vannet bryter gjennom en morenerygg.
 
 **Marin grense:** Det høyeste nivået havet nådde etter siste istid, 0–220 meter over dagens havnivå i Norge.
 

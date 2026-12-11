@@ -126,16 +126,34 @@ export const KILDER = {
       href: "https://doi.org/10.1029/2004GL020925",
     },
     {
+      prefix: "Store norske leksikon [SNL]. (2026, 14. september). ",
+      italic: "Jordsmonn",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/jordsmonn",
+    },
+    {
       prefix: "Spjeldnæs, N. (2025, 5. september). ",
       italic: "Forvitring",
       suffix: ". I Store norske leksikon.",
       href: "https://snl.no/forvitring",
     },
     {
+      prefix: "Spjeldnæs, N., & Fossen, H. (2026, 14. september). ",
+      italic: "Geotermisk energi",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/geotermisk_energi",
+    },
+    {
       prefix: "U.S. Geological Survey [USGS]. (u.å.). ",
       italic: "Volcanoes can affect climate",
       suffix: ".",
       href: "https://www.usgs.gov/programs/VHP/volcanoes-can-affect-climate",
+    },
+    {
+      prefix: "Vestgarden, L. S. (2026, 11. november). ",
+      italic: "Vannets kretsløp i naturen",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/vannets_kretsl%C3%B8p_i_naturen",
     },
     {
       prefix: "Vestgarden, L. S., & Aarnes, H. (2026, 27. mai). ",
@@ -847,9 +865,9 @@ export const KILDER = {
       href: "https://www.noaa.gov/jetstream/tsunamis/detection-warning-and-forecasting",
     },
     {
-      prefix: "Store norske leksikon [SNL]. (u.å.). ",
+      prefix: "Bondevik, S. (2026, 14. september). ",
       italic: "Storeggaskredet",
-      suffix: ".",
+      suffix: ". I Store norske leksikon.",
       href: "https://snl.no/Storeggaskredet",
     },
     {
@@ -1546,7 +1564,13 @@ export const KILDER = {
       href: "https://snl.no/amfibolitt",
     },
     {
-      prefix: "Bryhni, I. (2026, 7. juli). ",
+      prefix: "Bryhni, I. (2026b, 14. september). ",
+      italic: "Peneplan",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/peneplan",
+    },
+    {
+      prefix: "Bryhni, I. (2026a, 7. juli). ",
       italic: "Marin grense",
       suffix: ". I Store norske leksikon.",
       href: "https://snl.no/marin_grense",
@@ -1813,6 +1837,18 @@ export const KILDER = {
       href: "https://www.nve.no/nytt-fra-nve/nyheter-hydrologi/norske-breer-kartlagt-pa-ny/",
     },
     {
+      prefix: "Hagen, J. O. (2026, 14. september). ",
+      italic: "Bresjø",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/bresj%C3%B8",
+    },
+    {
+      prefix: "Store norske leksikon [SNL]. (2026, 14. september). ",
+      italic: "Jøkullaup",
+      suffix: ".",
+      href: "https://snl.no/j%C3%B8kullaup",
+    },
+    {
       prefix: "Store norske leksikon [SNL]. (u.å.-a). ",
       italic: "Frostsprengning",
       suffix: ".",
@@ -1867,6 +1903,12 @@ export const KILDER = {
       italic: "Physical geology",
       suffix: " (2. utg.), kap. 13.3. BCcampus.",
       href: "https://opentextbc.ca/physicalgeology2ed/chapter/13-3-stream-erosion-and-deposition/",
+    },
+    {
+      prefix: "Lauritzen, S.-E. (2026, 14. september). ",
+      italic: "Karst",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/karst",
     },
     {
       prefix: "Egholm, D. L., Nielsen, S. B., Pedersen, V. K., & Lesemann, J.-E. (2009). Glacial effects limiting mountain height. ",
@@ -1961,6 +2003,60 @@ export const KILDER = {
     },
   ],
   vannFlom: [
+    {
+      prefix: "Dannevig, P., Bjørndalen, E., & Sivle, A. D. (2026, 14. september). ",
+      italic: "Byge",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/byge",
+    },
+    {
+      prefix: "Dannevig, P., Holm, A. K., & Sivle, A. D. (2026, 14. september). ",
+      italic: "Nedbør",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/nedb%C3%B8r",
+    },
+    {
+      prefix: "Heggstad, R., & Rosvold, K. A. (2026, 14. september). ",
+      italic: "Nedbørfelt",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/nedb%C3%B8rfelt",
+    },
+    {
+      prefix: "MetLex. (2026a, 12. oktober). ",
+      italic: "Orografisk nedbør",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/orografisk_nedb%C3%B8r",
+    },
+    {
+      prefix: "MetLex. (2026b, 14. september). ",
+      italic: "Vannskille",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/vannskille",
+    },
+    {
+      prefix: "Sivle, A. D. (2026, 29. mai). ",
+      italic: "Frontnedbør",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/frontnedb%C3%B8r",
+    },
+    {
+      prefix: "Store norske leksikon [SNL]. (2026, 14. september). ",
+      italic: "Regnskygge",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/regnskygge",
+    },
+    {
+      prefix: "Thorsnæs, G. (2026, 3. oktober). ",
+      italic: "Glomma",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/Glomma",
+    },
+    {
+      prefix: "Torgersen, G. (2026, 7. desember). ",
+      italic: "Overvannshåndtering",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/overvannsh%C3%A5ndtering",
+    },
     {
       prefix: "Cohen, K. M., Finney, S. C., Gibbard, P. L., & Fan, J.-X. (2026). ",
       italic: "The ICS International Chronostratigraphic Chart",
@@ -2197,6 +2293,12 @@ export const KILDER = {
 
   skred: [
     {
+      prefix: "Direktoratet for byggkvalitet [DiBK]. (u.å.). ",
+      italic: "§ 7-3. Sikkerhet mot skred",
+      suffix: ". Byggteknisk forskrift (TEK17) med veiledning.",
+      href: "https://www.dibk.no/regelverk/byggteknisk-forskrift-tek17/7/7-3",
+    },
+    {
       prefix: "Gjerdrumutvalget. (2021). ",
       italic: "Årsakene til kvikkleireskredet i Gjerdrum 2020",
       suffix: ". Delrapport, vedlegg til NOU 2022: 3. Olje- og energidepartementet.",
@@ -2349,6 +2451,12 @@ export const KILDER = {
       href: "https://snl.no/Engebøfjellet",
     },
     {
+      prefix: "Bjørlykke, A. (2026, 14. september). ",
+      italic: "Gruvedrift",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/gruvedrift",
+    },
+    {
       prefix: "Bryhni, I. (2024a, 26. november). ",
       italic: "Oljevindu",
       suffix: ". I Store norske leksikon.",
@@ -2415,6 +2523,12 @@ export const KILDER = {
       href: "https://snl.no/petroleum",
     },
     {
+      prefix: "Hofstad, K. (2026, 17. november). ",
+      italic: "Flotasjon",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/flotasjon",
+    },
+    {
       prefix: "Høyesterett. (2026, 17. juni). ",
       italic: "Tillatelser til gruvedrift i Engebøfjellet er ugyldige (HR-2026-1360-A)",
       suffix: ".",
@@ -2431,6 +2545,12 @@ export const KILDER = {
       italic: "Nussir-gruven nærmer seg produksjon: Alle tillatelser på plass",
       suffix: ". Hammerfestingen.",
       href: "https://www.hammerfestingen.no/nussir-gruven-narmer-seg-produksjon-alle-tillatelser-pa-plass/s/5-160-89977",
+    },
+    {
+      prefix: "Kleiv, R. A. (2026, 14. september). ",
+      italic: "Oppredning",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/oppredning",
     },
     {
       prefix: "Klima- og miljødepartementet. (2026, 30. september). ",
@@ -2601,6 +2721,18 @@ export const KILDER = {
     },
   ],
   feltarbeid: [
+    {
+      prefix: "Almås, Å. R. (2026, 14. september). ",
+      italic: "Jord",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/jord",
+    },
+    {
+      prefix: "Bratberg, E., & Svendgård-Stokke, S. (2026, 14. september). ",
+      italic: "Podsol",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/podsol",
+    },
     {
       prefix: "Friluftsloven. (1957). ",
       italic: "Lov om friluftslivet (LOV-1957-06-28-16)",

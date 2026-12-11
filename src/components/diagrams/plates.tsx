@@ -3019,12 +3019,12 @@ function NorwayEpochIcon({ k, arrowMarker }: { k: string; arrowMarker: string })
   }
 }
 
-export function NorwayTectonicsHistoryDiagram() {
+export function NorwayTectonicsHistoryDiagram({ heading = "Norges geologiske reise: Grunnfjell, Kaledonidene, Oslofeltet og Norskehavet" }: { heading?: string } = {}) {
   const uid = useId().replace(/:/g, "");
   const caption =
     "Det eldste grunnfjellet i Norge er opptil ca. 3000 millioner år gammelt. For ca. 425–405 millioner år siden kolliderte Baltika med Laurentia, og den kaledonske fjellkjeden ble dannet. I sen karbon og perm, for ca. 300–250 millioner år siden, ble skorpa strukket og Oslo-riften dannet. For ca. 55 millioner år siden åpnet Norskehavet seg, og norskekysten ble en passiv kontinentalmargin. Etter siste istid sto havet opptil ca. 220 m høyere enn i dag i Oslo-området. Landet har hevet seg mer enn dette, fordi havnivået steg samtidig.";
   return (
-    <FigureFrame heading="Norges geologiske reise: Grunnfjell, Kaledonidene, Oslofeltet og Norskehavet" caption={caption}>
+    <FigureFrame heading={heading} caption={caption}>
       <ol className="grid list-none gap-3 p-0 sm:grid-cols-2" aria-label="Norges geologiske reise">
         {NORWAY_EPOCHS.map((card) => {
           const arrowMarker = `${uid}-${card.key}`;
@@ -3070,7 +3070,7 @@ export function NorwayTectonicsHistoryDiagram() {
 }
 
 /** Snitt gjennom en ofiolitt slik lagene ligger på Leka (tykkelser fra teksten, midtverdier). */
-export function OfiolittSnittDiagram() {
+export function OfiolittSnittDiagram({ heading = "Norges geologiske nasjonalmonument: Leka ofiolittkompleks" }: { heading?: string } = {}) {
   const uid = useId().replace(/:/g, "");
   const titleId = `${uid}-title`;
   const descId = `${uid}-desc`;
@@ -3089,7 +3089,7 @@ export function OfiolittSnittDiagram() {
     "Havbunnen. Pelagiske sedimenter: tynne lag av dyphavsslam. Putelava (basalt): 0,5–1,5 km. Plateformede ganger: 1–2 km loddrette basaltganger. Gabbro: 2–4 km, lagdelt nederst. Moho: grensen skorpe–mantel. Mantelperidotitt: dunitt og harzburgitt. På Leka ligger lagene på siden, så du går bortover fra mantelperidotitt til putelava.";
   return (
     <FigureFrame
-      heading="Norges geologiske nasjonalmonument: Leka ofiolittkompleks"
+      heading={heading}
       caption="Leka-ofiolitten er en bit av havbunnsskorpe og øvre mantel fra Iapetushavet, dannet for ca. 497 millioner år siden (Dunning & Pedersen, 1988). Den ble trolig skjøvet opp på kanten av et kontinent for ca. 470 millioner år siden og senere ført inn over Baltika under den kaledonske fjellkjededannelsen. Lagpakken ble veltet over på siden, så i dag kan man gå bortover på øya fra mantelbergarter til putelava (Titus mfl., 2002; Leka steinsenter, u.å.; Trollfjell Geopark, u.å.). Figuren viser lagene slik de lå i havbunnen, før de ble veltet. Tykkelsene er omtrentlige."
     >
       <svg

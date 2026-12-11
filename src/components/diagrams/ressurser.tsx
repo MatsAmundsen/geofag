@@ -53,12 +53,12 @@ function Box({
   );
 }
 
-export function FraBergartTilBruddDiagram() {
+export function FraBergartTilBruddDiagram({ heading }: { heading?: string } = {}) {
   return (
     <div className="mx-auto w-full max-w-lg">
       <Diagram
         title={"Tre spor: magma til magmatisk malm, og fast fjell (dypbergart) til naturstein og pukk; sprekk til hydrotermal malm; løsmasse til sedimentær malm, grus og sand."}
-        heading={"Fra bergart til brudd"}
+        heading={heading ?? "Fra bergart til brudd"}
         caption={"Magma, sprekk og løsmasse til malm, naturstein, pukk, grus og sand. Pukk er fast fjell som er sprengt og knust. Grus og sand tas ut fra løsmasser."}
         viewBox="0 0 440 560"
       >
@@ -216,7 +216,7 @@ function FeltCell({
   );
 }
 
-export function FeltbokDiagram() {
+export function FeltbokDiagram({ heading }: { heading?: string } = {}) {
   const uid = useId().replace(/:/g, "");
   const cols = [
     { label: "ID", value: "R-01", w: 88 },
@@ -234,7 +234,7 @@ export function FeltbokDiagram() {
 
   return (
     <FigureFrame
-      heading="Feltbok · eksempel"
+      heading={heading ?? "Feltbok · eksempel"}
       caption="Feltbok med GPS-punkt. Én rad: ID, tid, koordinater, måling, usikkerhet i posisjonen."
     >
       <ScrollFrame label="Feltbok · eksempel" fade="var(--color-card)">

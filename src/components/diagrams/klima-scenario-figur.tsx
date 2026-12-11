@@ -1,5 +1,5 @@
 /**
- * Figur 4.14 (geografi kap. 4, «Scenario er ikke det samme som værmelding» og «Tilbakekoplinger endrer styrken»).
+ * Figur 4.16 (geografi kap. 4, «Scenario er ikke det samme som værmelding» og «Tilbakekoplinger endrer styrken»).
  *
  * To kvalitative utslippsutviklinger side om side: lavere og høyere framtidige utslipp. Lavere utslipp gir mindre
  * oppvarming enn høyere, men begge har usikkerhet. Nederst en forsterkende tilbakekopling: når snø og is forsvinner,

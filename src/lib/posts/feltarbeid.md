@@ -17,7 +17,7 @@
 >
 > **I dette kapitlet lærer du om**
 >
-> hvordan du planlegger et feltarbeid med problemstilling, utstyr og risikovurdering, hvilke metoder du kan bruke i berggrunn, løsmasser og vann, hvordan du georefererer og fører feltbok, og hvordan du bearbeider, tolker og presenterer dataene.
+> hvordan du planlegger et feltarbeid med problemstilling, utstyr og risikovurdering, hvilke metoder du kan bruke i berggrunn, løsmasser, jord og vann, hvordan du georefererer og fører feltbok, og hvordan du bearbeider, tolker og presenterer dataene.
 
 > **Hva tror du?**
 >
@@ -79,10 +79,10 @@ SjekkFeltarbeid1
 
 ## Metoder i felt
 
-Hvilken metode du velger, avhenger av problemstillingen. Her er eksempler fra geosfæren og hydrosfæren.
+Hvilken metode du velger, avhenger av problemstillingen. Her er eksempler fra geosfæren og hydrosfæren. Figur 14.1 viser to av dem: strøk og fall, og vannføring med flottørmetoden.
 
 ```widget
-FieldworkIllustration
+FaMetoder
 ```
 
 ### Beskrive en blotning og måle strøk og fall
@@ -94,6 +94,16 @@ Lagflater, sprekker og forkastninger er flater som har en retning i rommet. _Str
 ### Kornfordeling og rundhet i løsmasser
 
 I en løsmasseprofil, for eksempel i et grustak eller en bekkeskråning, kan du beskrive lagene fra bunn til topp. Mål tykkelsen, og se på kornstørrelsen og om kornene er sortert. Sortert materiale med runde korn er ofte transportert av vann, mens usortert materiale med alle kornstørrelser, fra leire til blokker, ofte er morene. Ta prøver i merkede poser hvis du skal sikte dem senere. Mer om kornstørrelser står i kapitlet [Landformer og geomorfologi](/geofag-1/landformer).
+
+### Jordarter og jordsmonn i en jordprofil
+
+Ordet *jord* brukes om alt løsmateriale over fast fjell. Løsmaterialet kan deles i jordarter og jordsmonn. En *jordart* bestemmes ut fra kornstørrelsen, hvordan den er dannet, og hva den er dannet av. De fleste jordartene i Norge ble avsatt under og etter siste istid, for 13 000–8500 år siden. Etter det har klima og levende organismer formet *jordsmonnet* i de øverste lagene (Almås, 2026).
+
+Grav en grop eller finn en skjæring der du ser et loddrett snitt gjennom jorda, en *jordprofil*. Den vanligste typen jordsmonn i Norge er *podsol*, som er typisk for barskog og lynghei. Figur 14.2 viser lagene i en podsol. Øverst ligger råhumus. Under den ligger et askegrått lag, *bleikjord*, der sigevannet har vasket ut løselige stoffer. Under bleikjorda ligger et rødbrunt til svart utfellingslag med organiske stoffer og jern- og aluminiumsforbindelser, og nederst ligger undergrunnen som jordsmonnet er dannet i (Bratberg og Svendgård-Stokke, 2026). Mål tykkelsen på hvert lag, beskriv fargen og kornstørrelsen, og noter hva slags jordart undergrunnen er, for eksempel morene eller breelvavsetning. Da kan du knytte jordsmonnet til områdets geologiske historie.
+
+```widget
+FaJordprofil
+```
 
 ### Skuringsstriper
 
@@ -129,17 +139,21 @@ Koordinater må alltid oppgis i et bestemt _referansesystem_. Norske landkart br
 
 ### Feltboka
 
-I feltboka får hver observasjon én rad med en ID, tidspunkt, koordinater, målingen og usikkerheten. ID-en skriver du også på prøveposen og bruker i filnavnet til bildet. Da kan du finne igjen prøven og bildet når du skal bearbeide dataene.
+I feltboka får hver observasjon én rad med en ID, tidspunkt, koordinater, målingen og usikkerheten. ID-en skriver du også på prøveposen og bruker i filnavnet til bildet. Da kan du finne igjen prøven og bildet når du skal bearbeide dataene. Figur 14.3 viser et eksempel på en rad i feltboka.
 
 ```widget
-Feltbok
+FaFeltbok
 ```
 
 Ta bilde av det du beskriver, med en gjenstand som viser målestokken, for eksempel en hammer, en tommestokk eller en mynt. Uten noe å sammenligne med er det umulig å se om lagene på bildet er en centimeter eller en meter tykke.
 
 ### Gjentak og usikkerhet
 
-Alle målinger har usikkerhet. Kompasset kan leses av med noen graders usikkerhet, og tiden for en flottør varierer fra gang til gang. Gjenta derfor målingene og regn ut et gjennomsnitt. Spredningen mellom målingene viser hvor sikker du kan være. Én måling sier lite om en hel bekk eller en hel blotning.
+Alle målinger har usikkerhet. Kompasset kan leses av med noen graders usikkerhet, og tiden for en flottør varierer fra gang til gang. Gjenta derfor målingene og regn ut et gjennomsnitt. Spredningen mellom målingene viser hvor sikker du kan være. Én måling sier lite om en hel bekk eller en hel blotning. Figur 14.4 viser et konstruert eksempel med posisjon og tidtaking.
+
+```widget
+FaUsikkerhet
+```
 
 ```widget
 SjekkFeltarbeid3
@@ -153,9 +167,13 @@ Når du kommer inn fra felt, skriver du feltboka inn i en tabell. Deretter kan d
 
 ### Tolkning
 
-Tolkning vil si å bruke dataene til å svare på problemstillingen. Støtter dataene hypotesen, eller svekker de den? Kan noe annet forklare det du så? Hvis åsryggen ved skolen består av sortert sand og grus i lag, støtter det hypotesen om en breelvavsetning. Hvis du finner usortert materiale med store blokker, peker det heller mot morene. Vær tydelig på hva du har målt, og hva du tolker.
+Tolkning vil si å bruke dataene til å svare på problemstillingen. Støtter dataene hypotesen, eller svekker de den? Kan noe annet forklare det du så? Hvis åsryggen ved skolen består av sortert sand og grus i lag, støtter det hypotesen om en breelvavsetning. Hvis du finner usortert materiale med store blokker, peker det heller mot morene. Vær tydelig på hva du har målt, og hva du tolker. Figur 14.5 viser eksempelet med åsryggen trinn for trinn.
 
 Tolkningen kan også si noe om områdets historie og ressurser. Sand og grus kan være byggeråstoff og kan inneholde mye grunnvann. Les mer i kapitlet [Geologiske ressurser](/geofag-1/geologiske-ressurser).
+
+```widget
+FaTolkning
+```
 
 ### Presentasjon
 
@@ -187,6 +205,10 @@ YtMariaFeltrapport
 **Strøk og fall:** Retningen og helningen til en flate i berget, for eksempel en lagflate eller en sprekk.
 
 **Vannføring:** Hvor mye vann som renner forbi et sted per tidsenhet.
+
+**Jordsmonn:** Den øverste delen av løsmassene, som er formet av klima og levende organismer.
+
+**Podsol:** Den vanligste typen jordsmonn i Norge, med råhumus, bleikjord og et rødbrunt utfellingslag.
 
 **Georeferert:** En måling som er knyttet til en posisjon i et referansesystem.
 

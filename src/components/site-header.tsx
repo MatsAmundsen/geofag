@@ -9,6 +9,8 @@ import {
   NAV_GF2_ROWS,
   NAV_GEO,
   NAV_GEO_ROWS,
+  NAV_NAT,
+  NAV_NAT_ROWS,
   navForPath,
   navGroupsForPath,
 } from "@/lib/nav";
@@ -19,6 +21,10 @@ import { SiteSearch } from "@/components/sok/site-search";
 // Geografi-kapitlene deler en dynamisk rute, ikke elleve statiske filruter.
 function isGeografiKapittelPath<T extends string>(to: T): to is Extract<T, `/geografi/${string}`> {
   return to.startsWith("/geografi/");
+}
+
+function isNaturfagKapittelPath<T extends string>(to: T): to is Extract<T, `/naturfag/${string}`> {
+  return to.startsWith("/naturfag/");
 }
 
 function isItemActive(pathname: string, to: string) {
@@ -190,6 +196,7 @@ export function SiteHeader() {
     pathname.startsWith("/tema") ||
     pathname.startsWith("/eksamen");
   const isGeo = pathname.startsWith("/geografi");
+  const isNat = pathname.startsWith("/naturfag");
   const isHome = pathname === "/";
   const menuRows =
     items === NAV_GF2
@@ -198,7 +205,9 @@ export function SiteHeader() {
         ? NAV_GF1_ROWS
         : items === NAV_GEO
           ? NAV_GEO_ROWS
-          : null;
+          : items === NAV_NAT
+            ? NAV_NAT_ROWS
+            : null;
   const groups = navGroupsForPath(pathname);
 
   // Mobilmenyen (under md): siden bak ligger låst mens menyen er åpen, Escape lukker og gir fokus tilbake
@@ -284,6 +293,7 @@ export function SiteHeader() {
               isGf1={isGf1}
               isGf2={isGf2}
               isGeo={isGeo}
+              isNat={isNat}
               onNavigate={() => setOpen(false)}
             />
             <div className="flex shrink-0 items-center gap-2">
@@ -320,7 +330,7 @@ export function SiteHeader() {
                 <span className="font-display text-sm font-semibold tracking-tight text-foreground">
                   Geofag
                 </span>{" "}
-                <span className="text-[10px] text-muted-foreground">Forside</span>
+                <span className="text-xs leading-tight text-muted-foreground">Forside</span>
               </div>
             </Link>
 
@@ -330,7 +340,7 @@ export function SiteHeader() {
                   /
                 </span>
                 <Link
-                  to={isGf1 ? "/geofag-1" : isGeo ? "/geografi" : isGf2 ? "/geofag-2" : "/"}
+                  to={isGf1 ? "/geofag-1" : isGeo ? "/geografi" : isNat ? "/naturfag" : isGf2 ? "/geofag-2" : "/"}
                   className="leading-tight"
                   onClick={() => setOpen(false)}
                 >
@@ -375,7 +385,12 @@ export function SiteHeader() {
                     to: "/geografi/$kapittel" as const,
                     params: { kapittel: item.to.slice("/geografi/".length) },
                   }
-                : { to: item.to };
+                : isNaturfagKapittelPath(item.to)
+                  ? {
+                      to: "/naturfag/$kapittel" as const,
+                      params: { kapittel: item.to.slice("/naturfag/".length) },
+                    }
+                  : { to: item.to };
               return (
                 <Link
                   key={item.to}
@@ -436,7 +451,7 @@ export function SiteHeader() {
           className="min-h-0 overflow-y-auto overscroll-contain border-t border-border bg-background px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 md:hidden"
           aria-label="Mobilmeny"
         >
-          <div className="mb-3 grid grid-cols-2 gap-2 border-b border-border pb-3 text-center sm:grid-cols-4">
+          <div className="mb-3 grid grid-cols-3 gap-2 border-b border-border pb-3 text-center sm:grid-cols-5">
             <Link
               to="/"
               onClick={() => setOpen(false)}
@@ -484,6 +499,18 @@ export function SiteHeader() {
               )}
             >
               Geografi
+            </Link>
+            <Link
+              to="/naturfag"
+              onClick={() => setOpen(false)}
+              className={cn(
+                "flex min-h-11 items-center justify-center rounded-md border p-2 text-xs font-medium",
+                isNat
+                  ? "border-primary bg-primary/10 font-semibold text-foreground"
+                  : "border-border text-muted-foreground",
+              )}
+            >
+              Naturfag
             </Link>
           </div>
 
@@ -551,6 +578,7 @@ function BrandCluster({
   isGf1,
   isGf2,
   isGeo,
+  isNat,
   onNavigate,
 }: {
   brand: { title: string; sub: string };
@@ -558,6 +586,7 @@ function BrandCluster({
   isGf1: boolean;
   isGf2: boolean;
   isGeo: boolean;
+  isNat: boolean;
   onNavigate: () => void;
 }) {
   const pill =
@@ -578,7 +607,7 @@ function BrandCluster({
           <span className="font-display text-sm font-semibold tracking-tight text-foreground">
             Geofag
           </span>{" "}
-          <span className="text-[10px] text-muted-foreground">Forside</span>
+          <span className="text-xs leading-tight text-muted-foreground">Forside</span>
         </div>
       </Link>
 
@@ -588,7 +617,7 @@ function BrandCluster({
             /
           </span>
           <Link
-            to={isGf1 ? "/geofag-1" : isGeo ? "/geografi" : isGf2 ? "/geofag-2" : "/"}
+            to={isGf1 ? "/geofag-1" : isGeo ? "/geografi" : isNat ? "/naturfag" : isGf2 ? "/geofag-2" : "/"}
             className="leading-tight max-md:flex max-md:min-h-11 max-md:items-center"
             onClick={onNavigate}
           >
@@ -618,6 +647,12 @@ function BrandCluster({
         <Link to="/geofag-1" className={cn(pill, "hover:border-lava/50")}>
           <ArrowLeft className="size-3" />
           <span>Geofag 1</span>
+        </Link>
+      )}
+      {isNat && (
+        <Link to="/geografi" className={cn(pill, "hover:border-primary/40")}>
+          <ArrowLeft className="size-3" />
+          <span>Geografi</span>
         </Link>
       )}
     </div>

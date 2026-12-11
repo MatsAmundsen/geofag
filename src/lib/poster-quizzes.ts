@@ -2107,6 +2107,28 @@ export const QUIZ_SJEKK_TSUNAMI_6: QuizQuestion[] = [
 ];
 
 export const QUIZ_TSUNAMI: QuizQuestion[] = [
+  {
+    prompt: "Hva er den viktigste forskjellen på en vindbølge og en tsunami ute på åpent hav?",
+    options: [
+      "Vindbølgen er alltid høyere",
+      "Vindbølgen beveger bare det øverste vannlaget, mens tsunamien flytter hele vannsøylen",
+      "Tsunamien er en enkelt bølge, vindbølgene kommer i serie",
+      "Tsunamien merkes godt om bord på skip",
+    ],
+    answer: 1,
+    explain: "Vindbølger berører først og fremst det øverste vannlaget. En tsunami går gjennom hele vannsøylen og kan ha bølgelengde på flere hundre kilometer, men den er sjelden mer enn ca. én meter høy ute på havet.",
+  },
+  {
+    prompt: "Hvorfor kunne Storeggaskredet gli ut på en skråning som heller bare 0,3–2°?",
+    options: [
+      "Fordi en plategrense brøt opp under skråningen",
+      "Fordi myk, vannrik leire under morenematerialet mistet styrke da den ble strukket",
+      "Fordi tsunamien kom først og rev løs massene",
+      "Fordi havnivået sank brått",
+    ],
+    answer: 1,
+    explain: "Glideplanene lå i myk leire (konturitt). Da et parti nederst gled ut, mistet massene bak støtten. Leira ble strukket og svakere, og skredet grep bakover bit for bit.",
+  },
   QUIZ_SKJELVFARE[0]!,
   {
     prompt: "En lang tsunami går fra dypt hav inn mot grunt vann. Hva er riktig om farten?",
@@ -2291,6 +2313,56 @@ export const QUIZ_BERGARTER: QuizQuestion[] = [
 
 export const QUIZ_VANN_OG_FLOM: QuizQuestion[] = [
   {
+    prompt: "Hvorfor får Ottadalen så lite nedbør, mens det faller mye på Jostedalsbreen like ved?",
+    options: [
+      "Ottadalen ligger i regnskygge på lesiden av fjellene",
+      "Ottadalen ligger lavere og får derfor mer fordampning",
+      "Det kommer aldri fronter til Ottadalen",
+      "Breen lager sin egen nedbør",
+    ],
+    answer: 0,
+    explain: "Fuktig luft fra vest stiger og gir nedbør på luvsiden. På lesiden synker lufta, blir varmere og tørrere, og det blir regnskygge. I Ottadalen er årsnedbøren ned mot 200 mm.",
+  },
+  {
+    prompt: "Det regner på et fjell rett på et vannskille. Hva skjer med vannet?",
+    options: [
+      "Alt renner til den største elva i nærheten",
+      "Vannet renner i hver sin retning og havner i ulike vassdrag",
+      "Vannet blir liggende på toppen",
+      "Alt vannet fordamper",
+    ],
+    answer: 1,
+    explain: "Et vannskille er grensen mellom to nedbørsfelt. Regn som faller på hver side av det, renner i hver sin retning og havner i ulike bekker og elver.",
+  },
+  {
+    prompt: "Et nedbørsfelt får 1000 mm nedbør i løpet av et år, og 300 mm fordamper. Lagrene er like store ved slutten av året som ved starten. Hvor stor er avrenningen?",
+    options: ["300 mm", "700 mm", "1000 mm", "1300 mm"],
+    answer: 1,
+    explain: "Nedbør = avrenning + fordampning ± endring i lagrene. Når lagrene er uendret, blir avrenningen 1000 mm − 300 mm = 700 mm. Tallene er et konstruert eksempel.",
+  },
+  {
+    prompt: "Etter tretrinnsstrategien: Hva skal skje med vannet ved et styrtregn på mer enn 40 mm?",
+    options: [
+      "Alt skal infiltrere der det treffer bakken",
+      "Det skal ledes trygt bort i flomveier på overflaten til nærmeste bekk eller sjø",
+      "Det skal pumpes ned i grunnvannet",
+      "Det skal samles i avløpsledningene under bakken",
+    ],
+    answer: 1,
+    explain: "Små regnskyll skal infiltrere, og større skal forsinkes. Ved de største er det viktigste å få vannet trygt unna, og da skal flomveier på overflaten lede det til bekk eller sjø.",
+  },
+  {
+    prompt: "Hvorfor blir flomtoppen lavere nedstrøms et magasin som har ledig plass?",
+    options: [
+      "Magasinet holder tilbake en del av flomvannet",
+      "Vannet fordamper fra magasinet",
+      "Dammen gjør elva bredere",
+      "Magasinet øker nedbøren lenger opp",
+    ],
+    answer: 0,
+    explain: "Magasinet fanger en del av flomvannet. Effekten blir mindre jo større flommen er, fordi magasinet blir fullt.",
+  },
+  {
     prompt: "Hva er drivkraften i det hydrologiske kretsløpet?",
     options: [
       "Jordas rotasjon",
@@ -2324,7 +2396,7 @@ export const QUIZ_VANN_OG_FLOM: QuizQuestion[] = [
     explain: "Gjentaksintervallet er et gjennomsnitt. En 100-årsflom kan komme to år på rad (Varsom).",
   },
   {
-    prompt: "Hva skjer med avrenningen når et nedbørfelt bygges ut med mange tette flater?",
+    prompt: "Hva skjer med avrenningen når et nedbørsfelt bygges ut med mange tette flater?",
     options: [
       "Mer vann infiltrerer",
       "Avrenningen blir raskere, og flomtoppen blir større",
@@ -2531,6 +2603,23 @@ export const QUIZ_SJEKK_SKRED_2: QuizQuestion[] = [
 
 export const QUIZ_SKRED: QuizQuestion[] = [
   {
+    prompt: "En skole skal bygges i et skredfareområde. Hvor stor kan den årlige sannsynligheten for skred høyst være etter byggteknisk forskrift?",
+    options: ["1/100", "1/1000", "1/5000", "1/10"],
+    answer: 2,
+    explain: "Skoler, barnehager og sykehjem er i sikkerhetsklasse S3, med stor konsekvens. Der er grensen 1/5000. En enebolig er i S2 (1/1000), og en garasje i S1 (1/100).",
+  },
+  {
+    prompt: "Hvilket tiltak gjør en leirskråning mer stabil?",
+    options: [
+      "Å fylle masse på toppen av skråningen",
+      "Å grave ut i foten av skråningen",
+      "Å fylle masse i bunnen som motvekt",
+      "Å rette ut bekken så den renner fortere",
+    ],
+    answer: 2,
+    explain: "Motfylling i bunnen holder skråningen på plass. Fylling på toppen og graving i foten er nettopp det som oftest overbelaster leira.",
+  },
+  {
     prompt: "Hva skjer når kvikkleire blir overbelastet?",
     options: [
       "All marin leire er allerede flytende fra den ble avsatt.",
@@ -2589,6 +2678,28 @@ export const QUIZ_SKRED: QuizQuestion[] = [
 
 export const QUIZ_GEOLOGISKE_RESSURSER: QuizQuestion[] = [
   {
+    prompt: "Hva skjer med malmkornene i en flotasjonstank?",
+    options: [
+      "De løses opp i vannet",
+      "Luftbobler fester seg til dem og løfter dem opp",
+      "De synker til bunnen sammen med gråberget",
+      "De smelter og blir til metall",
+    ],
+    answer: 1,
+    explain: "Kjemikalier gjør overflaten på malmmineralene vannavstøtende. Luftbobler fester seg til kornene og løfter dem opp, mens resten synker og blir avgang.",
+  },
+  {
+    prompt: "Hvorfor blir det mer gråberg å fjerne jo dypere et dagbrudd blir?",
+    options: [
+      "Fordi malmen blir rikere mot dypet",
+      "Fordi formen på bruddet gjør at det blir bredere øverst jo dypere det går",
+      "Fordi gråberget vokser når det kommer luft til",
+      "Fordi maskinene blir mindre",
+    ],
+    answer: 1,
+    explain: "Formen på et dagbrudd gjør at det blir bredere øverst jo dypere det går. Derfor må stadig mer stein uten malm, gråberg, tas ut for å komme til malmen.",
+  },
+  {
     prompt: "Hva skiller de to typene hydrotermale malmer?",
     options: [
       "Den ene er avsatt fra gasser som koker ut av magma, den andre fra varme løsninger på havbunnen",
@@ -2646,6 +2757,23 @@ export const QUIZ_GEOLOGISKE_RESSURSER: QuizQuestion[] = [
 ];
 
 export const QUIZ_FELTARBEID: QuizQuestion[] = [
+  {
+    prompt: "Du graver en grop i en furuskog og finner et askegrått lag under humusen. Hva er det?",
+    options: [
+      "Et lag med vulkansk aske",
+      "Bleikjord, der sigevannet har vasket ut løselige stoffer",
+      "Leire som er avsatt i havet",
+      "Et utfellingslag med jern",
+    ],
+    answer: 1,
+    explain: "I en podsol ligger bleikjorda under råhumusen. Sigevannet har vasket ut løselige stoffer, og stoffene felles ut igjen i det rødbrune laget under.",
+  },
+  {
+    prompt: "Du tar tiden for en flottør fem ganger og får 24, 26, 25, 23 og 27 s. Hva er gjennomsnittet?",
+    options: ["23 s", "24 s", "25 s", "27 s"],
+    answer: 2,
+    explain: "Summen er 125 s, og 125 s delt på 5 er 25 s. Spredningen fra 23 til 27 s viser hvor mye målingene varierer.",
+  },
   {
     prompt: "Hva handler kjerneelementet geofaglig feltarbeid om?",
     options: [
@@ -3060,6 +3188,28 @@ export const QUIZ_SJEKK_ISBRE_4: QuizQuestion[] = [
 
 export const QUIZ_ISBRE: QuizQuestion[] = [
   {
+    prompt: "En bergknaus er slak og glattslipt på den ene siden og bratt og ru på den andre. Hvilken vei gikk isen?",
+    options: [
+      "Fra den bratte siden mot den slake",
+      "Fra den slake siden mot den bratte",
+      "Langs knausen, på tvers av begge sidene",
+      "Det kan ikke avgjøres",
+    ],
+    answer: 1,
+    explain: "Et rundsva blir slipt glatt ved skuring på siden isen kom fra. På lesiden plukket isen løs blokker, og der blir knausen ru og bratt.",
+  },
+  {
+    prompt: "Hvorfor kan en bresjø bak en morenerygg være farlig?",
+    options: [
+      "Vannet er så kaldt at det fryser hele året",
+      "Steinmelet gjør vannet giftig",
+      "Bryter vannet gjennom ryggen, kan kanalen utvides raskt og sjøen tømmes på timer eller dager",
+      "Bresjøen presser landet ned",
+    ],
+    answer: 2,
+    explain: "Når vannet først renner gjennom eller over moreneryggen, utvider smelting og erosjon kanalen. Det gir en plutselig flom, et jøkullaup. Tunneler kan senke vannstanden og hindre dette.",
+  },
+  {
     prompt: "Hvorfor er morene usortert, mens breelvmateriale er sortert?",
     options: [
       "Morene er eldre og har blitt blandet over tid",
@@ -3120,6 +3270,39 @@ export const QUIZ_ISBRE: QuizQuestion[] = [
 ];
 
 export const QUIZ_JORDSYSTEMENE: QuizQuestion[] = [
+  {
+    prompt: "Hvilke to energikilder driver vekselvirkningene mellom jordsystemene?",
+    options: [
+      "Vind og tidevann",
+      "Sola og varmen i jordas indre",
+      "Vulkaner og jordskjelv",
+      "Månen og havstrømmene",
+    ],
+    answer: 1,
+    explain: "Solenergien driver vannets kretsløp sammen med tyngdekraften. Varmen i jordas indre kommer særlig fra radioaktive mineraler som spaltes, og driver platebevegelsene.",
+  },
+  {
+    prompt: "Hvorfor ligger det marin leire på land rundt Oslo og Trondheim?",
+    options: [
+      "Elvene har fraktet leira opp fra fjorden",
+      "Landet var presset ned av isen, havet sto høyt, og etterpå hevet landet seg",
+      "Vinden har blåst leira inn fra havet",
+      "Leira er dannet av forvitret granitt på stedet",
+    ],
+    answer: 1,
+    explain: "Etter siste istid sto havet opp til marin grense, ca. 220 moh. rundt Oslo. Leira ble avsatt på havbunnen, og da landet hevet seg, kom den gamle havbunnen opp på land.",
+  },
+  {
+    prompt: "Hvorfor gjør breelva vannet i en innsjø melkeaktig, mens vannet som renner ut, er klarere?",
+    options: [
+      "Slammet løser seg opp i innsjøen",
+      "Farten faller i innsjøen, så slammet synker sakte til bunns",
+      "Innsjøen fryser og holder på slammet",
+      "Fisk og plankton spiser slammet",
+    ],
+    answer: 1,
+    explain: "Slam er svært fine korn som holder seg svevende i rennende vann. I innsjøen faller farten, slammet synker, og innsjøen blir en felle for sediment.",
+  },
   {
     prompt: "Hvilke sfærer er mottakerne i geofag 1?",
     options: [
@@ -3377,6 +3560,28 @@ export const QUIZ_SJEKK_LANDFORMER_5: QuizQuestion[] = [
 
 export const QUIZ_LANDFORMER: QuizQuestion[] = [
   {
+    prompt: "Hvorfor blir det grotter i kalkstein, men sjelden i granitt?",
+    options: [
+      "Kalkstein er mykere, så frostsprengningen virker raskere",
+      "Karbonsyre i vannet løser opp kalken, mens feltspaten i granitt omdannes til leire og kvartsen blir igjen",
+      "Granitt ligger alltid under havnivå",
+      "Kalkstein smelter ved lavere temperatur enn granitt",
+    ],
+    answer: 1,
+    explain: "Kalken løses opp og føres bort med vannet som ioner, slik at det blir hulrom. Ved hydrolyse av granitt blir det dannet leirmineraler, og kvartskornene blir igjen. Berget smuldrer opp i stedet for å bli hult.",
+  },
+  {
+    prompt: "En buktende elv rettes ut over noen kilometer. Hva kan skje lenger ned i vassdraget?",
+    options: [
+      "Elva renner saktere og avsetter mer",
+      "Ingenting, fordi vannmengden er den samme",
+      "Elva renner fortere og kan erodere mer i breddene",
+      "Elva fryser lettere om vinteren",
+    ],
+    answer: 2,
+    explain: "Den rette kanalen er kortere, så fallet blir større og vannet renner fortere. Raskere vann kan rive løs og frakte mer materiale lenger ned der elva ikke er sikret.",
+  },
+  {
     prompt: "Hvilken påstand om indre og ytre krefter er riktig?",
     options: [
       "De ytre kreftene drives av varmen i jordas indre.",
@@ -3590,6 +3795,23 @@ export const QUIZ_SJEKK_NORGES_GEOLOGI_7: QuizQuestion[] = [
 ];
 
 export const QUIZ_NORGES_GEOLOGI: QuizQuestion[] = [
+  {
+    prompt: "Hva er det subkambriske peneplanet?",
+    options: [
+      "En slette dannet av marin leire etter istiden",
+      "En nesten flat erosjonsflate på grunnfjellet som havet trengte inn over i begynnelsen av kambrium",
+      "Et lavaplatå fra Oslo-riften",
+      "Havbunnen i Iapetushavet",
+    ],
+    answer: 1,
+    explain: "Fjellkjedene i grunnfjellet ble slitt ned i flere hundre millioner år. Flaten er senere blottlagt ved erosjon, for eksempel på sentrale deler av Hardangervidda.",
+  },
+  {
+    prompt: "En gang av diabas skjærer gjennom en gneis, og begge er dekket av morene og myr. Hva er eldst?",
+    options: ["Diabasgangen", "Morenen", "Gneisen", "Myra"],
+    answer: 2,
+    explain: "En gang er yngre enn bergarten den skjærer gjennom. Morenen er fra istiden og ligger over berggrunnen, og myra er dannet etter istiden. Gneisen er derfor eldst.",
+  },
   {
     prompt: "Hvilket utsagn om Leka-ofiolitten er riktig?",
     options: [

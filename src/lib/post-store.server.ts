@@ -1837,8 +1837,10 @@ async function ensureChapterSeeds(store: Store): Promise<void> {
   }
 }
 
-/** Geografi: md vinner over urørte/stubb-rader, aldri over CMS-redigert tekst. */
-const GEO_SEEDS = CHAPTER_POST_SEEDS.filter((seed) => seed.slug.startsWith("geo-"));
+/** Geografi og Naturfag: md vinner over urørte/stubb-rader, aldri over CMS-redigert tekst. */
+const GEO_SEEDS = CHAPTER_POST_SEEDS.filter(
+  (seed) => seed.slug.startsWith("geo-") || seed.slug.startsWith("nat-"),
+);
 
 async function reseedGeografi(store: Store): Promise<void> {
   try {

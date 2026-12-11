@@ -27,7 +27,7 @@ function breadcrumbsForPath(path: string, title: string): Breadcrumb[] {
 
   if (path === "/") return crumbs;
 
-  if (path === "/geofag-1" || path === "/geofag-2" || path === "/geografi") {
+  if (path === "/geofag-1" || path === "/geofag-2" || path === "/geografi" || path === "/naturfag") {
     crumbs.push({ name: label, path });
     return crumbs;
   }
@@ -40,6 +40,12 @@ function breadcrumbsForPath(path: string, title: string): Breadcrumb[] {
 
   if (path.startsWith("/geografi/")) {
     crumbs.push({ name: "Geografi", path: "/geografi" });
+    crumbs.push({ name: label, path });
+    return crumbs;
+  }
+
+  if (path.startsWith("/naturfag/")) {
+    crumbs.push({ name: "Naturfag", path: "/naturfag" });
     crumbs.push({ name: label, path });
     return crumbs;
   }

@@ -38,6 +38,8 @@ import { Route as Geofag1VulkanerOgJordskjelvRouteImport } from './routes/geofag
 import { Route as GeografiIndexRouteImport } from './routes/geografi/index'
 import { Route as GeografiKapittelRouteImport } from './routes/geografi/$kapittel'
 import { Route as GeografiBegreperRouteImport } from './routes/geografi/begreper'
+import { Route as NaturfagIndexRouteImport } from './routes/naturfag/index'
+import { Route as NaturfagKapittelRouteImport } from './routes/naturfag/$kapittel'
 import { Route as PosterIndexRouteImport } from './routes/poster/index'
 import { Route as TemaCoriolisRouteImport } from './routes/tema/coriolis'
 import { Route as TemaEnergiHavLuftRouteImport } from './routes/tema/energi-hav-luft'
@@ -64,6 +66,7 @@ import { Route as TemaVaerkatastroferRouteImport } from './routes/tema/vaerkatas
 import { Route as TemaVindsystemetRouteImport } from './routes/tema/vindsystemet'
 import { Route as EksamenDataSlugRouteImport } from './routes/eksamen/data/$slug'
 import { Route as GeografiKapittelUnderRouteImport } from './routes/geografi/$kapittel_.$under'
+import { Route as NaturfagKapittelUnderRouteImport } from './routes/naturfag/$kapittel_.$under'
 import { Route as PosterSlugIndexRouteImport } from './routes/poster/$slug/index'
 import { Route as PosterSlugRedigerRouteImport } from './routes/poster/$slug/rediger'
 import { Route as TemaKlimaIndexRouteImport } from './routes/tema/klima/index'
@@ -224,6 +227,16 @@ const GeografiBegreperRoute = GeografiBegreperRouteImport.update({
   path: '/geografi/begreper',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NaturfagIndexRoute = NaturfagIndexRouteImport.update({
+  id: '/naturfag/',
+  path: '/naturfag/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NaturfagKapittelRoute = NaturfagKapittelRouteImport.update({
+  id: '/naturfag/$kapittel',
+  path: '/naturfag/$kapittel',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PosterIndexRoute = PosterIndexRouteImport.update({
   id: '/poster/',
   path: '/poster/',
@@ -357,6 +370,11 @@ const GeografiKapittelUnderRoute = GeografiKapittelUnderRouteImport.update({
   path: '/geografi/$kapittel/$under',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NaturfagKapittelUnderRoute = NaturfagKapittelUnderRouteImport.update({
+  id: '/naturfag/$kapittel_/$under',
+  path: '/naturfag/$kapittel/$under',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PosterSlugIndexRoute = PosterSlugIndexRouteImport.update({
   id: '/poster/$slug/',
   path: '/poster/$slug/',
@@ -431,6 +449,7 @@ export interface FileRoutesByFullPath {
   '/geofag-1/vulkaner-og-jordskjelv': typeof Geofag1VulkanerOgJordskjelvRoute
   '/geografi/$kapittel': typeof GeografiKapittelRoute
   '/geografi/begreper': typeof GeografiBegreperRoute
+  '/naturfag/$kapittel': typeof NaturfagKapittelRoute
   '/tema/coriolis': typeof TemaCoriolisRoute
   '/tema/energi-hav-luft': typeof TemaEnergiHavLuftRoute
   '/tema/energi-regning': typeof TemaEnergiRegningRoute
@@ -457,9 +476,11 @@ export interface FileRoutesByFullPath {
   '/eksamen/': typeof EksamenIndexRoute
   '/geofag-1/': typeof Geofag1IndexRoute
   '/geografi/': typeof GeografiIndexRoute
+  '/naturfag/': typeof NaturfagIndexRoute
   '/poster/': typeof PosterIndexRoute
   '/eksamen/data/$slug': typeof EksamenDataSlugRoute
   '/geografi/$kapittel/$under': typeof GeografiKapittelUnderRoute
+  '/naturfag/$kapittel/$under': typeof NaturfagKapittelUnderRoute
   '/poster/$slug/rediger': typeof PosterSlugRedigerRoute
   '/tema/klima/amoc': typeof TemaKlimaAmocRoute
   '/tema/klima/enso': typeof TemaKlimaEnsoRoute
@@ -497,6 +518,7 @@ export interface FileRoutesByTo {
   '/geofag-1/vulkaner-og-jordskjelv': typeof Geofag1VulkanerOgJordskjelvRoute
   '/geografi/$kapittel': typeof GeografiKapittelRoute
   '/geografi/begreper': typeof GeografiBegreperRoute
+  '/naturfag/$kapittel': typeof NaturfagKapittelRoute
   '/tema/coriolis': typeof TemaCoriolisRoute
   '/tema/energi-hav-luft': typeof TemaEnergiHavLuftRoute
   '/tema/energi-regning': typeof TemaEnergiRegningRoute
@@ -523,9 +545,11 @@ export interface FileRoutesByTo {
   '/eksamen': typeof EksamenIndexRoute
   '/geofag-1': typeof Geofag1IndexRoute
   '/geografi': typeof GeografiIndexRoute
+  '/naturfag': typeof NaturfagIndexRoute
   '/poster': typeof PosterIndexRoute
   '/eksamen/data/$slug': typeof EksamenDataSlugRoute
   '/geografi/$kapittel/$under': typeof GeografiKapittelUnderRoute
+  '/naturfag/$kapittel/$under': typeof NaturfagKapittelUnderRoute
   '/poster/$slug/rediger': typeof PosterSlugRedigerRoute
   '/tema/klima/amoc': typeof TemaKlimaAmocRoute
   '/tema/klima/enso': typeof TemaKlimaEnsoRoute
@@ -564,6 +588,7 @@ export interface FileRoutesById {
   '/geofag-1/vulkaner-og-jordskjelv': typeof Geofag1VulkanerOgJordskjelvRoute
   '/geografi/$kapittel': typeof GeografiKapittelRoute
   '/geografi/begreper': typeof GeografiBegreperRoute
+  '/naturfag/$kapittel': typeof NaturfagKapittelRoute
   '/tema/coriolis': typeof TemaCoriolisRoute
   '/tema/energi-hav-luft': typeof TemaEnergiHavLuftRoute
   '/tema/energi-regning': typeof TemaEnergiRegningRoute
@@ -590,9 +615,11 @@ export interface FileRoutesById {
   '/eksamen/': typeof EksamenIndexRoute
   '/geofag-1/': typeof Geofag1IndexRoute
   '/geografi/': typeof GeografiIndexRoute
+  '/naturfag/': typeof NaturfagIndexRoute
   '/poster/': typeof PosterIndexRoute
   '/eksamen/data/$slug': typeof EksamenDataSlugRoute
   '/geografi/$kapittel_/$under': typeof GeografiKapittelUnderRoute
+  '/naturfag/$kapittel_/$under': typeof NaturfagKapittelUnderRoute
   '/poster/$slug/rediger': typeof PosterSlugRedigerRoute
   '/tema/klima/amoc': typeof TemaKlimaAmocRoute
   '/tema/klima/enso': typeof TemaKlimaEnsoRoute
@@ -632,6 +659,7 @@ export interface FileRouteTypes {
     | '/geofag-1/vulkaner-og-jordskjelv'
     | '/geografi/$kapittel'
     | '/geografi/begreper'
+    | '/naturfag/$kapittel'
     | '/tema/coriolis'
     | '/tema/energi-hav-luft'
     | '/tema/energi-regning'
@@ -658,9 +686,11 @@ export interface FileRouteTypes {
     | '/eksamen/'
     | '/geofag-1/'
     | '/geografi/'
+    | '/naturfag/'
     | '/poster/'
     | '/eksamen/data/$slug'
     | '/geografi/$kapittel/$under'
+    | '/naturfag/$kapittel/$under'
     | '/poster/$slug/rediger'
     | '/tema/klima/amoc'
     | '/tema/klima/enso'
@@ -698,6 +728,7 @@ export interface FileRouteTypes {
     | '/geofag-1/vulkaner-og-jordskjelv'
     | '/geografi/$kapittel'
     | '/geografi/begreper'
+    | '/naturfag/$kapittel'
     | '/tema/coriolis'
     | '/tema/energi-hav-luft'
     | '/tema/energi-regning'
@@ -724,9 +755,11 @@ export interface FileRouteTypes {
     | '/eksamen'
     | '/geofag-1'
     | '/geografi'
+    | '/naturfag'
     | '/poster'
     | '/eksamen/data/$slug'
     | '/geografi/$kapittel/$under'
+    | '/naturfag/$kapittel/$under'
     | '/poster/$slug/rediger'
     | '/tema/klima/amoc'
     | '/tema/klima/enso'
@@ -764,6 +797,7 @@ export interface FileRouteTypes {
     | '/geofag-1/vulkaner-og-jordskjelv'
     | '/geografi/$kapittel'
     | '/geografi/begreper'
+    | '/naturfag/$kapittel'
     | '/tema/coriolis'
     | '/tema/energi-hav-luft'
     | '/tema/energi-regning'
@@ -790,9 +824,11 @@ export interface FileRouteTypes {
     | '/eksamen/'
     | '/geofag-1/'
     | '/geografi/'
+    | '/naturfag/'
     | '/poster/'
     | '/eksamen/data/$slug'
     | '/geografi/$kapittel_/$under'
+    | '/naturfag/$kapittel_/$under'
     | '/poster/$slug/rediger'
     | '/tema/klima/amoc'
     | '/tema/klima/enso'
@@ -831,6 +867,7 @@ export interface RootRouteChildren {
   Geofag1VulkanerOgJordskjelvRoute: typeof Geofag1VulkanerOgJordskjelvRoute
   GeografiKapittelRoute: typeof GeografiKapittelRoute
   GeografiBegreperRoute: typeof GeografiBegreperRoute
+  NaturfagKapittelRoute: typeof NaturfagKapittelRoute
   TemaCoriolisRoute: typeof TemaCoriolisRoute
   TemaEnergiHavLuftRoute: typeof TemaEnergiHavLuftRoute
   TemaEnergiRegningRoute: typeof TemaEnergiRegningRoute
@@ -857,9 +894,11 @@ export interface RootRouteChildren {
   EksamenIndexRoute: typeof EksamenIndexRoute
   Geofag1IndexRoute: typeof Geofag1IndexRoute
   GeografiIndexRoute: typeof GeografiIndexRoute
+  NaturfagIndexRoute: typeof NaturfagIndexRoute
   PosterIndexRoute: typeof PosterIndexRoute
   EksamenDataSlugRoute: typeof EksamenDataSlugRoute
   GeografiKapittelUnderRoute: typeof GeografiKapittelUnderRoute
+  NaturfagKapittelUnderRoute: typeof NaturfagKapittelUnderRoute
   PosterSlugRedigerRoute: typeof PosterSlugRedigerRoute
   TemaKlimaAmocRoute: typeof TemaKlimaAmocRoute
   TemaKlimaEnsoRoute: typeof TemaKlimaEnsoRoute
@@ -1076,6 +1115,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GeografiBegreperRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/naturfag/': {
+      id: '/naturfag/'
+      path: '/naturfag'
+      fullPath: '/naturfag/'
+      preLoaderRoute: typeof NaturfagIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/naturfag/$kapittel': {
+      id: '/naturfag/$kapittel'
+      path: '/naturfag/$kapittel'
+      fullPath: '/naturfag/$kapittel'
+      preLoaderRoute: typeof NaturfagKapittelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/poster/': {
       id: '/poster/'
       path: '/poster'
@@ -1258,6 +1311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GeografiKapittelUnderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/naturfag/$kapittel_/$under': {
+      id: '/naturfag/$kapittel_/$under'
+      path: '/naturfag/$kapittel/$under'
+      fullPath: '/naturfag/$kapittel/$under'
+      preLoaderRoute: typeof NaturfagKapittelUnderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/poster/$slug/': {
       id: '/poster/$slug/'
       path: '/poster/$slug'
@@ -1351,6 +1411,7 @@ const rootRouteChildren: RootRouteChildren = {
   Geofag1VulkanerOgJordskjelvRoute: Geofag1VulkanerOgJordskjelvRoute,
   GeografiKapittelRoute: GeografiKapittelRoute,
   GeografiBegreperRoute: GeografiBegreperRoute,
+  NaturfagKapittelRoute: NaturfagKapittelRoute,
   TemaCoriolisRoute: TemaCoriolisRoute,
   TemaEnergiHavLuftRoute: TemaEnergiHavLuftRoute,
   TemaEnergiRegningRoute: TemaEnergiRegningRoute,
@@ -1377,9 +1438,11 @@ const rootRouteChildren: RootRouteChildren = {
   EksamenIndexRoute: EksamenIndexRoute,
   Geofag1IndexRoute: Geofag1IndexRoute,
   GeografiIndexRoute: GeografiIndexRoute,
+  NaturfagIndexRoute: NaturfagIndexRoute,
   PosterIndexRoute: PosterIndexRoute,
   EksamenDataSlugRoute: EksamenDataSlugRoute,
   GeografiKapittelUnderRoute: GeografiKapittelUnderRoute,
+  NaturfagKapittelUnderRoute: NaturfagKapittelUnderRoute,
   PosterSlugRedigerRoute: PosterSlugRedigerRoute,
   TemaKlimaAmocRoute: TemaKlimaAmocRoute,
   TemaKlimaEnsoRoute: TemaKlimaEnsoRoute,

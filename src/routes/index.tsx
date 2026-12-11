@@ -7,9 +7,10 @@ import { topicHead } from "@/lib/seo";
 // Kolonnen er stående og fyller minst hele skjermhøyden, så object-cover styres av høyden:
 // nødvendig bildebredde er max(kolonnebredde, ca. 1008/1792 av høyden). 55,5vh (ikke 56,25) lar
 // 1008w holde opp til ca. 908 px høyde med skala ≤1,02.
-const HERO_SIZES = "(min-width: 768px) max(33.34vw, 55.5vh), max(100vw, 55.5vh)";
+// Med fire fag (Naturfag lagt til) er rutenettet 2 × 2 fra md, så kolonnen er halvparten av bredden.
+const HERO_SIZES = "(min-width: 768px) max(50vw, 55.5vh), max(100vw, 55.5vh)";
 
-// Felles minstehøyde gir like høye kort i alle tre heltene (QC PR #312).
+// Felles minstehøyde gir like høye kort i alle fire heltene (QC PR #312).
 const HERO_KORT_HOYDE = "min-h-[11.5rem] md:min-h-[15rem] lg:min-h-[12rem]";
 
 // Kortet ligger i flyt nederst i kolonnen. Toppfeltet holder av plass til H1 (topp + inntil fire
@@ -120,7 +121,7 @@ export const Route = createFileRoute("/")({
     topicHead({
       title: "Geofag",
       description:
-        "Geofag er et læringsnettsted for videregående: Geofag 1, Geofag 2 og Geografi (GEO01-02).",
+        "Geofag er et læringsnettsted for videregående: Geofag 1, Geofag 2, Geografi (GEO01-02) og Naturfag (NAT01-05).",
       path: "/",
     }),
   component: Hub,
@@ -143,7 +144,7 @@ function Hub() {
             <span className="block">til atmosfæren</span>
           </h1>
 
-          <div id="fag" className="grid md:grid-cols-3">
+          <div id="fag" className="grid md:grid-cols-2">
             <article className="relative flex min-h-[100dvh] flex-col justify-end">
               <img
                 src="/images/hero-volcano.jpg"
@@ -251,6 +252,31 @@ function Hub() {
                   <p className="mt-2 text-sm leading-relaxed text-foreground/85">
                     Geografiske verktøy, landskap, klima, naturfare, ressurser, bærekraft, næring,
                     befolkning, migrasjon og feltarbeid.
+                  </p>
+                </Link>
+              </div>
+            </article>
+
+            <article className="relative flex min-h-[100dvh] flex-col justify-end">
+              <img
+                src="/images/naturfag/naturfag-kort.svg"
+                alt=""
+                width={1008}
+                height={1792}
+                className="absolute inset-0 h-full w-full object-cover object-center"
+              />
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background/55 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-background/75 to-transparent" />
+              <div className={HERO_KORT_PLASS}>
+                <Link
+                  to="/naturfag"
+                  className={`flex ${HERO_KORT_HOYDE} flex-col rounded-2xl border border-border/80 bg-background/80 p-5 backdrop-blur-md transition-colors hover:border-primary/40 sm:p-6`}
+                >
+                  <p className="text-xs uppercase tracking-wider text-[#c5d0d8]">NAT01-05 · Vg1 studieforberedende</p>
+                  <h2 className="mt-2 font-display text-3xl font-medium tracking-tight">Naturfag</h2>
+                  <p className="mt-2 text-sm leading-relaxed text-foreground/85">
+                    Radioaktivitet, bølger, arv, bioteknologi, kjemi, helse og naturvitenskapelige
+                    arbeidsmåter.
                   </p>
                 </Link>
               </div>

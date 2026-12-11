@@ -292,7 +292,7 @@ describe("injectPosterWidgets", () => {
     const vann = listedWidgetIds(
       injectPosterWidgets(readFileSync(join(lib, "posts/vann-og-flom.md"), "utf8")),
     );
-    for (const id of ["Kretslop", "AkviferForklaring", "AkviferSnitt", "Hydrograph", "HansNedbor", "QuizVannOgFlom"]) {
+    for (const id of ["VfKretslop", "AkviferForklaring", "VfAkvifer", "VfHydrogram", "VfHans", "VfTetteFlater", "VfMagasin", "QuizVannOgFlom"]) {
       assert.equal(vann.has(id), true, `vann-og-flom missing ${id}`);
     }
     assert.equal(bergarter.has("QuizVannOgFlom"), false);
@@ -316,13 +316,15 @@ describe("injectPosterWidgets", () => {
     const ids = listedWidgetIds(injected);
     for (const id of [
       "FirnForklaring",
-      "BreLengdesnitt",
-      "VdalTilUdal",
-      "BotnEggTind",
-      "Avsetningsformer",
-      "Frostsprengning",
+      "IbLengdesnitt",
+      "IbErosjon",
+      "IbUdal",
+      "IbBotn",
+      "IbAvsetning",
+      "IbFrost",
       "IsostasiForklaring",
-      "IsostasiSnitt",
+      "IbIsostasi",
+      "IbTilbake",
       "QuizIsbre",
     ]) {
       assert.equal(ids.has(id), true, `isbre missing ${id}`);
@@ -336,7 +338,7 @@ describe("injectPosterWidgets", () => {
       injectPosterWidgets(readFileSync(join(lib, "posts/vulkaner.md"), "utf8")),
     );
     assert.equal(vulkaner.has("QuizIsbre"), false);
-    assert.equal(vulkaner.has("BreLengdesnitt"), false);
+    assert.equal(vulkaner.has("IbLengdesnitt"), false);
   });
 });
 
@@ -418,10 +420,14 @@ describe("jordsystemene poster", () => {
     const ids = listedWidgetIds(injected);
     for (const id of [
       "VekselvirkningForklaring",
-      "SpheresDiagram",
+      "JsSfaerer",
+      "JsLosmasser",
+      "JsIsbre",
       "FjordFoto",
-      "CarbonCycleDiagram",
-      "EarthSystemsModel",
+      "JsVulkan",
+      "JsKarbonat",
+      "JsJordsystemModell",
+      "JsTidsskala",
       "QuizJordsystemene",
       "SjekkJordsystemene1",
       "SjekkJordsystemene2",
@@ -440,7 +446,7 @@ describe("jordsystemene poster", () => {
     assert.equal(md.includes("## Test deg selv"), true);
     assert.equal(md.includes("## Kilder"), false);
     const maria = GEO_MARIA_VIDEOS.filter((video) => md.includes(mariaWidgetFence(video.widgetId))).length;
-    assert.equal(ids.size, 10 + maria);
+    assert.equal(ids.size, 14 + maria);
     assert.equal(ids.has("QuizVulkaner"), false);
     assert.equal(ids.has("QuizHoytrykk"), false);
   });
@@ -450,7 +456,7 @@ describe("jordsystemene poster", () => {
     const skred = listedWidgetIds(
       injectPosterWidgets(readFileSync(join(lib, "posts/skred.md"), "utf8")),
     );
-    for (const id of ["KvikkleireForklaring", "KvikkleireSteg", "QuizSkred"]) {
+    for (const id of ["KvikkleireForklaring", "SrKvikkleire", "SrKvikkDannelse", "QuizSkred"]) {
       assert.equal(skred.has(id), true, `skred missing ${id}`);
     }
     const bergarter = readFileSync(join(lib, "posts/bergarter.md"), "utf8");

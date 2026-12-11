@@ -37,14 +37,18 @@ Jordskred er vannmettede løsmasser, hovedsakelig jord, stein, grus og sand, som
 
 Jordskred kan utløses av kraftig eller vedvarende regn, av snøsmelting, av høyt vanninnhold i løsmassene, og av inngrep som veiskjæringer, skogsbilveier eller flatehogst (NVE, 2020a). Hvordan regn og snøsmelting fyller en elv, tar vi i kapitlet [Vann og flom](/geofag-1/vann-og-flom).
 
+I figur 12.1 kan du endre helningen og vanninnholdet i en skråning og se hvordan kreftene endrer seg.
+
 ```widget
-SkredKrefter
+SrKrefter
 ```
 
 Kvikkleireskred er en egen kategori. De løses ut i en leire som kan bli flytende (NVE, 2020c). Den leira tar vi i neste avsnitt.
 
+Figur 12.2 viser hvor i landskapet de ulike skredtypene går.
+
 ```widget
-SkredTyper
+SrTyper
 ```
 
 ```widget
@@ -62,6 +66,12 @@ Kvikkleire er marin leire. Blir den overbelastet, blir den flytende, og det kan 
 Marin leire ble avsatt på sjøbunnen under og etter siste istid. Salt sjøvann gjorde at leirpartiklene la seg i en åpen korthusstruktur. Hulrommene inneholder mye vann, mer enn når leire avsettes i ferskvann. Strukturen er stabil så lenge det er saltvann mellom partiklene (NGU, u.å.-a). NVE beskriver det samme som *fnokking*, det vil si at saltet får partiklene til å henge sammen i flak. Saltet binder de flate partiklene, kantene trekkes mot hverandre, og korthuset stenger inne vann (NVE, 2021b).
 
 I åpent hav er saltinnholdet ca. 35 gram per liter. Synker saltinnholdet i *porevannet* (vannet i hulrommene mellom kornene) under 2 gram per liter, svekkes bindingene, og kvikkleire kan dannes. Leira er tett. Det tar mange hundre til flere tusen år å bytte ut saltvannet med ferskvann (NGU, u.å.-a). NVE skriver at ferskt grunnvann kan strømme gjennom leira, og at utvaskingen skjer over flere tusen år (NVE, 2021b).
+
+Figur 12.3 viser hele veien fra marin leire på sjøbunnen til kvikkleire som blir flytende.
+
+```widget
+SrKvikkDannelse
+```
 
 Ikke all marin leire er kvikk. Kvikkleire dannes i lommer eller lag. Lag av silt eller sand, eller leire som ligger nær berg, kan gjøre utvaskingen raskere (NGU, u.å.-a).
 
@@ -85,11 +95,13 @@ Store regn utløser ofte jordskred og flomskred i bratt terreng med grove avsetn
 
 Skredet kan utvikle seg på flere måter. De vanligste er dype rotasjonsskred, bakoverforplantende skred og flakskred. Skred i leire som ikke er kvikk, har som regel begrenset omfang (NGU, u.å.-b). Et bakoverforplantende skred, også kalt retrogressivt, sprer seg bakover og sideveis til lommen er tømt, eller til skredmassene fyller gropa og det blir likevekt (NVE, 2021b). Derfor kan et kvikkleireskred også ta med seg et nesten flatt jorde bak skråningen.
 
+Figur 12.4 viser hvordan et slikt skred sprer seg bakover.
+
 ```widget
-KvikkleireSteg
+SrKvikkleire
 ```
 
-Figuren er en modell av de stegene: bekken graver i foten, leira flyter unna, og kanten bak mister støtten.
+Figur 12.4 er en modell av de stegene: bekken graver i foten, leira flyter unna, og kanten bak mister støtten.
 
 De flytende massene kan gjøre skade både der bakken glir ut, og der massene renner utover (NVE, 2021b). De kan også demme opp bekker og elver (NGU, u.å.-b). Kvikkleireskred forekommer stort sett hvert år i Norge. Store og alvorlige skred skjer sjeldnere (NGU, u.å.-b).
 
@@ -117,8 +129,10 @@ Kontinuerlig overvåking bruker minst to uavhengige målesystemer. NVE varsler e
 
 Hvor høyt en slik flodbølge kan nå, viste Tafjordulykka 7. april 1934. Om lag 3 millioner kubikkmeter stein raste ut i fjorden, og bølgene nådde på det meste 61 høydemeter opp på land. 40 mennesker omkom (NVE, u.å.-a). I Loen raste fjellskred fra Ramnefjellet ut i Lovatnet i 1905 og 1936. Flodbølgene gikk 40 og 74 høydemeter opp på land, og 61 og 73 mennesker omkom (NVE, u.å.-a). Flodbølger fra fjellskred står bak de største enkeltulykkene med skred i Norge. Mer om flodbølger og tsunamier står i kapitlet [Tsunami](/geofag-1/tsunami#norske-tsunamier-tafjord-og-loen).
 
+Figur 12.5 viser hvordan et fjellskred i en fjord blir til en flodbølge som skyller opp på motsatt side.
+
 ```widget
-FjellskredBolge
+SrFjellskred
 ```
 
 Scenario C er et større og dypere område i øvre flanke, med om lag 7,4 millioner kubikkmeter og årlig sannsynlighet 1/100. Scenario D er et mindre løsneområde i samme flanke, med om lag 2,4 millioner kubikkmeter og årlig sannsynlighet 1/200 (NVE, 2026b). Det største scenarioet NVE legger til grunn for beredskapen, scenario B, er ca. 9,7 millioner kubikkmeter, og samlet årlig sannsynlighet for skred fra Åknes er vurdert til ca. 1/60 (NVE, 2026c).
@@ -143,15 +157,25 @@ YtMaria53
 
 Tre tiltak kan bedre stabiliteten i en leirskråning. Vi kan fjerne masse og senke terrenget på toppen, så trykket på massene under blir mindre. Vi kan fylle masse i bunnen, som motvekt. Vi kan erosjonssikre bekker og elver, så de ikke graver skråningen brattere (NGU, u.å.-c).
 
+Figur 12.6 viser de tre tiltakene på en skråning med kvikkleire.
+
+```widget
+SrStabilisering
+```
+
 For skred i bratt terreng finnes det to slags kart. Aktsomhetskart er grove og i hovedsak landsdekkende. De er laget med *GIS* (geografiske informasjonssystemer) ut fra generelle regler for hvor skred kan løsne og hvor de kan havne. Typene er snøskred, sørpeskred, flomskred, jordskred, steinsprang og steinskred. Kvikkleire er ikke med i den listen. Kartene brukes i overordnet arealplanlegging. Skal det bygges innenfor et aktsomhetsområde, må faren utredes nærmere (NVE, 2020b).
 
 En slik utredning viser den reelle faren som *nominell årlig sannsynlighet* i et faresonekart. Det er hvor stor sjanse det er hvert år for at et skred av den størrelsen skjer (NVE, 2020b). For kvikkleire har NGU et kart over mulighet for marin leire. Det inngår i NVEs aktsomhetskart for kvikkleireskred (NGU, u.å.-c).
 
+Hvor sjelden et skred må være før det er trygt nok å bygge, avhenger av hva som skal bygges. Byggteknisk forskrift (TEK17) deler byggverk i tre sikkerhetsklasser for skred. I klasse S1, med liten konsekvens, for eksempel en garasje, et uthus eller et naust, kan den nominelle årlige sannsynligheten være høyst 1/100. I klasse S2, med middels konsekvens, for eksempel en enebolig eller et bygg der det normalt er høyst 25 personer, er grensen 1/1000. I klasse S3, med stor konsekvens, for eksempel skoler, barnehager og sykehjem, er grensen 1/5000. For områder med fare for kvikkleireskred skal det fastsettes et tilsvarende sikkerhetsnivå (Direktoratet for byggkvalitet [DiBK], u.å.). Slik kobler regelverket sannsynligheten for et skred med konsekvensen, og det er det vi mener med *risiko*.
+
+Figur 12.7 viser de tre sonene i et skredløp: løsneområdet, transportsonen og utløpsområdet.
+
 ```widget
-SkredSoner
+SrSoner
 ```
 
-Hvor langt et skred kan gå, beregnes med modeller. En enkel modell er α-β-modellen fra Norges Geotekniske Institutt (NGI), som bygger på statistikk fra rundt 200 snøskred. Vinkelen β måler hvor bratt skredbanen er fra løsneområdet ned til punktet der terrenget blir slakere enn 10°. Ut fra β gir modellen vinkelen α fra toppen av skredet ned til det lengste utløpet, og dermed hvor langt ut i dalen skredet kan nå. Det første landsdekkende aktsomhetskartet for snøskred fra 2010 brukte denne modellen. Det nye kartet fra 2023 bruker i stedet en dynamisk modell som følger terrenget og tar hensyn til skog og lokalt klima (NVE, 2023b). Figuren viser hvordan utløpsområdet som modellen gir, blir til soner på kartet.
+Hvor langt et skred kan gå, beregnes med modeller. En enkel modell er α-β-modellen fra Norges Geotekniske Institutt (NGI), som bygger på statistikk fra rundt 200 snøskred. Vinkelen β måler hvor bratt skredbanen er fra løsneområdet ned til punktet der terrenget blir slakere enn 10°. Ut fra β gir modellen vinkelen α fra toppen av skredet ned til det lengste utløpet, og dermed hvor langt ut i dalen skredet kan nå. Det første landsdekkende aktsomhetskartet for snøskred fra 2010 brukte denne modellen. Det nye kartet fra 2023 bruker i stedet en dynamisk modell som følger terrenget og tar hensyn til skog og lokalt klima (NVE, 2023b). Figur 12.7 viser hvor utløpsområdet ligger i skredløpet.
 
 Jordskredvarselet på Varsom gjelder jordskred, sørpeskred og flomskred. Steinsprang, steinskred og kvikkleireskred inngår ikke. Ved fare for jord- og flomskred er det likevel økt fare for steinsprang som vannet utløser (Varsom, u.å.-b).
 
@@ -191,6 +215,10 @@ Varselet er et hjelpemiddel, ikke en fasit. Du skal gjøre egne vurderinger (Var
 **Aktsomhetskart:** Grovt kart over mulige løsne- og utløpsområder, i hovedsak landsdekkende.
 
 **Faresonekart:** Kart som viser nominell årlig sannsynlighet etter en nærmere utredning.
+
+**Sikkerhetsklasse for skred:** Klasse S1, S2 eller S3 i byggteknisk forskrift som sier hvor stor den årlige sannsynligheten for skred høyst kan være, ut fra konsekvensen.
+
+**Motfylling:** Masse som fylles i bunnen av en skråning som motvekt, for å bedre stabiliteten.
 
 **Utløpsmodell:** Modell som beregner hvor langt et skred kan gå, for eksempel α-β-modellen.
 

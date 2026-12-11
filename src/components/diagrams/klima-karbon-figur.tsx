@@ -1,5 +1,5 @@
 /**
- * Figur 4.13 (geografi kap. 4, «Karbon flyttes mellom lagre»): utvalgte lagre og overføringer i karbonkretsløpet.
+ * Figur 4.15 (geografi kap. 4, «Karbon flyttes mellom lagre»): utvalgte lagre og overføringer i karbonkretsløpet.
  *
  * Et landskap med skog, jordsmonn, berggrunn med fossile brensler, en by med forbrenning og havet med overflatevann
  * og dypere vannmasser. Fotosyntese tar opp CO₂, celleånding, nedbrytning og forbrenning sender karbon tilbake,

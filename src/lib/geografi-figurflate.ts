@@ -21,7 +21,7 @@ export const LYSE_FIGURER: readonly Figurflate[] = [
   { figur: "2.0b", kilde: "skjelv-verdenskart.tsx", merke: "Egen Gall–Peters-projeksjon", grunn: "lyst verdenskart (felles med 5.1)" },
   { figur: "3.9", kilde: "landskap-valg.tsx", merke: "Figur 3.9. Vega", grunn: "lyst kart med mørk tekst" },
   { figur: "4.0", kilde: "klima-skjulte.tsx", merke: "Figur 4.0 – Global temperatur", grunn: "mørk tekst #334155 og rød linje for hvit bunn" },
-  { figur: "4.16", kilde: "klima-skjulte.tsx", merke: "Figur 4.16", grunn: "lyst kart med mørk tekst" },
+  { figur: "4.18", kilde: "klima-skjulte.tsx", merke: "Figur 4.18", grunn: "lyst kart med mørk tekst" },
   { figur: "5.1", kilde: "skjelv-verdenskart.tsx", merke: "Egen Gall–Peters-projeksjon", grunn: "lyst verdenskart (felles med 2.0b)" },
   { figur: "6.11", kilde: "ressurs-skjulte.tsx", merke: "Figur 6.11", grunn: "lyst kart med mørk tekst" },
   { figur: "7.1", kilde: "baerekraft-skjulte.tsx", merke: "Figur 7.1 –", grunn: "koropletkart på lys bunn" },

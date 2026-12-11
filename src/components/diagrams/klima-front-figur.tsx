@@ -1,5 +1,5 @@
 /**
- * Figur 4.8 (geografi kap. 4, «Frontnedbør»): nedbør ved en varmfront og en kaldfront.
+ * Figur 4.10 (geografi kap. 4, «Frontnedbør»): nedbør ved en varmfront og en kaldfront.
  *
  * Et forenklet tverrsnitt gjennom et lavtrykk ved polarfronten, med vest til venstre og øst til høyre. Et lite
  * kartinnfelt viser lavtrykket med frontsymboler og hvor snittet går. Ved varmfronten glir varm luft opp over kald
