@@ -261,6 +261,7 @@ describe("injectPosterWidgets", () => {
       "SjekkBergarter5",
       "SjekkBergarter6",
       "SjekkBergarter7",
+      "SjekkBergarter8",
       "BgDifferensiering",
       "BgDiagenesePore",
       "BgKontaktRegional",

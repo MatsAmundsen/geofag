@@ -4547,6 +4547,39 @@ export const QUIZ_SJEKK_BERGARTER_7: QuizQuestion[] = [
   },
 ];
 
+export const QUIZ_SJEKK_BERGARTER_8: QuizQuestion[] = [
+  {
+    prompt: "Et svart, metallisk korn viser seg å ha blodrød strek. Hvilket mineral er det mest sannsynlig?",
+    options: [
+      "Pyritt",
+      "Hematitt",
+      "Kvarts",
+    ],
+    answer: 1,
+    explain: "Hematitt er svart og metallisk, men har en blodrød strek. Pyritt har grønnsvart strek, og kvarts har hvit eller ufarget strek.",
+  },
+  {
+    prompt: "Hvorfor spalter glimmer i tynne flak, mens kvarts ikke har kløv?",
+    options: [
+      "Glimmer er hardere enn kvarts, så den deler seg lettere",
+      "Kvarts er en bergart, mens glimmer er et mineral",
+      "Glimmer har sjikt med svake bindinger mellom seg",
+    ],
+    answer: 2,
+    explain: "Spaltbarhet skyldes krystallstrukturen. I glimmer holdes sjiktene sammen av svakere bindingskrefter, så mineralet spalter langs sjiktene. Kvarts har ingen kløv og brekker med skjellaktig brudd.",
+  },
+  {
+    prompt: "Hvorfor er farge en dårlig ledetråd når du skal kjenne igjen et mineral?",
+    options: [
+      "Samme mineral kan ha mange farger, og ulike mineraler kan ligne hverandre",
+      "Farge finnes bare hos bergarter",
+      "Farge er alltid den samme som strekfargen",
+    ],
+    answer: 0,
+    explain: "Ren kvarts er fargeløs, men finnes også som røykkvarts, citrin, rosakvarts og ametyst. Pyritt har messinggul farge som kan minne om gull. Bruk strek, hardhet, glans og kløv i tillegg.",
+  },
+];
+
 export const QUIZ_SJEKK_VULKANER_1: QuizQuestion[] = [
   {
     prompt: "Hvorfor blir magma med mye SiO₂ seigere enn magma med lite SiO₂?",

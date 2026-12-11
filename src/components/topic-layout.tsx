@@ -300,6 +300,7 @@ export function TopicLayout({
                   resolvedSlug === "vaerkart" ||
                   resolvedSlug === "vindsystemet"
                 }
+                wordTables={resolvedSlug === "bergarter"}
                 wrapTables={
                   resolvedSlug === "skred" ||
                   resolvedSlug === "geologiske-ressurser" ||

@@ -16,7 +16,7 @@
 >
 > **I dette kapitlet lærer du om**
 >
-> mineraler og mineralgrupper, bergarter og sediment, hvordan du undersøker et håndstykke, forvitring, magmatiske bergarter, hvordan magma dannes og krystalliserer, sedimenter og kornstørrelse, sedimentære bergarter og diagenese, metamorfe bergarter, trykk, temperatur og metamorf grad, metamorfose i fast fase og metasomatose, bergartssyklusen som modell og hvordan bergartene henger sammen med platetektonikken.
+> mineraler og mineralgrupper, hvorfor mineraler har ulike egenskaper, bergarter og sediment, hvordan du undersøker et håndstykke, hvordan du kjenner igjen et mineral, forvitring, magmatiske bergarter, hvordan magma dannes og krystalliserer, sedimenter og kornstørrelse, sedimentære bergarter og diagenese, metamorfe bergarter, trykk, temperatur og metamorf grad, metamorfose i fast fase og metasomatose, bergartssyklusen som modell og hvordan bergartene henger sammen med platetektonikken.
 
 > **Hva tror du?**
 >
@@ -24,7 +24,7 @@
 
 ## Hva er et mineral?
 
-Et mineral er et naturlig, uorganisk fast stoff med en bestemt kjemisk sammensetning og en ordnet krystallstruktur. Med krystallstruktur mener vi at atomene sitter i et fast mønster som gjentar seg. Kvarts er SiO₂. Det er bygget av oksygen og silisium, de to grunnstoffene som opptrer i størst konsentrasjon i jordskorpa. Kvarts er så hardt at det riper glass (Norges geologiske undersøkelse [NGU], u.å.-h). Hvordan vi måler hardhet, ser vi på i delen om håndstykker. En krystall er formen et mineral får når det kan vokse fritt. De fleste mineralkorn i en bergart har ikke fine krystallflater.
+Et mineral er et naturlig, uorganisk fast stoff med en bestemt kjemisk sammensetning og en ordnet krystallstruktur. Med krystallstruktur mener vi at atomene sitter i et fast mønster som gjentar seg. Kvarts er SiO₂. Det er bygget av oksygen og silisium, de to grunnstoffene som opptrer i størst konsentrasjon i jordskorpa. Kvarts er så hardt at det riper glass (Norges geologiske undersøkelse [NGU], u.å.-h). Hvordan vi måler hardhet, ser vi på i delen om håndstykker, og hvordan du kjenner igjen et mineral på strek, glans og kløv, står i delen «Hvordan kjenner du igjen et mineral?». En krystall er formen et mineral får når det kan vokse fritt. De fleste mineralkorn i en bergart har ikke fine krystallflater.
 
 ### Silikater
 
@@ -33,13 +33,21 @@ Silikatmineraler bygges av silisium–oksygen-tetraeder. Et tetraeder er en pyra
 | Gruppe | Tetraedrene | Eksempel du møter |
 | --- | --- | --- |
 | Nesosilikat | isolert | olivin i basalt og peridotitt |
-| Inosilikat | kjeder | pyroksen i gabbro, amfibol i grønnstein (NGU, u.å.-b; NGU, u.å.-e) |
+| Inosilikat | enkle kjeder (pyroksen) og doble kjeder (amfibol) | pyroksen i gabbro, amfibol i grønnstein (NGU, u.å.-b; NGU, u.å.-e) |
 | Fyllosilikat | sjikt | glimmer i fyllitt, kloritt i grønnstein (NGU, u.å.-a; NGU, u.å.-e) |
 | Tektosilikat | rammeverk | kvarts og feltspat (NGU, u.å.-h; NGU, u.å.-i) |
 
-Bergartene i tabellen forklares lenger ned i kapitlet. Peridotitt er en grønnlig bergart som består mest av olivin, og det meste av den øvre mantelen består av peridotitt.
+I en pyroksen sitter tetraedrene i enkle kjeder. I en amfibol sitter de i doble kjeder, to kjeder som henger sammen til et bånd (Raade, 2025d; Raade, 2026). Bergartene i tabellen forklares lenger ned i kapitlet. Peridotitt er en grønnlig bergart som består mest av olivin, og det meste av den øvre mantelen består av peridotitt.
 
 Fyllosilikater spalter i flak. Når flakene ligger parallelt i en bergart, spalter bergarten langs tette, parallelle flater. Det kaller vi *skifrighet* (NGU, u.å.-a). Vi kommer tilbake til skifrighet under metamorfe bergarter. Tektosilikater som kvarts er harde. De blir ofte korn i sand.
+
+### Hvorfor har mineralene ulike egenskaper?
+
+Krystallstrukturen avgjør hvordan et mineral oppfører seg. Noen mineraler sprekker lett langs bestemte, plane flater. Det kalles *spaltbarhet*, eller *kløv*. Det skyldes at bindingene mellom atomene er svake i noen retninger i krystallen, for eksempel mellom lag som holdes sammen av få eller svake bindinger (Raade, 2025e).
+
+Glimmer er et eksempel. Strukturen består av sjikt. Hvert sjikt er sterkt sammenbundet, men sjiktene holdes sammen av svakere bindingskrefter. Derfor spalter glimmer lett i tynne flak (Raade mfl., 2026a). Kvarts er et motsatt eksempel. Bindingene mellom silisium og oksygen er meget sterke (NGU, u.å.-h), og kvarts har ingen utpregede svake flater å spalte langs. Det brekker i stedet med skjellaktig (muslig) brudd, omtrent som glass (Raade mfl., 2026b). Feltspat ligger midt imellom, med to retninger med god spaltbarhet som står omtrent vinkelrett på hverandre (Raade, 2025e).
+
+Slik forklarer strukturen både hvordan et mineral brekker, og hvorfor en bergart får skifrighet når glimmerflakene ligger parallelt.
 
 ### Andre mineralgrupper
 
@@ -47,17 +55,23 @@ Silikatene er de vanligste mineralene, og feltspat og kvarts er de to vanligste 
 
 | Gruppe | Bygd rundt | Eksempel du møter |
 | --- | --- | --- |
-| Karbonater | karbonat (CO₃²⁻) | kalsitt (kalkspat), CaCO₃, i kalkstein og marmor (Store norske leksikon [SNL], 2026; NGU, u.å.-g) |
+| Karbonater | karbonat (CO₃²⁻) | kalsitt (kalkspat), CaCO₃, i kalkstein og marmor (Store norske leksikon [SNL], 2026a; NGU, u.å.-g) |
 | Oksider | oksygen | hematitt (Fe₂O₃) og magnetitt (Fe₃O₄) i jernmalmen i Rana (SNL, 2025c; Berg, 2026), ilmenitt (FeTiO₃) i Sokndal i Rogaland (SNL, 2025d) |
 | Sulfider | svovel | pyritt (svovelkis, FeS₂) og kobberkis (chalkopyritt) i kismalmene i Løkken og Røros (Garmo mfl., 2025; SNL, 2025a) |
 | Halogenider | klor eller fluor | halitt (steinsalt, NaCl) og fluoritt (CaF₂) (SNL, 2025b; Raade, Selbekk mfl., 2025) |
 | Sulfater | sulfat (SO₄²⁻) | gips (CaSO₄ · 2H₂O) (Raade, Christensen mfl., 2025) |
 
-Kalsitt bruser i kald, fortynnet saltsyre, og det bruker vi når vi tester kalkstein (SNL, 2026). Halitt og gips dannes særlig når sjøvann dampes inn (SNL, 2025b; Raade, Christensen mfl., 2025). Hvordan malmene med oksider og sulfider ble dannet, og hva de brukes til, kan du lese om i [Geologiske ressurser](/geofag-1/geologiske-ressurser).
+Kalsitt bruser i kald, fortynnet saltsyre, og det bruker vi når vi tester kalkstein (SNL, 2026a). Halitt og gips dannes særlig når sjøvann dampes inn (SNL, 2025b; Raade, Christensen mfl., 2025). Hvordan malmene med oksider og sulfider ble dannet, og hva de brukes til, kan du lese om i [Geologiske ressurser](/geofag-1/geologiske-ressurser). Noen mineraler utnyttes for metallet de inneholder, og kalles malmmineraler. Andre utnyttes for egenskapene sine. Kvarts er et slikt industrimineral, og brukes blant annet til glass og til silisiummetall i solceller og databrikker (NGU, u.å.-h).
 
 ```widget
 BgSilikat
 ```
+
+### Krystall, glass og samme kjemi med ulik struktur
+
+Definisjonen av et mineral har to krav som er lette å overse: mineralet er naturlig, og atomene sitter i en ordnet krystallstruktur. Praktisk talt alle bergarter består av mineraler, bortsett fra bergarter som inneholder glass (Raade, 2025b). Vulkansk glass har ingen ordnet krystallstruktur. Det dannes når smelten kjøles svært raskt, så det nesten ikke dannes kim (USGS, u.å.; Winter, 2014, s. 40). Derfor er obsidian en bergart, men ikke et mineral. Hvorfor rask avkjøling gir glass, ser vi i delen om hvordan krystallene vokser fram.
+
+Motsatt kan to mineraler ha helt lik kjemi. Kalsitt og aragonitt er begge CaCO₃, men atomene er ordnet på ulike måter i de to mineralene (SNL, 2026a). Mineraler med samme kjemi og ulik struktur er stabile under ulike trykk- og temperaturforhold (Raade, 2025b). Du møter et annet eksempel i delen om metamorfose: andalusitt, kyanitt og sillimanitt har samme kjemi, men ulikt krystallgitter (Winter, 2014, s. 479). Samme formel betyr altså ikke alltid samme mineral.
 
 ## Hva er en bergart?
 
@@ -97,6 +111,65 @@ Verbet i kompetansemålet er utforske. Du velger en test, noterer det du ser, og
 
 ```widget
 BgSteinlab
+```
+
+### Hvordan kjenner du igjen et mineral?
+
+Du kjenner ikke igjen et mineral på ett kjennetegn alene. Geologer sammenligner flere egenskaper, som farge, strekfarge, glans, hardhet, spaltbarhet og brudd (Raade, 2025b). Her ser vi på dem én for én. Du trenger bare en lupe, en strekplate og noe å rippe med.
+
+**Farge.** Fargen ser du først, men den er en dårlig ledetråd alene. Samme mineral kan ha mange farger. Ren kvarts er fargeløs, men finnes også som røykkvarts (grå til svart), melkekvarts (melkehvit), citrin (gul), rosakvarts (rosa) og ametyst (fiolett). Fargen kan komme av stråling, små inneslutninger av væske eller andre mineraler, eller små mengder urenheter (NGU, u.å.-h). Kalsitt er rent fargeløst eller hvitt, men ofte farget av forurensninger (SNL, 2026a). Motsatt kan ulike mineraler ligne hverandre. Pyritt har en messinggul farge som kan minne om gull, og kalles derfor «narregull» (Garmo mfl., 2025). Bruk farge sammen med de andre testene.
+
+**Strek.** Strek er fargen mineralet har som pulver. Du får den ved å dra mineralet over en uglasert porselensplate, en strekplate (SNL, 2024f). Streken er ofte mer typisk for mineralet enn fargen, og den kan være en helt annen enn fargen på selve stykket (SNL, 2024f). Hematitt er svart og metallisk, men har en blodrød strek (SNL, 2025c). Pyritt gir en grønnsvart strek (Garmo mfl., 2025), og kvarts gir hvit eller ufarget strek (Raade mfl., 2026b). Strek er en egenskap ved mineralet, så du tester ett korn.
+
+**Glans.** Glans sier hvordan overflaten reflekterer lys, og den er uavhengig av fargen (Selbekk, 2026). Mineraler med metallglans reflekterer det meste av lyset. De fleste sulfider og noen oksider har metallglans. Glassglans er den vanligste ikke-metalliske glansen, og den ligner glansen fra knust glass. Andre typer er diamantglans, fettglans og perlemor- eller silkeglans, og noen mineraler er matte (Selbekk, 2026). Kvarts har glassglans (Raade mfl., 2026b). Glimmer har glassglans og perleaktig glans på kløvflatene (Raade mfl., 2026a). Pyritt har metallisk glans (Garmo mfl., 2025).
+
+**Kløv og brudd.** Spaltbarhet, eller kløv, er at mineralet sprekker langs bestemte plane flater. Det kan være én eller flere retninger, og antallet og vinkelen mellom dem hjelper deg å bestemme mineralet (Raade, 2025e). Glimmer har én fullkommen retning og spalter i tynne flak. Feltspat har to gode retninger som står omtrent vinkelrett på hverandre. Kalsitt har tre meget gode retninger som ikke står vinkelrett (Raade, 2025e). Kvarts har ingen kløv. Brudd er noe annet enn kløv. Kløvflater er svakhetsplan i strukturen, mens brudd ofte oppstår i mineraler uten slike svake flater. Bruddet kan være skjellaktig (muslig), ujevnt, splintret eller takket (Fossen og Selbekk, u.å.).
+
+**Hardhet.** Hardhet er hvor lett mineralet lar seg rippe, og du måler den med Mohs-skalaen (se forrige del). Rip ett korn, ikke hele bergarten. Kalsitt har hardhet 3, kvarts 7 og diamant 10 (Raade, 2025b; NGU, u.å.-h). Pyritt er tydelig hardere enn gull og kan ikke rippes med kniv (Garmo mfl., 2025). Test helst en frisk flate, for forvitring kan dekke mineralet. Pyritt blir rustbrunt når det forvitrer (Garmo mfl., 2025), og olivinrike bergarter er nesten alltid dekket av en rustbrun forvitringshud (Garmo og Fossen, 2026).
+
+### De viktigste bergartsdannende mineralene
+
+Disse sju mineralene går igjen i bergartene i dette kapitlet. Tabellen samler kjennetegnene du kan teste.
+
+| Mineral og gruppe | Hardhet | Kløv eller brudd | Farge, glans og strek | Typisk i |
+| --- | --- | --- | --- | --- |
+| Kvarts (SiO₂), tektosilikat | 7 | ingen kløv, skjellaktig brudd | fargeløs når den er ren, men finnes i mange farger. Glassglans. Hvit eller ufarget strek | granitt, sandstein, kvartsitt, gneis (Raade mfl., 2026b) |
+| Feltspat (kalifeltspat og plagioklas), tektosilikat | 6 | to retninger med god kløv, omtrent vinkelrett på hverandre | hvit, grå, rødlig, grønnlig, blålig til svart | granitt, larvikitt, gabbro, basalt (Raade og Fossen, 2025d) |
+| Glimmer (muskovitt og biotitt), fyllosilikat | 2½ | én fullkommen retning, spalter i tynne flak | muskovitt er fargeløs eller sølvfarget, biotitt er svart til mørk brun. Glassglans og perleaktig glans på kløvflatene | granitt, fyllitt, glimmerskifer (Raade, 2025b; Raade mfl., 2026a) |
+| Kalsitt (CaCO₃), karbonat | 3 | tre retninger, ikke vinkelrett | fargeløs eller hvit, ofte farget av forurensninger. Bruser i kald, fortynnet saltsyre | kalkstein, marmor (SNL, 2026a) |
+| Olivin ((Mg,Fe)₂SiO₄), nesosilikat | 6½–7 | ingen kløv, skjellaktig brudd | olivengrønn. Glassglans. Ufarget strek | gabbro, basalt, peridotitt (Garmo og Fossen, 2026) |
+| Pyroksen (augitt), inosilikat med enkle kjeder | 5½–6 | to tydelige retninger som står nesten vinkelrett på hverandre. Skjellaktig til splintret brudd | hvit til lys grønn, mot svart når jerninnholdet øker. Grågrønn strek | gabbro, basalt (Selbekk mfl., 2026) |
+| Amfibol (hornblende), inosilikat med doble kjeder | 6 | to tydelige retninger med vinkel nær 60° | mørk grønn til svart | grønnstein, amfibolitt (Raade, 2025b; Raade, 2026; SNL, 2026b; NGU, u.å.-e; Raade og Fossen, 2024) |
+
+Hardheten er tatt fra Store norske leksikon (Raade, 2025b; Garmo og Fossen, 2026; Selbekk mfl., 2026). Der tabellen oppgir et område, som 5½–6, er det fordi kilden gjør det.
+
+To malmmineraler viser hvorfor du bør teste mer enn farge:
+
+**Hematitt og pyritt sammenlignet**
+
+| Kjennetegn | Hematitt (Fe₂O₃) | Pyritt (FeS₂) |
+| --- | --- | --- |
+| Farge og glans | svart og metallisk | messinggul og metallisk |
+| Strek | blodrød | grønnsvart |
+| Hardhet | 5–6 | 6–6½ |
+
+Kilder: SNL (2025c) og Garmo mfl. (2025).
+
+### Slik går du fram
+
+1. Se på kornet med lupe. Hvilken farge og glans har det? Er glansen metallisk eller glassaktig?
+2. Dra mineralet over en strekplate. Hvilken farge har pulveret?
+3. Rip ett korn og sammenlign med Mohs-skalaen. Hvor hardt er det?
+4. Se etter kløv og brudd. Spalter mineralet i tynne flak, i to eller tre retninger, eller brekker det skjellaktig?
+5. Mistenker du kalsitt, dryppes det på litt fortynnet saltsyre. Kalsitt bruser.
+6. Tolk resultatet. Hvilken mineralgruppe er det? Hvilken bergart er mineralet en del av, og hvor sitter den i bergartssyklusen?
+
+> **Øv deg: håndstykkestasjon**
+>
+> Du får tre mineralprøver, en lupe, en strekplate og noe å rippe med. Velg testene selv og forklar hvorfor du velger dem. Noter hva du ser, og si hvilken mineralgruppe hver prøve hører til. Forklar til slutt hvilken bergart mineralet kan være en del av, og hvor den bergarten står i bergartssyklusen.
+
+```widget
+SjekkBergarter8
 ```
 
 ## Hva er forvitring?
@@ -437,6 +510,20 @@ Forvitring og erosjon er overflateleddet, fra fast berg mot sediment. Forsteinin
 
 Gneis i grunnfjellet i Sør-Norge ble dannet for mer enn 900 millioner år siden og er fortsatt metamorf (NGU, u.å.-d). Larvikitt har vært dypbergart siden den størknet for cirka 295–290 millioner år siden (NGU, u.å.-i). Kalkstein i Oslo-området kan være bare svakt omdannet, ikke marmor (NGU, u.å.-f). Å tolke inn i syklusen er å peke på stasjonen og på hvilken vei som er tatt, og hvilken som ikke er det.
 
+### Hva skjer med mineralene underveis?
+
+Mineralene følger bergartene gjennom syklusen, og hver prosess gjør noe med dem. Tabellen samler det du har lest i kapitlet.
+
+| Prosess | Hva skjer med mineralene |
+| --- | --- |
+| Krystallisasjon fra magma | Mineralene dannes i en bestemt rekkefølge. Olivin, pyroksen, amfibol og biotitt kommer tidlig, og kalsiumrik plagioklas går over i natriumrik plagioklas. Til slutt kommer kalifeltspat, muskovitt og kvarts (Winter, 2014, s. 130) |
+| Forvitring og erosjon | Hornblende, plagioklas og kalifeltspat brytes ned, og det dannes leirmineralet kaolinitt (White mfl., 1996). Kvarts er mest motstandsdyktig og blir igjen som sandkorn (Spjeldnæs, 2024b) |
+| Diagenese | Kvarts, kalsitt eller jernforbindelser felles ut fra porevæsken og kitter kornene sammen (NGU, u.å.-m) |
+| Metamorfose | Ustabile mineraler brytes ned, og nye mineraler blir stabile. I omdannet leirskifer kommer kloritt, biotitt, granat, staurolitt, kyanitt og sillimanitt med økende grad (Winter, 2014, s. 479). Glimmer legger seg parallelt og gir foliasjon (Winter, 2014, s. 472). Kalkstein blir marmor av omkrystallisert kalsitt (Raade, 2025a) |
+| Smelting | Berget smelter over et temperaturintervall, ikke ved én temperatur, og smelten blir rikere på SiO₂ (Winter, 2014, s. 108, 195) |
+
+Mineralnavnene i tabellen har du møtt tidligere i kapitlet. Tabellen viser at et mineral kan overleve mange stasjoner, som kvarts, mens feltspat og hornblende brytes ned ved forvitring.
+
 ### Kretsløpet og platetektonikken
 
 Hva driver kretsløpet? Svaret er platetektonikken, som du lærte om i kapitlet [Platetektonikk](/geofag-1/platetektonikk). Hver plategrense har sine typiske bergarter:
@@ -482,6 +569,12 @@ YtMaria16
 **Malmmineral:** Mineral som metallet utvinnes fra, oftest et oksid eller et sulfid, som hematitt, ilmenitt og kobberkis.
 
 **Mohs-skala:** Relativ ripehardhet for mineraler, fra talk 1 til diamant 10. Gjelder ett korn, ikke hele bergarten.
+
+**Strek:** Fargen et mineral har som pulver. Du får den ved å dra mineralet over en uglasert porselensplate.
+
+**Kløv (spaltbarhet):** At et mineral sprekker langs bestemte plane flater, for eksempel i tynne flak som glimmer. Mineraler uten kløv, som kvarts, brekker med brudd i stedet.
+
+**Glans:** Hvordan overflaten på et mineral reflekterer lys, for eksempel metallglans eller glassglans. Glans er uavhengig av fargen.
 
 **Magma:** Smeltet berg under jordoverflaten, ofte med krystaller og gass. Når magmaen kommer opp på overflaten, kalles den lava.
 

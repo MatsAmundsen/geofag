@@ -957,6 +957,12 @@ export const KILDER = {
       href: "https://snl.no/pyritt",
     },
     {
+      prefix: "Garmo, T. T., & Fossen, H. (2026, 1. desember). ",
+      italic: "Olivin",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/olivin",
+    },
+    {
       prefix: "Gunnarsjaa, A., & Eide, C. H. (2025, 21. februar). ",
       italic: "Sandstein",
       suffix: ". I Store norske leksikon.",
@@ -1077,6 +1083,24 @@ export const KILDER = {
       href: "https://snl.no/rombeporfyr",
     },
     {
+      prefix: "Raade, G. (2025d, 13. august). ",
+      italic: "Pyroksener",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/pyroksener",
+    },
+    {
+      prefix: "Raade, G. (2025e, 20. juli). ",
+      italic: "Spaltbarhet",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/spaltbarhet",
+    },
+    {
+      prefix: "Raade, G. (2026, 2. desember). ",
+      italic: "Amfiboler",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/amfiboler",
+    },
+    {
       prefix: "Raade, G., Bryhni, I., & Fossen, H. (2025, 21. mars). ",
       italic: "Eklogitt",
       suffix: ". I Store norske leksikon.",
@@ -1087,6 +1111,12 @@ export const KILDER = {
       italic: "Gips",
       suffix: ". I Store norske leksikon.",
       href: "https://snl.no/gips",
+    },
+    {
+      prefix: "Raade, G., Fossen, H., & Garmo, T. T. (2026b, 4. desember). ",
+      italic: "Kvarts",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/kvarts",
     },
     {
       prefix: "Raade, G., & Fossen, H. (2024, 26. november). ",
@@ -1111,6 +1141,18 @@ export const KILDER = {
       italic: "Metamorfose – geologi",
       suffix: ". I Store norske leksikon.",
       href: "https://snl.no/metamorfose_-_geologi",
+    },
+    {
+      prefix: "Raade, G., & Fossen, H. (2025d, 20. august). ",
+      italic: "Feltspat",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/feltspat",
+    },
+    {
+      prefix: "Raade, G., Selbekk, R. S., & Fossen, H. (2026a, 20. februar). ",
+      italic: "Glimmer",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/glimmer",
     },
     {
       prefix: "Raade, G., Selbekk, R. S., & Olerud, K. (2025, 13. august). ",
@@ -1141,6 +1183,18 @@ export const KILDER = {
       italic: "Porfyr",
       suffix: ". I Store norske leksikon.",
       href: "https://snl.no/porfyr",
+    },
+    {
+      prefix: "Selbekk, R. S. (2026, 4. november). ",
+      italic: "Glans – mineralogi",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/glans_-_mineralogi",
+    },
+    {
+      prefix: "Selbekk, R. S., Garmo, T. T., & Fossen, H. (2026, 1. desember). ",
+      italic: "Augitt",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/augitt",
     },
     {
       prefix: "Spjeldnæs, N. (2024a, 26. november). ",
@@ -1191,6 +1245,12 @@ export const KILDER = {
       href: "https://snl.no/silt",
     },
     {
+      prefix: "Store norske leksikon [SNL]. (2024f, 26. november). ",
+      italic: "Strek – mineralogi",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/strek_-_mineralogi",
+    },
+    {
       prefix: "Store norske leksikon [SNL]. (2025a, 17. august). ",
       italic: "Chalkopyritt",
       suffix: ".",
@@ -1221,10 +1281,16 @@ export const KILDER = {
       href: "https://snl.no/regionalmetamorfose",
     },
     {
-      prefix: "Store norske leksikon [SNL]. (2026, 29. juli). ",
+      prefix: "Store norske leksikon [SNL]. (2026a, 29. juli). ",
       italic: "Kalsitt",
       suffix: ".",
       href: "https://snl.no/kalsitt",
+    },
+    {
+      prefix: "Store norske leksikon [SNL]. (2026b, 2. desember). ",
+      italic: "Hornblende",
+      suffix: ". I Store norske leksikon.",
+      href: "https://snl.no/hornblende",
     },
     {
       prefix: "Store norske leksikon [SNL]. (u.å.). ",
