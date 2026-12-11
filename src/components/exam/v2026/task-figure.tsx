@@ -216,6 +216,7 @@ function DyeFigure() {
           fargestoff. I glasset til venstre synker smeltevannet og legger seg langs bunnen. I glasset
           til høyre sprer fargestoffet seg nær overflaten. Figuren sier ikke hvilket glass som er
           ferskvann og hvilket som er saltvann. Fotoet fra Universitetet i Bergen er ikke brukt.
+          <span className="mt-2 block">Kilde (Udir-settet): Mirjam Glessner, Geofysisk institutt, Universitetet i Bergen</span>
         </>
       }
     >
@@ -237,6 +238,7 @@ function TsFigure() {
           utsnittet. Etikettene følger isopyknalene. Utsnittet under er det samme området rundt A og
           B, med akser og isopyknaler. Frysepunktlinjen er regnet med UNESCOs formel. Diagrammet sier
           ikke hvilken vannmasse som er tyngst.
+          <span className="mt-2 block">Kilde (Udir-settet): Utdanningsdirektoratet (2026)</span>
         </>
       }
     >
@@ -460,6 +462,7 @@ function FoehnFigure() {
           og temperaturen ved havnivå der er 14 °C. Tørradiabatisk gradient er 1 °C per 100 m, og
           våtadiabatisk gradient er 0,5 °C per 100 m. Temperaturen på toppen og på lesiden er ikke
           regnet ut i figuren.
+          <span className="mt-2 block">Kilde (Udir-settet): Utdanningsdirektoratet (2026)</span>
         </>
       }
     >
