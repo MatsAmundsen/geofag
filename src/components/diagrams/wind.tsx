@@ -10,7 +10,7 @@ export function InsolationDiagram() {
     <Diagram
       title="Ujevn solinnstråling og jordas strålingsbalanse"
       heading="Sola treffer jorda med ulik vinkel: Motoren i det globale vindsystemet"
-      caption="Solstrålene ankommer jorda i parallelle bunter fra rommet. Fordi jorda er krum, treffer strålene med vidt forskjellig innfallsvinkel: Ved ekvator står solen nesten rett over hodet (90° vinkel), slik at energien konsentreres på et minimalt flateareal (A = 1,0). Mot polene treffer nøyaktig samme strålebunt på skrå og smøres utover et mer enn 2,5 ganger så stort areal (A ≈ 2,5). I tillegg må strålene ved polene passere gjennom en mer enn dobbelt så lang atmosfære-vei, der skyer og luftmolekyler reflekterer og sprer strålingen. Resultatet er et permanent strålingsoverskudd i tropene og et underskudd mot polene. Det globale vindsystemet og havstrømmene drives av naturens behov for å transportere denne overskuddsvarmen mot polene."
+      caption="Solstrålene kommer mot jorda i parallelle bunter. Fordi jorda er krum, treffer strålene med ulik innfallsvinkel. Ved ekvator står sola nesten rett over hodet, og energien samles på et lite areal (A = 1,0). Mot polene treffer den samme strålebunten på skrå og fordeles over et mer enn 2,5 ganger så stort areal (A ≈ 2,5). Strålene må også gå gjennom et tykkere luftlag, der skyer og luftmolekyler sprer og reflekterer mer av strålingen. Resultatet er strålingsoverskudd i tropene og underskudd mot polene. Temperaturforskjellen setter atmosfæren og havet i bevegelse, og varmen transporteres mot polene."
       viewBox="0 0 940 460"
       wide
     >
@@ -56,7 +56,7 @@ export function InsolationDiagram() {
           <line x1="40" y1="120" x2="380" y2="120" stroke="#f59e0b" strokeWidth="1.8" />
           <Arrow d="M 60 100 L 355 100" marker={m.warm} color={C.warm} width={2.8} />
 
-          <L x="50" y="55" fill={C.warm} size={13} weight={800}>
+          <L x="40" y="28" fill={C.warm} size={13} weight={800}>
             Parallelle solstrålebunter fra rommet (like mye energi per meter)
           </L>
 
@@ -83,7 +83,7 @@ export function InsolationDiagram() {
 
           {/* Polmerker */}
           <line x1="420" y1="65" x2="420" y2="80" stroke={C.cold} strokeWidth="2" />
-          <L x="420" y="60" fill={C.cold} size={12} weight={800} anchor="middle">
+          <L x="448" y="58" fill={C.cold} size={12} weight={800} anchor="start">
             Nordpolen (90°N)
           </L>
 
@@ -102,7 +102,7 @@ export function InsolationDiagram() {
           {/* FOTAVTRYKK VED POLOMRÅDET (SKRÅTT) */}
           {/* Lang, strukket flate på kuleflaten (y=80 til y=120) */}
           <path d="M 345 80 A 125 125 0 0 0 380 120" fill="none" stroke="#38bdf8" strokeWidth="4.5" />
-          <L x="320" y="70" fill="#bae6fd" size={11} weight={800}>
+          <L x="300" y="68" fill="#bae6fd" size={11} weight={800}>
             Flate A ≈ 2,5
           </L>
 
@@ -138,7 +138,7 @@ export function InsolationDiagram() {
               2. Korteste vei gjennom atmosfæren (minimal spredning).
             </L>
             <L x="16" y="205" fill={C.fg} size={11.5}>
-              3. Mørkt hav og tett regnskog absorberer opptil 90 % varme.
+              3. Mørkt hav og tett regnskog absorberer opptil 90 prosent av varmen.
             </L>
             <L x="16" y="223" fill="#fde68a" size={11.5} weight={700}>
               ⟹ Permanent ENERGIOVERSKUDD
@@ -154,7 +154,7 @@ export function InsolationDiagram() {
             Overskuddsenergien fraktes mot polene av to enorme maskinerier:
           </L>
           <L x="55" y="434" fill={C.teal} size={12} weight={700}>
-            1) Det globale vindsystemet (står for ca. 60 % av varmetransporten) · 2) Havstrømmene (står for ca. 40 %).
+            1) Det globale vindsystemet (står for ca. 60 prosent av varmetransporten) · 2) Havstrømmene (står for ca. 40 prosent).
           </L>
         </>
       )}
@@ -575,7 +575,7 @@ export function HadleyCloseupDiagram() {
     <Diagram
       title="Hadley-cellen i nærbilde: Fra ITCZ til 30° breddegrad"
       heading="Hadley-cellen: Konveksjon ved ITCZ og ørkendannelse ved 30°"
-      caption="Hadleycellen er den mektigste termiske varmemotoren på jorda. Ved den intertropiske konvergenssonen (ITCZ) møtes nordøstpassaten og sørøstpassaten over oppvarmet tropisk hav. Fuktig luft tvinges voldsomt til værs i gigantiske Cumulonimbus-tårn. Kondensasjonen frigjør svære mengder latent varme, som løfter lufta helt til den 16 km høye tropopausen. I høyden strømmer den tørre lufta nordover, avkjøles og synker ned over 30° breddegrad (subtropiske høytrykk). Her varmes den adiabatisk, skyer fordamper, og vi finner jordas største varme ørkener. Langs havoverflaten trekkes lufta tilbake mot ITCZ som de stødige passatvindene."
+      caption="Hadley-cellen er den termiske sirkulasjonen i tropene. Ved den intertropiske konvergenssonen (ITCZ) møtes nordøstpassaten og sørøstpassaten over oppvarmet tropisk hav. Fuktig luft stiger og danner høye bygeskyer. Kondensasjonen frigjør latent varme, og lufta kan stige helt til tropopausen, om lag 16 km i tropene. I høyden strømmer den tørre lufta nordover, avkjøles og synker nær 30° bredde, der det ligger subtropisk høytrykk. Der varmes lufta adiabatisk, skyene løses opp, og de store varme ørkenene ligger i dette beltet. Langs havoverflaten strømmer lufta tilbake mot ITCZ som passatvind."
       viewBox="0 0 940 420"
       wide
     >
@@ -604,13 +604,13 @@ export function HadleyCloseupDiagram() {
             d="M 630 320 Q 690 285 750 320 Q 810 295 870 320 L 905 320 L 905 380 L 630 380 Z"
             fill="url(#hadley-dune-grad)"
           />
-          <L x="760" y="305" fill="#fde68a" size={13} weight={800} anchor="middle">
-            🏜️ Subtropisk ørken (Sahara, 30°N)
+          <L x="800" y="292" fill="#fde68a" size={13} weight={800} anchor="middle">
+            Subtropisk ørken (Sahara, 30°N)
           </L>
 
           {/* Varmt tropisk hav ved ekvator */}
           <L x="160" y="348" fill="#e0f2fe" size={13} weight={800} anchor="middle">
-            Tropisk hav (+28 °C) · Massiv fordampning
+            Tropisk hav (ca. 28 °C) · stor fordampning
           </L>
 
           {/* ITCZ TORDENSKY VED 0° */}
@@ -640,8 +640,8 @@ export function HadleyCloseupDiagram() {
               strokeDasharray="4 3"
             />
           ))}
-          <L x="160" y="290" fill="#7dd3fc" size={11.5} weight={700} anchor="middle">
-            Daglige monsun- og regnskyll 🌧️
+          <L x="160" y="290" fill="#7dd3fc" size={12} weight={700} anchor="middle">
+            Byger og regn i konvergenssonen
           </L>
 
           {/* Vertikal oppdrift ved ITCZ */}
@@ -650,10 +650,10 @@ export function HadleyCloseupDiagram() {
             ITCZ (0°) · Tropopausen (16 km)
           </L>
 
-          {/* Øvre transport polover */}
-          <Arrow d="M 280 75 L 720 75" marker={m.warm} color={C.warm} width={3.6} />
-          <L x="500" y="62" fill={C.warm} size={13} weight={800} anchor="middle">
-            Tørr luft strømmer polover i 12–16 km høyde →
+          {/* Øvre transport polover, etter skytoppen */}
+          <Arrow d="M 360 78 L 720 78" marker={m.warm} color={C.warm} width={3.6} />
+          <L x="540" y="64" fill={C.warm} size={13} weight={800} anchor="middle">
+            Tørr luft strømmer polover i 12–16 km høyde
           </L>
 
           {/* Nedsynking ved 30°N */}
@@ -677,12 +677,12 @@ export function HadleyCloseupDiagram() {
           {/* Passatvinden ved bakken */}
           <Arrow d="M 680 305 L 280 305" marker={m.teal} color={C.teal} width={3.8} />
           <L x="480" y="292" fill={C.teal} size={14} weight={900} anchor="middle">
-            ← Nordøstpassaten (suges tilbake mot ITCZ over havet)
+            Nordøstpassaten strømmer tilbake mot ITCZ over havet
           </L>
 
           {/* Etiketter nederst */}
           <L x="160" y="398" fill={C.low} size={13} weight={800} anchor="middle">
-            Ekvator (0°) · Doldrums (Stillebelte)
+            Ekvator (0°) · stillebeltet
           </L>
           <L x="760" y="398" fill={C.teal} size={13} weight={800} anchor="middle">
             30°N · Hestebreddegradene (Subtropisk høytrykk)
@@ -704,7 +704,7 @@ export function SurfaceWindsDiagram() {
     <Diagram
       title="De globale overflatevindene på nordlig halvkule"
       heading="De tre vindbeltene ved bakken: Passater, vestavinder og polare østavinder"
-      caption="Vindene ved bakken drives av trykkgradienten mellom de globale trykkbeltene, men avbøyes til høyre av Corioliskraften på den roterende jorda: 1) Nordøstpassaten (0°–30°N): Lufta trekkes sørover fra høytrykket ved 30° mot ITCZ, men avbøyes mot høyre og blåser jevnt fra nordøst mot sørvest. 2) Vestavindsbeltet (30°–60°N): Lufta trekkes nordover mot lavtrykkene ved polarfronten og avbøyes kraftig mot høyre, slik at den blåser fra sørvest mot nordøst (dette beltet treffer Norge og bringer mild atlanterhavsluft). 3) Polare østavinder (60°–90°N): Iskald arktisk luft strømmer sørover fra polarhøytrykket og avbøyes mot vest (blåser fra øst mot vest). Husk den gylne meteorologiske regelen: Vinden har alltid navn etter retningen den kommer fra."
+      caption="Vindene ved bakken drives av trykkgradienten mellom de globale trykkbeltene. Corioliseffekten avbøyer vinden til høyre på den nordlige halvkulen. 1) Nordøstpassaten (0°–30°N): Lufta trekkes sørover fra høytrykket ved 30° mot den intertropiske konvergenssonen (ITCZ), avbøyes mot høyre og blåser fra nordøst mot sørvest. 2) Vestavindsbeltet (30°–60°N): Lufta trekkes nordover mot lavtrykkene ved polarfronten og avbøyes mot høyre, slik at den blåser fra sørvest mot nordøst. Dette beltet treffer Norge og fører med seg mild atlanterhavsluft. 3) Polare østavinder (60°–90°N): Kald arktisk luft strømmer sørover fra polarhøytrykket og avbøyes mot vest, så vinden kommer fra øst. Vinden har navn etter retningen den kommer fra."
       viewBox="0 0 940 480"
       wide
     >
@@ -730,20 +730,20 @@ export function SurfaceWindsDiagram() {
             {/* BREDDEGRADSELLIPSER */}
             {/* 0° Ekvator */}
             <ellipse cx="240" cy="200" rx="160" ry="40" fill="none" stroke="#f59e0b" strokeWidth="2" strokeDasharray="5 3" />
-            <L x="410" y="196" fill="#fef08a" size={12} weight={800}>
+            <L x="408" y="214" fill="#fef08a" size={12} weight={800}>
               0° ITCZ (L)
             </L>
 
             {/* 30°N Subtropisk høytrykk */}
             <ellipse cx="240" cy="140" rx="142" ry="32" fill="none" stroke={C.teal} strokeWidth="1.8" strokeDasharray="4 2" />
-            <L x="390" y="136" fill={C.teal} size={12} weight={800}>
-              30°N Hestebreddegradene (H)
+            <L x="392" y="128" fill={C.teal} size={12} weight={800}>
+              30°N (H)
             </L>
 
             {/* 60°N Polarfronten */}
             <ellipse cx="240" cy="88" rx="105" ry="22" fill="none" stroke={C.low} strokeWidth="1.8" strokeDasharray="4 2" />
-            <L x="355" y="84" fill={C.low} size={12} weight={800}>
-              60°N Polarfronten (L)
+            <L x="352" y="78" fill={C.low} size={12} weight={800}>
+              60°N (L)
             </L>
 
             {/* 90°N Nordpolen */}
@@ -768,24 +768,24 @@ export function SurfaceWindsDiagram() {
             {/* 1. POLARE ØSTAVINDER (60°–90°N): Blåser fra nordøst mot sørvest */}
             <Arrow d="M 285 55 Q 260 70 230 78" marker={m.cold} color={C.cold} width={3.2} />
             <Arrow d="M 220 50 Q 195 65 170 75" marker={m.cold} color={C.cold} width={3.2} />
-            <L x="175" y="60" fill={C.cold} size={11.5} weight={800}>
-              Polare østavinder ↙
+            <L x="-70" y="42" fill={C.cold} size={12} weight={800}>
+              Polare østavinder
             </L>
 
             {/* 2. VESTAVINDSBELTET (30°–60°N): Blåser fra sørvest mot nordøst (treffer Norge!) */}
             <Arrow d="M 180 145 Q 210 115 245 92" marker={m.warm} color={C.warm} width={4} />
             <Arrow d="M 250 148 Q 280 120 315 95" marker={m.warm} color={C.warm} width={4} />
             <Arrow d="M 130 140 Q 155 115 185 98" marker={m.warm} color={C.warm} width={3.6} />
-            <L x="290" y="118" fill={C.warm} size={13} weight={900}>
-              Vestavindsbeltet (↗ mot Norge)
+            <L x="-70" y="168" fill={C.warm} size={12} weight={800}>
+              Vestavindsbeltet
             </L>
 
             {/* 3. NORDØSTPASSATEN (0°–30°N): Blåser fra nordøst mot sørvest */}
             <Arrow d="M 330 148 Q 290 170 250 195" marker={m.teal} color={C.teal} width={3.6} />
             <Arrow d="M 240 148 Q 200 170 160 195" marker={m.teal} color={C.teal} width={3.6} />
             <Arrow d="M 160 148 Q 120 170 90 195" marker={m.teal} color={C.teal} width={3.6} />
-            <L x="270" y="172" fill={C.teal} size={13} weight={800}>
-              Nordøstpassaten ↙
+            <L x="-70" y="268" fill={C.teal} size={12} weight={800}>
+              Nordøstpassaten
             </L>
           </g>
 
@@ -825,15 +825,18 @@ export function SurfaceWindsDiagram() {
               Kommer fra nordøst mot ITCZ.
             </L>
 
-            <L x="16" y="218" fill="#a5f3fc" size={11} weight={700}>
-              Coriolis avbøyer alltid til høyre.
+            <L x="16" y="210" fill="#a5f3fc" size={11} weight={700}>
+              Corioliseffekten avbøyer til høyre
+            </L>
+            <L x="16" y="226" fill="#a5f3fc" size={11} weight={700}>
+              på den nordlige halvkulen.
             </L>
           </g>
 
           {/* OPPGAVESAMMENDRAG NEDERST */}
           <rect x="45" y="405" width="850" height="36" rx="6" fill="#0d1822" stroke="#1e293b" strokeWidth="1.2" />
           <L x="470" y="427" fill={C.sand} size={12} weight={700} anchor="middle">
-            Globusperspektiv: Fra 30°N trekkes lufta mot både 0° og 60°N. Coriolis avbøyer begge til høyre, og skaper motsatte vindretninger.
+            Fra 30°N trekkes lufta mot både 0° og 60°N. Corioliseffekten avbøyer begge til høyre på den nordlige halvkulen, og vindene får motsatt retning.
           </L>
         </>
       )}
@@ -868,8 +871,8 @@ export function GlobalClimateZonesDiagram({ geografi = false }: { geografi?: boo
   return (
     <Diagram
       title="Globale klimasoner og vegetasjonsbelter"
-      heading="Klimabeltene: Cellenes opp- og nedsynking skrevet på jordoverflaten"
-      caption="De globale klimabeltene og økosystemene er en direkte konsekvens av hvor i cellene lufta stiger eller synker: 1) Ved ITCZ (0°) tvinges lufta opp: Voldsom nedbør året rundt gir grobunn for de frodige tropiske regnskogene (Amazonas, Kongo, Indonesia). 2) På 10°–20° breddegrad skifter årstidene mellom tørke og regn i takt med ITCZs vandring, noe som skaper savannen. 3) Ved 30° breddegrad synker lufta: Skyer fordamper, og vi får jordas mektigste ørkener (Sahara, Kalahari). 4) På 45°–60° ligger vestavindsbeltet med hyppige lavtrykk og frontnedbør, som gir tempererte løvskoger og boreal barskog (taiga). 5) Over polene synker iskald luft i polarhøytrykket og danner tørr, frossen tundra og polarørken."
+      heading="Klimabeltene: der lufta stiger eller synker"
+      caption="Klimabeltene følger i grove trekk der lufta i gjennomsnitt stiger eller synker. 1) Ved den intertropiske konvergenssonen (ITCZ, 0°) stiger lufta. Mye nedbør gir tropisk regnskog, som i Amazonas, Kongo og Indonesia. 2) På 10°–20° bredde skifter årstidene mellom tørke og regn når konvergenssonen flytter seg, og det gir savanne. 3) Ved 30° synker lufta, skyene løses opp, og de store ørkenene ligger her, blant annet Sahara og Kalahari. 4) På 45°–60° ligger vestavindsbeltet med hyppige lavtrykk og frontnedbør, som gir temperert løvskog og boreal barskog (taiga). 5) Over polene synker kald luft i polarhøytrykket, og landskapet er tørr tundra og polarørken."
       viewBox="0 0 940 460"
       wide
     >
@@ -883,7 +886,7 @@ export function GlobalClimateZonesDiagram({ geografi = false }: { geografi?: boo
               bg: "#0c1a24",
               border: C.cold,
               zone: "Tundra og polarørken (65°–90°N)",
-              mech: "Synkende kaldluft i Polarcellen · Ekstremt tørt og kaldt (&lt; 200 mm/år)",
+              mech: "Synkende kaldluft i polarcellen · svært tørt og kaldt (under 200 mm/år)",
               veg: "Lav, mose, permafrost, isbreer (Svalbard, Grønland)",
               icon: "❄️",
             },
@@ -892,7 +895,7 @@ export function GlobalClimateZonesDiagram({ geografi = false }: { geografi?: boo
               h: 60,
               bg: "#142820",
               border: "#22c55e",
-              zone: "Boreal barskog (Taiga) og Temperert lauvskog (45°–65°N)",
+              zone: "Boreal barskog (taiga) og temperert løvskog (45°–65°N)",
               mech: "Stigende luft ved polarfronten og fuktig vestavindsbelte (mye regn)",
               veg: "Gran, furu, bjørk, eik · Rik skog (Norge, Canada, Sibir)",
               icon: "🌲",
@@ -923,7 +926,7 @@ export function GlobalClimateZonesDiagram({ geografi = false }: { geografi?: boo
               bg: "#06301d",
               border: C.teal,
               zone: "Tropisk regnskog (0°–10°N/S)",
-              mech: "Maksimal konvektiv oppdrift ved ITCZ · Daglige kraftige regnskyll",
+              mech: "Kraftig oppdrift ved ITCZ · hyppige byger og mye regn",
               veg: "Eviggrønn urskog, enormt artsmangfold (Amazonas, Kongo)",
               icon: "🌴",
             },
@@ -963,7 +966,7 @@ export function GlobalClimateZonesDiagram({ geografi = false }: { geografi?: boo
             strokeWidth="1.4"
           />
           <L x="470" y="408" fill={C.fg} size={12.5} weight={700} anchor="middle">
-            Den gylne huskeregelen for geofagelever:
+            Huskeregel:
           </L>
           <L x="470" y="426" fill={C.sand} size={12} weight={800} anchor="middle">
             Der lufta i gjennomsnitt stiger (0° og 60°N), blir det skyer og frodig liv. Der den synker (30° og 90°N), tørker landskapet ut.
@@ -984,7 +987,7 @@ export function PolarFrontNorwayDiagram() {
     <Diagram
       title="Polarfronten og været i Norge"
       heading="Polarfronten: Der kald arktisk luft møter fuktig atlanterhavsluft"
-      caption="Ved ca. 60°N kolliderer to fundamentalt forskjellige luftmasser: Den kalde, tunge polarlufta fra Arktis og den milde, fuktige lufta fra Atlanterhavet. Grenseflaten kalles polarfronten. Temperatur- og tetthetskontrasten gjør fronten ustabil, og det oppstår bølger der ekstratropiske lavtrykk (sykloner) fødes på løpende bånd. Vestavindsbeltet styrer disse lavtrykkene rett mot Norge. Når den fuktige vestavinden treffer kysten, tvinges den til værs over Langfjella: Vestlandet får mye orografisk nedbør (luvside), mens indre dalfører som Ottadalen og Gudbrandsdalen havner i regnskygge (leside), stedvis under 400 mm i året."
+      caption="Ved ca. 60°N møtes kald polarluft fra Arktis og mild, fuktig luft fra Atlanterhavet. Grenseflaten kalles polarfronten. Temperatur- og tetthetsforskjellen gjør fronten ustabil, og det dannes bølger der ekstratropiske lavtrykk utvikler seg. Vestavindsbeltet fører lavtrykkene mot Norge. Når den fuktige vestavinden treffer kysten, tvinges den til værs over Langfjella. Vestlandet får mye orografisk nedbør på luvsiden, mens indre dalfører som Ottadalen og Gudbrandsdalen ligger i regnskygge på lesiden, stedvis under 400 mm i året. Kartet til venstre viser fronten. Snittet til høyre viser fjellet."
       viewBox="0 0 940 430"
       wide
     >
@@ -1002,95 +1005,101 @@ export function PolarFrontNorwayDiagram() {
             </linearGradient>
           </defs>
 
-          {/* Bakgrunnsfelt: Nord for fronten = Kald polarluft */}
-          <path d="M 40 40 H 900 V 210 Q 550 160 40 210 Z" fill="url(#front-polar-air)" />
-          <L x="80" y="75" fill={C.cold} size={15} weight={800}>
+          {/* Kart: polarfronten over Nord-Atlanteren og Norge */}
+          <rect x="36" y="36" width="600" height="328" rx="8" fill="#0b141c" stroke="#334155" strokeWidth="1.4" />
+          <path d="M 48 48 H 624 V 200 Q 400 160 48 200 Z" fill="url(#front-polar-air)" />
+          <L x="64" y="78" fill={C.cold} size={14} weight={800}>
             Kald arktisk polarluft (fra nord)
           </L>
-          <L x="80" y="95" fill={C.muted} size={11.5}>
-            Tung, tørr luft føres sørover av polare østavinder
+          <L x="64" y="98" fill={C.muted} size={12}>
+            Kald luft føres sørover
           </L>
 
-          {/* Sør for fronten = Mild subtropisk atlanterhavsluft */}
-          <path d="M 40 210 Q 550 160 900 210 V 380 H 40 Z" fill="url(#front-warm-air)" />
-          <L x="80" y="320" fill={C.warm} size={15} weight={800}>
-            Mild, fuktig atlanterhavsluft (fra sørvest)
+          <path d="M 48 200 Q 400 160 624 200 V 352 H 48 Z" fill="url(#front-warm-air)" />
+          <L x="64" y="318" fill={C.warm} size={14} weight={800}>
+            Mild, fuktig atlanterhavsluft
           </L>
-          <L x="80" y="340" fill={C.muted} size={11.5}>
-            Varm luft føres nordover av vestavindsbeltet
+          <L x="64" y="338" fill={C.muted} size={12}>
+            Føres nordøstover av vestavindsbeltet
           </L>
 
-          {/* POLARFRONTEN MED REALISTISK BØLGEFORM */}
           <path
-            d="M 40 210 Q 220 180 380 230 Q 520 280 640 180 Q 740 120 900 190"
+            d="M 48 200 Q 180 175 300 220 Q 420 265 520 185 Q 580 145 624 175"
             fill="none"
             stroke="#e2e8f0"
             strokeWidth="3.2"
           />
 
-          {/* KALDFRONT-KILER (BLÅ TREKANTER) langs fronten */}
-          <polygon points="260,195 272,175 284,198" fill="#38bdf8" />
-          <polygon points="340,212 352,192 364,215" fill="#38bdf8" />
-          <polygon points="450,255 462,235 474,258" fill="#38bdf8" />
+          <polygon points="200,188 212,168 224,191" fill="#38bdf8" />
+          <polygon points="270,208 282,188 294,211" fill="#38bdf8" />
+          <polygon points="360,248 372,228 384,251" fill="#38bdf8" />
 
-          {/* VARMFRONT-BUER (RØDE HALVSIRKLER) */}
-          <path d="M 680 160 A 10 10 0 0 1 700 150" fill="#ef4444" stroke="#ef4444" strokeWidth="2" />
-          <path d="M 760 135 A 10 10 0 0 1 780 130" fill="#ef4444" stroke="#ef4444" strokeWidth="2" />
+          <path d="M 530 168 A 10 10 0 0 1 550 158" fill="#ef4444" stroke="#ef4444" strokeWidth="2" />
+          <path d="M 575 150 A 10 10 0 0 1 595 142" fill="#ef4444" stroke="#ef4444" strokeWidth="2" />
 
-          {/* LAVTRYKKSSENTER (SYKLON) I BØLGETOPPEN */}
-          <circle cx="580" cy="190" r="28" fill="#450a0a" stroke={C.low} strokeWidth="2.5" />
-          <L x="580" y="198" fill={C.low} size={22} weight={900} anchor="middle">
+          <circle cx="470" cy="188" r="26" fill="#450a0a" stroke={C.low} strokeWidth="2.5" />
+          <L x="470" y="196" fill={C.low} size={22} weight={900} anchor="middle">
             L
           </L>
-          <L x="580" y="235" fill={C.low} size={12} weight={800} anchor="middle">
+          <L x="470" y="232" fill={C.low} size={12} weight={800} anchor="middle">
             Lavtrykk under utvikling
           </L>
 
-          {/* Vestavindspil som styrer lavtrykkene mot Norge */}
-          <Arrow d="M 280 280 L 530 205" marker={m.warm} color={C.warm} width={3.6} />
-          <L x="390" y="270" fill={C.warm} size={13} weight={800}>
-            Vestavinden fører lavtrykkene mot Norge ↗
+          <Arrow d="M 180 275 L 400 210" marker={m.warm} color={C.warm} width={3.4} />
+          <L x="168" y="292" fill={C.warm} size={13} weight={800}>
+            Vestavinden fører lavtrykkene mot Norge
+          </L>
+          <L x="548" y="128" fill="#86efac" size={13} weight={800}>
+            Norge
           </L>
 
-          {/* LANGFJELLA TERRENGSNITT PÅ HØYRE SIDE */}
-          <g transform="translate(680, 150)">
-            {/* Fjellprofil */}
+          {/* Fjellsnitt, skilt fra kartet */}
+          <g transform="translate(656, 36)">
+            <rect x="0" y="0" width="248" height="328" rx="8" fill="#101820" stroke="#c9b896" strokeWidth="1.6" />
+            <L x="124" y="28" fill={C.sand} size={13} weight={800} anchor="middle">
+              Tverrsnitt over Langfjella
+            </L>
+            <L x="124" y="48" fill={C.muted} size={12} anchor="middle">
+              Vestlandet til venstre, innlandet til høyre
+            </L>
             <path
-              d="M 50 170 L 100 60 L 150 170 Z"
+              d="M 48 250 L 124 110 L 200 250 Z"
               fill="#223328"
               stroke="#334155"
               strokeWidth="2"
             />
-            {/* Snøtopp på fjellet */}
-            <polygon points="90,82 100,60 110,82" fill="#ffffff" />
-            <L x="100" y="195" fill={C.fg} size={13} weight={800} anchor="middle">
+            <polygon points="112,132 124,110 136,132" fill="#ffffff" />
+            <L x="124" y="274" fill={C.fg} size={13} weight={800} anchor="middle">
               Langfjella
             </L>
 
-            {/* Loside (Vestlandet - vest for Langfjella) */}
-            <L x="35" y="110" fill="#7dd3fc" size={13} weight={800} anchor="end">
-              Vestlandet: Loside 🌧️
+            <L x="18" y="168" fill="#7dd3fc" size={13} weight={800}>
+              Luvside
             </L>
-            <L x="35" y="128" fill={C.muted} size={10.5} anchor="end">
-              Orografisk regn (&gt; 2500 mm)
+            <L x="18" y="186" fill={C.muted} size={12}>
+              Vestlandet
             </L>
-            {/* Regndråper på losiden */}
-            <line x1="40" y1="135" x2="35" y2="155" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 2" />
-            <line x1="55" y1="135" x2="50" y2="155" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 2" />
+            <L x="18" y="204" fill={C.muted} size={12}>
+              over 2500 mm
+            </L>
+            <line x1="36" y1="214" x2="30" y2="236" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 2" />
+            <line x1="52" y1="214" x2="46" y2="236" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 2" />
 
-            {/* Leside (indre dalfører øst for Langfjella) */}
-            <L x="100" y="110" fill={C.warm} size={13} weight={800}>
-              Indre dalfører: Leside ☀️
+            <L x="148" y="168" fill={C.warm} size={13} weight={800}>
+              Leside
             </L>
-            <L x="100" y="128" fill={C.muted} size={10.5}>
-              Regnskygge, stedvis &lt; 400 mm
+            <L x="148" y="186" fill={C.muted} size={12}>
+              Indre daler
+            </L>
+            <L x="148" y="204" fill={C.muted} size={12}>
+              under 400 mm
             </L>
           </g>
 
           {/* Forklaringsbunn */}
-          <rect x="40" y="375" width="860" height="42" rx="6" fill="#0f1722" stroke="#1e293b" strokeWidth="1.2" />
-          <L x="470" y="401" fill={C.sand} size={12} weight={700} anchor="middle">
-            Polarfronten er en kollisjonssone mellom varm og kald luft. Norge ligger i vestavindsbeltet, der frontnedbør og lavtrykk er vanlige.
+          <rect x="36" y="376" width="868" height="42" rx="6" fill="#0f1722" stroke="#1e293b" strokeWidth="1.2" />
+          <L x="470" y="402" fill={C.sand} size={12} weight={700} anchor="middle">
+            Polarfronten er møtet mellom varm og kald luft. Norge ligger i vestavindsbeltet, der frontnedbør og lavtrykk er vanlige.
           </L>
         </>
       )}

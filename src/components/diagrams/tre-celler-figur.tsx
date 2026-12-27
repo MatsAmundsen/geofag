@@ -301,7 +301,7 @@ function Steg1({ synlig, sek, m }: { synlig: number; sek: number; m: M }) {
         <text x={X0 - 48} y={210} textAnchor="middle" fontSize={12} fontWeight={800} fill="#fca5a5">
           oppdrift
         </text>
-        <text x={620} y={98} textAnchor="middle" fontSize={12} fontWeight={800} fill={F.varm}>
+        <text x={500} y={62} textAnchor="middle" fontSize={12} fontWeight={800} fill={F.varm}>
           øvre strøm hele veien til polen
         </text>
         <text x={480} y={BAKKE - 22} textAnchor="middle" fontSize={12} fontWeight={800} fill={F.teal}>
@@ -733,7 +733,7 @@ function Steg5({ synlig, sek, m }: { synlig: number; sek: number; m: M }) {
           ← østavind
         </text>
         <text x={940} y={28} textAnchor="end" fontSize={11} fontWeight={600} fill={F.dempet}>
-          STJ/PFJ = jet i tropopausebrudd
+          STJ og PFJ er jetstrømmer i tropopausebrudd
         </text>
       </HoldTekst>
     </g>
@@ -743,22 +743,22 @@ function Steg5({ synlig, sek, m }: { synlig: number; sek: number; m: M }) {
 const def: Def<Bilde> = {
   id: "tre-celler-figur",
   tekst: {
-    heading: "Fra én celle til tre · nordlig halvkuletverrsnitt",
+    heading: "Fra én celle til tre · tverrsnitt av den nordlige halvkulen",
     title:
-      "Fem steg. Steg 1: Hadleys ene celle uten rotasjon. Steg 2: Coriolis dreier øvre strøm østover i høyden — lufta hoper seg opp nær 30° og synker. Steg 3: Hadley-cellen med ITCZ, subsidens og nordøstpassat. Steg 4: Ferrel (indirekte) og Polar (direkte). Steg 5: hele systemet med trykkbelter og STJ/PFJ. Kun nordlig halvkuletverrsnitt. Ingen hastighets- eller temperatur-tall.",
+      "Fem steg. Steg 1: Hadleys ene celle uten rotasjon. Steg 2: Corioliseffekten dreier den øvre strømmen østover i høyden, lufta hoper seg opp nær 30° og synker. Steg 3: Hadley-cellen med den intertropiske konvergenssonen (ITCZ), subsidens og nordøstpassat. Steg 4: Ferrel-cellen (indirekte) og polarcellen (direkte). Steg 5: hele systemet med trykkbelter, den subtropiske jetstrømmen (STJ) og polarfrontjeten (PFJ). Tverrsnitt av den nordlige halvkulen.",
     caption:
-      "Skjematisk tverrsnitt · nordlig halvkuletverrsnitt. Hadley og Polar er termisk direkte; Ferrel er indirekte (virvler). Ingen nye tall. STJ/PFJ er jetkjerner i tropopausebrudd — full jetforklaring i jetkapitlet. «Vestavind» er overflatevind 30°–60°N.",
+      "Skjematisk tverrsnitt av den nordlige halvkulen. Hadley-cellen og polarcellen er termisk direkte. Ferrel-cellen er indirekte og drives av vandrende lavtrykk og høytrykk. ITCZ er den intertropiske konvergenssonen ved ekvator. STJ er den subtropiske jetstrømmen nær 30°, og PFJ er polarfrontjeten nær 60°. Vestavind her betyr overflatevind mellom 30° og 60° nord.",
   },
   faser: ["Én celle", "Coriolis bryter", "Hadley-cellen", "Ferrel og Polar", "Hele systemet"],
   status: [
     "Varm luft stiger ved ekvator, går mot polen i høyden, synker, og vender tilbake langs bakken.",
     "Luft mot polen i høyden dreies østover av Coriolis (vestlig strøm). Den hoper seg opp nær 30° og synker — én sløyfe til polen går ikke.",
-    "Passatene møtes i ITCZ → opp og regn. I høyden går tørr luft mot 30°, synker (subsidens) og gir subtropisk høytrykk og ørken.",
+    "Passatene møtes i den intertropiske konvergenssonen (ITCZ). Lufta stiger og gir regn. I høyden går tørr luft mot 30°, synker og gir subtropisk høytrykk og ørken.",
     "Ferrel (30°–60°) er indirekte og drives av virvler. Polar (60°–90°) er direkte: kald luft synker over polen.",
     "Luft stiger ved 0° og nær 60°, synker nær 30° og over polen. Trykkbeltene og overflatevindene følger cellene.",
   ],
   bilder: [
-    { s1: 0, s2: 0, s3: 0, s4: 0, s5: 0 },
+    { s1: 1, s2: 0, s3: 0, s4: 0, s5: 0 },
     { s1: 1, s2: 0, s3: 0, s4: 0, s5: 0 },
     { s1: 0, s2: 1, s3: 0, s4: 0, s5: 0 },
     { s1: 0, s2: 0, s3: 1, s4: 0, s5: 0 },
@@ -798,7 +798,7 @@ const def: Def<Bilde> = {
     [
       { text: "0° ekvator", x: X0, y: 508, anchor: "middle", color: F.varm, weight: 800, size: 12, badge: [55, 508] },
       { text: "30°N", x: X30, y: 508, anchor: "middle", color: SAND, weight: 800, size: 12, badge: [X30 - 45, 508] },
-      { text: "ITCZ (L)", x: X0 + 15, y: 468, anchor: "middle", color: LOW, weight: 800, size: 12, badge: [55, 468] },
+      { text: "ITCZ, konvergenssonen (L)", x: X0 + 15, y: 468, anchor: "middle", color: LOW, weight: 800, size: 12, badge: [55, 468] },
       { text: "hestebreddegradene (H)", x: X30, y: 468, anchor: "middle", color: F.teal, weight: 800, size: 12, badge: [X30 + 90, 468] },
       { text: "nordøstpassaten", x: 230, y: BAKKE - 36, anchor: "middle", color: F.teal, weight: 900, size: 12, badge: [200, BAKKE + 35] },
       { text: "subsidens", x: X30 + 70, y: 210, color: SAND, weight: 800, size: 12, badge: [X30 + 100, 180] },
@@ -828,8 +828,8 @@ const def: Def<Bilde> = {
       { text: "Ferrel", x: 480, y: 250, anchor: "middle", color: SAND, weight: 900, size: 13, badge: [480, 230] },
       { text: "Polar", x: 720, y: 250, anchor: "middle", color: F.kald, weight: 900, size: 13, badge: [780, 230] },
       /* STJ/PFJ: badge + at klar over tropopause/strøm */
-      { text: "STJ", x: X30, y: 36, anchor: "middle", color: SAND, weight: 800, size: 11, at: [X30, 72], badge: [X30 - 90, 28] },
-      { text: "PFJ", x: X60, y: 48, anchor: "middle", color: LOW, weight: 800, size: 11, at: [X60, 88], badge: [X60 + 90, 36] },
+      { text: "STJ, subtropisk jet", x: X30, y: 36, anchor: "middle", color: SAND, weight: 800, size: 11, at: [X30, 72], badge: [X30 - 90, 28] },
+      { text: "PFJ, polarfrontjet", x: X60, y: 48, anchor: "middle", color: LOW, weight: 800, size: 11, at: [X60, 88], badge: [X60 + 90, 36] },
       { text: "tropopause faller mot polen", x: 160, y: 42, anchor: "start", color: "#7dd3fc", weight: 700, size: 11, badge: [100, 28] },
     ],
   ] as Lab[][],
@@ -839,7 +839,7 @@ const def: Def<Bilde> = {
     { text: "passat / retur", color: F.teal, kind: "line" },
     { text: "polar / kald", color: F.kald, kind: "line" },
   ],
-  notes: ["Nordlig halvkuletverrsnitt · skjematisk", "Ingen hastighets- eller temperatur-tall"],
+  notes: ["Tverrsnitt av den nordlige halvkulen, skjematisk"],
   viewBox: VB,
   tegn: (s, { m, sek }) => {
     const mm: M = { ...m, sand: "tc-sand", low: "tc-low", mute: "tc-mute" };

@@ -35,17 +35,17 @@ AtmosphericColumn
 
 Lufta i atmosfæren er hele tiden i bevegelse, også opp og ned. Det er denne loddrette bevegelsen som skaper høytrykk og lavtrykk.
 
-I et **lavtrykk (L)** stiger lufta. Når luft stiger opp fra et område, presser mindre luft ned på bakken der, og trykket blir lavere enn i områdene rundt. Luft fra omgivelsene strømmer da inn langs bakken og fyller på. Den stigende lufta avkjøles, og det dannes skyer og ofte nedbør. På den nordlige halvkule roterer lufta mot klokka rundt et lavtrykk. Et lavtrykk kalles derfor også en syklon.
+I et **lavtrykk (L)** stiger lufta. Når luft stiger opp fra et område, presser mindre luft ned på bakken der, og trykket blir lavere enn i områdene rundt. Luft fra omgivelsene strømmer da inn langs bakken og fyller på. Den stigende lufta avkjøles, og det dannes skyer og ofte nedbør. På den nordlige halvkulen roterer lufta mot klokka rundt et lavtrykk. Et lavtrykk kalles derfor også en syklon.
 
-I et **høytrykk (H)** synker lufta. Det samler seg mer luft over bakken, og trykket blir høyere enn i områdene rundt. Langs bakken strømmer lufta ut til sidene. Den synkende lufta varmes opp, skyene løses opp, og været blir stabilt og ofte klart. På den nordlige halvkule roterer lufta med klokka rundt et høytrykk. Et høytrykk kalles derfor også en antisyklon.
+I et **høytrykk (H)** synker lufta. Det samler seg mer luft over bakken, og trykket blir høyere enn i områdene rundt. Langs bakken strømmer lufta ut til sidene. Den synkende lufta varmes opp, skyene løses opp, og været blir stabilt og ofte klart. På den nordlige halvkulen roterer lufta med klokka rundt et høytrykk. Et høytrykk kalles derfor også en antisyklon.
 
-Vind er luft som strømmer fra høyt mot lavt trykk, og jo større trykkforskjellen er, desto sterkere blir vinden. Jordrotasjonen bøyer av vinden, så den blåser ikke rett inn i lavtrykket, men skrått inn og rundt det. Mellom et høytrykk og et lavtrykk går det dermed en sammenhengende strøm av luft: ned i høytrykket, ut langs bakken, inn i lavtrykket, opp, og tilbake i høyden.
+Vind er luft som strømmer fra høyt mot lavt trykk, og jo større trykkforskjellen er, desto sterkere blir vinden. Jordrotasjonen bøyer av vinden, så den blåser ikke rett inn i lavtrykket, men skrått inn og rundt det. Denne avbøyningen kalles corioliseffekten: fordi jorda roterer, bøyer vinden av mot høyre på den nordlige halvkulen. Mellom et høytrykk og et lavtrykk går det dermed en sammenhengende strøm av luft: ned i høytrykket, ut langs bakken, inn i lavtrykket, opp, og tilbake i høyden.
 
 | | Lavtrykk (L) | Høytrykk (H) |
 |---|---|---|
 | Lufta | stiger | synker |
 | Ved bakken | strømmer inn (konvergens) | strømmer ut (divergens) |
-| Rotasjon på nordlig halvkule | mot klokka (syklon) | med klokka (antisyklon) |
+| Rotasjon på den nordlige halvkulen | mot klokka (syklon) | med klokka (antisyklon) |
 | Typisk vær | skyer, nedbør og vind | oppholdsvær, ofte klart og stabilt |
 
 ## Høytrykk og lavtrykk er relative begreper

@@ -59,9 +59,11 @@ export function ScrollFrame({
           Sveip →
         </p>
       ) : null}
-      <span id={hintId} className="sr-only">
-        {axis === "y" ? "Rull med piltastene." : "Rull sideveis med piltastene."}
-      </span>
+      {overflowing ? (
+        <span id={hintId} className="sr-only">
+          {axis === "y" ? "Rull med piltastene." : "Rull sideveis med piltastene."}
+        </span>
+      ) : null}
       <div
         ref={scrollerRef}
         className={cn("scroll-frame__scroller", frameClassName)}

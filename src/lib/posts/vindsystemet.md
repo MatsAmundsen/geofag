@@ -70,7 +70,7 @@ TermiskDirekteForklaring
 TreCellerFigur
 ```
 
-Stegfiguren går fra Hadleys ene celle til tre celler på nordlig halvkuletverrsnitt: lufta stiger ved ekvator og nær 60°, og synker nær 30° og over polen.
+Stegfiguren går fra Hadleys ene celle til tre celler i et tverrsnitt av den nordlige halvkulen: lufta stiger ved ekvator og nær 60°, og synker nær 30° og over polen. ITCZ er den intertropiske konvergenssonen. STJ er den subtropiske jetstrømmen, og PFJ er polarfrontjeten.
 
 ```widget
 SjekkVindsystemet1
@@ -122,21 +122,21 @@ Lufta som sank nær 30°, må strømme bort langs bakken. Noe går mot ekvator, 
 
 ### Passatvindene
 
-Fra høytrykket nær 30° inn mot konvergenssonen. På den nordlige halvkule er den framherskende retningen nordøst. På den sørlige halvkule er den sørøst (Store norske leksikon, u.å.-c; NOAA, u.å.-a). I januar dekker nordøstpassaten mesteparten av beltet fra om lag 0° til 30° nord. I juli ligger beltet lenger nord (Store norske leksikon, u.å.-c).
+Fra høytrykket nær 30° inn mot konvergenssonen. På den nordlige halvkulen er den framherskende retningen nordøst. På den sørlige halvkulen er den sørøst (Store norske leksikon, u.å.-c; NOAA, u.å.-a). I januar dekker nordøstpassaten mesteparten av beltet fra om lag 0° til 30° nord. I juli ligger beltet lenger nord (Store norske leksikon, u.å.-c).
 
 ### Vestavindsbeltet
 
-Fra om lag 30° mot lavtrykket nær 50–60°. På den nordlige halvkule dreies lufta mot høyre, så vinden kommer fra vest og går mot øst. Norge ligger i dette beltet. Ferrel-cellen er termisk indirekte. Den drives ikke av oppvarming, men holdes i gang av de vandrende lavtrykkene og høytrykkene ved midlere breddegrader. Vestavinden ved bakken kommer av at corioliseffekten dreier lufta som strømmer mot polen (NOAA, u.å.-a; American Meteorological Society [AMS], u.å.).
+Fra om lag 30° mot lavtrykket nær 50–60°. På den nordlige halvkulen dreies lufta mot høyre, så vinden kommer fra vest og går mot øst. Norge ligger i dette beltet. Ferrel-cellen er termisk indirekte. Den drives ikke av oppvarming, men holdes i gang av de vandrende lavtrykkene og høytrykkene ved midlere breddegrader. Vestavinden ved bakken kommer av at corioliseffekten dreier lufta som strømmer mot polen (NOAA, u.å.-a; American Meteorological Society [AMS], u.å.).
 
 ### De polare østavindene
 
-Kald luft synker over polene og strømmer ut langs bakken. På den nordlige halvkule dreies den mot høyre og blir en kald, tørr østavind. Polarhøytrykket er ikke et like fast belte som høytrykket nær 30° (NOAA, u.å.-a).
+Kald luft synker over polene og strømmer ut langs bakken. På den nordlige halvkulen dreies den mot høyre og blir en kald, tørr østavind. Polarhøytrykket er ikke et like fast belte som høytrykket nær 30° (NOAA, u.å.-a).
 
 ```widget
 SurfaceWindsDiagram
 ```
 
-Fra 30° trekkes lufta både mot ekvator og mot 60°. Coriolis dreier begge mot høyre på den nordlige halvkule, så passaten og vestavinden får motsatt retning.
+Fra 30° trekkes lufta både mot ekvator og mot 60°. Corioliseffekten avbøyer til høyre på den nordlige halvkulen, så passaten og vestavinden får motsatt retning.
 
 ```widget
 SjekkVindsystemet3
@@ -166,7 +166,7 @@ VindBelterFoto
 
 ## Polarfronten og været i Norge
 
-Polarfronten er grensen mellom kald luft fra høye breddegrader og varm luft fra subtropene. På den nordlige halvkule ligger den vanligvis mellom 40° og 70°. Den bukter seg mot øst, med varmfront i forkant av bølgen og kaldfront i bakkant. Langs fronten går vandrende lavtrykk, og de gir mye av nedbøren i den tempererte sonen (Store norske leksikon, u.å.-h).
+Polarfronten er grensen mellom kald luft fra høye breddegrader og varm luft fra subtropene. På den nordlige halvkulen ligger den vanligvis mellom 40° og 70°. Den bukter seg mot øst, med varmfront i forkant av bølgen og kaldfront i bakkant. Langs fronten går vandrende lavtrykk, og de gir mye av nedbøren i den tempererte sonen (Store norske leksikon, u.å.-h).
 
 Vestavindsbeltet og de vandrende lavtrykkene hører sammen. Ferrel-cellen er termisk indirekte: den drives ikke av oppvarming ved bakken, men av de samme lavtrykkene og høytrykkene som vandrer langs polarfronten (NOAA, u.å.-a; AMS, u.å.). Vestavinden ved bakken er middelverdien av denne trafikken. Friksjon er ikke drivkraften i Ferrel-cellen. Det er trykk- og temperaturkontrasten langs polarfronten, og den øvre strømmen, som holder systemet i gang.
 

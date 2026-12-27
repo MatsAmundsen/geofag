@@ -12,7 +12,7 @@ export function AtmosphericColumnDiagram() {
     <Diagram
       title="Luftsøylen og trykkfall med høyden"
       heading="Luftsøylen: Lufttrykk er vekten av lufta over deg"
-      caption="Lufttrykket er vekten av hele luftsøylen over et sted. Lufta er tettest nær bakken, fordi de nederste lagene bærer vekten av lufta over. Nær bakken faller trykket med om lag 1 hPa for hver 8. meter. I om lag 5,5 km høyde er trykket ca. 500 hPa, og halvparten av lufta i atmosfæren ligger under denne høyden."
+      caption="Lufttrykket er vekten av hele luftsøylen over et sted, helt opp til verdensrommet. Søylen og lufttrykket fortsetter over tropopausen. Ved havnivå er gjennomsnittet ca. 1013 hPa. Lufta er tettest nær bakken, fordi de nederste lagene bærer vekten av lufta over. Nær bakken faller trykket med om lag 1 hPa for hver 8. meter. I om lag 5,5 km høyde er trykket ca. 500 hPa, og halvparten av lufta i atmosfæren ligger under denne høyden."
       viewBox="-140 0 1070 540"
       wide
       scroll
@@ -86,21 +86,43 @@ export function AtmosphericColumnDiagram() {
               opacity="0.9"
             />
             <line x1="-80" y1="1" x2="-5" y2="1" stroke="#ffffff" strokeWidth="1.8" opacity="0.6" />
-            <L x="65" y="5" fill={C.teal} size={11} weight={700}>
+            <L x="65" y="5" fill={C.teal} size={12} weight={700}>
               Passasjerfly i øvre troposfære
             </L>
           </g>
 
           {/* Fjell-etiketter */}
-          <L x="590" y="112" fill={C.muted} size={10.5} anchor="middle">
+          <L x="590" y="112" fill={C.muted} size={12} anchor="middle">
             Høyfjell
           </L>
-          <L x="460" y="325" fill={C.muted} size={10.5} anchor="middle">
+          <L x="460" y="325" fill={C.muted} size={12} anchor="middle">
             Fjell
           </L>
 
           {/* SELVE LUFTSØYLEN: 1 m² prisme / søyle */}
           <g transform="translate(200, 0)">
+            {/* Søylen fortsetter over tropopausen, mot verdensrommet */}
+            <polygon points="0,28 30,13 130,13 100,28" fill="#38bdf8" opacity="0.12" />
+            <rect
+              x="0"
+              y="28"
+              width="100"
+              height="42"
+              fill="url(#col-column-grad)"
+              opacity="0.45"
+              stroke="#38bdf8"
+              strokeWidth="1.2"
+              strokeDasharray="3 3"
+            />
+            <polygon
+              points="100,28 130,13 130,55 100,70"
+              fill="#1e3a52"
+              opacity="0.32"
+              stroke="#38bdf8"
+              strokeWidth="1"
+              strokeDasharray="3 3"
+            />
+
             {/* 3D toppflate av luftsøylen ved tropopausen */}
             <polygon points="0,70 30,55 130,55 100,70" fill="#38bdf8" opacity="0.35" />
 
@@ -149,17 +171,17 @@ export function AtmosphericColumnDiagram() {
               stroke="#fbbf24"
               strokeWidth="1.8"
             />
-            <L x="50" y="455" fill="#fbbf24" size={12} weight={800} anchor="middle">
+            <L x="50" y="458" fill="#fbbf24" size={13} weight={800} anchor="middle">
               1 m² grunnflate
             </L>
 
             {/* Tyngdekraftvektor som presser hele søylen ned */}
             <Arrow d="M 50 85 L 50 425" marker={m.warm} color={C.warm} width={3.6} />
             <rect x="2" y="232" width="96" height="36" rx="4" fill="#0f172a" opacity="0.9" />
-            <L x="50" y="248" fill={C.warm} size={11} weight={800} anchor="middle">
+            <L x="50" y="248" fill={C.warm} size={13} weight={800} anchor="middle">
               Tyngdekraft
             </L>
-            <L x="50" y="263" fill={C.fg} size={10} anchor="middle">
+            <L x="50" y="264" fill={C.fg} size={12} anchor="middle">
               Lufta har masse
             </L>
           </g>
@@ -167,10 +189,16 @@ export function AtmosphericColumnDiagram() {
           {/* HØYDENIVÅER OG TRYKKSKALA PÅ VENSTRE SIDE */}
           <line x1="180" y1="70" x2="200" y2="70" stroke={C.teal} strokeWidth="2" />
           <line x1="70" y1="70" x2="180" y2="70" stroke={C.teal} strokeDasharray="3 3" opacity="0.7" />
-          <L x="52" y="58" fill={C.teal} size={15} weight={800} anchor="end">
+          <L x="52" y="28" fill={C.muted} size={12} weight={700} anchor="end">
+            Søylen fortsetter oppover
+          </L>
+          <L x="52" y="46" fill={C.muted} size={12} anchor="end">
+            Trykket er vekten av hele søylen
+          </L>
+          <L x="52" y="68" fill={C.teal} size={15} weight={800} anchor="end">
             Tropopausen
           </L>
-          <L x="52" y="80" fill={C.muted} size={12} anchor="end">
+          <L x="52" y="86" fill={C.muted} size={12} anchor="end">
             ca. 8–11 km over Norge
           </L>
 
@@ -188,80 +216,14 @@ export function AtmosphericColumnDiagram() {
 
           <line x1="180" y1="440" x2="200" y2="440" stroke="#38bdf8" strokeWidth="2.4" />
           <L x="52" y="424" fill={C.fg} size={15} weight={800} anchor="end">
-            0 moh. (Havnivå)
+            0 moh. (havnivå)
           </L>
-          <L x="52" y="448" fill="#38bdf8" size={14} weight={800} anchor="end">
+          <L x="52" y="446" fill="#38bdf8" size={15} weight={800} anchor="end">
+            ca. 1013 hPa
+          </L>
+          <L x="52" y="468" fill={C.muted} size={13} anchor="end">
             Lufta er tettest her
           </L>
-          <L x="52" y="470" fill={C.muted} size={12} anchor="end">
-            Gjennomsnitt ved havnivå
-          </L>
-
-          {/* HØYRE SIDE: PEDAGOGISKE FORKLARINGSBOKSER & BAROMETER */}
-          <g transform="translate(560, 180)">
-            <rect
-              x="0"
-              y="0"
-              width="330"
-              height="80"
-              rx="8"
-              fill="#111d27"
-              stroke="#22394d"
-              strokeWidth="1.5"
-            />
-            <L x="16" y="24" fill={C.warm} size={13} weight={800}>
-              Hva er lufttrykk?
-            </L>
-            <L x="16" y="44" fill={C.fg} size={12} weight={700}>
-              Vekten av luftsøylen over stedet.
-            </L>
-            <L x="16" y="62" fill={C.muted} size={11}>
-              Trykket måles i hektopascal (hPa).
-            </L>
-
-            <rect
-              x="0"
-              y="92"
-              width="330"
-              height="96"
-              rx="8"
-              fill="#111d27"
-              stroke="#22394d"
-              strokeWidth="1.5"
-            />
-            <L x="16" y="115" fill={C.teal} size={13} weight={800}>
-              Trykket avtar med høyden
-            </L>
-            <L x="16" y="134" fill={C.fg} size={11.5}>
-              Luft er en gass og kan presses sammen. De
-            </L>
-            <L x="16" y="150" fill={C.fg} size={11.5}>
-              nederste lagene bærer lufta over seg.
-            </L>
-            <L x="16" y="168" fill={C.sand} size={11.5} weight={700}>
-              Nær bakken: om lag 1 hPa per 8 meter.
-            </L>
-
-            <rect
-              x="0"
-              y="200"
-              width="330"
-              height="75"
-              rx="8"
-              fill="#111d27"
-              stroke="#22394d"
-              strokeWidth="1.5"
-            />
-            <L x="16" y="223" fill="#a5f3fc" size={13} weight={800}>
-              Halvparten av lufta
-            </L>
-            <L x="16" y="242" fill={C.fg} size={11.5}>
-              I om lag 5,5 km høyde er trykket
-            </L>
-            <L x="16" y="259" fill={C.fg} size={11.5}>
-              halvert, til ca. 500 hPa.
-            </L>
-          </g>
         </>
       )}
     </Diagram>
@@ -283,11 +245,11 @@ const REL_STEPS = [
 ];
 
 const REL_STATUS = [
-  "Samme tall (1015 hPa): lavtrykk på kart A, høytrykk på kart B – alt er relativt til omgivelsene.",
-  "Trykkgradientkraften (stiplet oransje) driver lufta rett inn mot L og rett ut fra H.",
-  "Coriolis avbøyer til høyre for den pågående bevegelsen (NH) – banen krummer, men dette er ikke den ferdige spiralen.",
-  "PGF peker alltid inn (L) / ut (H). Coriolis til høyre gir balanse: vind rundt L mot klokken, rundt H med klokken.",
-  "Nær bakken gir friksjon litt innspiraling (L) / utspiraling (H). Under: luftsøyla med stigning / nedsynking.",
+  "Samme tall (1015 hPa): lavtrykk på kart A, høytrykk på kart B. Alt er relativt til omgivelsene.",
+  "Trykkgradientkraften (stiplet oransje) driver lufta rett inn mot lavtrykket og rett ut fra høytrykket.",
+  "Corioliseffekten avbøyer til høyre for den pågående bevegelsen på den nordlige halvkulen. Banen krummer, men dette er ikke den ferdige spiralen.",
+  "Trykkgradientkraften peker alltid inn mot lavtrykket og ut fra høytrykket. Corioliseffekten til høyre gir balanse: vinden går rundt lavtrykket mot klokka og rundt høytrykket med klokka.",
+  "Nær bakken gir friksjon litt innspiraling rundt lavtrykket og utspiraling rundt høytrykket. Under: luftsøylen med stigning og nedsynking.",
 ];
 
 function RelStepPicker({
@@ -380,10 +342,15 @@ export function RelativePressureDiagram() {
       }
       toolbar={
         <>
-          <RelStepPicker labels={REL_STEPS} step={showStep} onStep={setStep} />
-          <span className="text-xs text-muted-foreground max-w-xl">
-            {playing ? REL_STATUS[showStep - 1] : motion.reduced ? REL_STATUS[4] : "Pause stopper på valgt trinn"}
-          </span>
+          <RelStepPicker
+            labels={REL_STEPS}
+            step={showStep}
+            onStep={(n) => {
+              setStep(n);
+              if (playing) motion.toggle();
+            }}
+          />
+          <span className="text-xs text-muted-foreground max-w-xl">{REL_STATUS[showStep - 1]}</span>
         </>
       }
     >
@@ -485,7 +452,7 @@ export function RelativePressureDiagram() {
               <L x="242" y="180" fill={C.low} size={24} weight={900} anchor="middle">
                 L
               </L>
-              <L x="242" y="202" fill="#fca5a5" size={12} weight={800} anchor="middle">
+              <L x="242" y="228" fill="#fca5a5" size={12} weight={800} anchor="middle">
                 1015 hPa
               </L>
 
@@ -505,7 +472,7 @@ export function RelativePressureDiagram() {
                   <Arrow d="M 242 92 L 242 138" marker={m.warm} color={C.warm} width={2.2} dash="3 2" />
                   <Arrow d="M 242 258 L 242 212" marker={m.warm} color={C.warm} width={2.2} dash="3 2" />
                   <L x="242" y="290" fill={C.warm} size={12} weight={800} anchor="middle">
-                    Trykkgradientkraften (PGF) → rett inn mot L
+                    Trykkgradientkraften peker rett inn mot L
                   </L>
                 </g>
               ) : null}
@@ -515,8 +482,8 @@ export function RelativePressureDiagram() {
                 <g className={playing ? "rel-parcel-pulse" : undefined}>
                   {/* Pakke vestfra: V østover → CF sørover (høyre) */}
                   <Arrow d="M 128 175 L 195 175" marker={m.warm} color={C.warm} width={1.6} dash="4 3" />
-                  <L x="148" y="166" fill={C.warm} size={11} weight={700}>
-                    PGF
+                  <L x="96" y="152" fill={C.warm} size={11} weight={700}>
+                    trykkgradient
                   </L>
                   <path
                     d="M 128 175 L 168 175 Q 198 175 208 205"
@@ -528,7 +495,7 @@ export function RelativePressureDiagram() {
                   />
                   <Arrow d="M 168 175 L 168 205" marker={m.teal} color={C.teal} width={2.2} />
                   <L x="172" y="200" fill={C.teal} size={11} weight={800}>
-                    CF
+                    Coriolis
                   </L>
                   <RelParcel cx={128} cy={175} label="luft" labelX={108} labelY={168} />
 
@@ -543,8 +510,8 @@ export function RelativePressureDiagram() {
                     markerEnd={`url(#${m.fg})`}
                   />
                   <Arrow d="M 242 132 L 212 132" marker={m.teal} color={C.teal} width={2.2} />
-                  <L x="202" y="128" fill={C.teal} size={11} weight={800}>
-                    CF
+                  <L x="188" y="128" fill={C.teal} size={11} weight={800}>
+                    Coriolis
                   </L>
                   <RelParcel cx={242} cy={95} />
 
@@ -560,12 +527,12 @@ export function RelativePressureDiagram() {
                   />
                   <Arrow d="M 318 175 L 318 145" marker={m.teal} color={C.teal} width={2.2} />
                   <L x="322" y="148" fill={C.teal} size={11} weight={800}>
-                    CF
+                    Coriolis
                   </L>
                   <RelParcel cx={356} cy={175} />
 
                   <L x="242" y="286" fill={C.teal} size={11} weight={800} anchor="middle">
-                    Coriolis = avbøyning til høyre for bevegelsen — ikke spiral ennå
+                    Corioliseffekten avbøyer til høyre for bevegelsen, ikke spiral ennå
                   </L>
                 </g>
               ) : null}
@@ -587,19 +554,19 @@ export function RelativePressureDiagram() {
                   <RelParcel cx={155} cy={175} />
                   <Arrow d="M 155 175 L 155 220" marker={m.fg} color={C.white} width={2.4} />
                   <L x={142} y={200} fill={C.white} size={11} weight={800} anchor="end">
-                    V
+                    vind
                   </L>
                   <Arrow d="M 155 175 L 195 175" marker={m.warm} color={C.warm} width={2.2} />
-                  <L x={175} y={168} fill={C.warm} size={11} weight={700}>
-                    PGF
+                  <L x={168} y={164} fill={C.warm} size={11} weight={700}>
+                    trykkgradient
                   </L>
                   <Arrow d="M 155 175 L 115 175" marker={m.teal} color={C.teal} width={2.2} />
-                  <L x={118} y={168} fill={C.teal} size={11} weight={700} anchor="end">
-                    CF
+                  <L x={118} y={164} fill={C.teal} size={11} weight={700} anchor="end">
+                    Coriolis
                   </L>
 
                   <L x="242" y="286" fill={C.fg} size={11} weight={800} anchor="middle">
-                    PGF inn + Coriolis ut → vind rundt L (mot klokken)
+                    Trykkgradient inn og Coriolis ut gir vind rundt L mot klokka
                   </L>
                 </g>
               ) : null}
@@ -648,7 +615,7 @@ export function RelativePressureDiagram() {
               <L x="227" y="180" fill={C.teal} size={24} weight={900} anchor="middle">
                 H
               </L>
-              <L x="227" y="202" fill="#67e8f9" size={12} weight={800} anchor="middle">
+              <L x="227" y="228" fill="#67e8f9" size={12} weight={800} anchor="middle">
                 1015 hPa
               </L>
 
@@ -667,7 +634,7 @@ export function RelativePressureDiagram() {
                   <Arrow d="M 227 140 L 227 95" marker={m.warm} color={C.warm} width={2.2} dash="3 2" />
                   <Arrow d="M 227 210 L 227 255" marker={m.warm} color={C.warm} width={2.2} dash="3 2" />
                   <L x="227" y="290" fill={C.warm} size={12} weight={800} anchor="middle">
-                    Trykkgradientkraften (PGF) → rett ut fra H
+                    Trykkgradientkraften peker rett ut fra H
                   </L>
                 </g>
               ) : null}
@@ -687,7 +654,7 @@ export function RelativePressureDiagram() {
                   />
                   <Arrow d="M 310 175 L 310 205" marker={m.teal} color={C.teal} width={2.2} />
                   <L x="314" y="200" fill={C.teal} size={11} weight={800}>
-                    CF
+                    Coriolis
                   </L>
                   <RelParcel cx={275} cy={175} />
 
@@ -703,12 +670,12 @@ export function RelativePressureDiagram() {
                   />
                   <Arrow d="M 227 112 L 255 112" marker={m.teal} color={C.teal} width={2.2} />
                   <L x="252" y={108} fill={C.teal} size={11} weight={800}>
-                    CF
+                    Coriolis
                   </L>
                   <RelParcel cx={227} cy={140} />
 
                   <L x="227" y="286" fill={C.teal} size={11} weight={800} anchor="middle">
-                    Samme logikk: CF til høyre for V — ikke spiral ennå
+                    Samme logikk: Coriolis til høyre for vinden, ikke spiral ennå
                   </L>
                 </g>
               ) : null}
@@ -728,19 +695,19 @@ export function RelativePressureDiagram() {
                   <RelParcel cx={305} cy={175} />
                   <Arrow d="M 305 175 L 305 220" marker={m.fg} color={C.white} width={2.4} />
                   <L x={318} y={200} fill={C.white} size={11} weight={800}>
-                    V
+                    vind
                   </L>
                   <Arrow d="M 305 175 L 345 175" marker={m.warm} color={C.warm} width={2.2} />
-                  <L x={325} y={168} fill={C.warm} size={11} weight={700}>
-                    PGF
+                  <L x={318} y={164} fill={C.warm} size={11} weight={700}>
+                    trykkgradient
                   </L>
                   <Arrow d="M 305 175 L 265 175" marker={m.teal} color={C.teal} width={2.2} />
-                  <L x={272} y={168} fill={C.teal} size={11} weight={700} anchor="end">
-                    CF
+                  <L x={272} y={164} fill={C.teal} size={11} weight={700} anchor="end">
+                    Coriolis
                   </L>
 
                   <L x="227" y="286" fill={C.fg} size={11} weight={800} anchor="middle">
-                    PGF ut + Coriolis inn → vind rundt H (med klokken)
+                    Trykkgradient ut og Coriolis inn gir vind rundt H med klokka
                   </L>
                 </g>
               ) : null}
@@ -764,7 +731,7 @@ export function RelativePressureDiagram() {
 
             {/* ─── LUFTSØYLE-TVERRSNITT ─── */}
             <L x="470" y="345" size={14} weight={800} anchor="middle" fill={C.fg}>
-              Luftsøyle i tverrsnitt (skjematisk, nordlige halvkule)
+              Luftsøyle i tverrsnitt (skjematisk, nordlige halvkulen)
             </L>
 
             {showColumn ? (
@@ -854,7 +821,7 @@ export function RelativePressureDiagram() {
               </>
             ) : (
               <L x="470" y="520" size={13} fill={C.muted} anchor="middle">
-                Spill av, eller gå til steg 5, for å se luftsøyla under hvert kart.
+                Spill av, eller gå til steg 5, for å se luftsøylen under hvert kart.
               </L>
             )}
           </g>
@@ -1109,8 +1076,8 @@ export function HighPressureCrossSectionDiagram() {
           <L x="892" y="52" fill={C.cold} size={13} weight={700} anchor="end">
             Konvergens i høyden mater nedsynkingen
           </L>
-          <Arrow d="M 430 82 L 250 82" marker={m.teal} color={C.teal} width={3.2} />
-          <Arrow d="M 510 82 L 690 82" marker={m.teal} color={C.teal} width={3.2} />
+          <Arrow d="M 250 82 L 430 82" marker={m.teal} color={C.teal} width={3.2} />
+          <Arrow d="M 690 82 L 510 82" marker={m.teal} color={C.teal} width={3.2} />
 
           <rect x="30" y="440" width="880" height="40" rx="4" fill="#2d2212" />
           <line x1="30" y1="440" x2="910" y2="440" stroke="#785a2b" strokeWidth="2.5" />
@@ -1139,8 +1106,6 @@ export function HighPressureCrossSectionDiagram() {
               strokeDasharray="4 3"
               strokeWidth="1.5"
             />
-            <Arrow d="M 60 55 L 60 25" marker={m.sand} color={C.sand} width={1.8} />
-            <Arrow d="M 95 55 L 95 25" marker={m.sand} color={C.sand} width={1.8} />
             <L x="75" y="88" fill={C.sand} size={12} weight={800} anchor="middle">
               Skydråpene fordamper
             </L>

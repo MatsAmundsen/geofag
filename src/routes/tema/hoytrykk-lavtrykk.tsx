@@ -7,7 +7,7 @@ import { topicHead } from "@/lib/seo";
 const tema = GF2_THEMES.find((t) => t.to === "/tema/hoytrykk-lavtrykk")!;
 
 const LEAD =
-  "Luft har vekt. Der luften stiger, faller trykket ved bakken, og vanndampen kan kondensere til skyer og nedbør. Der luften synker, stiger trykket, og skyene løses opp. Trykkforskjellene setter luften i bevegelse, og det er vind. Jordrotasjonen bøyer av vinden. Sammen er dette grunnlaget for vær og klima.";
+  "Luft har vekt. Der lufta stiger, faller trykket ved bakken, og vanndampen kan kondensere til skyer og nedbør. Der lufta synker, stiger trykket, og skyene løses opp. Trykkforskjellene setter lufta i bevegelse, og det er vind. Jordrotasjonen bøyer av vinden. Sammen er dette grunnlaget for vær og klima.";
 
 export const Route = createFileRoute("/tema/hoytrykk-lavtrykk")({
   loader: async () => {

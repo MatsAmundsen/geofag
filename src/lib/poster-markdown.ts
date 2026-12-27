@@ -170,7 +170,7 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
   },
   {
     widgets: ["MettetForklaring"],
-    afterHeading: "Hva skjer når luften stiger?",
+    afterHeading: "Hva skjer når lufta stiger?",
     require: "duggpunktet",
   },
   {
