@@ -30,7 +30,7 @@ function VindsystemetPage() {
       banner="/images/banner-vind.jpg"
       bannerAlt="Jordas atmosfære sett fra bane med skyformasjoner over kontinenter og hav"
       prev={{ to: "/tema/hoytrykk-lavtrykk", label: "Forrige: Høytrykk og lavtrykk" }}
-      next={{ to: "/tema/vaerkart", label: "Neste: Værkart" }}
+      next={{ to: "/tema/coriolis", label: "Neste: Corioliseffekten" }}
       kilder={KILDER.vindsystemet}
       lead={CHAPTER_INGRESS["vindsystemet"]}
       posterSlug="vindsystemet"

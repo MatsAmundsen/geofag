@@ -29,8 +29,8 @@ function KlimaforskningPage() {
       lead="Hvordan kan forskerne vite at jorda blir varmere, og at mennesket er årsaken? Kapitlet viser flere uavhengige bevislinjer, hvordan IPCC arbeider og hvordan usikkerhet blir uttrykt."
       banner="/images/banner-klima.jpg"
       bannerAlt="Iskant ved en stor isbre mot åpent polarhav"
-      prev={{ to: "/tema/klimatiltak", label: "Forrige: Klimatiltak" }}
-      next={{ to: "/tema/felt-hav-luft-is", label: "Neste: Feltarbeid" }}
+      prev={{ to: "/tema/numeriske-modeller", label: "Forrige: Numeriske modeller" }}
+      next={{ to: "/tema/vaerkatastrofer", label: "Neste: Værkatastrofer" }}
       kilder={KILDER_G2_A.klimaforskning}
       posterSlug="klimaforskning"
       post={post}

@@ -32,7 +32,7 @@ function VaerkartPage() {
       title="Værkart og værutvikling"
       banner="/images/banner-trykk.jpg"
       bannerAlt="Synoptisk værkart over Nord-Atlanteren og Skandinavia med isobarer, lavtrykkssentre og fronter"
-      prev={{ to: "/tema/vindsystemet", label: "Forrige: Vindsystemet" }}
+      prev={{ to: "/tema/coriolis", label: "Forrige: Corioliseffekten" }}
       next={{ to: "/tema/lokale-vaersystemer", label: "Neste: Lokale værsystemer" }}
       kilder={VAERKART_KILDER}
       lead={CHAPTER_INGRESS["vaerkart"]}

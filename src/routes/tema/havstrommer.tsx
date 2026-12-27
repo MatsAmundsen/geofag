@@ -32,7 +32,7 @@ function HavstrommerPage() {
       title="Havstrømmer: Drivkrefter, Ekman og gyrer"
       banner="/images/banner-hav.jpg"
       bannerAlt="Havoverflate i Nord-Atlanteren med bølger og strømninger"
-      prev={{ to: "/tema/coriolis", label: "Forrige: Coriolis" }}
+      prev={{ to: "/tema/jetstrommer", label: "Forrige: Jetstrømmer" }}
       next={{ to: "/tema/klima", label: "Neste: Klima" }}
       kilder={HAVSTROMMER_KILDER}
       lead={CHAPTER_INGRESS["havstrommer"]}

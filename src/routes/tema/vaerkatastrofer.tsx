@@ -32,8 +32,8 @@ function KatastroferPage() {
       title="Værkatastrofer"
       banner="/images/banner-katastrofer.jpg"
       bannerAlt="Atlantisk orkan sett fra verdensrommet, med tydelig øye og spiralformede regnbånd"
-      prev={{ to: "/tema/naturlige-klimapadriv", label: "Forrige: Naturlige klimapådriv" }}
-      next={{ to: "/tema/tilpasning", label: "Neste: Konsekvenser og tilpasning" }}
+      prev={{ to: "/tema/klimaforskning", label: "Forrige: Hvordan vet vi det? Klimaforskning" }}
+      next={{ to: "/tema/klimatiltak", label: "Neste: Klimatiltak" }}
       kilder={VAERKATASTROFER_KILDER}
       lead={CHAPTER_INGRESS["vaerkatastrofer"]}
       posterSlug="vaerkatastrofer"

@@ -29,8 +29,8 @@ function CoriolisPage() {
       title="Corioliseffekten"
       banner="/images/banner-coriolis.jpg"
       bannerAlt="Jorda med spiralformede syklonskyer"
-      prev={{ to: "/tema/jetstrommer", label: "Forrige: Jetstrømmer" }}
-      next={{ to: "/tema/havstrommer", label: "Neste: Havstrømmer" }}
+      prev={{ to: "/tema/vindsystemet", label: "Forrige: Det globale vindsystemet" }}
+      next={{ to: "/tema/vaerkart", label: "Neste: Værkart" }}
       kilder={KILDER.coriolis}
       lead={CHAPTER_INGRESS["coriolis"]}
       posterSlug="coriolis"

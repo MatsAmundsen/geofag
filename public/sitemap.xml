@@ -119,11 +119,11 @@
   <url><loc>https://geofag.com/geofag-1/feltarbeid</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/tema/hoytrykk-lavtrykk</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/tema/vindsystemet</loc><priority>0.8</priority></url>
+  <url><loc>https://geofag.com/tema/coriolis</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/tema/vaerkart</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/tema/lokale-vaersystemer</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/tema/skyer-nedbor-klimasoner</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/tema/jetstrommer</loc><priority>0.8</priority></url>
-  <url><loc>https://geofag.com/tema/coriolis</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/tema/havstrommer</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/tema/klima</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/tema/klima/oversikt</loc><priority>0.7</priority></url>
@@ -133,16 +133,16 @@
   <url><loc>https://geofag.com/tema/klima/amoc</loc><priority>0.7</priority></url>
   <url><loc>https://geofag.com/tema/kryosfaeren</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/tema/kryosfare</loc><priority>0.3</priority></url>
-  <url><loc>https://geofag.com/tema/numeriske-modeller</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/tema/paleoklima</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/tema/milankovitch</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/tema/naturlige-klimapadriv</loc><priority>0.8</priority></url>
+  <url><loc>https://geofag.com/tema/klimaendring-menneskeskapt</loc><priority>0.8</priority></url>
+  <url><loc>https://geofag.com/tema/numeriske-modeller</loc><priority>0.8</priority></url>
+  <url><loc>https://geofag.com/tema/klimaforskning</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/tema/vaerkatastrofer</loc><priority>0.8</priority></url>
+  <url><loc>https://geofag.com/tema/klimatiltak</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/tema/tilpasning</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/tema/energi-hav-luft</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/tema/energi-regning</loc><priority>0.8</priority></url>
-  <url><loc>https://geofag.com/tema/klimaendring-menneskeskapt</loc><priority>0.8</priority></url>
-  <url><loc>https://geofag.com/tema/klimatiltak</loc><priority>0.8</priority></url>
-  <url><loc>https://geofag.com/tema/klimaforskning</loc><priority>0.8</priority></url>
   <url><loc>https://geofag.com/tema/felt-hav-luft-is</loc><priority>0.8</priority></url>
 </urlset>

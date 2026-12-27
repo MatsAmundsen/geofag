@@ -52,19 +52,114 @@ export const BANNER_BY_PATH: Record<string, { src: string; alt: string }> = {
   },
 };
 
-/** Overstyr prev/next der sideteksten henger etter GF2_THEMES. */
+/** Forrige og neste i Geofag 2, i samme rekkefølge som GF2_THEMES. */
 export const NAV_BY_PATH: Record<string, { prev?: NavLink; next?: NavLink }> = {
+  "/tema/hoytrykk-lavtrykk": {
+    next: { to: "/tema/vindsystemet", label: "Neste: Vindsystemet" },
+  },
   "/tema/vindsystemet": {
+    prev: { to: "/tema/hoytrykk-lavtrykk", label: "Forrige: Høytrykk og lavtrykk" },
+    next: { to: "/tema/coriolis", label: "Neste: Corioliseffekten" },
+  },
+  "/tema/coriolis": {
+    prev: { to: "/tema/vindsystemet", label: "Forrige: Det globale vindsystemet" },
     next: { to: "/tema/vaerkart", label: "Neste: Værkart" },
   },
   "/tema/vaerkart": {
+    prev: { to: "/tema/coriolis", label: "Forrige: Corioliseffekten" },
     next: { to: "/tema/lokale-vaersystemer", label: "Neste: Lokale værsystemer" },
+  },
+  "/tema/lokale-vaersystemer": {
+    prev: { to: "/tema/vaerkart", label: "Forrige: Værkart" },
+    next: { to: "/tema/skyer-nedbor-klimasoner", label: "Neste: Skyer, nedbør og klimasoner" },
+  },
+  "/tema/skyer-nedbor-klimasoner": {
+    prev: { to: "/tema/lokale-vaersystemer", label: "Forrige: Lokale værsystemer" },
+    next: { to: "/tema/jetstrommer", label: "Neste: Jetstrømmer" },
   },
   "/tema/jetstrommer": {
     prev: { to: "/tema/skyer-nedbor-klimasoner", label: "Forrige: Skyer, nedbør og klimasoner" },
+    next: { to: "/tema/havstrommer", label: "Neste: Havstrømmer" },
+  },
+  "/tema/havstrommer": {
+    prev: { to: "/tema/jetstrommer", label: "Forrige: Jetstrømmer" },
+    next: { to: "/tema/klima", label: "Neste: Klima" },
+  },
+  "/tema/klima": {
+    prev: { to: "/tema/havstrommer", label: "Forrige: Havstrømmer" },
+    next: { to: "/tema/klima/oversikt", label: "Neste: Klimasystemet (oversikt)" },
+  },
+  "/tema/klima/oversikt": {
+    prev: { to: "/tema/klima", label: "Tilbake: Klima og klimasystemer" },
+    next: { to: "/tema/klima/enso", label: "Neste: ENSO" },
+  },
+  "/tema/klima/enso": {
+    prev: { to: "/tema/klima/oversikt", label: "Forrige: Klimasystemet (oversikt)" },
+    next: { to: "/tema/klima/iod", label: "Neste: IOD" },
+  },
+  "/tema/klima/iod": {
+    prev: { to: "/tema/klima/enso", label: "Forrige: ENSO" },
+    next: { to: "/tema/klima/nao", label: "Neste: NAO" },
+  },
+  "/tema/klima/nao": {
+    prev: { to: "/tema/klima/iod", label: "Forrige: IOD" },
+    next: { to: "/tema/klima/amoc", label: "Neste: AMOC" },
+  },
+  "/tema/klima/amoc": {
+    prev: { to: "/tema/klima/nao", label: "Forrige: NAO" },
+    next: { to: "/tema/kryosfaeren", label: "Neste: Kryosfæren" },
+  },
+  "/tema/kryosfaeren": {
+    prev: { to: "/tema/klima/amoc", label: "Forrige: AMOC" },
+    next: { to: "/tema/paleoklima", label: "Neste: Paleoklima" },
+  },
+  "/tema/paleoklima": {
+    prev: { to: "/tema/kryosfaeren", label: "Forrige: Kryosfæren" },
+    next: { to: "/tema/milankovitch", label: "Neste: Istider" },
+  },
+  "/tema/milankovitch": {
+    prev: { to: "/tema/paleoklima", label: "Forrige: Paleoklima" },
+    next: { to: "/tema/naturlige-klimapadriv", label: "Neste: Naturlige klimapådriv" },
+  },
+  "/tema/naturlige-klimapadriv": {
+    prev: { to: "/tema/milankovitch", label: "Forrige: Istider" },
+    next: { to: "/tema/klimaendring-menneskeskapt", label: "Neste: Klimaendring og mennesket" },
+  },
+  "/tema/klimaendring-menneskeskapt": {
+    prev: { to: "/tema/naturlige-klimapadriv", label: "Forrige: Naturlige klimapådriv" },
+    next: { to: "/tema/numeriske-modeller", label: "Neste: Numeriske modeller" },
   },
   "/tema/numeriske-modeller": {
-    prev: { to: "/tema/kryosfaeren", label: "Forrige: Kryosfæren" },
+    prev: { to: "/tema/klimaendring-menneskeskapt", label: "Forrige: Klimaendring og mennesket" },
+    next: { to: "/tema/klimaforskning", label: "Neste: Hvordan vet vi det? Klimaforskning" },
+  },
+  "/tema/klimaforskning": {
+    prev: { to: "/tema/numeriske-modeller", label: "Forrige: Numeriske modeller" },
+    next: { to: "/tema/vaerkatastrofer", label: "Neste: Værkatastrofer" },
+  },
+  "/tema/vaerkatastrofer": {
+    prev: { to: "/tema/klimaforskning", label: "Forrige: Hvordan vet vi det? Klimaforskning" },
+    next: { to: "/tema/klimatiltak", label: "Neste: Klimatiltak" },
+  },
+  "/tema/klimatiltak": {
+    prev: { to: "/tema/vaerkatastrofer", label: "Forrige: Værkatastrofer" },
+    next: { to: "/tema/tilpasning", label: "Neste: Konsekvenser og tilpasning" },
+  },
+  "/tema/tilpasning": {
+    prev: { to: "/tema/klimatiltak", label: "Forrige: Klimatiltak" },
+    next: { to: "/tema/energi-hav-luft", label: "Neste: Energi fra hav og luft" },
+  },
+  "/tema/energi-hav-luft": {
+    prev: { to: "/tema/tilpasning", label: "Forrige: Konsekvenser og tilpasning" },
+    next: { to: "/tema/energi-regning", label: "Neste: Å regne med energi" },
+  },
+  "/tema/energi-regning": {
+    prev: { to: "/tema/energi-hav-luft", label: "Forrige: Energi fra hav og atmosfære" },
+    next: { to: "/tema/felt-hav-luft-is", label: "Neste: Feltarbeid" },
+  },
+  "/tema/felt-hav-luft-is": {
+    prev: { to: "/tema/energi-regning", label: "Forrige: Å regne med energi" },
+    next: { to: "/eksamen", label: "Neste: Eksamen" },
   },
 };
 

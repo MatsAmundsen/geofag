@@ -33,7 +33,7 @@ function PaleoklimaPage() {
       lead={LEAD}
       banner="/images/fig-paleo.jpg"
       bannerAlt="Lagdelt blå breis med bølgende bånd av gammel is"
-      prev={{ to: "/tema/numeriske-modeller", label: "Forrige: Numeriske modeller" }}
+      prev={{ to: "/tema/kryosfaeren", label: "Forrige: Kryosfæren" }}
       next={{ to: "/tema/milankovitch", label: "Neste: Istider" }}
       kilder={slaaSammenKilder(KILDER.paleoklima, KILDER_G2_A.paleoklimaT2)}
       posterSlug="paleoklima"

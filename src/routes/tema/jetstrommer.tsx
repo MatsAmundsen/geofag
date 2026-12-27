@@ -30,7 +30,7 @@ function JetstrommerPage() {
       banner="/images/fig-jet.jpg"
       bannerAlt="Tynn, rask skyelv høyt over havet mot jordas krumning"
       prev={{ to: "/tema/skyer-nedbor-klimasoner", label: "Forrige: Skyer, nedbør og klimasoner" }}
-      next={{ to: "/tema/coriolis", label: "Neste: Corioliseffekten" }}
+      next={{ to: "/tema/havstrommer", label: "Neste: Havstrømmer" }}
       kilder={KILDER.jetstrommer}
       lead={CHAPTER_INGRESS["jetstrommer"]}
       posterSlug="jetstrommer"
