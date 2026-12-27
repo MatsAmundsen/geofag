@@ -13,6 +13,24 @@ export const KILDER_G2 = {
       suffix: ". Geofysiske Publikasjoner, 3(1), 1–18.",
     },
     {
+      prefix: "Granerød, M., Stabell, D., Mjelstad, H. & Tajet, H. T. T. (2023). ",
+      italic: "Ekstremværet «Hans», ekstremt mye nedbør i deler av Sør-Norge 07.–09. august 2023",
+      suffix: " (MET info 26/2023). Meteorologisk institutt.",
+      href: "https://www.met.no/vaer-og-klima/ekstremvaervarsler-og-andre-farevarsler/ekstremvaer-far-navn/_/attachment/download/c91bde7d-a0a9-4275-a644-5f9470bc27ad:54006df697897306e1b81ead80d74484daa6717e/MET-info-26-2023.pdf",
+    },
+    {
+      prefix: "Lussana, C., Tveito, O. E., Dobler, A. & Tunheim, K. (2019). seNorge_2018, daily precipitation, and temperature datasets over Norway. ",
+      italic: "Earth System Science Data, 11",
+      suffix: "(4), 1531–1551.",
+      href: "https://doi.org/10.5194/essd-11-1531-2019",
+    },
+    {
+      prefix: "NASA EOSDIS Worldview. (2024, 15. mai). ",
+      italic: "MODIS Terra Corrected Reflectance (True Color) og Brightness Temperature Band 31 (Day)",
+      suffix: " [Satellittbilder]. NASA Earthdata.",
+      href: "https://worldview.earthdata.nasa.gov/",
+    },
+    {
       prefix: "National Oceanic and Atmospheric Administration [NOAA]. (u.å.-a). ",
       italic: "Air masses",
       suffix: ".",
@@ -53,6 +71,12 @@ export const KILDER_G2 = {
       italic: "Surface weather plots",
       suffix: ".",
       href: "https://www.noaa.gov/jetstream/wxmaps-max",
+    },
+    {
+      prefix: "National Oceanic and Atmospheric Administration. (2026, 21. desember). ",
+      italic: "Atlantic surface analysis (18:00 UTC)",
+      suffix: " [Kart]. National Weather Service, Ocean Prediction Center. Hentet 21. desember 2026 fra https://ocean.weather.gov/A_sfc_full_ocean_color.png",
+      href: "https://ocean.weather.gov/A_sfc_full_ocean_color.png",
     },
     {
       prefix: "National Weather Service [NWS]. (u.å.-a). ",

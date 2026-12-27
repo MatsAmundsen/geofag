@@ -71,7 +71,7 @@ export const TILPASNING_TEKST = {
 export const EKMANSPIRAL_TEKST = {
   heading: "Ekmanspiralen og ekmantransporten",
   title:
-    "Havet sett ovenfra, nordlige halvkule. Vinden drar i overflaten, og overflatestrømmen går til høyre for vinden. Hvert dypere lag går saktere og avbøyes også mot høyre, så lagene danner en spiral. De dypeste lagene kan gå motsatt vei av overflatestrømmen, og bevegelsen dør ut på om lag 100 meters dyp. Netto transport av hele laget går 90° til høyre for vinden.",
+    "Havet sett ovenfra, nordlige halvkule. Vinden drar i overflaten, og overflatestrømmen går til høyre for vinden. Hvert dypere lag går saktere og avbøyes også mot høyre, så lagene danner en spiral. De dypeste lagene kan gå motsatt vei av overflatestrømmen, og bevegelsen dør ut i et lag som sjelden er dypere enn om lag 100 m. Netto transport av hele laget går 90° til høyre for vinden.",
   caption:
     "Hvert dypere lag går saktere og avbøyes også, så lagene danner en spiral. De dypeste lagene kan gå motsatt vei av overflatestrømmen (NOAA, u.å.-b). Netto går ekmantransporten 90° til høyre for vinden på den nordlige halvkule (Stewart, 2008). Sett ovenfra, skjematisk.",
 };
@@ -79,7 +79,7 @@ export const EKMANSPIRAL_TEKST = {
 export const OPPVELLING_TEKST = {
   heading: "Oppvelling langs en vestkyst",
   title:
-    "Snitt gjennom havet ved en vestkyst på den nordlige halvkule, med havet i vest og land i øst. Nordavinden blåser langs kysten, mot leseren. Ekmantransporten går til høyre for vinden og skyver overflatelaget utover fra kysten. Vann fra dypere nivåer kommer opp og tar plassen. Det går langsomt, om lag 10 meter per dag, og vannet er rikt på næringsstoffer.",
+    "Snitt gjennom havet ved en vestkyst på den nordlige halvkule, med havet i vest og land i øst. Nordavinden blåser langs kysten, bort fra leseren. Ekmantransporten går til høyre for vinden og skyver overflatelaget utover fra kysten. Vann fra dypere nivåer kommer opp og tar plassen. Det går langsomt, om lag 10 meter per dag, og vannet er rikt på næringsstoffer.",
   caption:
     "En nordavind langs en vestkyst på den nordlige halvkule skyver overflatelaget utover, fordi ekmantransporten går til høyre. Da får vann fra dypere nivåer plass. Prosessen er langsom, om lag 10 meter per dag, og vannet er rikt på næringsstoffer (Store norske leksikon, u.å.-e; NOAA, u.å.-c). Skjematisk.",
 };

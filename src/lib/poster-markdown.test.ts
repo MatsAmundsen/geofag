@@ -216,7 +216,9 @@ describe("injectPosterWidgets", () => {
       "Weather24h",
       "StationModel",
       "UpperAir500",
-      "RadarNowcast",
+      "NoaaBakkeanalyseFoto",
+      "Hans2023Foto",
+      "SatellittVisIrFoto",
       "QuizVaerkart",
     ]) {
       assert.equal(ids.has(id), true, `vaerkart missing ${id}`);
@@ -512,8 +514,11 @@ describe("coriolis poster", () => {
     for (const id of [
       "CoriolisForklaring",
       "KarusellDiagram",
+      "CoriolisModel",
       "AvboyningDiagram",
+      "FoucaultPendelFoto",
       "SyklonDiagram",
+      "LavtrykkIslandFoto",
       "GeostrofiskDiagram",
       "EkmanForklaring",
       "SkalaDiagram",

@@ -141,6 +141,7 @@ export function PhotoFigure({
   marks,
   fit = "cover",
   videoSrc,
+  frameAspect,
 }: {
   src: string;
   alt: string;
@@ -151,6 +152,8 @@ export function PhotoFigure({
   marks?: FigMark[];
   fit?: "cover" | "contain";
   videoSrc?: string;
+  /** Egen bilderamme, for eksempel «1600 / 1200». Standarden er fortsatt 16:9. */
+  frameAspect?: string;
 }) {
   return (
     <figure className="my-8 overflow-hidden rounded-xl border border-border bg-card">
@@ -163,7 +166,14 @@ export function PhotoFigure({
           </span>
         ) : null}
       </div>
-      <div className="relative aspect-video bg-muted overflow-hidden">
+      <div
+        className={
+          frameAspect
+            ? "relative bg-muted overflow-hidden"
+            : "relative aspect-video bg-muted overflow-hidden"
+        }
+        style={frameAspect ? { aspectRatio: frameAspect } : undefined}
+      >
         {videoSrc ? (
           <video
             autoPlay

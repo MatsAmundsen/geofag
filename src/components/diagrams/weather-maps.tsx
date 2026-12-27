@@ -9,12 +9,16 @@ import { SyklonmodellFigurLat } from "./prosess-figurer-lat";
  * (varmfront, kaldfront, okkludert front, varm sektor og tråg), vind og tre stasjonsplott
  * uten navn. Symbolene i plottene følger WMO (wmo-symboler.tsx), og trykket står som fullt trykk.
  */
-export function RealisticSynopticChartDiagram() {
+export function RealisticSynopticChartDiagram({
+  heading = "Bakkekartet: lavtrykk, høytrykk og fronter",
+}: {
+  heading?: string;
+} = {}) {
   return (
     <Diagram
       title="Synoptisk bakkekart over Nord-Atlanteren og Skandinavia med isobarer, fronter og stasjonsplott"
-      heading="Bakkekartet: lavtrykk, høytrykk og fronter"
-      caption="Illustrasjon av et bakkekart. Isobarene binder sammen steder med likt lufttrykk redusert til havnivå. På norske kart er intervallet vanligvis 5 hPa. Tette isobarer betyr stor trykkforskjell og sterk vind. Varmfront tegnes rød med halvsirkler, kaldfront blå med trekanter, og en okkludert front lilla med begge symbolene."
+      heading={heading}
+      caption="Skjematisk bakkekart. Isobarene binder sammen steder med likt lufttrykk redusert til havnivå. På norske kart er intervallet vanligvis 5 hPa. Tette isobarer betyr stor trykkforskjell og sterk vind. Varmfront tegnes rød med halvsirkler, kaldfront blå med trekanter, og en okkludert front lilla med begge symbolene."
       viewBox="0 0 940 600"
       wide
       scroll
@@ -183,7 +187,7 @@ export function RealisticSynopticChartDiagram() {
 
           {/* STASJONSPLOTT UTEN NAVN: temperatur, duggpunkt, trykk og vind (WMO-symboler) */}
           {/* Plott 1: i varm sektor, mellom 990 og 995 hPa. Skydekke 6/8, vind fra sør. */}
-          <g transform="translate(550, 370)">
+          <g transform="translate(575, 400) scale(1.6)">
             <Vindpil cx={0} cy={0} fraGrader={180} r={7} len={26} hele={2} width={1.6} fjaer={10} />
             <SkydekkeN n={6} cx={0} cy={0} r={7} />
             <L x="-11" y="-4" fill={C.warm} size={10} weight={700} anchor="end">12</L>
@@ -192,7 +196,7 @@ export function RealisticSynopticChartDiagram() {
           </g>
 
           {/* Plott 2: foran varmfronten, mellom 995 og 1000 hPa. Overskyet, vind fra sørøst. */}
-          <g transform="translate(630, 400)">
+          <g transform="translate(655, 418) scale(1.6)">
             <Vindpil cx={0} cy={0} fraGrader={135} r={7} len={26} hele={1} halve={1} width={1.6} fjaer={10} />
             <SkydekkeN n={8} cx={0} cy={0} r={7} />
             <L x="-11" y="-4" fill={C.warm} size={10} weight={700} anchor="end">4</L>
@@ -201,7 +205,7 @@ export function RealisticSynopticChartDiagram() {
           </g>
 
           {/* Plott 3: i varm sektor, mellom 995 og 1000 hPa. Skydekke 7/8, vind fra sørvest. */}
-          <g transform="translate(470, 445)">
+          <g transform="translate(500, 455) scale(1.6)">
             <Vindpil cx={0} cy={0} fraGrader={225} r={7} len={26} hele={2} width={1.6} fjaer={10} />
             <SkydekkeN n={7} cx={0} cy={0} r={7} />
             <L x="-11" y="-4" fill={C.warm} size={10} weight={700} anchor="end">13</L>
@@ -257,7 +261,11 @@ export function RealisticSynopticChartDiagram() {
  * og vindpil som peker dit vinden kommer fra. Symbolene er tegnet etter WMO-No. 306
  * (kodetabell 4677 og 2700), se wmo-symboler.tsx. Trykket står forkortet (084 = 1008,4 hPa, NOAA JetStream).
  */
-export function StationModelExplainedDiagram() {
+export function StationModelExplainedDiagram({
+  heading = "Slik leser du et stasjonsplott",
+}: {
+  heading?: string;
+} = {}) {
   const ww: { code: WwKode; label: string }[] = [
     { code: 61, label: "Lett regn" },
     { code: 63, label: "Moderat regn" },
@@ -269,7 +277,7 @@ export function StationModelExplainedDiagram() {
   return (
     <Diagram
       title="Stasjonsplott med temperatur, duggpunkt, trykk, symbol for været nå og vindpil"
-      heading="Slik leser du et stasjonsplott"
+      heading={heading}
       caption="Et stasjonsplott samler været på ett sted: temperatur, duggpunkt, trykk (forkortet: 084 betyr 1008,4 hPa), et symbol for været nå, og en vindpil som peker dit vinden kommer fra. Symbolene for været nå er standardiserte (NOAA, u.å.-f). Symboler: WMO/OGC WorldWeatherSymbols (CC BY 4.0)."
       viewBox="0 0 940 520"
       wide
@@ -511,15 +519,19 @@ export function FrontVerticalProfileDiagram() {
 /**
  * 4. UpperAir500hPaMapDiagram
  * 500 hPa-kartet: konturer for høyden av trykkflaten, med tre sifre (552 … 570) slik teksten lærer
- * («564 betyr 5 640 meter»). Linjene ligger med 6 imellom (fagsjekk F6). Tråget er bare en form,
- * uten etikett. Luftmassene følger i stor grad vinden i høyden.
+ * («564 betyr 5 640 meter»). Linjene ligger med 6 imellom (fagsjekk F6). Tråg og rygg er merket.
+ * Luftmassene følger i stor grad vinden i høyden.
  */
-export function UpperAir500hPaMapDiagram() {
+export function UpperAir500hPaMapDiagram({
+  heading = "500 hPa-kartet: høyden av trykkflaten",
+}: {
+  heading?: string;
+} = {}) {
   return (
     <Diagram
       title="500 hPa-kart med konturer for høyden av trykkflaten og vinden i høyden"
-      heading="500 hPa-kartet: høyden av trykkflaten"
-      caption="500 hPa-kartet er det viktigste høydekartet. Flaten ligger om lag 5 000 til 6 000 meter over havet. Konturene viser høyden på flaten. Luftmassenes bevegelse følger i stor grad vinden i høyden og jetstrømmen. Foran et område med sterk virvling stiger lufta, og det kan bli nedbør."
+      heading={heading}
+      caption="500 hPa-kartet er det viktigste høydekartet. Flaten ligger om lag 5 000 til 6 000 meter over havet. Konturene viser høyden på flaten. Luftmassenes bevegelse følger i stor grad vinden i høyden og jetstrømmen. Foran tråget stiger lufta, og det kan bli nedbør."
       viewBox="0 0 940 500"
       wide
     >
@@ -589,11 +601,15 @@ export function UpperAir500hPaMapDiagram() {
           />
           <L x="180" y="350" fill="#ea580c" size={11} weight={700}>570</L>
 
-          {/* TRÅGET SOM FORM (uten etikett, fagsjekk F6) */}
+          {/* TRÅGET SOM FORM: kotene bøyer sørover (nedover i kartet) rundt x=400–440 */}
           <line x1="380" y1="150" x2="425" y2="330" stroke="#38bdf8" strokeWidth="1.5" opacity="0.3" />
+          <L x="400" y="168" fill="#e8eef2" size={13} weight={800} anchor="middle">tråg</L>
+
+          {/* Ryggen: kotene bøyer nordover (oppover) på høyre side av kartet */}
+          <L x="800" y="292" fill="#e8eef2" size={13} weight={800} anchor="middle">rygg</L>
 
           {/* LUFTMASSENE FØLGER VINDEN I HØYDEN */}
-          <L x="440" y="104" fill="#f8fafc" size={11} weight={800}>Hvit stiplet linje: vinden i høyden</L>
+          <L x="500" y="88" fill="#f8fafc" size={11} weight={800}>Hvit stiplet linje: vinden i høyden</L>
 
           {/* Etikett for Norge over linjene */}
           <rect x="566" y="350" width="52" height="18" rx="4" fill="#0a1520" opacity="0.9" />
@@ -607,7 +623,7 @@ export function UpperAir500hPaMapDiagram() {
             <rect x="0" y="0" width="850" height="34" rx="6" fill="#0d1b26" stroke="#23384a" />
             <L x="20" y="21" fill={C.teal} size={11} weight={700}>Husk:</L>
             <L x="70" y="21" fill="#cbd5e1" size={11}>
-              Luftmassene følger i stor grad vinden i høyden. Foran sterk virvling kan lufta stige, og det kan bli nedbør.
+              Luftmassene følger i stor grad vinden i høyden. Foran tråget kan lufta stige, og det kan bli nedbør.
             </L>
           </g>
         </>
@@ -621,8 +637,8 @@ export function UpperAir500hPaMapDiagram() {
  * Den norske syklonmodellen i fire steg (NOAA, u.å.-b), som én animasjon med felles avspilling.
  * Navnet beholdes, så registreringen i poster-body virker. Figuren lastes lat (syklonmodell-figur.tsx).
  */
-export function WeatherProgression24hDiagram() {
-  return <SyklonmodellFigurLat />;
+export function WeatherProgression24hDiagram({ heading }: { heading?: string } = {}) {
+  return <SyklonmodellFigurLat heading={heading} />;
 }
 
 /**

@@ -3218,6 +3218,12 @@ export const KILDER = {
   ],
   coriolis: [
     {
+      prefix: "Descloitres, J. (2003). ",
+      italic: "Low off Iceland",
+      suffix: " [Satellittbilde fra Aqua MODIS, 4. september 2003]. NASA Visible Earth, via Wikimedia Commons.",
+      href: "https://commons.wikimedia.org/wiki/File:Low_pressure_system_over_Iceland.jpg",
+    },
+    {
       prefix: "National Oceanic and Atmospheric Administration [NOAA]. (u.å.-a). ",
       italic: "The Coriolis effect",
       suffix: ".",
@@ -3246,6 +3252,12 @@ export const KILDER = {
       italic: "A15) How do tropical cyclones form?",
       suffix: " Hurricane Research Division, Tropical Cyclone FAQ.",
       href: "https://www.aoml.noaa.gov/hrd/tcfaq/A15.html",
+    },
+    {
+      prefix: "Rostad, B. (2011, 21. mai). ",
+      italic: "Foucault pendulum in University of Oslo Physics building",
+      suffix: " [Fotografi]. Wikimedia Commons.",
+      href: "https://commons.wikimedia.org/wiki/File:Foucault_pendulum_in_University_of_Oslo_Physics_building.jpg",
     },
     {
       prefix: "Store norske leksikon. (u.å.-a). ",

@@ -786,6 +786,56 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       ]}
     />
   ),
+  FoucaultPendelFoto: () => (
+    <PhotoFigure
+      src="/images/kap4-foucault-pendel-uio.jpg"
+      alt="Foucault-pendel med gullfarget kule over et rundt gulv med stjernemønster i Fysikkbygningen ved Universitetet i Oslo"
+      heading="Figur 4.6 – Foucault-pendelen ved Universitetet i Oslo"
+      caption="Foucault-pendelen i Fysikkbygningen ved Universitetet i Oslo (59,9° N). Mens pendelen svinger tilnærmet i samme plan, dreier gulvet under den om lag 13° i timen rundt den lokale loddlinjen. Foto: Rostad (2011), CC BY 2.0, via Wikimedia Commons."
+      fit="contain"
+      frameAspect="1600 / 1200"
+    />
+  ),
+  LavtrykkIslandFoto: () => (
+    <PhotoFigure
+      src="/images/kap4-lavtrykk-island-nasa.jpg"
+      alt="Satellittbilde av et lavtrykk sørvest for Island med skyspiral mot klokken, Island øverst til høyre"
+      heading="Figur 4.8 – Lavtrykk sørvest for Island"
+      caption="Et lavtrykk sørvest for Island 4. september 2003. Skyene viser hvordan lufta på den nordlige halvkule virvler mot klokken inn mot sentrum. Satellittbilde: Descloitres (2003), NASA, offentlig eiendom."
+      fit="contain"
+      frameAspect="1600 / 1387"
+    />
+  ),
+  NoaaBakkeanalyseFoto: () => (
+    <PhotoFigure
+      src="/images/kap4-noaa-bakkeanalyse.png"
+      alt="NOAA-bakkeanalyse over Nord-Atlanteren med isobarer, fronter, lavtrykk på 945 hPa og høytrykk på 1033 hPa ved Azorene"
+      heading="Figur 5.2 – Bakkeanalyse fra NOAA, 21. desember 2026"
+      caption="Bakkeanalyse over Nord-Atlanteren 21. desember 2026 kl. 18 UTC, med isobarer for hver 4 hPa. Rundt det dype lavtrykket på 945 hPa og lavtrykket på 974 hPa ved Island ligger isobarene tett, som viser stor trykkforskjell og sterk vind. Rundt høytrykket på 1033 hPa ved Azorene ligger isobarene langt fra hverandre. Norge er synlig øverst til høyre. Kilde: NOAA Ocean Prediction Center (2026), offentlig eiendom."
+      fit="contain"
+      frameAspect="1600 / 1049"
+    />
+  ),
+  Hans2023Foto: () => (
+    <PhotoFigure
+      src="/images/kap5-ekstremvaeret-hans-2023.png"
+      alt="To kart over Sør-Norge under ekstremværet Hans: lufttrykk 7. august med lavtrykk over Sør-Sverige, og nedbørsum for 7.–10. august 2023"
+      heading="Figur 5.6 – Ekstremværet «Hans» i august 2023"
+      caption="Ekstremværet «Hans» i august 2023. A) Lufttrykket ved havnivå mandag 7. august kl. 14, med isobarer for hver 4 hPa. Lavtrykkssenteret lå over Sør-Sverige, og vinden blåste fra sørøst og øst inn over Sør-Norge. B) Nedbøren i de tre døgnene fra 7. august kl. 08 til 10. august kl. 08, beregnet i et rutenett ut fra målinger. Store områder i fjellene vest i Innlandet fikk over 150 mm. Kilde: Geofag.com, basert på data fra Meteorologisk institutt og Lussana mfl. (2019), CC BY 4.0."
+      fit="contain"
+      frameAspect="1600 / 1024"
+    />
+  ),
+  SatellittVisIrFoto: () => (
+    <PhotoFigure
+      src="/images/kap5-satellitt-vis-ir-nasa.jpg"
+      alt="Satellittbilder av Norge og Nord-Atlanteren 15. mai 2024, synlig bilde til venstre og infrarødt bilde til høyre, med etiketter for frontskyer, skyfritt hav og snø"
+      heading="Figur 5.9 – Synlig og infrarødt satellittbilde"
+      caption="Samme værsituasjon over Norge og Nord-Atlanteren 15. mai 2024 sett i synlig lys og infrarødt. A) Synlig bilde (VIS) viser reflektert sollys, der både høye frontskyer og snø i fjellet er hvite, mens skyfritt hav er mørkt. B) Infrarødt bilde (IR) viser temperaturen på skytoppene og bakken, der høye, kalde frontskyer er hvite, mens varmere hav og snødekt fjell er mørkere. Kilde: NASA EOSDIS Worldview (2024), offentlig eiendom. Bearbeidet av Geofag.com, CC BY 4.0."
+      fit="contain"
+      frameAspect="1600 / 875"
+    />
+  ),
   VindBelterFoto: () => (
     <PhotoFigure
       src="/images/fig-belter-epic.jpg"
@@ -837,12 +887,12 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   QuizVaerkart: () => (
     <Quiz questions={QUIZ_VAERKART} heading={null} intro="Velg ett svar per spørsmål." />
   ),
-  SynopticChart: () => <RealisticSynopticChartDiagram />,
-  KaldfrontFigur: () => <KaldfrontFigur />,
-  VarmfrontFigur: () => <VarmfrontFigur />,
-  StationModel: () => <StationModelExplainedDiagram />,
-  UpperAir500: () => <UpperAir500hPaMapDiagram />,
-  Weather24h: () => <WeatherProgression24hDiagram />,
+  SynopticChart: () => <RealisticSynopticChartDiagram heading="Figur 5.1 – Bakkekartet: lavtrykk, høytrykk og fronter" />,
+  KaldfrontFigur: () => <KaldfrontFigur heading="Figur 5.3 – Kaldfront: bratt løft og byger" />,
+  VarmfrontFigur: () => <VarmfrontFigur heading="Figur 5.4 – Varmfront: slakt løft og jevn nedbør" />,
+  StationModel: () => <StationModelExplainedDiagram heading="Figur 5.7 – Slik leser du et stasjonsplott" />,
+  UpperAir500: () => <UpperAir500hPaMapDiagram heading="Figur 5.8 – 500 hPa-kartet: høyden av trykkflaten" />,
+  Weather24h: () => <WeatherProgression24hDiagram heading="Figur 5.5 – Den norske syklonmodellen i fire steg" />,
   RadarNowcast: () => <RadarSatelliteNowcastingDiagram />,
   SynoptiskForklaring: () => (
     <Callout title="Hva betyr «synoptisk»?">
@@ -932,10 +982,10 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       </p>
     </Callout>
   ),
-    KarusellDiagram: () => <KarusellFigurLat />,
-    AvboyningDiagram: () => <AvboyningFigurLat />,
-    SyklonDiagram: () => <SyklonRotasjonFigurLat />,
-    GeostrofiskDiagram: () => <GeostrofiskFigurLat />,
+    KarusellDiagram: () => <KarusellFigurLat heading="Figur 4.1 – Karusellen: ballen går rett, men ståstedet roterer" />,
+    AvboyningDiagram: () => <AvboyningFigurLat heading="Figur 4.3 – Mot høyre i nord, mot venstre i sør" />,
+    SyklonDiagram: () => <SyklonRotasjonFigurLat heading="Figur 4.7 – Uten rotasjon fylles lavtrykket igjen" />,
+    GeostrofiskDiagram: () => <GeostrofiskFigurLat heading="Figur 4.9 – Høyre i nord, venstre i sør" />,
     EkmanForklaring: () => (
     <Callout title="Hva betyr «ekmantransport»?">
       <p>
@@ -945,7 +995,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       </p>
     </Callout>
   ),
-    SkalaDiagram: () => <SkalaFigurLat />,
+    SkalaDiagram: () => <SkalaFigurLat heading="Figur 4.15 – Jordrotasjonen merkes i havstrømmer og vind" />,
     QuizCoriolis: () => (
     <Quiz questions={QUIZ_CORIOLIS} heading={null} intro="Velg ett svar per spørsmål." />
   ),
@@ -1372,15 +1422,15 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   JetAtmosfaeriskElvModell: () => <JetAtmosfaeriskElvModellWidget />,
   Nao: () => <JetNaoFigurLat />,
   JetStormbane: () => <StormbaneFigurLat />,
-  CoriolisLatitude: () => <FartOstoverFigurLat />,
-  ZonalCentrifugal: () => <ZonalVertikalFigurLat />,
-  PressureSpin: () => <TrykkRotasjonFigurLat />,
-  GeostrophicAdjustment: () => <TilpasningFigurLat />,
-  EkmanSpiral: () => <CoriolisEkmanSpiralFigurLat />,
-  RossbyScale: () => <HavvirvlerFigurLat />,
+  CoriolisLatitude: () => <FartOstoverFigurLat heading="Figur 4.4 – Bakken går fortere østover ved ekvator enn nær polen" />,
+  ZonalCentrifugal: () => <ZonalVertikalFigurLat heading="Figur 4.5 – Avbøyningen virker også loddrett" />,
+  PressureSpin: () => <TrykkRotasjonFigurLat heading="Figur 4.11 – Rotasjon rundt lavtrykk og høytrykk, og vinkelen ved bakken" />,
+  GeostrophicAdjustment: () => <TilpasningFigurLat heading="Figur 4.10 – Trykkforskjellen setter lufta i gang, rotasjonen endrer retningen" />,
+  EkmanSpiral: () => <CoriolisEkmanSpiralFigurLat heading="Figur 4.12 – Ekmanspiralen og ekmantransporten" />,
+  RossbyScale: () => <HavvirvlerFigurLat heading="Figur 4.14 – Havvirvlene: med klokken i nord, mot klokken i sør" />,
   // Coriolis (Geo N1): egen oppvellingsfigur; widgetlinja kommer i reseed-PR-en
-  Oppvelling: () => <CoriolisOppvellingFigurLat />,
-  CoriolisModel: () => <CoriolisModel />,
+  Oppvelling: () => <CoriolisOppvellingFigurLat heading="Figur 4.13 – Oppvelling langs en vestkyst" />,
+  CoriolisModel: () => <CoriolisModel title="Figur 4.2 – Coriolis-laboratoriet" />,
   OceanCurrentModel: () => <OceanCurrentModel />,
   Ekman: () => <EkmanSpiralFigurLat />,
   EkmanUpwellingModel: () => <EkmanUpwellingModel />,

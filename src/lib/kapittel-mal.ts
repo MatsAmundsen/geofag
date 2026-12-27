@@ -442,9 +442,9 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
   Coriolis: [
     "Corioliseffekten er avbøyningen vi ser fordi jorda roterer. Den er ingen kraft som setter noe i gang, men en virkning av at vi står på en roterende klode.",
     "På den nordlige halvkule avbøyes bevegelser mot høyre og på den sørlige mot venstre. Ved ekvator er det ingen avbøyning.",
-    "Trykkforskjellen setter vinden i gang, og corioliseffekten endrer retningen. Derfor roterer lufta mot klokka rundt et lavtrykk i nord.",
+    "Trykkforskjellen setter vinden i gang, og corioliseffekten endrer retningen. Derfor roterer lufta mot klokken rundt et lavtrykk i nord.",
     "I havet gir avbøyningen ekmanspiralen og ekmantransporten til høyre for vinden. Langs vestkyster kan det gi oppvelling av næringsrikt dypvann.",
-    "De store havvirvlene går med klokka på den nordlige halvkule og mot klokka på den sørlige.",
+    "De store havvirvlene går med klokka på den nordlige halvkule og mot klokken på den sørlige.",
   ],
   Vindsystemet: [
     "Solen varmer tropene mer enn polene. Atmosfæren og havet flytter varme fra overskudd i tropene mot underskudd ved polene.",
