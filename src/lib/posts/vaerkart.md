@@ -114,10 +114,16 @@ Weather24h
 ```
 
 ```widget
+FollowCycloneModel
+```
+
+Figur 5.6 følger et skjematisk frontlavtrykk inn mot Vestlandet. Bakkekartet, snittet og været i Bergen viser frontpassasjen gjennom omtrent halvannet døgn.
+
+```widget
 SjekkVaerkart3
 ```
 
-De fleste lavtrykk kommer inn mot Vestlandet fra Atlanteren. Under ekstremværet «Hans» i august 2023 kom fuktig luft i stedet fra sørøst inn over Østlandet og Innlandet (figur 5.6).
+De fleste lavtrykk kommer inn mot Vestlandet fra Atlanteren. Under ekstremværet «Hans» i august 2023 kom fuktig luft i stedet fra sørøst inn over Østlandet og Innlandet (figur 5.7).
 
 ```widget
 Hans2023Foto
