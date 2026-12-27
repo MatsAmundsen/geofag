@@ -207,6 +207,7 @@ import { AmocTippingModel } from "@/components/models/amoc-tipping-model";
 import { KatabaticWindDiagram } from "@/components/diagrams/pressure";
 import { FoehnAdiabaticDiagram, TemperatureInversionDiagram } from "@/components/diagrams/weather";
 import { CoriolisModel } from "@/components/models/coriolis-model";
+import { FollowCycloneModel } from "@/components/models/follow-cyclone-model";
 import { POSTER_WIDGETS_RS } from "@/components/poster-widgets-rs";
 import { CtdProfileModel } from "@/components/models/ctd-profile-model";
 import { EkmanUpwellingModel } from "@/components/models/ekman-upwelling-model";
@@ -820,7 +821,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     <PhotoFigure
       src="/images/kap5-ekstremvaeret-hans-2023.png"
       alt="To kart over Sør-Norge under ekstremværet Hans: lufttrykk 7. august med lavtrykk over Sør-Sverige, og nedbørsum for 7.–10. august 2023"
-      heading="Figur 5.6 – Ekstremværet «Hans» i august 2023"
+      heading="Figur 5.7 – Ekstremværet «Hans» i august 2023"
       caption="Ekstremværet «Hans» i august 2023. A) Lufttrykket ved havnivå mandag 7. august kl. 14, med isobarer for hver 4 hPa. Lavtrykkssenteret lå over Sør-Sverige, og vinden blåste fra sørøst og øst inn over Sør-Norge. B) Nedbøren i de tre døgnene fra 7. august kl. 08 til 10. august kl. 08, beregnet i et rutenett ut fra målinger. Store områder i fjellene vest i Innlandet fikk over 150 mm. Kilde: Geofag.com, basert på data fra Meteorologisk institutt og Lussana mfl. (2019), CC BY 4.0."
       fit="contain"
       frameAspect="1600 / 1024"
@@ -830,7 +831,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     <PhotoFigure
       src="/images/kap5-satellitt-vis-ir-nasa.jpg"
       alt="Satellittbilder av Norge og Nord-Atlanteren 15. mai 2024, synlig bilde til venstre og infrarødt bilde til høyre, med etiketter for frontskyer, skyfritt hav og snø"
-      heading="Figur 5.9 – Synlig og infrarødt satellittbilde"
+      heading="Figur 5.10 – Synlig og infrarødt satellittbilde"
       caption="Samme værsituasjon over Norge og Nord-Atlanteren 15. mai 2024 sett i synlig lys og infrarødt. A) Synlig bilde (VIS) viser reflektert sollys, der både høye frontskyer og snø i fjellet er hvite, mens skyfritt hav er mørkt. B) Infrarødt bilde (IR) viser temperaturen på skytoppene og bakken, der høye, kalde frontskyer er hvite, mens varmere hav og snødekt fjell er mørkere. Kilde: NASA EOSDIS Worldview (2024), offentlig eiendom. Bearbeidet av Geofag.com, CC BY 4.0."
       fit="contain"
       frameAspect="1600 / 875"
@@ -890,9 +891,10 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   SynopticChart: () => <RealisticSynopticChartDiagram heading="Figur 5.1 – Bakkekartet: lavtrykk, høytrykk og fronter" />,
   KaldfrontFigur: () => <KaldfrontFigur heading="Figur 5.3 – Kaldfront: bratt løft og byger" />,
   VarmfrontFigur: () => <VarmfrontFigur heading="Figur 5.4 – Varmfront: slakt løft og jevn nedbør" />,
-  StationModel: () => <StationModelExplainedDiagram heading="Figur 5.7 – Slik leser du et stasjonsplott" />,
-  UpperAir500: () => <UpperAir500hPaMapDiagram heading="Figur 5.8 – 500 hPa-kartet: høyden av trykkflaten" />,
+  StationModel: () => <StationModelExplainedDiagram heading="Figur 5.8 – Slik leser du et stasjonsplott" />,
+  UpperAir500: () => <UpperAir500hPaMapDiagram heading="Figur 5.9 – 500 hPa-kartet: høyden av trykkflaten" />,
   Weather24h: () => <WeatherProgression24hDiagram heading="Figur 5.5 – Den norske syklonmodellen i fire steg" />,
+  FollowCycloneModel: () => <FollowCycloneModel />,
   RadarNowcast: () => <RadarSatelliteNowcastingDiagram />,
   SynoptiskForklaring: () => (
     <Callout title="Hva betyr «synoptisk»?">
@@ -1430,7 +1432,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   RossbyScale: () => <HavvirvlerFigurLat heading="Figur 4.14 – Havvirvlene: med klokken i nord, mot klokken i sør" />,
   // Coriolis (Geo N1): egen oppvellingsfigur; widgetlinja kommer i reseed-PR-en
   Oppvelling: () => <CoriolisOppvellingFigurLat heading="Figur 4.13 – Oppvelling langs en vestkyst" />,
-  CoriolisModel: () => <CoriolisModel title="Figur 4.2 – Coriolis-laboratoriet" />,
+  CoriolisModel: () => <CoriolisModel />,
   OceanCurrentModel: () => <OceanCurrentModel />,
   Ekman: () => <EkmanSpiralFigurLat />,
   EkmanUpwellingModel: () => <EkmanUpwellingModel />,

@@ -214,6 +214,7 @@ describe("injectPosterWidgets", () => {
       "KaldfrontFigur",
       "VarmfrontFigur",
       "Weather24h",
+      "FollowCycloneModel",
       "StationModel",
       "UpperAir500",
       "NoaaBakkeanalyseFoto",

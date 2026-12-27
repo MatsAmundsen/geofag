@@ -249,4 +249,6 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g2-coriolis-steg1-figurer-2026-12-27", slug: "coriolis", stale: ["45–300 m"] },
   // Geofag 2 kap. 5: ekte bilder, figurnummer og «mot klokken».
   { flag: "g2-vaerkart-steg1-figurer-2026-12-27", slug: "vaerkart", stale: ["mot klokka"] },
+  // Geofag 2 kap. 5: interaktiv modell «Følg lavtrykket» etter syklonmodellen, og forskjøvet figurnummer 5.6–5.10.
+  { flag: "g2-vaerkart-steg2-modell-2026-12-27", slug: "vaerkart", stale: ["(figur 5.6)"] },
 ];
