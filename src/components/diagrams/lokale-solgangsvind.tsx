@@ -1,6 +1,6 @@
 /**
  * B · SeaBreezeModel: solgangsvind gjennom døgnet. Snitt i steg 1, 2, 5 og 6, sett ovenfra i steg 3 og 4.
- * Følger «Solgangsvind» i lokale-vaersystemer.md. Tall bare fra teksten: 15–25 knop (SNL, u.å.-e).
+ * Følger «Solgangsvind» i lokale-vaersystemer.md. Tall bare fra teksten: 15–25 knop (Seter, 2024e).
  */
 import { useId } from "react";
 import { clamp, lerp, smooth } from "./isbre-kit";
@@ -32,21 +32,21 @@ const FASER = ["Morgen", "Pålandsvind", "Dreier langs kysten", "I fjorden", "Kv
 const STATUS = [
   medKilde(
     "Solgangsvind er et vindsystem i kyststrøk med pålandsvind om dagen og fralandsvind utover natten. Den er mest tydelig når det ellers er rolig vær.",
-    "Store norske leksikon, u.å.-e",
+    "Seter, 2024e",
   ),
-  medKilde("Sjøbrisen starter gjerne tidlig på ettermiddagen som pålandsvind.", "Store norske leksikon, u.å.-e"),
+  medKilde("Sjøbrisen starter gjerne tidlig på ettermiddagen som pålandsvind.", "Seter, 2024e"),
   medKilde(
     "På den nordlige halvkule bøyer jordrotasjonen vinden av mot høyre. Vinden dreier etter hvert til vind langs kysten og kan da øke til mellom 15 og 25 knop.",
-    "Store norske leksikon, u.å.-e",
+    "Seter, 2024e",
   ),
   medKilde(
     "I en fjord fortsetter vinden innover fjorden og bøyer ikke av, blant annet i Vestfjorden, Trondheimsfjorden og Oslofjorden.",
-    "Store norske leksikon, u.å.-e",
+    "Seter, 2024e",
   ),
-  medKilde("Utpå kvelden, når sola står lavt, løyer vinden.", "Store norske leksikon, u.å.-e"),
+  medKilde("Utpå kvelden, når solen står lavt, løyer vinden.", "Seter, 2024e"),
   medKilde(
     "Om natten blåser det fra land. Landbrisen er som regel vesentlig svakere enn sjøbrisen, og i høyden er det da pålandsvind.",
-    "Store norske leksikon, u.å.-e; Store norske leksikon, u.å.-f",
+    "Seter, 2024e; MetLex, 2023",
   ),
 ];
 
@@ -152,7 +152,7 @@ const FJORD_IDX = [6, 20, 34, 48];
 function ovenfraPiler(s: (typeof BILDER)[number], fase: number) {
   const K = hentKart();
   const vinkel = 82 * smooth(s.dreie);
-  // vinden øker langs kysten (15–25 knop i status, Store norske leksikon, u.å.-e): pilene blir lengre og tykkere
+  // vinden øker langs kysten (15–25 knop i status, Seter, 2024e): pilene blir lengre og tykkere
   const kyst = KYST_PILER.map(([x, y]) => ({ x, y, vinkel, lengde: 86 + 32 * smooth(s.dreie), bredde: 5 + 2.5 * smooth(s.dreie), op: 1 }));
   const fjord = FJORD_IDX.map((i, n) => {
     const p = K.fjordMidt[i];
@@ -199,7 +199,7 @@ export function SolgangsvindFigur({ heading, caption }: { heading?: string; capt
   const ov = smooth(s.ovenfra);
   const snitt = 1 - ov;
 
-  // natt: et grunnere, lukket kretsløp (NOAA, u.å.-a), pålandsvind i høyden på ca. y 280.
+  // natt: et grunnere, lukket kretsløp (NOAA, 2023b), pålandsvind i høyden på ca. y 280.
   // Strek skiller dem også uten farge: vind fra havet heltrukket, landbris prikket, vind i høyden stiplet.
   const nattStromer = [
     { punkter: [[610, hoydeVed(LAND, 610) - 8], [420, 390], [150, 392]] as [number, number][], farge: F.kald, marker: "cold" as const, bredde: 2.6, opacity: s.natt, fart: 12, strek: "prikket" as const },

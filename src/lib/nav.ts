@@ -466,7 +466,7 @@ export const GF2_THEMES = [
     image: "/images/fig-polarfront.jpg",
     alt: "Polarfronten som bølge mellom kald og varm luft, med lavtrykk i bølgen",
     blurb:
-      "Polarfrontsyklon steg for steg. Sjøbris, dalvind og føn. Samme fysikk i tre målestokker.",
+      "Sjøbris, dalvind, føn og polarfrontsykloner. Værsystemer på lokal, regional og synoptisk skala.",
     status: "klar" as const,
   },
   {
@@ -482,13 +482,13 @@ export const GF2_THEMES = [
   },
   {
     to: "/tema/jetstrommer",
-    title: "Jetstrømmer",
+    title: "Jetstrømmer og atmosfæriske elver",
     kicker: "Atmosfæren",
     bok: "Kap. 7 i boka",
     image: "/images/fig-jet.jpg",
     alt: "Tynn, rask skyelv høyt over havet mot jordas krumning",
     blurb:
-      "Et smalt belte med sterk vestavind i 8–12 km høyde. Det påvirker hvor lavtrykkene går, og dermed været i Norge.",
+      "Jetstrømmer i om lag 9–12 km høyde styrer stormbanen. Atmosfæriske elver kan gi kraftig nedbør når fuktig luft treffer norske fjell.",
     status: "klar" as const,
   },
   {

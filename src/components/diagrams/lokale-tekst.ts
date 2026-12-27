@@ -46,7 +46,7 @@ export const SYKLON_TEKST = {
 export const DALVIND_TEKST = {
   heading: "Dalvind om dagen, bergvind om natten",
   title:
-    "Et dalføre i fugleperspektiv. Om dagen varmer sola fjellsidene, og dalvinden blåser opp dalen og oppover liene. Om natten avkjøles fjellsidene, og bergvinden renner ned liene og ned dalen.",
+    "Et dalføre i fugleperspektiv. Om dagen varmer solen fjellsidene, og dalvinden blåser opp dalen og oppover liene. Om natten avkjøles fjellsidene, og bergvinden renner ned liene og ned dalen.",
   caption:
     "Fjellsidene varmes opp og avkjøles mer enn lufta i samme nivå et stykke fra fjellet. Derfor snur vinden i dalen gjennom døgnet.",
 };

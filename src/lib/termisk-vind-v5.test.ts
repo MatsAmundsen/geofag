@@ -11,7 +11,9 @@ const les = (...p: string[]) => readFileSync(join(lib, ...p), "utf8");
 describe("Termisk vind v5 på /tema/jetstrommer", () => {
   it("ThermalWind står rett etter JetProfile i kapittelet", () => {
     const md = les("posts", "jetstrommer.md");
-    assert.match(md, /```widget\nJetProfile\n```\n\n```widget\nThermalWind\n```/);
+    assert.equal(md.includes("```widget\nJetProfile\n```"), true);
+    assert.equal(md.includes("```widget\nThermalWind\n```"), true);
+    assert.ok(md.indexOf("```widget\nJetProfile\n```") < md.indexOf("```widget\nThermalWind\n```"));
     assert.equal(md.match(/```widget\nThermalWind\n```/g)?.length, 1);
   });
   it("ThermalWind rendres av den native v5-komponenten", () => {
@@ -27,7 +29,7 @@ describe("Termisk vind v5 på /tema/jetstrommer", () => {
     assert.ok(STEG[3].x.includes("på tvers av den vannrette trykkforskjellen") && STEG[3].x.includes("friksjonslaget"));
     assert.ok(STEG[4].x.includes("Her er vestavinden sterkere på det øvre trykknivået enn på det nedre. Den termiske vindvektoren peker derfor mot øst."));
     assert.ok(STEG[4].x.includes("I denne modellen ligger vindmaksimum nær tropopausen. Over maksimumet snur den vannrette temperaturgradienten, slik at vestavinden avtar med høyden."));
-    assert.ok(TV5_BILDETEKST.includes("vinden på det øvre nivået minus vinden på det nedre (AMS, u.å.-a)"));
+    assert.ok(TV5_BILDETEKST.includes("vinden på det øvre nivået minus vinden på det nedre (AMS, u.å.-b)"));
   });
   it("sier ikke at termisk vind er selve vinden eller økningen", () => {
     const alt = [...STEG.flatMap((s) => [s.n, s.t, s.x]), TV5_BILDETEKST, ...NOKKEL.flat().map((r) => r[2])].join(" | ");

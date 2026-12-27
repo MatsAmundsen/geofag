@@ -584,7 +584,7 @@ describe("lokale værsystemer poster", () => {
     assert.equal(md.includes("Her kan du redigere"), false);
     assert.equal(md.includes("Kompetansemål i Geofag 2"), true);
     assert.equal(md.includes("## Viktige begreper"), true);
-    assert.equal(md.includes("/tema/lokale-vaersystemer"), true);
+    assert.equal(md.includes("/tema/lokale-vaersystemer"), false);
     assert.equal(md.includes("4184"), false);
     assert.equal(md.includes("Rossby"), false);
     assert.equal(md.includes("sørvest for Island"), false);
@@ -633,7 +633,7 @@ describe("chapter posters from this pull request", () => {
     assert.equal(md.includes("Shinkansen"), false);
     assert.equal(md.includes("Kompetansemål i Geofag 2"), true);
     assert.equal(md.includes("## Viktige begreper"), true);
-    assert.equal(md.includes("/tema/jetstrommer"), true);
+    assert.equal(md.includes("/tema/jetstrommer"), false);
     assert.equal(md.indexOf("JetForms"), md.lastIndexOf("JetForms"));
     assert.ok(md.indexOf("```widget\nJetForms\n```") < md.indexOf("```widget\nNao\n```"));
     assert.ok(md.indexOf("```widget\nJetSeason\n```") < md.indexOf("```widget\nNao\n```"));

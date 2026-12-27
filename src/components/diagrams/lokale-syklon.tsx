@@ -1,6 +1,6 @@
 /**
  * L · PolarFrontCyclone: polarfrontsyklonens livsløp sett ovenfra, med et lite snitt i steg 2–4.
- * Følger «Polarfrontsyklonen» i lokale-vaersystemer.md (SNL, u.å.-a; NOAA, u.å.-b).
+ * Følger «Polarfrontsyklonen» i lokale-vaersystemer.md (Kollstuen, 2026; NOAA, 2023a).
  *
  * Fagsjekk (Geo): kaldfronten tar igjen varmfronten, okklusjonen starter ved sentrum, kald luft på
  * polsiden og varm luft på ekvatorsiden. Steg 4 viser at den varme lufta løftes fra bakken (bort fra sentrum) og
@@ -24,30 +24,30 @@ const STEG_ALLE: Steg[] = [
     fase: "Bølge på fronten",
     status: medKilde(
       "Polarfronten skiller kald luft fra høye breddegrader fra varm luft fra subtropene, vanligvis mellom 40° og 70° bredde. Lavtrykket starter som en svak bølge på fronten.",
-      "Store norske leksikon, u.å.-a; NOAA, u.å.-b",
+      "Kollstuen, 2026; NOAA, 2023a",
     ),
     bilde: { bolge: 0.4, iso: 0, fronter: 0, okkl: 0, loft: 0, fyll: 0, x: 0.1 },
   },
   {
     fase: "Varmfront og kaldfront",
-    status: medKilde("Lavtrykket får en varmfront og en kaldfront.", "NOAA, u.å.-b"),
+    status: medKilde("Lavtrykket får en varmfront og en kaldfront.", "NOAA, 2023a"),
     bilde: { bolge: 1, iso: 1, fronter: 1, okkl: 0, loft: 0, fyll: 0, x: 0.3 },
   },
   {
     fase: "Okklusjonen starter",
-    status: medKilde("Kaldfronten tar igjen varmfronten og danner en okkludert front.", "NOAA, u.å.-b"),
+    status: medKilde("Kaldfronten tar igjen varmfronten og danner en okkludert front.", "NOAA, 2023a"),
     bilde: { bolge: 1, iso: 1, fronter: 1, okkl: 0.3, loft: 0.35, fyll: 0, x: 0.5 },
   },
   {
     fase: "Varm luft løftes fra bakken",
-    status: medKilde("Den varme lufta løftes fra bakken og bort fra sentrum, og lavtrykket svekkes og fylles ut.", "NOAA, u.å.-b"),
+    status: medKilde("Den varme lufta løftes fra bakken og bort fra sentrum, og lavtrykket svekkes og fylles ut.", "NOAA, 2023a"),
     bilde: { bolge: 1, iso: 1, fronter: 1, okkl: 0.55, loft: 1, fyll: 0.45, x: 0.7 },
   },
   {
     fase: "Fylles ut",
     status: medKilde(
       "Lavtrykket er fylt ut. Langs polarfronten vandrer lavtrykk mot øst, omtrent med vinden i høyden, og de gir mye av nedbøren i den tempererte sonen.",
-      "Store norske leksikon, u.å.-a; NOAA, u.å.-b",
+      "Kollstuen, 2026; NOAA, 2023a",
     ),
     bilde: { bolge: 1, iso: 1, fronter: 0.25, okkl: 0.6, loft: 1, fyll: 1, x: 1 },
   },
@@ -61,7 +61,7 @@ const STEG: Steg[] = SLAA_SAMMEN_STEG_3_OG_4
         fase: "Okklusjon",
         status: medKilde(
           "Kaldfronten tar igjen varmfronten og danner en okkludert front. Den varme lufta løftes fra bakken, og lavtrykket fylles ut.",
-          "NOAA, u.å.-b",
+          "NOAA, 2023a",
         ),
         bilde: STEG_ALLE[3].bilde,
       },

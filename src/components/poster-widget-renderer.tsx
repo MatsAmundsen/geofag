@@ -1024,8 +1024,8 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     <Callout title="Hva betyr «føn»?">
       <p>
         Føn er en forholdsvis varm og tørr vind som slår ned i lavlandet etter å ha passert et
-        fjell. Lufta synker på lesiden og varmes fordi trykket øker. Luvsiden, også kalt losiden,
-        er siden vinden kommer fra. Der kan det falle orografisk nedbør. Lesiden er siden vinden
+        fjell. Lufta synker på lesiden og varmes fordi trykket øker. Luvsiden er siden vinden
+        kommer fra. Der kan det falle orografisk nedbør. Lesiden er siden vinden
         går ned på.
       </p>
     </Callout>
@@ -1289,7 +1289,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
 
 
     NaoForklaring: () => <NaoForklaringBoks kilde="NOAA, u.å.-a" />,
-    NaoForklaringJet: () => <NaoForklaringBoks kilde="NOAA, u.å.-b" />,
+    NaoForklaringJet: () => <NaoForklaringBoks kilde="Lindsey og Dahlman, 2009" />,
     QuizNao: () => <Quiz questions={QUIZ_NAO} heading={null} intro="Velg ett svar per spørsmål." />,
     NaoFigurFaser: () => (
     <NaoFaserFigur

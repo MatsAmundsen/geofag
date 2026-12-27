@@ -1,6 +1,6 @@
 /**
  * A · SeaBreezeLandBreeze: sjøbrisens kretsløp (steg 1–4), sjøbrisfronten (steg 5) og landbris om natten (steg 6).
- * Følger «Solgangsvind» i lokale-vaersystemer.md. Tall bare fra teksten: 1000–1500 m og 8–11 °C (NOAA, u.å.-a).
+ * Følger «Solgangsvind» i lokale-vaersystemer.md. Tall bare fra teksten: 1000–1500 m og 8–11 °C (NOAA, 2023b).
  */
 import { useId } from "react";
 import { clamp, lerp } from "./isbre-kit";
@@ -34,17 +34,17 @@ import {
 const FASER = ["Land varmes", "Termisk lavtrykk", "Sjøbris", "Returstrøm", "Sjøbrisfronten", "Natt: landbris"];
 
 const STATUS = [
-  medKilde("Havet har stor varmekapasitet og tar lang tid å varme opp. På solrike dager varmes land raskere.", "Store norske leksikon, u.å.-b; Store norske leksikon, u.å.-e"),
-  medKilde("Den varme lufta over land stiger, og det dannes et termisk lavtrykk.", "Store norske leksikon, u.å.-b; Store norske leksikon, u.å.-e"),
-  medKilde("Kjøligere luft fra havet strømmer inn ved bakken. Det er sjøbris.", "Store norske leksikon, u.å.-b; Store norske leksikon, u.å.-e"),
-  medKilde("I høyden, ofte mellom 1000 og 1500 meter, dannes et lite høytrykk, og lufta strømmer tilbake mot havet.", "NOAA, u.å.-a"),
+  medKilde("Havet har stor varmekapasitet og tar lang tid å varme opp. På solrike dager varmes land raskere.", "Seter, 2024d; Seter, 2024e"),
+  medKilde("Den varme lufta over land stiger, og det dannes et termisk lavtrykk.", "Seter, 2024d; Seter, 2024e"),
+  medKilde("Kjøligere luft fra havet strømmer inn ved bakken. Det er sjøbris.", "Seter, 2024d; Seter, 2024e"),
+  medKilde("I høyden, ofte mellom 1000 og 1500 meter, dannes et lite høytrykk, og lufta strømmer tilbake mot havet.", "NOAA, 2023b"),
   medKilde(
     "Forkanten kalles en sjøbrisfront og virker omtrent som en kaldfront: temperaturen kan falle 8–11 °C når den passerer, himmelen klarner, og fuktigheten øker. Det kan dannes byger langs fronten.",
-    "NOAA, u.å.-a",
+    "NOAA, 2023b",
   ),
   medKilde(
     "Om natten kjøles landet raskere enn havet, og det blåser fra land. Landbrisen er som regel vesentlig svakere enn sjøbrisen. I høyden er det pålandsvind.",
-    "Store norske leksikon, u.å.-e; Store norske leksikon, u.å.-f",
+    "Seter, 2024e; MetLex, 2023",
   ),
 ];
 
@@ -119,7 +119,7 @@ export function SjobrisFigur({ heading, caption }: { heading?: string; caption?:
     { punkter: [[630, 140], [400, 138], [110, 142]], farge: F.retur, marker: "fg", bredde: 3.5, opacity: s.retur * dag, strek: "stiplet" },
     { punkter: [[80, 168], [80, 270], [80, 360]], farge: F.retur, marker: "fg", bredde: 3, opacity: s.retur * dag * 0.9, strek: "stiplet" },
   ];
-  // natt: et grunnere, lukket kretsløp (NOAA, u.å.-a): synker over land, landbris ut, stiger over havet,
+  // natt: et grunnere, lukket kretsløp (NOAA, 2023b): synker over land, landbris ut, stiger over havet,
   // pålandsvind i høyden på ca. y 280 (om dagen går returstrømmen på ca. y 140)
   const nattStromer: StromData[] = [
     { punkter: [[590, NATT_LAND_Y - 8], [400, 390], [130, 392]], farge: F.kald, marker: "cold", bredde: 2.6, opacity: s.natt, fart: 12, strek: "prikket" },
