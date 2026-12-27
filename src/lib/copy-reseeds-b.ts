@@ -237,4 +237,8 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g2-hoytrykk-lavtrykk-smafiks-2026-12-27", slug: "hoytrykk-lavtrykk", stale: ["Hva skjer når luften stiger?"] },
   // Geofag 2 kap. 3: tverrsnitt av den nordlige halvkulen, forklarte forkortelser og coriolis-avgrensning.
   { flag: "g2-vindsystemet-smafiks-2026-12-27", slug: "vindsystemet", stale: ["nordlig halvkuletverrsnitt"] },
+  // Geofag 2 kap. 2: samlet interaktiv modell for lavtrykk, høytrykk, luftpakker og bakkeinversjon.
+  { flag: "g2-hoytrykk-lavtrykk-luftpakke-2026-12-27", slug: "hoytrykk-lavtrykk", stale: ["\nLowPressureCrossSection\n"] },
+  // Geofag 2 kap. 3: interaktiv innstråling/ITCZ og ny global vindmodell.
+  { flag: "g2-vindsystemet-interaktiv-2026-12-27", slug: "vindsystemet", stale: ["\nInsolationDiagram\n", "\nWindSystemModel\n"] },
 ];

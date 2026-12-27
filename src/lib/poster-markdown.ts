@@ -179,14 +179,9 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
     require: "995 hPa",
   },
   {
-    widgets: ["LowPressureCrossSection"],
+    widgets: ["AirParcelPressureModel"],
     beforeHeading: "Høytrykk: nedsynking",
     require: "løftingskondensasjonsnivå",
-  },
-  {
-    widgets: ["HighPressureCrossSection"],
-    beforeHeading: "Viktige begreper",
-    require: "bakkeinversjon",
   },
   { widgets: ["G1SkjelvSpenning"], beforeHeading: "Den seismiske syklusen" },
   {

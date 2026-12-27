@@ -11,7 +11,7 @@
 >
 > • *Jordsystemer i tid og rom:* «Kjerneelementet jordsystemer handler om delsystemer som geosfæren, atmosfæren, hydrosfæren, kryosfæren og biosfæren» (Udir, u.å.-a). Lufttrykk og loddrett bevegelse av lufta er prosesser i atmosfæren.
 >
-> • *Modeller og modellering:* «Modeller brukes til å undersøke, forklare og presentere geofaglige prosesser og fenomener» (Udir, u.å.-a). Luftsøylen og snittene gjennom høytrykk og lavtrykk er slike modeller.
+> • *Modeller og modellering:* «Modeller brukes til å undersøke, forklare og presentere geofaglige prosesser og fenomener» (Udir, u.å.-a). Luftsøylen og den interaktive modellen for lavtrykk, høytrykk og luftpakker er slike modeller.
 
 ## Hva er lufttrykk?
 
@@ -109,8 +109,10 @@ Når vanndamp kondenserer til dråper, frigjøres energien som ble brukt da vann
 Nesten alt vær skjer i troposfæren, det nederste laget i atmosfæren. Over den ligger stratosfæren. Grensen mellom dem heter tropopausen og ligger ca. 8–11 km over Norge (NOAA, u.å.-b). I stratosfæren øker temperaturen med høyden fordi ozonlaget (et lag med ozongass i stratosfæren) tar opp ultrafiolett stråling fra sola. Det kalles en temperaturinversjon, og den gjør lagene stabile. Når den stigende lufta når tropopausen, er den kaldere og tyngre enn lufta over. Den slutter å stige og sprer seg ut til sidene. Det kalles divergens i høyden, og det gir toppen av bygeskyen en flat amboltform.
 
 ```widget
-LowPressureCrossSection
+AirParcelPressureModel
 ```
+
+Modellen samler lavtrykk og høytrykk. Bytt mellom de to, følg en luftpakke opp eller ned, og se hvordan trykkforskjellen styrer vinden i kartet. Skybasen kommer når den stigende lufta blir mettet.
 
 ```widget
 SjekkHoytrykk2
@@ -144,9 +146,7 @@ Om sommeren er dagene lange. Uten skyer slipper mye solstråling ned til bakken.
 
 Om vinteren står sola lavt, og det er langt færre soltimer. Uten skyer mister bakken mye varme som langbølget stråling ut mot verdensrommet. På steder som Røros og Finnmarksvidda kan bakken og det nederste luftlaget bli svært kaldt. Da kan det oppstå bakkeinversjon: Lufta i dalbunnen blir kald og tung, mens det er mildere lenger opp. Det mildere laget ligger som et lokk over den kalde lufta, og lufta sirkulerer lite. Forurensning og vedrøyk blir da liggende i dalbunnen (Store norske leksikon, u.å.-d).
 
-```widget
-HighPressureCrossSection
-```
+Bytt til **Høytrykk** i modellen over. Velg **Vinter (bakkeinversjon)** for å se det kalde bakkelaget, og sammenlign med sommerhøytrykket.
 
 ## Fra trykk til vær i Norge
 

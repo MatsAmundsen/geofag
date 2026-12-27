@@ -879,7 +879,7 @@ article :is(p, li, figcaption, td, th, dd, blockquote) a:not(.no-underline):not(
   }
 }
 
-:root:not([data-tema="mork"]):has(.kapittel-lys) :is(figure, .jet-root) {
+:root:not([data-tema="mork"]):has(.kapittel-lys) :is(figure, .jet-root, .modell-mork-lerret) {
   --color-background: #0b1014;
   --color-foreground: #e8eef2;
   --color-card: #141c22;
@@ -941,6 +941,16 @@ article :is(p, li, figcaption, td, th, dd, blockquote) a:not(.no-underline):not(
   --color-slate-900: oklch(20.8% 0.042 265.755);
   --color-slate-950: oklch(12.9% 0.042 264.695);
   color: var(--color-foreground);
+}
+
+/* Mørke interaktive modellkort beholder mørk palett og skarp ramme på lyse kapittelsider. */
+.modell-mork-lerret {
+  color-scheme: dark;
+}
+
+:root:not([data-tema="mork"]):has(.kapittel-lys) .modell-mork-lerret {
+  border-color: #64748b;
+  box-shadow: 0 10px 28px rgb(15 23 42 / 0.16);
 }
 
 /*
