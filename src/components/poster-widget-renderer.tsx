@@ -192,6 +192,9 @@ import { PlateTectonicsModel } from "@/components/models/plate-tectonics-model";
 import { JetAtmosfaeriskElvModellWidget } from "@/components/meteo/jet-atmosfaerisk-elv-modell-widget";
 import { VolcanoModel } from "@/components/models/volcano-model";
 import { WindSystemModel } from "@/components/models/wind-system-model";
+import { AirParcelPressureModel } from "@/components/models/air-parcel-pressure-model";
+import { InsolationItczModel } from "@/components/models/insolation-itcz-model";
+import { GlobalWindInteractiveModel } from "@/components/models/global-wind-interactive-model";
 import { GlacierMassBalanceDiagram, PermafrostDiagram, SeaIceAlbedoFeedbackDiagram, SlabAvalancheDiagram } from "@/components/diagrams/cryosphere";
 import { AtmosfaeriskElvFigur, BeaufortTrappFigur, BombesyklonFigur, HansVarselFigur, SupercelleFigur } from "@/components/diagrams/vaerkatastrofer-figurer-2";
 import { KaldfrontFigur, VarmfrontFigur } from "@/components/diagrams/fronter-steg-figurer";
@@ -673,12 +676,14 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     <Quiz questions={QUIZ_VINDSYSTEMET} heading={null} intro="Velg ett svar per spørsmål." />
   ),
   InsolationDiagram: () => <InsolationDiagram />,
+  InsolationItczModel: () => <InsolationItczModel />,
   TreCellerFigur: () => <TreCellerFigur />,
   HadleyCloseupDiagram: () => <HadleyCloseupDiagram />,
   SurfaceWindsDiagram: () => <SurfaceWindsDiagram />,
   GlobalClimateZonesDiagram: () => <GlobalClimateZonesDiagram />,
   PolarFrontNorwayDiagram: () => <PolarFrontNorwayDiagram />,
   WindSystemModel: () => <WindSystemModel />,
+  GlobalWindInteractiveModel: () => <GlobalWindInteractiveModel />,
   ImpactLevels: () => <ImpactLevelsDiagram />,
   AdaptationExamFramework: () => <AdaptationExamFrameworkDiagram />,
   StormwaterAdaptation: () => <StormwaterAdaptationModel />,
@@ -1411,6 +1416,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   RelativePressure: () => <RelativePressureDiagram />,
   LowPressureCrossSection: () => <LowPressureCrossSectionDiagram />,
   HighPressureCrossSection: () => <HighPressureCrossSectionDiagram />,
+  AirParcelPressureModel: () => <AirParcelPressureModel />,
   MettetForklaring: () => (
     <Callout title="Hva betyr «mettet»?">
       <p>

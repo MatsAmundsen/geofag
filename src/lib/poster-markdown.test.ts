@@ -117,8 +117,7 @@ describe("injectPosterWidgets", () => {
     for (const id of [
       "AtmosphericColumn",
       "RelativePressure",
-      "LowPressureCrossSection",
-      "HighPressureCrossSection",
+      "AirParcelPressureModel",
       "MettetForklaring",
     ]) {
       assert.equal(ids.has(id), true, `hoytrykk missing ${id}`);
@@ -132,6 +131,8 @@ describe("injectPosterWidgets", () => {
     assert.equal(hoytrykk.includes("**Mettet luft:**"), true);
     assert.equal(hoytrykk.includes("**Duggpunkt:**"), true);
     assert.equal(hoytrykk.includes("## Hva er høytrykk og lavtrykk?"), true);
+    assert.equal(hoytrykk.includes("LowPressureCrossSection"), false);
+    assert.equal(hoytrykk.includes("HighPressureCrossSection"), false);
     assert.equal(hoytrykk.includes("<"), false);
   });
 
@@ -142,7 +143,7 @@ describe("injectPosterWidgets", () => {
     const ids = listedWidgetIds(injected);
     for (const id of [
       "StralingsbalanseForklaring",
-      "InsolationDiagram",
+      "InsolationItczModel",
       "TermiskDirekteForklaring",
       "TreCellerFigur",
       "HadleyCloseupDiagram",
@@ -151,7 +152,7 @@ describe("injectPosterWidgets", () => {
       "GlobalClimateZonesDiagram",
       "VindBelterFoto",
       "PolarFrontNorwayDiagram",
-      "WindSystemModel",
+      "GlobalWindInteractiveModel",
       "QuizVindsystemet",
     ]) {
       assert.equal(ids.has(id), true, `vindsystemet missing ${id}`);
@@ -160,6 +161,9 @@ describe("injectPosterWidgets", () => {
     assert.equal(md.includes("!"), false);
     assert.equal(md.includes("<"), false);
     assert.equal(md.includes("Her kan du redigere"), false);
+    assert.equal(md.includes("InsolationDiagram"), false);
+    assert.equal(md.includes("WindSystemModel"), false);
+    assert.equal(md.includes("#itcz-og-monsun"), true);
     assert.equal(md.includes("Kompetansemål i Geofag 2 (LK20)"), true);
     assert.equal(md.includes("## Viktige begreper"), true);
     assert.equal(md.includes("2,5 MJ"), false);

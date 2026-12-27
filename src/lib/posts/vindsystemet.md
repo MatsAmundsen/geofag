@@ -29,10 +29,10 @@ StralingsbalanseForklaring
 ```
 
 ```widget
-InsolationDiagram
+InsolationItczModel
 ```
 
-Figuren viser hvorfor samme solstråle varmer mer ved ekvator enn mot polene: strålen treffer et større areal når vinkelen slakner.
+Figuren viser hvorfor samme solstråle varmer mer ved ekvator enn mot polene: strålen treffer et større areal når vinkelen slakner. Bytt måned for å se årstidene. Fanen **ITCZ og monsun** viser hvordan konvergenssonen flytter seg gjennom året.
 
 > **Hva tror du?**
 >
@@ -116,6 +116,8 @@ Nær ekvator krysser sola to ganger i året, i mars og september, og det blir to
 
 Monsun er vind som skifter retning med årstiden. Land varmes raskere enn hav. Om våren og forsommeren stiger varm luft over land, trykket ved bakken faller, og fuktig luft strømmer inn fra havet. Asia har den sterkeste monsunen. Om sommeren blåser fuktig luft inn over India og gir regntid (Store norske leksikon, u.å.-d; NOAA, u.å.-b).
 
+Åpne [ITCZ-fanen i figuren om solinnstråling](#itcz-og-monsun) for å følge regnbåndet, passatene og monsunen måned for måned.
+
 ## Vindene ved bakken
 
 Lufta som sank nær 30°, må strømme bort langs bakken. Noe går mot ekvator, noe mot polene. Corioliseffekten dreier begge. Vinden har navn etter retningen den kommer fra.
@@ -196,10 +198,10 @@ SjekkVindsystemet4
 4. **Norge.** Vestavindsbeltet og polarfronten sender fuktige lavtrykk mot kysten. Fjellene gir orografisk nedbør i vest og regnskygge i øst (Store norske leksikon, u.å.-e; Store norske leksikon, u.å.-g).
 
 ```widget
-WindSystemModel
+GlobalWindInteractiveModel
 ```
 
-Bruk modellen til å koble breddegrad, trykk, vindretning og loddrett luftstrøm i tre-celle-systemet.
+Bruk modellen til å koble breddegrad, trykk, vindretning og loddrett luftstrøm i tre-celle-systemet. Bytt mellom vinder ved bakken og trecellemodellen, og slå Corioliseffekten av og på.
 
 > **Fire vanlige misforståelser**
 >
