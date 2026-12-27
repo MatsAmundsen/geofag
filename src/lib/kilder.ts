@@ -3010,6 +3010,12 @@ export const KILDER = {
       href: "https://earthobservatory.nasa.gov/features/EnergyBalance",
     },
     {
+      prefix: "National Aeronautics and Space Administration [NASA]. (2015). ",
+      italic: "Africa and Europe from a Million Miles Away",
+      suffix: ". NASA Earth Observatory, offentlig eiendom.",
+      href: "https://www.nasa.gov/image-article/africa-europe-from-million-miles-away/",
+    },
+    {
       prefix: "National Oceanic and Atmospheric Administration [NOAA]. (u.å.-a). ",
       italic: "Global atmospheric circulations",
       suffix: ".",

@@ -257,12 +257,12 @@ export function WindSystemModel() {
                   <div className="rounded-lg border border-border bg-card p-2.5">
                     <p className="text-xs text-[#e08a8a]">Nordlig</p>
                     <p className="mt-1 text-sm font-medium text-foreground">Som jorda sett fra Nordpolen</p>
-                    <p className="mt-1 text-xs text-muted-foreground">motsatt vei av den andre halvkula</p>
+                    <p className="mt-1 text-xs text-muted-foreground">motsatt vei av den andre halvkulen</p>
                   </div>
                   <div className="rounded-lg border border-border bg-card p-2.5">
                     <p className="text-xs text-[#e08a8a]">Sørlig</p>
                     <p className="mt-1 text-sm font-medium text-foreground">Som jorda sett fra Sydpolen</p>
-                    <p className="mt-1 text-xs text-muted-foreground">motsatt vei av den andre halvkula</p>
+                    <p className="mt-1 text-xs text-muted-foreground">motsatt vei av den andre halvkulen</p>
                   </div>
                 </div>
               </ModelNote>

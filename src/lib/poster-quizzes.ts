@@ -2905,7 +2905,7 @@ export const QUIZ_HOYTRYKK: QuizQuestion[] = [
     prompt: "Hva viser tette isobarer?",
     options: [
       "Høyt lufttrykk.",
-      "At luften synker.",
+      "At lufta synker.",
       "Stor trykkgradient og sterk vind.",
     ],
     answer: 2,
@@ -2915,8 +2915,8 @@ export const QUIZ_HOYTRYKK: QuizQuestion[] = [
   {
     prompt: "Hvorfor dannes det skyer når luft stiger?",
     options: [
-      "Luften utvider seg og avkjøles til duggpunktet, og vanndampen kondenserer.",
-      "Luften får mer vanndamp i høyden.",
+      "Lufta utvider seg og avkjøles til duggpunktet, og vanndampen kondenserer.",
+      "Lufta får mer vanndamp i høyden.",
       "Trykket øker og presser vanndampen sammen til dråper.",
     ],
     answer: 0,
@@ -2932,18 +2932,18 @@ export const QUIZ_HOYTRYKK: QuizQuestion[] = [
     ],
     answer: 1,
     explain:
-      "I et høytrykk synker luften og varmes opp. Den relative fuktigheten faller, og skydråpene fordamper.",
+      "I et høytrykk synker lufta og varmes opp. Den relative fuktigheten faller, og skydråpene fordamper.",
   },
   {
     prompt: "Hvorfor kan vinterhøytrykk gi forurensning i dalbunner?",
     options: [
       "Høytrykk trekker røyk ned fra høyden.",
       "Det blåser mer i dalbunnen om vinteren.",
-      "Kald, tung luft blir liggende under et mildere lag (bakkeinversjon), og luften sirkulerer lite.",
+      "Kald, tung luft blir liggende under et mildere lag (bakkeinversjon), og lufta sirkulerer lite.",
     ],
     answer: 2,
     explain:
-      "Under et vinterhøytrykk kan kald, tung luft bli liggende i dalbunnen under et mildere lag. Luften sirkulerer lite, og forurensning blir liggende.",
+      "Under et vinterhøytrykk kan kald, tung luft bli liggende i dalbunnen under et mildere lag. Lufta sirkulerer lite, og forurensning blir liggende.",
   },
 ];
 

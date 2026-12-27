@@ -233,4 +233,8 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g1-bergarter-mineraler-2026-12-08", slug: "bergarter", stale: ["delen om håndstykker. En krystall"] },
   // Naturfag kapittel 7 Radioaktivitet: ny figur 7.3 (uran-238-serien) og 7.10 (tid, avstand og skjerming), omnummerering 7.3–7.11, tekst om nedbrytningsserier og husstil.
   { flag: "nat-radioaktivitet-kvalitet-2026-12-10", slug: "nat-radioaktivitet", stale: ["Figur 7.3 viser hvordan 64"] },
+  // Geofag 2 kap. 2: husstil (lufta), corioliseffekten forklart første gang, og rettet overskrift.
+  { flag: "g2-hoytrykk-lavtrykk-smafiks-2026-12-27", slug: "hoytrykk-lavtrykk", stale: ["Hva skjer når luften stiger?"] },
+  // Geofag 2 kap. 3: tverrsnitt av den nordlige halvkulen, forklarte forkortelser og coriolis-avgrensning.
+  { flag: "g2-vindsystemet-smafiks-2026-12-27", slug: "vindsystemet", stale: ["nordlig halvkuletverrsnitt"] },
 ];

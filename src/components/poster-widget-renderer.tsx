@@ -781,21 +781,21 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   ),
   VindBelterFoto: () => (
     <PhotoFigure
-      src="/images/fig-belter-globus.jpg"
-      alt="Jorda fra bane med grønt ekvatorbelte, ørkenbelte, stormer mot Skandinavia og polaris"
+      src="/images/fig-belter-epic.jpg"
+      alt="Jorda sett fra DSCOVR med Afrika i midten, Sahara, grønt belte nær ekvator, Europa og skybelter mot nord"
       heading="Klimabeltene sett fra rommet"
-      caption="Satellittbildet viser de samme ringene: grønt ved ekvator, tørt rundt 30°, stormbaner mot Norge, is mot polen."
+      caption="Satellittbilde fra NASAs DSCOVR/EPIC 6. juli 2015. Afrika ligger midt i bildet. Det grønne beltet nær ekvator er tropisk vegetasjon der lufta stiger. Sahara er det tørre beltet nær 30°. Lenger nord ligger Europa og skyene i vestavindsbeltet. Kilde: NASA Earth Observatory (offentlig eiendom). https://www.nasa.gov/image-article/africa-europe-from-million-miles-away/"
       marks={[
-        { x: 6, y: 48, n: "1", text: "Tropisk regnskog (konvergenssonen)", tone: "teal" },
-        { x: 4, y: 32, n: "2", text: "Ørkenbelte (nedsynking nær 30°)", tone: "warm" },
-        { x: 52, y: 22, n: "3", text: "Vestavindsbeltet og Norge", tone: "cold" },
-        { x: 58, y: 8, n: "4", text: "Polarcellen og isen", tone: "fg" },
+        { x: 36, y: 56, n: "1", text: "Tropisk vegetasjon nær ekvator", tone: "teal" },
+        { x: 38, y: 38, n: "2", text: "Sahara, nedsynking nær 30°", tone: "warm" },
+        { x: 56, y: 16, n: "3", text: "Europa og vestavindsbeltet", tone: "cold" },
+        { x: 48, y: 88, n: "4", text: "Skyer og is mot polene", tone: "fg" },
       ]}
       points={[
         { n: "1", label: "Ved ekvator stiger lufta. Det gir skyer og tropisk regnskog." },
         { n: "2", label: "Nær 30° synker lufta. Skyene løses opp, og ørkenene ligger her." },
         { n: "3", label: "Mellom om lag 50° og 60° treffer lavtrykkene fra polarfronten Vest-Europa." },
-        { n: "4", label: "Over polen synker kald luft, og det er lite fuktighet." },
+        { n: "4", label: "Mot polene synker kald luft, og det er lite fuktighet." },
       ]}
     />
   ),
@@ -1415,9 +1415,9 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     <Callout title="Hva betyr «mettet»?">
       <p>
         Luft kan bare inneholde en viss mengde vanndamp, og hvor mye avhenger av temperaturen. Varm
-        luft kan holde mer vanndamp enn kald luft. Når luften inneholder så mye vanndamp som den
+        luft kan holde mer vanndamp enn kald luft. Når lufta inneholder så mye vanndamp som den
         kan ved den temperaturen den har, er den <strong>mettet</strong>. Den relative fuktigheten
-        er da 100 %. Temperaturen der luften blir mettet, kalles <strong>duggpunktet</strong>.
+        er da 100 prosent. Temperaturen der lufta blir mettet, kalles <strong>duggpunktet</strong>.
         Avkjøles mettet luft enda mer, kondenserer vanndampen til små vanndråper, og det dannes
         skyer, tåke eller dugg.
       </p>
