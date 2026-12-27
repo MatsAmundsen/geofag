@@ -981,7 +981,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       <p>
         Synoptisk betyr å se været under ett. Et synoptisk kart viser observasjoner fra samme
         tidspunkt over et stort område, med isobarer og fronter. Tidspunktet oppgis i UTC (NOAA,
-        u.å.-e).
+        2023f).
       </p>
     </Callout>
   ),
@@ -990,7 +990,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       <p>
         En isobar er en kurve gjennom steder med likt lufttrykk. På norske kart er det vanligvis 5
         hPa mellom linjene. Trykket er redusert til havnivå, så et fjell og en kyst kan sammenlignes
-        (Store norske leksikon, u.å.-c).
+        (Sivle, 2025).
       </p>
     </Callout>
   ),
@@ -999,7 +999,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       <p>
         En front er skillet mellom to luftmasser med ulik tetthet, som oftest ulik temperatur. Den
         varmere lufta løftes, og det kan bli skyer og nedbør. Neste ord du trenger, er okklusjon:
-        kaldfronten har tatt igjen varmfronten (Store norske leksikon, u.å.-a; NOAA, u.å.-b).
+        kaldfronten har tatt igjen varmfronten (Bjørndalen og Sivle, 2024; NOAA, 2023e).
       </p>
     </Callout>
   ),

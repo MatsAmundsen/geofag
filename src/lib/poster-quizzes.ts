@@ -3425,7 +3425,7 @@ export const QUIZ_CORIOLIS: QuizQuestion[] = [
     ],
     answer: 1,
     explain:
-      "Se «Havet: ekmantransport og oppvelling». På den nordlige halvkule går ekmantransporten til høyre for vinden.",
+      "Se «Ekmanspiralen og ekmantransport». På den nordlige halvkule går ekmantransporten til høyre for vinden.",
   },
 ];
 

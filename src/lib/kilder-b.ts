@@ -479,42 +479,5 @@ export const KILDER_B_TILLEGG = {
       href: "https://doi.org/10.1038/nature06949",
     },
   ],
-  vaerkart: [
-    {
-      prefix: "National Oceanic and Atmospheric Administration [NOAA]. (u.å.-h). ",
-      italic: "JetStream Max: Radar beams",
-      suffix: ".",
-      href: "https://www.noaa.gov/jetstream/radar-beams",
-    },
-    {
-      prefix: "National Weather Service [NWS]. (u.å.-b). ",
-      italic: "Three types of satellite imagery",
-      suffix: ". National Oceanic and Atmospheric Administration.",
-      href: "https://www.weather.gov/mrx/sattype",
-    },
-    {
-      prefix: "Store norske leksikon. (2023). ",
-      italic: "Vindens virkninger på sjøen",
-      suffix: ".",
-      href: "https://snl.no/vindens_virkninger_p%C3%A5_sj%C3%B8en",
-    },
-    {
-      prefix: "Store norske leksikon. (2024a, 26. november). ",
-      italic: "Værradar",
-      suffix: ".",
-      href: "https://snl.no/v%C3%A6rradar",
-    },
-    {
-      prefix: "Store norske leksikon. (2024b, 25. november). ",
-      italic: "Manuell nedbørmåler",
-      suffix: ".",
-      href: "https://snl.no/manuell_nedb%C3%B8rm%C3%A5ler",
-    },
-    {
-      prefix: "Store norske leksikon. (2026, 8. april). ",
-      italic: "Beauforts vindskala",
-      suffix: ".",
-      href: "https://snl.no/Beauforts_vindskala",
-    },
-  ],
+  vaerkart: [],
 } as Record<string, Kilde[]>;

@@ -278,7 +278,7 @@ export function StationModelExplainedDiagram({
     <Diagram
       title="Stasjonsplott med temperatur, duggpunkt, trykk, symbol for været nå og vindpil"
       heading={heading}
-      caption="Et stasjonsplott samler været på ett sted: temperatur, duggpunkt, trykk (forkortet: 084 betyr 1008,4 hPa), et symbol for været nå, og en vindpil som peker dit vinden kommer fra. Symbolene for været nå er standardiserte (NOAA, u.å.-f). Symboler: WMO/OGC WorldWeatherSymbols (CC BY 4.0)."
+      caption="Et stasjonsplott samler været på ett sted: temperatur, duggpunkt, trykk (forkortet: 084 betyr 1008,4 hPa), et symbol for været nå, og en vindpil som peker dit vinden kommer fra. Symbolene for været nå er standardiserte (NOAA, 2025b). Symboler: WMO/OGC WorldWeatherSymbols (CC BY 4.0)."
       viewBox="0 0 940 520"
       wide
     >
@@ -634,7 +634,7 @@ export function UpperAir500hPaMapDiagram({
 
 /**
  * 5. WeatherProgression24hDiagram (widget Weather24h)
- * Den norske syklonmodellen i fire steg (NOAA, u.å.-b), som én animasjon med felles avspilling.
+ * Den norske syklonmodellen i fire steg (NOAA, 2023e), som én animasjon med felles avspilling.
  * Navnet beholdes, så registreringen i poster-body virker. Figuren lastes lat (syklonmodell-figur.tsx).
  */
 export function WeatherProgression24hDiagram({ heading }: { heading?: string } = {}) {
