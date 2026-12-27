@@ -444,7 +444,7 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
     "På den nordlige halvkule avbøyes bevegelser mot høyre og på den sørlige mot venstre. Ved ekvator er det ingen avbøyning.",
     "Trykkforskjellen setter vinden i gang, og corioliseffekten endrer retningen. Derfor roterer lufta mot klokken rundt et lavtrykk i nord.",
     "I havet gir avbøyningen ekmanspiralen og ekmantransporten til høyre for vinden. Langs vestkyster kan det gi oppvelling av næringsrikt dypvann.",
-    "De store havvirvlene går med klokka på den nordlige halvkule og mot klokken på den sørlige.",
+    "De store havvirvlene går med klokken på den nordlige halvkule og mot klokken på den sørlige.",
   ],
   Vindsystemet: [
     "Solen varmer tropene mer enn polene. Atmosfæren og havet flytter varme fra overskudd i tropene mot underskudd ved polene.",

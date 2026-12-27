@@ -251,4 +251,8 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g2-vaerkart-steg1-figurer-2026-12-27", slug: "vaerkart", stale: ["mot klokka"] },
   // Geofag 2 kap. 5: interaktiv modell «Følg lavtrykket» etter syklonmodellen, og forskjøvet figurnummer 5.6–5.10.
   { flag: "g2-vaerkart-steg2-modell-2026-12-27", slug: "vaerkart", stale: ["(figur 5.6)"] },
+  // Geofag 2 kap. 4: tolags tekstmal med dybdeforklaring, «Prøv i modellen» og APA 7-kilder.
+  { flag: "g2-coriolis-steg3-tekst-2026-12-27", slug: "coriolis", stale: ["[Corioliseffekten](/tema/coriolis)", "mer enn 400 meter per sekund"] },
+  // Geofag 2 kap. 5: tolags tekstmal med dybdeforklaring, «Prøv i modellen» og APA 7-kilder.
+  { flag: "g2-vaerkart-steg3-tekst-2026-12-27", slug: "vaerkart", stale: ["Ahrens og Henson, 2022", "Sivle, 2009"] },
 ];

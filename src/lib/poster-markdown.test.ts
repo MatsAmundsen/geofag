@@ -534,7 +534,7 @@ describe("coriolis poster", () => {
     assert.equal(md.includes("Rossby-tallet"), false);
     assert.equal(md.includes("Kompetansemål i Geofag 2"), true);
     assert.equal(md.includes("## Viktige begreper"), true);
-    assert.equal(md.includes("/tema/coriolis"), true);
+    assert.equal(md.includes("/tema/coriolis"), false);
   });
 });
 
