@@ -571,6 +571,9 @@ describe("lokale værsystemer poster", () => {
       "FonForklaring",
       "InversjonForklaring",
       "PolarFrontCyclone",
+      "SatellittNorgeSverigeFoto",
+      "FonveggAlpeneFoto",
+      "TaakeInversjonWalesFoto",
       "QuizLokale",
     ]) {
       assert.equal(ids.has(id), true, `lokale missing ${id}`);
@@ -609,7 +612,18 @@ describe("chapter posters from this pull request", () => {
       "utf8",
     );
     const ids = listedWidgetIds(injectPosterWidgets(md));
-    for (const id of ["JetForklaring", "NaoForklaringJet", "QuizJet"]) {
+    for (const id of [
+      "JetForklaring",
+      "NaoForklaringJet",
+      "JetstromSkybaandFoto",
+      "Era5JetstromFoto",
+      "SesongJetstromFoto",
+      "AtmosfaeriskElvFoto",
+      "Gyda2022Foto",
+      "JetForms",
+      "JetSeason",
+      "QuizJet",
+    ]) {
       assert.equal(ids.has(id), true, `jet missing ${id}`);
       assert.equal((md.match(new RegExp(id, "g")) ?? []).length, 1, id);
     }
@@ -620,6 +634,9 @@ describe("chapter posters from this pull request", () => {
     assert.equal(md.includes("Kompetansemål i Geofag 2"), true);
     assert.equal(md.includes("## Viktige begreper"), true);
     assert.equal(md.includes("/tema/jetstrommer"), true);
+    assert.equal(md.indexOf("JetForms"), md.lastIndexOf("JetForms"));
+    assert.ok(md.indexOf("```widget\nJetForms\n```") < md.indexOf("```widget\nNao\n```"));
+    assert.ok(md.indexOf("```widget\nJetSeason\n```") < md.indexOf("```widget\nNao\n```"));
   });
 });
 

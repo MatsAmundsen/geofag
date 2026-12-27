@@ -20,6 +20,12 @@ JetForklaring
 
 En jetstrøm er et relativt smalt belte med sterk vind i de øvre lagene av atmosfæren, typisk rundt 9100 meter over bakken. Vinden blåser fra vest mot øst, men beltet flytter seg nordover og sørover fordi det følger grensen mellom varm og kald luft. Grensen er tydeligst om vinteren, og jetstrømmene er sterkest da, både på den nordlige og den sørlige halvkule. Vinden kan komme over 442 kilometer i timen (USAs hav- og atmosfæremyndighet [NOAA], u.å.-a).
 
+Figur 7.1 viser et skybånd langs jetstrømmen, fotografert fra romfergen.
+
+```widget
+JetstromSkybaandFoto
+```
+
 [Jetstrømmer og stormbaner](/tema/jetstrommer) handler om dette beltet og om hvor stormene går. De tre cellene i den globale sirkulasjonen tar vi i [vindsystemet](/tema/vindsystemet). Å lese lavtrykk og fronter på et kart tar vi i [værkart](/tema/vaerkart).
 
 Jetstrømmen ligner en elv. Strømmen er sterkest inn mot kjernen og svakere ut mot kantene. På et værkart tegnes den ofte som en strek der vinden er sterkest, men beltet er bredere enn streken (NOAA, u.å.-a).
@@ -29,6 +35,12 @@ Jetstrømmen ligner en elv. Strømmen er sterkest inn mot kjernen og svakere ut 
 | Breddegrad | Mellom 50° og 60°, på begge halvkuler | Rundt 30° |
 | Retning | Fra vest mot øst | Fra vest mot øst |
 | Når den er sterkest | Om vinteren, når skillet mellom varm og kald luft er tydeligst | Om vinteren, av samme grunn |
+
+Figur 7.2 viser polarjeten og den subtropiske jetstrømmen i 250 hPa 12. januar 2022.
+
+```widget
+Era5JetstromFoto
+```
 
 Begge ligger der temperaturen endrer seg mye fra sted til sted, og der vinden i høyden derfor blir sterkest (NOAA, u.å.-a). Den fysiske årsaken er temperaturforskjellen: Der kald og varm luft ligger side om side, øker vestavinden med høyden, og jo større temperaturforskjellen er, desto raskere øker den. Dette kalles termisk vind (American Meteorological Society [AMS], u.å.-a). Polarfronten, skillet mellom kald luft fra høye breddegrader og varm luft fra subtropene, ligger vanligvis mellom 40° og 70°. De store temperaturforskjellene gir et konsentrert og sterkt, oftest vestlig vindfelt i høyden. Det kalles polarfrontjetstrømmen (Store norske leksikon, u.å.-a).
 
@@ -68,7 +80,21 @@ Jetstrømmen ligger ikke stille. Den slynger seg rundt jorda, stiger og synker i
 
 De store buktningene i jetstrømmen kan beskrives som Rossby-bølger, store bølger i den øvre vestavinden, og de er flere tusen kilometer lange (Store norske leksikon, u.å.-c). Bølgene flytter seg vanligvis sakte østover, de lengste kan gå vestover, og i forhold til strømmen går de alltid vestover (Store norske leksikon, u.å.-c; AMS, u.å.-c). Du kan lese mer om dem i [NAO](/tema/klima/nao).
 
+```widget
+JetForms
+```
+
 Den følger også sola. Om våren, når sola står høyere, flytter gjennomsnittsbanen seg mot polen. Om sommeren på den nordlige halvkule ligger polarjeten typisk nær grensen mellom USA og Canada. Utover høsten flytter den seg mot ekvator igjen (NOAA, u.å.-a).
+
+```widget
+JetSeason
+```
+
+Figur 7.9 viser gjennomsnittlig vind i 250 hPa i januar og juli.
+
+```widget
+SesongJetstromFoto
+```
 
 Langs polarfronten vandrer lavtrykk, oftest mot øst, omtrent med vinden i høyden. De gir mye av nedbøren i den tempererte sonen (Store norske leksikon, u.å.-a).
 
@@ -94,14 +120,6 @@ I en negativ fase er trykkforskjellen svakere. Jetstrømmen og stormbanen ligger
 Nao
 ```
 
-```widget
-JetForms
-```
-
-```widget
-JetSeason
-```
-
 Et blokkerende høytrykk ligger omtrent i ro i flere dager. Da kommer ikke lavtrykk og værfronter forbi, eller de må ta en annen vei rundt det (Store norske leksikon, u.å.-d). Ved en omegablokkering har strømmen i høyden form som den greske bokstaven omega (Ω). Den har en rygg (buktning mot polen) i midten og et tråg (buktning mot ekvator) på hver side. Ved bakken ligger et stabilt høytrykk mellom to lavtrykk (Store norske leksikon, u.å.-e). Fordi høytrykket flytter seg lite og varer lenge, blir været det samme over tid. Om sommeren kan sola varme opp bakken kraftig, og om vinteren kan det bli svært kaldt, særlig i innlandet (Store norske leksikon, u.å.-e). Noen forskere mener at oppvarmingen av Arktis kan endre jetstrømmen og de store bølgene i den. FNs klimapanel har likevel lav tillit til at oppvarmingen i Arktis påvirker klimaet på midlere breddegrader, fordi forskningen peker i ulike retninger (Doblas-Reyes mfl., 2021).
 
 ```widget
@@ -124,7 +142,21 @@ SjekkJet2
 
 Jetstrømmen styrer hvor lavtrykkene går. Langs lavtrykket, foran kaldfronten, kan det oppstå en smal korridor med sterk transport av vanndamp. En slik korridor kaller vi en *atmosfærisk elv* (atmospheric river). Den er ikke en elv av vann i vanlig forstand, men en strøm av fuktig luft i troposfæren.
 
-Jo sterkere fukttransporten er, og jo mer den treffer kystfjell eller et lavtrykk som løfter lufta, desto større er sjansen for kraftig nedbør. Under ekstremværet Hans i august 2023 beskrev Bjerknessenteret at deler av lavtrykket fungerte som en atmosfærisk elv. Vanligvis kommer slike elver fra Atlanterhavet, men under Hans kom den uvanlig nok fra øst (Svensson, 2023). Du kan lese mer om Hans i [værkatastrofer](/tema/vaerkatastrofer).
+Jo sterkere fukttransporten er, og jo mer den treffer kystfjell eller et lavtrykk som løfter lufta, desto større er sjansen for kraftig nedbør.
+
+Figur 7.13 viser en atmosfærisk elv mot nordvestkysten av USA.
+
+```widget
+AtmosfaeriskElvFoto
+```
+
+Under ekstremværet Hans i august 2023 beskrev Bjerknessenteret at deler av lavtrykket fungerte som en atmosfærisk elv. Vanligvis kommer slike elver fra Atlanterhavet, men under Hans kom den uvanlig nok fra øst (Svensson, 2023). Du kan lese mer om Hans i [værkatastrofer](/tema/vaerkatastrofer).
+
+Figur 7.14 viser fukttransport og lufttrykk under ekstremværet «Gyda».
+
+```widget
+Gyda2022Foto
+```
 
 Modellen under viser polarjet og subtropisk jet, Rossby-bølger og atmosfæriske elver. Du kan stille ENSO og IOD og se hvordan jetstrøm og fukttransport ofte endres. Modellen er forenklet og viser sjanser, ikke en prognose.
 

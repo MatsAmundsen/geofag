@@ -42,7 +42,7 @@ export const MERKER: { b: string; band: "topp" | "bunn"; bx: number; mal: [numbe
   { b: "E", band: "topp", bx: 600, mal: [505, 155], vis: "j" },
 ];
 
-export const TV5_TITTEL = "Termisk vind: hvorfor vestavinden øker opp mot jetstrømmen";
+export const TV5_TITTEL = "Figur 7.4 – Termisk vind: hvorfor vestavinden øker opp mot jetstrømmen";
 export const TV5_INGRESS =
   "Følg årsakskjeden i fem steg: temperaturforskjell, trykkflater som heller, trykkforskjell i samme høyde, balanse med corioliskraften og vind som øker med høyden.";
 export const TV5_SVG_TITTEL = "Snitt fra sør (til venstre) til nord (til høyre) på den nordlige halvkule";

@@ -255,4 +255,8 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g2-coriolis-steg3-tekst-2026-12-27", slug: "coriolis", stale: ["[Corioliseffekten](/tema/coriolis)", "mer enn 400 meter per sekund"] },
   // Geofag 2 kap. 5: tolags tekstmal med dybdeforklaring, «Prøv i modellen» og APA 7-kilder.
   { flag: "g2-vaerkart-steg3-tekst-2026-12-27", slug: "vaerkart", stale: ["Ahrens og Henson, 2022", "Sivle, 2009"] },
+  // Geofag 2 kap. 6: ekte bilder, figurrettelser og figurnummer.
+  { flag: "g2-lokale-vaersystemer-steg1-figurer-2026-12-27", slug: "lokale-vaersystemer", stale: ["u.å.-d).\n\nFøn er"] },
+  // Geofag 2 kap. 7: ekte bilder og kart, figurrettelser, flyttet JetForms og JetSeason, og figurnummer.
+  { flag: "g2-jetstrommer-steg1-figurer-2026-12-27", slug: "jetstrommer", stale: ["```widget\nNao\n```\n\n```widget\nJetForms"] },
 ];

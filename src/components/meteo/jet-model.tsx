@@ -64,7 +64,7 @@ function Legend({ overlay }: { overlay: boolean }) {
   );
 }
 
-export function JetModel() {
+export function JetModel({ heading }: { heading?: string } = {}) {
   const month = useJetStore((s) => s.month);
   const jets = useJetStore((s) => s.jets);
   const playing = useJetStore((s) => s.playing);
@@ -90,7 +90,7 @@ export function JetModel() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-xs tracking-widest text-muted-foreground uppercase">Undervisningsmodell</p>
-            <h2 className="font-display text-2xl leading-tight text-foreground sm:text-3xl">Jetstrømmer og atmosfæriske elver</h2>
+            <h2 className="font-display text-2xl leading-tight text-foreground sm:text-3xl">{heading ?? "Jetstrømmer og atmosfæriske elver"}</h2>
           </div>
           <button
             type="button"

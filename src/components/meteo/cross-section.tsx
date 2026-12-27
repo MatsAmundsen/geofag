@@ -138,7 +138,7 @@ export function CrossSection({ jets, month, lon, hem, modes = CLIMATE_OFF }: Pro
         </text>
       </svg>
       <p className="text-sm text-muted-foreground">
-        Temperaturen faller mot polen, så vinden øker med høyden (termalvind) til tropopausen. Der ligger kjernen.
+        Temperaturen faller mot polen, så vinden øker med høyden (termisk vind) til tropopausen. Der ligger kjernen.
         Fronten heller inn over kaldluften. Snittet følger lengdegraden du har valgt på kartet.
       </p>
     </div>

@@ -1168,8 +1168,8 @@ export function KatabaticWindDiagram() {
     <Diagram
       action={a.knapp}
       title="Katabatisk fallvind og dannelse av temperaturinversjon"
-      heading="Katabatisk vind: kald luft renner ned og samles i dalen"
-      caption="Katabatisk vind blåser nedover en helling fordi kald luft er tyngre enn varm luft. En klar vinternatt mister snøen varme ved utstråling, og lufta nærmest snøen blir kald. Den kalde lufta følger senkninger i terrenget, omtrent som vann, og kan hope seg opp i dalbunnen. Da blir det kaldere nede i dalen enn litt lenger opp, altså en inversjon. I Norge er katabatisk vind relativt mild og når sjelden mer enn frisk bris. Under inversjonen kan lokale utslipp bli liggende nær bakken (Store norske leksikon, u.å.-j; u.å.-k; u.å.-m). Skjematisk, uten målte verdier."
+      heading="Figur 6.4 – Katabatisk vind: kald luft renner ned og samles i dalen"
+      caption="Katabatisk vind blåser nedover en helling fordi kald luft er tyngre enn varm luft. En klar vinternatt mister snøen varme ved utstråling, og lufta nærmest snøen blir kald. Den kalde lufta følger senkninger i terrenget, omtrent som vann, og kan hope seg opp i dalbunnen. Da blir det kaldere nede i dalen enn litt lenger opp, altså en inversjon. I Norge er katabatisk vind relativt mild og når sjelden mer enn frisk bris. Under inversjonen kan lokale utslipp bli liggende nær bakken (Store norske leksikon, u.å.-j; Store norske leksikon, u.å.-k; Store norske leksikon, u.å.-m). Skjematisk, uten målte verdier."
       viewBox="0 0 940 520"
       wide
     >
@@ -1210,9 +1210,9 @@ export function KatabaticWindDiagram() {
           {/* Bakgrunn: Krystallklar stjerneklar vinternatt */}
           <rect x="30" y="30" width="880" height="460" rx="8" fill="url(#kata-night-sky)" />
 
-          {/* Måneskinn og stjerner */}
-          <circle cx="100" cy="70" r="16" fill="#fef08a" opacity="0.95" />
-          <circle cx="95" cy="67" r="14" fill="#040913" />
+          {/* Måneskinn og stjerner. Månen står til høyre, klar av utstrålingspilene. */}
+          <circle cx="300" cy="68" r="16" fill="#fef08a" opacity="0.95" />
+          <circle cx="295" cy="65" r="14" fill="#040913" />
           {[
             [160, 50], [210, 68], [270, 45], [430, 60], [590, 50], [740, 65], [830, 45]
           ].map(([sx, sy], i) => (
@@ -1246,31 +1246,29 @@ export function KatabaticWindDiagram() {
                L 30 150 Z"
             fill="url(#kata-glacier-grad)"
           />
-          <L x="135" y="125" fill="#e0f2fe" size={13} weight={800} anchor="middle">
+          <L x="118" y="168" fill="#e0f2fe" size={13} weight={800} anchor="middle">
             Snødekt fjellplatå eller bre
           </L>
 
-          {/* Langbølget infrarød utstråling (I_ut) fra snøen ut i rommet */}
-          <Arrow d="M 70 115 L 70 50" marker={m.sand} color={C.sand} width={2.2} />
-          <Arrow d="M 140 115 L 140 50" marker={m.sand} color={C.sand} width={2.2} />
-          <Arrow d="M 210 115 L 210 50" marker={m.sand} color={C.sand} width={2.2} />
-          {[70, 140, 210].map((x) => (
-            <Flyt key={x} path={`M ${x} 112 L ${x} 58`} dur={2.4} n={3} r={2.4} fill={C.sand} opacity={0.9} ry={1.2} />
+          {/* Langbølget utstråling fra snøen, over luftputa og klar av månen */}
+          <Arrow d="M 62 100 L 62 62" marker={m.sand} color={C.sand} width={2.2} />
+          <Arrow d="M 112 100 L 112 62" marker={m.sand} color={C.sand} width={2.2} />
+          <Arrow d="M 162 100 L 162 62" marker={m.sand} color={C.sand} width={2.2} />
+          {[62, 112, 162].map((x) => (
+            <Flyt key={x} path={`M ${x} 98 L ${x} 68`} dur={2.4} n={3} r={2.4} fill={C.sand} opacity={0.9} ry={1.2} />
           ))}
-          {/* Snøfokk og kald luft som siger mot brekanten */}
-          <Flyt path="M 40 146 Q 140 141 236 144" dur={5.5} n={9} r={1.6} fill="#f0f9ff" opacity={0.85} />
-          <L x="140" y="42" fill={C.sand} size={11} weight={700} anchor="middle">
-            Utstråling mot verdensrommet (klar natt)
+          <L x="112" y="48" fill={C.sand} size={12} weight={700} anchor="middle">
+            Utstråling mot verdensrommet
           </L>
 
-          {/* Iskald luftpute på platået */}
-          <rect x="40" y="160" width="190" height="24" rx="4" fill="#0c2333" stroke={C.cold} strokeWidth="1.2" />
-          <L x="135" y="176" fill="#7dd3fc" size={11} weight={800} anchor="middle">
+          {/* Kald luftpute over snøen på platået (platået ligger på y=135) */}
+          <rect x="42" y="104" width="188" height="24" rx="4" fill="#0c2333" stroke={C.cold} strokeWidth="1.2" />
+          <L x="136" y="121" fill="#7dd3fc" size={12} weight={800} anchor="middle">
             Kald, tung luft nær snøen
           </L>
 
-          {/* Horisontal drenasjepil mot kanten */}
-          <Arrow d="M 160 142 L 235 142" marker={m.cold} color={C.cold} width={2.8} />
+          {/* Horisontal drenasjepil mot kanten, over snøen */}
+          <Arrow d="M 188 132 L 234 132" marker={m.cold} color={C.cold} width={2.8} />
 
           {/* KATABATISK FALLVIND NEDOVER LIEN */}
           {/* Tynt, halvgjennomsiktig kaldt luftlag som siger langs bakken */}
@@ -1316,7 +1314,7 @@ export function KatabaticWindDiagram() {
           <L x="585" y="325" fill="#f0f9ff" size={13} weight={900} anchor="middle">
             KALD LUFT SAMLES I DALBUNNEN
           </L>
-          <L x="585" y="342" fill="#bae6fd" size={10.5} anchor="middle">
+          <L x="585" y="342" fill="#bae6fd" size={12} anchor="middle">
             Følger terrenget, omtrent som vann
           </L>
 
@@ -1364,10 +1362,10 @@ export function KatabaticWindDiagram() {
             <L x="45" y="4" fill="#fde047" size={13} weight={800}>
               Mildere enn i dalen
             </L>
-            <L x="45" y="20" fill={C.fg} size={9.5}>
+            <L x="45" y="20" fill={C.fg} size={11}>
               Ligger over den kalde
             </L>
-            <L x="45" y="34" fill={C.sand} size={9.5}>
+            <L x="45" y="34" fill={C.sand} size={11}>
               lufta i dalbunnen
             </L>
           </g>
@@ -1381,9 +1379,9 @@ export function KatabaticWindDiagram() {
             {/* Akser */}
             <line x1="25" y1="120" x2="25" y2="25" stroke="#64748b" strokeWidth="1" />
             <line x1="25" y1="120" x2="115" y2="120" stroke="#64748b" strokeWidth="1" />
-            <L x="22" y="32" fill={C.muted} size={8.5} anchor="end">Platå</L>
-            <L x="22" y="75" fill={C.muted} size={8.5} anchor="end">Lokk</L>
-            <L x="22" y="118" fill={C.muted} size={8.5} anchor="end">Dal</L>
+            <L x="22" y="32" fill={C.muted} size={11} anchor="end">Platå</L>
+            <L x="22" y="75" fill={C.muted} size={11} anchor="end">Lokk</L>
+            <L x="22" y="118" fill={C.muted} size={11} anchor="end">Dal</L>
 
             {/* Temperatur-kurve: -20 C ved 100m, øker til -4 C ved 350m, synker til -25 C ved 1500m */}
             <path
@@ -1398,10 +1396,10 @@ export function KatabaticWindDiagram() {
             <circle cx="85" cy="75" r="3" fill="#facc15" />
             <circle cx="30" cy="35" r="3" fill="#38bdf8" />
 
-            <L x="42" y="116" fill="#38bdf8" size={8.5}>kald</L>
-            <L x="90" y="77" fill="#facc15" size={9} weight={700}>mild</L>
-            <L x="36" y="34" fill="#38bdf8" size={8.5}>kald</L>
-            <L x="62" y="130" fill="#facc15" size={8.5} weight={700} anchor="middle">Temperatur →</L>
+            <L x="42" y="116" fill="#38bdf8" size={11}>kald</L>
+            <L x="90" y="77" fill="#facc15" size={11} weight={700}>mild</L>
+            <L x="36" y="34" fill="#38bdf8" size={11}>kald</L>
+            <L x="62" y="130" fill="#facc15" size={11} weight={700} anchor="middle">Temperatur →</L>
           </g>
 
           {/* SAMMENLIGNINGSBOKS NEDERST */}

@@ -78,8 +78,8 @@ export function ValleyWindDiagram() {
   return (
     <Diagram
       title="Dalvind og bergvind: lokal sirkulasjon i et dalføre"
-      heading="Dalvind om dagen, bergvind om natten"
-      caption="Venstre: Om dagen varmes fjellsidene mer enn lufta i samme nivå utenfor fjellet. Dalvinden blåser fra lavlandet og opp dalen. Høyre: Om natten avkjøles sidene, og kald, tung luft renner ned mot dalbunnen som bergvind. Kald luft kan hope seg opp nede, med frostfare om vinteren."
+      heading="Figur 6.3 – Dalvind om dagen, bergvind om natten"
+      caption="Venstre: Om dagen varmes fjellsidene mer enn lufta i samme nivå utenfor fjellet. Den anabatiske vinden blåser opp langs de indre dalsidene. Høyre: Om natten avkjøles sidene, og den katabatiske vinden renner ned langs dalsidene. Kald luft samler seg som en kaldluftssjø over dalbunnen, med frostfare om vinteren."
       viewBox="0 0 840 330"
     >
       {(m) => (
@@ -92,54 +92,58 @@ export function ValleyWindDiagram() {
             Dag: Soloppvarming · Dalvind
           </L>
           <L x="210" y="52" fill={C.muted} size={12} anchor="middle">
-            Solsidene varmes → termisk oppdrift langs fjellsiden
+            Solsidene varmes, og lufta stiger langs dalsidene
           </L>
-          {/* Solsymbol */}
-          <circle cx="210" cy="85" r="14" fill={C.warm} opacity="0.9" />
-          <circle cx="210" cy="85" r="20" fill={C.warm} opacity="0.2" />
+          {/* Solsymbol over venstre tind, klar av dalen */}
+          <circle cx="78" cy="78" r="14" fill={C.warm} opacity="0.9" />
+          <circle cx="78" cy="78" r="20" fill={C.warm} opacity="0.2" />
 
-          {/* Fjellprofil venstre */}
+          {/* Fjellprofil venstre. Dalbunnen ligger i V-en ved y=170. */}
           <path d="M 30 260 L 140 100 L 210 170 L 280 100 L 390 260 Z" fill="#1a2720" stroke={C.dim} strokeWidth="1.5" />
-          {/* Dalbunn */}
           <rect x="30" y="260" width="360" height="45" fill="#131c17" />
-          <L x="210" y="285" fill={C.muted} size={12} anchor="middle">Dalbunn</L>
 
-          {/* Varme piler oppover fjellsidene */}
-          <Arrow d="M 80 230 L 130 125" marker={m.warm} color={C.warm} width={2.8} />
-          <Arrow d="M 340 230 L 290 125" marker={m.warm} color={C.warm} width={2.8} />
-          <L x="105" y="195" fill={C.warm} size={12} weight={600}>Dalvind opp</L>
-          <L x="315" y="195" fill={C.warm} size={12} weight={600}>Dalvind opp</L>
+          {/* Anabatisk vind opp langs de indre dalsidene, inne i dalen (x=140–280) */}
+          <Arrow d="M 186 156 L 156 116" marker={m.warm} color={C.warm} width={2.8} />
+          <Arrow d="M 234 156 L 264 116" marker={m.warm} color={C.warm} width={2.8} />
+          <L x="210" y="128" fill={C.warm} size={12} weight={700} anchor="middle">
+            Anabatisk vind opp
+          </L>
 
-          {/* Kompenserende nedsynkning i midten */}
-          <Arrow d="M 210 115 L 210 160" marker={m.muted} color={C.muted} width={1.8} />
-
-          {/* --- HØYRE: NATT / FJELLVIND --- */}
+          {/* --- HØYRE: NATT / BERGVIND --- */}
           <L x="630" y="32" size={16} weight={700} anchor="middle">
             Natt: Utstråling · Bergvind
           </L>
           <L x="630" y="52" fill={C.muted} size={12} anchor="middle">
-            Varme stråler ut i rommet → tung kaldluft renner ned
+            Sidene kjøles, og kald luft renner ned i dalen
           </L>
-          {/* Månesymbol */}
-          <circle cx="630" cy="85" r="12" fill="#d0e2ec" />
-          <circle cx="635" cy="83" r="10" fill="#0f171c" />
+          {/* Månesymbol over høyre tind */}
+          <circle cx="768" cy="78" r="12" fill="#d0e2ec" />
+          <circle cx="773" cy="76" r="10" fill="#0f171c" />
 
-          {/* Fjellprofil høyre */}
+          {/* Fjellprofil høyre. Dalbunnen ligger i V-en ved y=170. */}
           <path d="M 450 260 L 560 100 L 630 170 L 700 100 L 810 260 Z" fill="#182129" stroke={C.dim} strokeWidth="1.5" />
-          {/* Kald luftpytt i dalbunnen */}
-          <rect x="450" y="250" width="360" height="55" fill="#182e3d" stroke={C.cold} strokeWidth="1" strokeDasharray="3 3" />
-          <L x="630" y="272" fill={C.cold} size={12} weight={700} anchor="middle">
-            Kaldluftssjø (Temperaturinversjon)
-          </L>
-          <L x="630" y="292" fill={C.muted} size={11} anchor="middle">
-            Kaldest nede i dalbunnen · fare for frost og lokal forurensning
+          <rect x="450" y="260" width="360" height="45" fill="#131c17" />
+
+          {/* Katabatisk vind ned langs de indre dalsidene (x=560–700) */}
+          <Arrow d="M 576 116 L 600 142" marker={m.cold} color={C.cold} width={2.8} />
+          <Arrow d="M 684 116 L 660 142" marker={m.cold} color={C.cold} width={2.8} />
+          <L x="630" y="88" fill={C.cold} size={12} weight={700} anchor="middle">
+            Katabatisk vind ned
           </L>
 
-          {/* Kalde piler nedover fjellsidene */}
-          <Arrow d="M 545 125 L 495 230" marker={m.cold} color={C.cold} width={2.8} />
-          <Arrow d="M 715 125 L 765 230" marker={m.cold} color={C.cold} width={2.8} />
-          <L x="520" y="170" fill={C.cold} size={12} weight={600}>Bergvind ned</L>
-          <L x="740" y="170" fill={C.cold} size={12} weight={600}>Bergvind ned</L>
+          {/* Kaldluftssjø som et felt over dalbunnen, inne i dalen */}
+          <path
+            d="M 608 148 L 652 148 L 630 170 Z"
+            fill="#1d4e6b"
+            stroke={C.cold}
+            strokeWidth="1.2"
+          />
+          <L x="630" y="196" fill={C.cold} size={12} weight={700} anchor="middle">
+            Kaldluftssjø
+          </L>
+          <L x="630" y="292" fill={C.muted} size={12} anchor="middle">
+            Kaldest nede i dalen, med fare for frost
+          </L>
         </>
       )}
     </Diagram>
@@ -170,15 +174,15 @@ export function FoehnAdiabaticDiagram({ geografi = false }: { geografi?: boolean
     <Diagram
       action={a.knapp}
       title="Føn: lufta varmes når den synker på lesiden"
-      heading="Hvorfor blir lufta varmere og tørrere på lesiden?"
-      caption="Lufta som passerer fjellet, synker på lesiden. Der kommer den under høyere lufttrykk og varmes med omtrent 1 °C per 100 m (tørradiabatisk). Den relative fuktigheten synker fordi det ikke tilføres fuktighet. Lufta kan bli særlig varm hvis den kommer ned fra høye luftlag. Kondensasjon og regn på losiden kan bidra litt, men betyr mindre enn man tidligere trodde (Store norske leksikon, u.å.-g). I skyen avkjøles lufta langsommere, i gjennomsnitt ca. 0,5 °C per 100 m. Tallet varierer fra ca. 0,4 i varm, fuktig luft til nær 1 i kald luft høyt oppe (Store norske leksikon, u.å.-n; NOAA, u.å.-c). Alle tall i figuren er et forenklet regneeksempel, ikke målinger."
+      heading="Figur 6.6 – Hvorfor blir lufta varmere og tørrere på lesiden?"
+      caption="Lufta som passerer fjellet, synker på lesiden. Der kommer den under høyere lufttrykk og varmes med omtrent 1 °C per 100 m (tørradiabatisk). Den relative fuktigheten synker fordi lufta varmes uten å få tilført fuktighet. Lufta kan bli særlig varm hvis den kommer ned fra høye luftlag. Kondensasjon og regn på luvsiden kan bidra litt, men betyr mindre enn tidligere antatt (Store norske leksikon, u.å.-g). I skyen avkjøles lufta langsommere, i gjennomsnitt ca. 0,5 °C per 100 m. Tallet varierer fra ca. 0,4 i varm, fuktig luft til nær 1 i kald luft høyt oppe (Store norske leksikon, u.å.-n; NOAA, u.å.-c). Alle tall i figuren er et forenklet regneeksempel, ikke målinger."
       viewBox="0 0 900 480"
       wide
     >
       {(m) => (
         <g ref={a.ref} className={a.gClass}>
           {/* Fjellprofil: 0 m ved y=410, 1000 m ved y=294 (0,116 px/m), topp 2000 m ved y=178 */}
-          <path d="M 50 410 L 450 178 L 850 410 Z" fill="#17222a" stroke={C.dim} strokeWidth="2" />
+          <path d="M 50 410 L 450 178 L 850 410 Z" fill="#17222a" stroke="#9eb0bc" strokeWidth="2.4" />
           <path d="M 50 410 L 450 178 L 450 410 Z" fill="#1b2832" />
           <line x1="30" y1="410" x2="870" y2="410" stroke={C.dim} strokeWidth="1.6" />
           <L x="35" y="405" fill={C.muted} size={11} anchor="end">0 m</L>
@@ -193,7 +197,7 @@ export function FoehnAdiabaticDiagram({ geografi = false }: { geografi?: boolean
           <L x="39" y="174" fill={C.warm} size={11} anchor="end">2000 m</L>
 
           {/* LOSIDE */}
-          <L x="180" y="40" fill={C.rain} size={16} weight={800} anchor="middle">LOSIDE</L>
+          <L x="180" y="40" fill={C.rain} size={16} weight={800} anchor="middle">LUVSIDE</L>
           <L x="180" y="60" fill={C.muted} size={12} anchor="middle">Fuktig luft tvinges opp</L>
 
           <rect x="50" y="340" width="130" height="50" rx="6" fill="#142633" stroke={C.rain} strokeWidth="1.5">
@@ -263,7 +267,7 @@ export function FoehnAdiabaticDiagram({ geografi = false }: { geografi?: boolean
           </g>
           <Arrow d="M 225 280 L 430 182" marker={m.rain} color={C.rain} width={3} />
           <L x="150" y="230" fill={C.rain} size={11} weight={700}>I skyen: ca. −0,5 °C / 100 m</L>
-          <L x="150" y="246" fill={C.muted} size={10}>Regn faller på losiden</L>
+          <L x="150" y="246" fill={C.muted} size={10}>Regn faller på luvsiden</L>
 
           <rect x="395" y="118" width="110" height="46" rx="6" fill="#1b242e" stroke={C.fg} strokeWidth="1.5">
             <animate attributeName="stroke-width" values="1.5;1.5;3.5;1.5;1.5" keyTimes="0;0.02;0.08;0.14;1" dur="13s" begin="-6.5s" repeatCount="indefinite" />
@@ -294,7 +298,7 @@ export function FoehnAdiabaticDiagram({ geografi = false }: { geografi?: boolean
             Regneeksempel (tenkte tall, ikke målinger)
           </L>
           <L x="450" y="462" fill={C.muted} size={11} anchor="middle">
-            Lo: 12 − 10 × 1,0 − 10 × 0,5 = −3 °C på toppen · Le: −3 + 20 × 1,0 = +17 °C i dalen
+            Luv: 12 − 10 × 1,0 − 10 × 0,5 = −3 °C på toppen · Le: −3 + 20 × 1,0 = +17 °C i dalen
           </L>
         </g>
       )}
@@ -308,8 +312,8 @@ export function TemperatureInversionDiagram() {
     <Diagram
       action={a.knapp}
       title="Temperaturinversjon: Normal atmosfærisk temperaturprofil kontra bakkeinversjon"
-      heading="Temperaturinversjon: et lokk av varmere luft"
-      caption="Vanligvis avtar temperaturen oppover, fordi atmosfæren varmes nedenfra og konveksjon blander lufta (venstre). I en inversjon stiger temperaturen med høyden (høyre). En klar vinternatt mister bakken varme ved utstråling, og kald, tung luft legger seg i daler og fjorder. Lufta nær bakken blandes dårlig med lufta over, og utslipp fra skip, veitrafikk og vedfyring kan samle seg og gi dårlig luftkvalitet (Store norske leksikon, u.å.-m). Temperaturene er tenkte eksempler."
+      heading="Figur 6.9 – Temperaturinversjon: et lokk av varmere luft"
+      caption="Vanligvis avtar temperaturen oppover, fordi atmosfæren varmes nedenfra og konveksjon blander lufta (venstre). I en inversjon stiger temperaturen med høyden (høyre). Begge profilene bruker samme lineære temperaturakse. En klar vinternatt mister bakken varme ved utstråling, og kald, tung luft legger seg i daler og fjorder. Lufta nær bakken blandes dårlig med lufta over, og utslipp fra skip, veitrafikk og vedfyring kan samle seg og gi dårlig luftkvalitet (Store norske leksikon, u.å.-m). Temperaturene er tenkte eksempler."
       viewBox="0 0 920 440"
       wide
     >
@@ -324,7 +328,7 @@ export function TemperatureInversionDiagram() {
             1. Normal tilstand: Fri blanding
           </L>
           <L x="235" y="80" fill={C.muted} size={12} anchor="middle">
-            Kaldere oppover (dT/dz &lt; 0) · Forurensning stiger og spres
+            Kaldere oppover · Forurensning stiger og spres
           </L>
 
           {/* Bakke */}
@@ -337,14 +341,17 @@ export function TemperatureInversionDiagram() {
           <line x1="90" y1="350" x2="90" y2="120" stroke={C.dim} strokeWidth="1.5" />
           <L x="85" y="115" fill={C.muted} size={10} anchor="end">Høyde (z)</L>
           <L x="420" y="115" fill={C.muted} size={10} anchor="end">Eksempeltall</L>
-          <L x="85" y="150" fill={C.muted} size={9} anchor="end">1000 m (-5 °C)</L>
-          <L x="85" y="250" fill={C.muted} size={9} anchor="end">500 m (-1 °C)</L>
-          <L x="85" y="340" fill={C.muted} size={9} anchor="end">0 m (+2 °C)</L>
+          <L x="85" y="150" fill={C.muted} size={10} anchor="end">1000 m (−5 °C)</L>
+          <L x="85" y="250" fill={C.muted} size={10} anchor="end">500 m (−1 °C)</L>
+          <L x="85" y="340" fill={C.muted} size={10} anchor="end">0 m (+2 °C)</L>
 
-          {/* Normal temperaturprofil-kurve (går skrått mot venstre oppover: blir kaldere) */}
-          <line x1="300" y1="345" x2="160" y2="135" stroke="#38bdf8" strokeWidth="3" />
-          <L x="306" y="335" fill="#38bdf8" size={12} weight={600}>
-            Temperaturprofil T(z)
+          {/* Samme lineære temperaturakse som høyre panel: 10 px per °C, −15 °C ved x=250, +2 °C ved x=420 */}
+          <polyline points="420,340 390,250 350,150" fill="none" stroke="#38bdf8" strokeWidth="3" strokeLinejoin="round" />
+          {[[420, 340], [390, 250], [350, 150]].map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="4" fill="#38bdf8" stroke="#121b22" strokeWidth="1.5" />
+          ))}
+          <L x="248" y="128" fill="#38bdf8" size={12} weight={600}>
+            Temperaturprofil
           </L>
 
           {/* Fabrikkpipe / by og røyk som stiger fritt */}
@@ -370,7 +377,7 @@ export function TemperatureInversionDiagram() {
             2. Temperaturinversjon: Termisk lokk
           </L>
           <L x="685" y="80" fill={C.muted} size={12} anchor="middle">
-            Varmere oppover (dT/dz &gt; 0) · Forurensning fanges i bunnen
+            Varmere oppover i inversjonslaget · Forurensning fanges i bunnen
           </L>
 
           {/* Kald dalbunn */}
@@ -385,21 +392,17 @@ export function TemperatureInversionDiagram() {
           <line x1="540" y1="350" x2="540" y2="120" stroke={C.dim} strokeWidth="1.5" />
           <L x="535" y="115" fill={C.muted} size={10} anchor="end">Høyde (z)</L>
           <L x="870" y="115" fill={C.muted} size={10} anchor="end">Eksempeltall</L>
-          <L x="535" y="160" fill={C.muted} size={9} anchor="end">600 m (-5 °C)</L>
-          <L x="535" y="240" fill={C.muted} size={9} anchor="end">300 m (-2 °C)</L>
-          <L x="535" y="340" fill={C.muted} size={9} anchor="end">0 m (-15 °C)</L>
+          <L x="535" y="160" fill={C.muted} size={10} anchor="end">600 m (−5 °C)</L>
+          <L x="535" y="240" fill={C.muted} size={10} anchor="end">300 m (−2 °C)</L>
+          <L x="535" y="340" fill={C.muted} size={10} anchor="end">0 m (−15 °C)</L>
 
-          {/* Inversjonslagets "knekk": Går mot høyre (varmere!) fra bakken til 300m, deretter mot venstre */}
-          {/* 0m: T=-15°C (x=600), 300m: T=-2°C (x=730), 600m: T=-5°C (x=670) */}
+          {/* 10 px per °C: −15 °C ved x=600, −2 °C ved x=730, −5 °C ved x=700 */}
 
-          {/* Inversjonslaget skravert som "Termisk lokk" */}
-          <rect x="550" y="225" width="320" height="30" fill="#ea580c" opacity="0.25" rx="4" />
-          <line x1="550" y1="240" x2="870" y2="240" stroke="#fcd34d" strokeDasharray="4 2" strokeWidth="1.5" opacity="0.7" />
-          <L x="745" y="236" fill="#fdba74" size={11} weight={800}>
-            INVERSJONSLAG (LOKK)
-          </L>
-          <L x="745" y="250" fill="#fde68a" size={9}>
-            Varmere oppover
+          {/* Hele laget fra 0 til 300 m er inversjonslaget */}
+          <rect x="550" y="240" width="320" height="110" fill="#ea580c" opacity="0.18" />
+          <line x1="550" y1="240" x2="870" y2="240" stroke="#fcd34d" strokeDasharray="4 2" strokeWidth="1.5" opacity="0.85" />
+          <L x="558" y="232" fill="#fdba74" size={11} weight={800}>
+            Toppen av inversjonen
           </L>
 
           {/* Fanget forurensning i bunnen (Smog / Giftlokk) */}
@@ -424,10 +427,10 @@ export function TemperatureInversionDiagram() {
           <ellipse cx="768" cy="305" rx="40" ry="14" fill="#d97706" opacity="0.6" />
 
           {/* Temperaturprofilen: én knekklinje, tegnet over røyk og lokk */}
-          <polyline points="610,345 730,240 670,140" fill="none" stroke="#141923" strokeWidth="7" strokeLinejoin="round" opacity="0.8" />
-          <polyline points="610,345 730,240 670,140" fill="none" stroke="#ef4444" strokeWidth="3.5" strokeLinejoin="round" />
-          {[[610, 345], [730, 240], [670, 140]].map(([x, y]) => (
-            <circle key={x} cx={x} cy={y} r="4.5" fill="#ef4444" stroke="#141923" strokeWidth="1.5" />
+          <polyline points="600,345 730,240 700,140" fill="none" stroke="#141923" strokeWidth="7" strokeLinejoin="round" opacity="0.8" />
+          <polyline points="600,345 730,240 700,140" fill="none" stroke="#ef4444" strokeWidth="3.5" strokeLinejoin="round" />
+          {[[600, 345], [730, 240], [700, 140]].map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="4.5" fill="#ef4444" stroke="#141923" strokeWidth="1.5" />
           ))}
           {/* Tekst om faren */}
           <L x="862" y="300" fill="#fef08a" size={11} weight={700} anchor="end">

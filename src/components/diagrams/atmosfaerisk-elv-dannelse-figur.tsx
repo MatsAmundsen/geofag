@@ -1,8 +1,7 @@
 /**
  * Hvordan atmosfæriske elver dannes — pedagogisk stegfigur på klima-siden
  * /tema/jetstrommer (tidligere /tema/klima/jetstrommer-atmosfaeriske-elver).
- * Tall: om lag 2000 km / 300–500 km (SNL via vaerkatastrofer). Landfall/flom er egen figur
- * (AtmosfaeriskElvFigur) — ikke doblet her.
+ * Tall: om lag 2000 km / 300–500 km (Sivle og Tsopouridis, 2026).
  * Stil: F-palett fra vaerkatastrofer-kit. Mats godkjente stil 25.10.2026.
  */
 import { type Def, type Lab } from "./steg-figur";
@@ -12,11 +11,11 @@ import { F, VB } from "./vaerkatastrofer-kit";
 const o = (v: number) => r1(Math.max(0, Math.min(1, v)) * 100) / 100;
 
 const TEKST = {
-  heading: "Hvordan atmosfæriske elver dannes",
+  heading: "Figur 7.15 – Hvordan atmosfæriske elver dannes",
   title:
     "Fire steg. Steg 1: fordamping over varmt hav i subtropene. Steg 2: lavtrykk og kaldfront på midlere bredder, med varm fuktig luft foran fronten. Steg 3: fukten samles i en lang, smal korridor — en atmosfærisk elv, typisk om lag 2000 km lang og 300–500 km bred. Steg 4: korridoren transporteres mot land; når lufta løftes over fjell, kan det bli kraftig nedbør. Full landfall og flom er en egen figur i Værkatastrofer.",
   caption:
-    "Skjematisk, ikke i skala. Om lag 2000 km lang og 300–500 km bred (Store norske leksikon via kapitlet Værkatastrofer). Ikke alle atmosfæriske elver har front. Landfall og orografisk flom er egen figur i Værkatastrofer — ikke doblet her.",
+    "Skjematisk, ikke i skala. Om lag 2000 km lang og 300–500 km bred (Sivle og Tsopouridis, 2026). Ikke alle atmosfæriske elver har front. Landfall og orografisk flom står i kapitlet om værkatastrofer.",
 };
 
 const STATUS = [
@@ -370,7 +369,7 @@ function Steg4({ synlig, sek, m }: { synlig: number; sek: number; m: { teal: str
             Landfall og orografisk flom: egen figur
           </text>
           <text x={36} y={64} fontSize={11} fontWeight={500} fill={F.dempet}>
-            i Værkatastrofer — ikke doblet her
+            i kapitlet om værkatastrofer
           </text>
         </g>
       ) : null}
@@ -506,11 +505,11 @@ const def: Def<Bilde> = {
     ],
   ] as Lab[][],
   keys: [
-    { text: "fukt / AR", color: F.lilla, kind: "line" },
+    { text: "fukt i den atmosfæriske elven", color: F.lilla, kind: "line" },
     { text: "fordamping", color: F.teal, kind: "line" },
     { text: "kaldfront", color: F.kald, kind: "front", front: "kald" },
   ],
-  notes: ["Skjematisk · ikke i skala", "Ikke alle AR har front"],
+  notes: ["Skjematisk, ikke i skala", "Ikke alle atmosfæriske elver har front"],
   viewBox: VB,
   tegn: (s, { m, sek }) => (
     <g>

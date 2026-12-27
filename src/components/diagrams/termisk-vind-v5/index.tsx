@@ -90,8 +90,8 @@ export function TermiskVindV5() {
               <g clipPath={u("strato")}>
                 <rect data-tv="stratoTemp" x="60" y="20" width="840" height="450" fill={u("stratograd")} opacity="0" />
               </g>
-              <path data-tv="flate4" fill="none" stroke="#1f2a33" strokeWidth="2" strokeDasharray="14 5" />
-              <path data-tv="trop" fill="none" stroke="#5b6b77" strokeWidth="2.4" strokeDasharray="9 6" />
+              <path data-tv="flate4" fill="none" stroke="#1f2a33" strokeWidth="2" />
+              <path data-tv="trop" fill="none" stroke="#5b6b77" strokeWidth="2.4" strokeDasharray="2 7" />
               <g data-tv="flater" fill="none" stroke="#1f2a33" strokeWidth="2" />
               <g data-tv="hoyde" opacity="0">
                 <line x1="250" x2="710" stroke="#5b6b77" strokeWidth="2" strokeDasharray="3 6" data-tv="hLinje" />

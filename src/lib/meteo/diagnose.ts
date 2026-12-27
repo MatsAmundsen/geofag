@@ -279,10 +279,10 @@ export function worldHeadline(jets: Jets, month: number, modes: ClimateModes = C
     jet.amp < 2 ? "nesten rett" : jet.amp < 7 ? "svakt bølgete" : jet.amp < 13 ? "bølgete" : "sterkt svingete";
   const motion =
     Math.abs(c) < 4
-      ? "mønsteret ligger nesten i ro"
+      ? "Mønsteret ligger nesten i ro"
       : c > 0
-        ? "mønsteret driver østover"
-        : "mønsteret driver vestover";
+        ? "Mønsteret driver østover"
+        : "Mønsteret driver vestover";
   const blocking = jet.amp >= 12 && jet.wave <= 4 && Math.abs(c) < 12;
   const south = month >= 5 && month <= 7 ? " Sør for ekvator er det vinter, og polarjeten der er på det sterkeste." : "";
   const meet = couplings(evaluate(jets, month, modes));

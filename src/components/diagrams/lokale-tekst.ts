@@ -4,7 +4,7 @@
  * Alt følger teksten i lokale-vaersystemer.md. Tall står bare der teksten har dem, med kilde i statusfeltet.
  */
 export const SJOBRIS_TEKST = {
-  heading: "Sjøbris: et lite kretsløp mellom hav og land",
+  heading: "Figur 6.1 – Sjøbris: et lite kretsløp mellom hav og land",
   title:
     "Snitt av en kyst med hav, strandflate og fjell. Land varmes, varm luft stiger, sjøbris strømmer inn ved bakken og tilbake i høyden. Så passerer sjøbrisfronten, og om natten blåser landbris.",
   caption:
@@ -12,7 +12,7 @@ export const SJOBRIS_TEKST = {
 };
 
 export const SOLGANGSVIND_TEKST = {
-  heading: "Solgangsvind gjennom døgnet",
+  heading: "Figur 6.2 – Solgangsvind gjennom døgnet",
   title:
     "Kyst gjennom ett døgn: vindstille morgen, pålandsvind tidlig på ettermiddagen, vind som dreier langs kysten og fortsetter inn i fjorden (sett ovenfra), vinden som løyer om kvelden og landbris om natten.",
   caption:
@@ -36,11 +36,11 @@ export const FON_DIAGRAM_TEKST = {
 };
 
 export const SYKLON_TEKST = {
-  heading: "Polarfrontsyklonens livsløp",
+  heading: "Figur 6.11 – Polarfrontsyklonens livsløp",
   title:
     "Kart sett ovenfra med kald luft fra høye breddegrader i nord og varm luft fra subtropene i sør. En bølge på polarfronten blir et lavtrykk med varmfront og kaldfront. Kaldfronten tar igjen varmfronten, og lavtrykket fylles ut mens det vandrer mot øst.",
   caption:
-    "Et lavtrykk på polarfronten har et fast livsløp: bølge, varmfront og kaldfront, okklusjon og utfylling. Hvordan du leser frontene på et værkart, lærer du i kapitlet Værkart og værutvikling. Skjematisk.",
+    "Et lavtrykk på polarfronten har et typisk livsløp: bølge, varmfront og kaldfront, okklusjon og utfylling. Hvordan du leser frontene på et værkart, lærer du i kapitlet Værkart og værutvikling. Skjematisk.",
 };
 
 export const DALVIND_TEKST = {
