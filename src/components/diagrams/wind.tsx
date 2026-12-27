@@ -752,15 +752,9 @@ export function SurfaceWindsDiagram() {
               90°N Polarhøytrykk (H)
             </L>
 
-            {/* KONTINENTSILHUETTER (Europa, Norge, Nord-Afrika) */}
-            <path
-              d="M 230 65 Q 245 75 240 95 Q 235 110 250 125"
-              fill="none"
-              stroke="#22c55e"
-              strokeWidth="3.5"
-              opacity="0.6"
-            />
-            <L x="260" y="85" fill="#86efac" size={11} weight={800}>
+            {/* Norge: liten markør ved 60°N, klar av vindpilene */}
+            <circle cx="248" cy="88" r="4.5" fill="#86efac" stroke="#ecfdf5" strokeWidth="1.4" />
+            <L x="258" y="84" fill="#86efac" size={12} weight={800}>
               Norge
             </L>
 
