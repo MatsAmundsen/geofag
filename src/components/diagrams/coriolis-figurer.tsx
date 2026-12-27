@@ -258,24 +258,6 @@ function UtAvArket({ x, y, r, sek, farge }: { x: number; y: number; r: number; s
   );
 }
 
-/** ⊗: vinden blåser inn i arket, bort fra leseren. */
-function InnIArket({ x, y, r, sek, farge }: { x: number; y: number; r: number; sek: number; farge: string }) {
-  const k = r * 0.52;
-  return (
-    <g aria-hidden="true">
-      {[0, 1].map((i) => {
-        const u = (sek * 0.5 + i * 0.5) % 1;
-        return (
-          <circle key={i} cx={x} cy={y} r={r1(r * (1.1 + u * 0.9))} fill="none" stroke={farge} strokeWidth={1.4} opacity={r1((1 - u) * 6) / 10} data-nocheck="" />
-        );
-      })}
-      <circle cx={x} cy={y} r={r1(r)} fill="#0b1620" stroke={farge} strokeWidth={r1(Math.max(2, r * 0.16))} />
-      <line x1={r1(x - k)} y1={r1(y - k)} x2={r1(x + k)} y2={r1(y + k)} stroke={farge} strokeWidth={r1(Math.max(2.2, r * 0.18))} strokeLinecap="round" />
-      <line x1={r1(x + k)} y1={r1(y - k)} x2={r1(x - k)} y2={r1(y + k)} stroke={farge} strokeWidth={r1(Math.max(2.2, r * 0.18))} strokeLinecap="round" />
-    </g>
-  );
-}
-
 /** Prikk som går langs en punktliste med andel u (0–1). */
 function langsPunkt(pts: P[], u: number): P {
   const n = pts.length - 1;
@@ -1047,7 +1029,7 @@ const oppvelling: Def<{ ut: number; opp: number; sakte: number }> = {
   tekst: OPPVELLING_TEKST,
   faser: ["Nordavind", "Overflatelaget utover", "Vann fra dypet", "Langsomt og næringsrikt"],
   status: [
-    "1. En nordavind blåser langs en vestkyst på den nordlige halvkule, bort fra leseren.",
+    "1. En nordavind blåser langs en vestkyst på den nordlige halvkule, mot leseren.",
     "2. Ekmantransporten går til høyre for vinden, så overflatelaget skyves utover fra kysten.",
     "3. Da får vann fra dypere nivåer plass og løftes opp mot overflaten.",
     "4. Prosessen er langsom, om lag 10 meter per dag. Vannet er rikt på næringsstoffer.",
@@ -1061,7 +1043,7 @@ const oppvelling: Def<{ ut: number; opp: number; sakte: number }> = {
   ],
   etiketter: [1, 2, 3, 4].map((f) => {
     const l: Lab[] = [
-      { text: "nordavind langs kysten, bort fra leseren", x: 520, y: 92, anchor: "end", color: F.luft, weight: 700, at: [560, 118] },
+      { text: "nordavind langs kysten, mot leseren", x: 520, y: 92, anchor: "end", color: F.luft, weight: 700, at: [560, 118] },
       { text: "land", x: 820, y: 220, anchor: "middle", color: F.tekst },
       { text: "hav", x: 90, y: 250, color: F.dempet },
     ];
@@ -1083,7 +1065,7 @@ const oppvelling: Def<{ ut: number; opp: number; sakte: number }> = {
         <polygon points={OP_HAV.map((p) => p.join(",")).join(" ")} fill={F.hav} data-nocheck="" />
         <polygon points={OP_LAND.map((p) => p.join(",")).join(" ")} fill={F.land} stroke={F.landKant} strokeWidth={2} />
         <Strek pts={[[40, OP_FLATE], [700, OP_FLATE]]} farge={F.havLys} w={2} />
-        <InnIArket x={560} y={118} r={20} sek={sek} farge={F.luft} />
+        <UtAvArket x={560} y={118} r={20} sek={sek} farge={F.luft} />
         {s.ut > 0.02 ? (
           <g opacity={op(s.ut)}>
             <rect x="60" y={OP_FLATE} width="630" height="44" fill={F.teal} opacity={0.14} data-nocheck="" />

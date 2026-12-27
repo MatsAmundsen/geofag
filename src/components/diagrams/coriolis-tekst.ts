@@ -79,7 +79,7 @@ export const EKMANSPIRAL_TEKST = {
 export const OPPVELLING_TEKST = {
   heading: "Oppvelling langs en vestkyst",
   title:
-    "Snitt gjennom havet ved en vestkyst på den nordlige halvkule, med havet i vest og land i øst. Nordavinden blåser langs kysten, bort fra leseren. Ekmantransporten går til høyre for vinden og skyver overflatelaget utover fra kysten. Vann fra dypere nivåer kommer opp og tar plassen. Det går langsomt, om lag 10 meter per dag, og vannet er rikt på næringsstoffer.",
+    "Snitt gjennom havet ved en vestkyst på den nordlige halvkule, med havet i vest og land i øst. Nordavinden blåser langs kysten, mot leseren. Ekmantransporten går til høyre for vinden og skyver overflatelaget utover fra kysten. Vann fra dypere nivåer kommer opp og tar plassen. Det går langsomt, om lag 10 meter per dag, og vannet er rikt på næringsstoffer.",
   caption:
     "En nordavind langs en vestkyst på den nordlige halvkule skyver overflatelaget utover, fordi ekmantransporten går til høyre. Da får vann fra dypere nivåer plass. Prosessen er langsom, om lag 10 meter per dag, og vannet er rikt på næringsstoffer (Store norske leksikon, u.å.-e; NOAA, u.å.-c). Skjematisk.",
 };
