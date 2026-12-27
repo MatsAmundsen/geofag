@@ -44,7 +44,7 @@ export function JetAtmosfaeriskElvModellWidget() {
       <div className="jet-breakout">
         <ClientOnly fallback={<ModelPlaceholder />}>
           <Suspense fallback={<ModelPlaceholder />}>
-            <JetModel />
+            <JetModel heading="Figur 7.16 – Jetstrømmer og atmosfæriske elver" />
           </Suspense>
         </ClientOnly>
       </div>

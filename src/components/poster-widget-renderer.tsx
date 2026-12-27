@@ -837,6 +837,86 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       frameAspect="1600 / 875"
     />
   ),
+  SatellittNorgeSverigeFoto: () => (
+    <PhotoFigure
+      src="/images/kap6-satellitt-norge-sverige-nasa.jpg"
+      alt="Satellittbilde 13. mars 2015 av Skandinavia med skyer over havet og vestkysten av Norge, snødekte fjell og nesten skyfritt Sør-Sverige"
+      heading="Figur 6.5 – Skyer over havet og vestkysten 13. mars 2015"
+      caption="Satellittbilde 13. mars 2015. Skyene ligger over havet og langs vestkysten av Norge, fjellene er snødekte, og Sør-Sverige er nesten skyfritt. Bildet viser skyfordelingen, ikke nedbørmengden på luvsiden. Beskåret. Kilde: Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC (2015), offentlig eiendom."
+      fit="contain"
+      frameAspect="1227 / 1600"
+    />
+  ),
+  FonveggAlpeneFoto: () => (
+    <PhotoFigure
+      src="/images/kap6-fonvegg-alpene.jpg"
+      alt="Fønvegg over Berchtesgaden-Alpene med en skybanke over fjellkammen og klar luft på lesiden"
+      heading="Figur 6.7 – Fønvegg over Berchtesgaden-Alpene"
+      caption="Fønvegg over Berchtesgaden-Alpene. Skyene ligger over kammen, mens lufta på lesiden er klar. Beskåret. Foto: Coronium (2010), CC BY 3.0, via Wikimedia Commons."
+      fit="contain"
+      frameAspect="1600 / 1000"
+    />
+  ),
+  TaakeInversjonWalesFoto: () => (
+    <PhotoFigure
+      src="/images/kap6-taake-inversjon-wales.jpg"
+      alt="Tåke i dalbunnen under en bakkeinversjon ved Devil's Bridge i Wales, med tretopper som stikker opp av tåka"
+      heading="Figur 6.10 – Tåke under en bakkeinversjon i Wales"
+      caption="Tåke i dalbunnen under en bakkeinversjon ved Devil's Bridge i Wales. Den kalde lufta ligger nede, og tretoppene stikker opp i den klarere lufta over. Beskåret. Foto: umbrellahead56 (2022), CC BY 2.0, via Wikimedia Commons."
+      fit="contain"
+      frameAspect="1600 / 901"
+    />
+  ),
+  JetstromSkybaandFoto: () => (
+    <PhotoFigure
+      src="/images/kap7-jetstrom-skybaand-nasa.jpg"
+      alt="Skybånd langs jetstrømmen over Cape Breton Island, fotografert fra romfergen, med jordkrumningen øverst"
+      heading="Figur 7.1 – Skybånd langs jetstrømmen"
+      caption="Skybånd langs jetstrømmen over Cape Breton Island, fotografert fra romfergen i mai 1991. Beskåret. Kilde: NASA (1991), offentlig eiendom, via Wikimedia Commons."
+      fit="contain"
+      frameAspect="1600 / 1199"
+    />
+  ),
+  Era5JetstromFoto: () => (
+    <PhotoFigure
+      src="/images/kap7-era5-jetstrom-250hpa.png"
+      alt="Kart over vind i 250 hPa over Europa og Asia 12. januar 2022, med polarjeten og den subtropiske jetstrømmen merket"
+      heading="Figur 7.2 – Polarjet og subtropisk jet 12. januar 2022"
+      caption="Vind i 250 hPa over Europa og Asia 12. januar 2022. Polarjeten og den subtropiske jetstrømmen er merket, og pilene viser vind fra vest mot øst. Kilde: Geofag.com, CC BY 4.0, basert på ERA5 fra Copernicus."
+      fit="contain"
+      frameAspect="1761 / 1800"
+    />
+  ),
+  SesongJetstromFoto: () => (
+    <PhotoFigure
+      src="/images/kap7-sesong-jetstrom-jan-jul.png"
+      alt="To kart over den nordlige halvkule med gjennomsnittlig vind fra vest i 250 hPa i januar og juli 1991–2020"
+      heading="Figur 7.9 – Jetstrømmen i januar og juli"
+      caption="Gjennomsnittlig vind i 250 hPa i januar og juli 1991–2020. Om vinteren er vestavinden sterkere og ligger lenger sør enn om sommeren. Kilde: Geofag.com, CC BY 4.0, basert på NCEP/NCAR-reanalyse."
+      fit="contain"
+      frameAspect="1800 / 1787"
+    />
+  ),
+  AtmosfaeriskElvFoto: () => (
+    <PhotoFigure
+      src="/images/kap7-atmosfaerisk-elv-nasa.jpg"
+      alt="Satellittbilde av et langt skybånd som en atmosfærisk elv mot nordvestkysten av USA"
+      heading="Figur 7.13 – Atmosfærisk elv mot nordvestkysten av USA"
+      caption="Satellittbilde av en atmosfærisk elv mot nordvestkysten av USA 21. februar 2021. Det lange skybåndet viser den fuktige lufta. Beskåret. Kilde: MODIS Land Rapid Response Team, NASA GSFC (2021), offentlig eiendom, via Wikimedia Commons."
+      fit="contain"
+      frameAspect="1600 / 1204"
+    />
+  ),
+  Gyda2022Foto: () => (
+    <PhotoFigure
+      src="/images/kap7-ekstremvaeret-gyda-2022.png"
+      alt="Kart over fukttransport og lufttrykk under ekstremværet Gyda 12. januar 2022, med et smalt bånd inn mot Midt-Norge"
+      heading="Figur 7.14 – Ekstremværet «Gyda» 12. januar 2022"
+      caption="Fukttransport og lufttrykk under ekstremværet «Gyda» 12. januar 2022. Et smalt bånd med stor fukttransport går inn mot Midt-Norge, der fjellene tvinger lufta opp. Kilde: Geofag.com, CC BY 4.0, basert på NCEP/NCAR-data."
+      fit="contain"
+      frameAspect="1671 / 1800"
+    />
+  ),
   VindBelterFoto: () => (
     <PhotoFigure
       src="/images/fig-belter-epic.jpg"
@@ -1408,7 +1488,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
 
   // G2 (F2): figurer flyttet fra de kodede /tema-rutene.
   FoehnAdiabatic: () => <FoehnAdiabaticDiagram />,
-  FoehnModel: () => <FoehnModel />,
+  FoehnModel: () => <FoehnModel heading="Figur 6.8 – Fønvindens temperaturforløp" />,
   SeaBreezeModel: () => <SolgangsvindFigurLat />,
   TemperatureInversion: () => <TemperatureInversionDiagram />,
   KatabaticWind: () => <KatabaticWindDiagram />,

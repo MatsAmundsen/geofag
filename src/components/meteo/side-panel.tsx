@@ -11,7 +11,6 @@ import {
   climLat,
   jetSpeed,
   nb,
-  phaseSpeed,
   type JetId,
 } from "@/lib/meteo/physics";
 import { useClimateModes, useJetStore } from "@/lib/meteo/store";
@@ -54,7 +53,6 @@ export function SidePanel({ parts = ALL_PARTS, className = "flex flex-col" }: { 
   const info = reportAt(probe.lat, probe.lon, jets, month, undefined, modes);
   const cards = placeWeather({ lat: probe.lat, lon: probe.lon, name: info.title, role: "" }, jets, month, modes);
   const speed = jetSpeed(jet, selected, month);
-  const c = phaseSpeed(jet, selected, month);
   const bend = Math.max(...jet.offsets.map((value) => Math.abs(value)));
   void landTick;
 
@@ -195,8 +193,6 @@ export function SidePanel({ parts = ALL_PARTS, className = "flex flex-col" }: { 
         <p className="text-sm text-muted-foreground">
           Klimatologisk kjerne i {monthNameOnly(month)} ligger nær {nb(Math.abs(climLat(selected, month)), 0)}°
           {climLat(selected, month) >= 0 ? " N" : " S"}, med {windLevel(baseSpeed(selected, month), "jet").label} vind som typisk.
-          {" "}
-          {Math.abs(c) < 3 ? "Bølgemønsteret står nesten stille." : c > 0 ? "Bølgemønsteret driver østover." : "Bølgemønsteret driver vestover."}
           {" "}
           {bend > 0.5 ? "Banen er bøyd for hånd." : ""}
         </p>

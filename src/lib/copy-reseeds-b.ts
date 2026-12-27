@@ -251,4 +251,8 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g2-vaerkart-steg1-figurer-2026-12-27", slug: "vaerkart", stale: ["mot klokka"] },
   // Geofag 2 kap. 5: interaktiv modell «Følg lavtrykket» etter syklonmodellen, og forskjøvet figurnummer 5.6–5.10.
   { flag: "g2-vaerkart-steg2-modell-2026-12-27", slug: "vaerkart", stale: ["(figur 5.6)"] },
+  // Geofag 2 kap. 6: ekte bilder, figurrettelser og figurnummer.
+  { flag: "g2-lokale-vaersystemer-steg1-figurer-2026-12-27", slug: "lokale-vaersystemer", stale: ["u.å.-d).\n\nFøn er"] },
+  // Geofag 2 kap. 7: ekte bilder og kart, figurrettelser, flyttet JetForms og JetSeason, og figurnummer.
+  { flag: "g2-jetstrommer-steg1-figurer-2026-12-27", slug: "jetstrommer", stale: ["```widget\nNao\n```\n\n```widget\nJetForms"] },
 ];

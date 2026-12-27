@@ -112,6 +112,8 @@ export function monterTermiskVind(root: HTMLElement): { api: any; rydd: () => vo
    // etiketter (desktop)
    settLab("varm",1,200,G-30);
    settLab("kald",1,760,G-30);
+   LAB.varm.t.textContent=d>0.05?"Varmere luft":"Lik temperatur";
+   LAB.kald.t.textContent=d>0.05?"Kaldere luft":"Lik temperatur";
    settLab("flate",1,90,flateY(3,90,d)+52,150,flateY(3,150,d));
    settLab("trop",1,880,trop(880)+34);
    settLab("bakke",1-Math.max(s.h,s.j),XC,G-33);

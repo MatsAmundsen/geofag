@@ -376,8 +376,8 @@ const profil: Def<{ belte: number; front: number; vinter: number }> = {
   ],
   etiketter: [1, 2, 3, 4].map((f) => {
     const l: Lab[] = [
-      { text: "Den subtropiske jetstrømmen", x: SUB[0], y: 72, anchor: "middle", weight: 800, color: F.tekst, at: [SUB[0], SUB[1] - 22] },
-      { text: "rundt 30°", x: SUB[0] + 105, y: 72, color: F.dempet, size: 13, narrowHide: true },
+      { text: "Den subtropiske jetstrømmen", x: SUB[0], y: 64, anchor: "middle", weight: 800, color: F.tekst, at: [SUB[0], SUB[1] - 22] },
+      { text: "rundt 30°", x: SUB[0], y: 84, anchor: "middle", color: F.dempet, size: 13, narrowHide: true },
       { text: f >= 3 ? "Polarjeten (polarfrontjetstrømmen)" : "Polarjeten", x: POL[0] + 70, y: 290, weight: 800, color: F.tekst, at: [POL[0] + 22, POL[1] + 12] },
       { text: "mellom 50° og 60°, rundt 9100 m", x: POL[0] + 70, y: 310, color: F.dempet, size: 13, narrowHide: true },
       { text: "varm luft", x: 190, y: 420, color: F.varm, weight: 800 },
@@ -411,12 +411,15 @@ const profil: Def<{ belte: number; front: number; vinter: number }> = {
         <rect x="20" y="20" width="920" height="500" rx="10" fill={F.bg} data-nocheck="" />
         <path d={warm} fill={F.varmFyll} opacity={r1((0.25 + 0.35 * s.front) * 100) / 100} data-nocheck="" />
         <path d={cold} fill={F.kaldFyll} opacity={r1((0.3 + 0.4 * s.front) * 100) / 100} data-nocheck="" />
-        {/* tropopausen uten navn: høy i tropene, lavere mot polen, brudd ved jetstrømmene */}
-        <g stroke={F.dempet} strokeOpacity={0.55} strokeWidth={2} strokeDasharray="7 5" fill="none" data-nocheck="">
+        {/* tropopausen: høy i tropene, lavere mot polen, brudd ved jetstrømmene */}
+        <g stroke={F.dempet} strokeOpacity={0.7} strokeWidth={2} strokeDasharray="7 5" fill="none" data-nocheck="">
           <path d={`M110 108 L${PX(26)} 110`} />
           <path d={`M${PX(34)} 168 L${PX(51)} 182`} />
           <path d={`M${PX(59)} 238 L${PX(90)} 248`} />
         </g>
+        <text x={PX(18)} y={98} textAnchor="middle" fontSize={13} fontWeight={700} fill={F.dempet}>
+          tropopausen
+        </text>
         {belte(SUB, 36)}
         {belte(POL, 44)}
         {s.front > 0.02 ? <path d={FRONT_D} fill="none" stroke={F.front} strokeWidth={4} opacity={s.front < 0.99 ? r1(s.front * 100) / 100 : undefined} /> : null}
@@ -811,16 +814,16 @@ const sesong: Def<{ lat: number; w: number }> = {
   ],
   bilder: [
     { lat: 50, w: 9 },
-    { lat: 47.5, w: 13 },
+    { lat: 44, w: 13 },
     { lat: 50, w: 9 },
-    { lat: 52, w: 6 },
+    { lat: 58, w: 6 },
     { lat: 49.5, w: 9 },
   ],
   etiketter: [1, 2, 3, 4].map((f) => {
     const l: Lab[] = [{ text: "grensen USA–Canada", x: 60, y: 70, color: "#fde68a", at: kp(-110, 49.5) }];
-    if (f === 1) l.push({ text: "sterkest om vinteren", x: 900, y: 70, anchor: "end", color: F.jet, weight: 700, at: kp(0, 50.5) });
+    if (f === 1) l.push({ text: "sterkest om vinteren", x: 900, y: 70, anchor: "end", color: F.jet, weight: 700, at: kp(0, 44.5) });
     if (f === 2) l.push({ text: "mot polen", x: 900, y: 70, anchor: "end", color: "#9be7ff", weight: 700, at: kp(-20, 53) });
-    if (f === 3) l.push({ text: "svakere om sommeren", x: 900, y: 70, anchor: "end", color: F.jet, weight: 700, at: kp(0, 54.5) });
+    if (f === 3) l.push({ text: "svakere om sommeren", x: 900, y: 70, anchor: "end", color: F.jet, weight: 700, at: kp(0, 58.5) });
     if (f === 4) l.push({ text: "mot ekvator", x: 900, y: 480, anchor: "end", color: "#9be7ff", weight: 700, at: kp(-20, 46.5) });
     return l;
   }),
@@ -861,7 +864,7 @@ const nao: Def<{ pos: number }> = {
   faser: ["Positiv NAO", "Negativ NAO"],
   status: [
     "Positiv fase: sterkere lavtrykk ved Island og høytrykk ved Asorene. Jetstrømmen er sterkere, og stormbanen ligger lenger nord.",
-    "Negativ fase: svakere forskjell mellom de to. Jetstrømmen og stormbanen ligger mer rett vest–øst.",
+    "Negativ fase: svakere forskjell mellom de to. Jetstrømmen er svakere, og stormbanen ligger lenger sør.",
   ],
   bilder: [{ pos: 0 }, { pos: 1 }, { pos: 0 }],
   etiketter: [1, 0].map((pos) => [

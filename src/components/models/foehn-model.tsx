@@ -2,7 +2,7 @@ import { useState } from "react";
 import { CloudRain, Flame, ArrowDownRight, ArrowUpRight, Mountain, Droplets } from "lucide-react";
 import { ModelFrame, ModelMarkers, ModelNote, ModelPanel } from "./model-chrome";
 
-export function FoehnModel() {
+export function FoehnModel({ heading }: { heading?: string } = {}) {
   const [t0, setT0] = useState<number>(12); // Havnivåtemperatur loside (°C)
   const [zLcl, setZLcl] = useState<number>(600); // LCL kondensasjonshøyde (m)
   const [zTop, setZTop] = useState<number>(1600); // Fjelltopp / passhøyde (m)
@@ -24,15 +24,18 @@ export function FoehnModel() {
   const deltaT3 = (descentHeight / 100) * gammaD;
   const tLee = tTop + deltaT3;
 
-  // Sammenlignbar temperatur på losiden ved samme høyde som lesidebunnen
-  const tLoEquivalent = t0 - (zLee / 100) * gammaD;
+  // Samme temperaturforløp på luvsiden som luftpakken følger, ved samme høyde som lesidebunnen
+  const tLoEquivalent =
+    zLee <= zLcl
+      ? t0 - (zLee / 100) * gammaD
+      : t0 - (zLcl / 100) * gammaD - ((zLee - zLcl) / 100) * gammaM;
   const netHeating = tLee - tLoEquivalent;
 
 
   return (
     <ModelFrame
       kicker="Interaktiv kalkulator"
-      title="Fønvindens termodynamikk: Adiabatisk beregner"
+      title={heading ?? "Fønvindens termodynamikk: Adiabatisk beregner"}
       lead="Et forenklet regneeksempel: lufta avkjøles når den heves på losiden, og varmes med omtrent 1 °C per 100 m når den synker på lesiden. Det er synkingen som gir det meste av fønvarmen. Lufta kan komme fra høyere luftlag enn fjelltoppen, og regn på losiden betyr mindre enn man tidligere trodde (Store norske leksikon, u.å.-g)."
     >
       <div>

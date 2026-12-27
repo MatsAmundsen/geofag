@@ -3,11 +3,11 @@
  * Alt bygger på jetstrommer.md: NOAA (u.å.-a; u.å.-b), AMS (u.å.-a) og Store norske leksikon (u.å.-a; u.å.-e). Bokstavene er definert i kilder.ts på jetstrommer-reseed.
  */
 export const JET_PROFIL_TEKST = {
-  heading: "To jetstrømmer i høyden",
+  heading: "Figur 7.3 – To jetstrømmer i høyden",
   title:
     "Snitt fra ekvator i sør til Nordpolen i nord, med høyden sterkt overdrevet. Den subtropiske jetstrømmen ligger rundt 30°, polarjeten mellom 50° og 60°, rundt 9100 meter over bakken. Begge blåser fra vest mot øst, ut av arket. Vinden er sterkest i kjernen. Polarjeten ligger over polarfronten mellom kald og varm luft. Om vinteren er begge sterkest.",
   caption:
-    "To jetstrømmer i snitt fra ekvator til Nordpolen. Polarjeten ligger mellom 50° og 60°, og den subtropiske jetstrømmen rundt 30°. Begge blåser fra vest mot øst og er sterkest om vinteren (NOAA, u.å.-a). Skjematisk, nordlige halvkule, høyden er sterkt overdrevet.",
+    "To jetstrømmer på hver halvkule, her vist i snitt fra ekvator til Nordpolen. Polarjeten ligger mellom 50° og 60°, og den subtropiske jetstrømmen rundt 30°. Begge blåser fra vest mot øst og er sterkest om vinteren (NOAA, u.å.-a). Tropopausen er merket. Skjematisk, nordlige halvkule, høyden er sterkt overdrevet.",
 };
 
 export const TERMISK_VIND_TEKST = {
@@ -19,15 +19,15 @@ export const TERMISK_VIND_TEKST = {
 };
 
 export const VEST_OST_TEKST = {
-  heading: "Hvorfor blåser jetstrømmen fra vest mot øst?",
+  heading: "Figur 7.5 – Hvorfor blåser jetstrømmen fra vest mot øst?",
   title:
     "Jorda sett fra siden. Den roterer én gang i døgnet. Ved ekvator beveger bakken seg østover med over 1600 kilometer i timen, ved polen er farten null. Luft som går fra ekvator mot polen, beholder den østlige farten, og driver mot øst i forhold til bakken. Et fly mot øst får medvind, et fly mot vest motvind.",
   caption:
-    "Luft som beveger seg bort fra ekvator, beholder den østlige farten, mens bakken under roterer saktere jo nærmere polen den kommer. Derfor går lufta fra vest mot øst i forhold til bakken (NOAA, u.å.-a). Skjematisk.",
+    "Luft som beveger seg bort fra ekvator, beholder den østlige farten, mens bakken under roterer saktere jo nærmere polen den kommer. Derfor går lufta fra vest mot øst i forhold til bakken (NOAA, u.å.-a). Forklaringen er en forenkling. Skjematisk.",
 };
 
 export const JETSTREAK_TEKST = {
-  heading: "Firekvadrantmodellen: områder med ekstra sterk vind i jetstrømmen",
+  heading: "Figur 7.6 – Firekvadrantmodellen: områder med ekstra sterk vind i jetstrømmen",
   title:
     "Jetstrømmen sett ovenfra, med et område med ekstra sterk vind (jetstreak) i midten. Lufta øker farten inn mot området og senker farten ut av det. Da går en ageostrofisk vind på tvers: mot venstre i inngangen og mot høyre i utgangen. Det gir divergens i høyre inngang og venstre utgang og konvergens i venstre inngang og høyre utgang. Under divergensen stiger lufta, og trykket ved bakken faller.",
   caption:
@@ -35,7 +35,7 @@ export const JETSTREAK_TEKST = {
 };
 
 export const JET_SLYNGER_TEKST = {
-  heading: "Jetstrømmen slynger seg",
+  heading: "Figur 7.7 – Jetstrømmen slynger seg",
   title:
     "Den nordlige halvkule sett fra verdensrommet. Jetstrømmen går rundt jorda fra vest mot øst. Først er den nesten rett, så slynger den seg, stiger og synker, deler seg og danner virvler, og kan forsvinne ett sted og dukke opp et annet. Kald luft ligger mot nord og varm luft mot sør. Lufta strømmer raskere gjennom slyngene enn slyngene selv flytter seg.",
   caption:
@@ -43,23 +43,23 @@ export const JET_SLYNGER_TEKST = {
 };
 
 export const JET_SESONG_TEKST = {
-  heading: "Jetstrømmen følger sola",
+  heading: "Figur 7.8 – Jetstrømmen følger sola",
   title:
     "Den nordlige halvkule sett fra verdensrommet. Om vinteren er polarjeten sterkest. Om våren flytter den seg mot polen. Om sommeren ligger den nær grensen mellom USA og Canada og er svakere. Om høsten flytter den seg mot ekvator igjen. Tykkelsen på båndet viser styrken.",
   caption:
-    "Polarjeten følger sola gjennom året. Om sommeren på den nordlige halvkule ligger den typisk nær grensen mellom USA og Canada (NOAA, u.å.-a). Skjematisk, tykkelsen viser styrken. Kartdata: Natural Earth.",
+    "Polarjeten følger sola gjennom året. Om sommeren på den nordlige halvkule ligger den typisk nær grensen mellom USA og Canada (NOAA, u.å.-a). Forskyvningen mellom årstidene er skjematisk og tegnet litt større enn i virkeligheten, slik at forskjellen synes. Tykkelsen viser styrken. Kartdata: Natural Earth.",
 };
 
 export const JET_NAO_TEKST = {
-  heading: "NAO: jetstrømmen i positiv og negativ fase",
+  heading: "Figur 7.11 – NAO: jetstrømmen i positiv og negativ fase",
   title:
-    "Nord-Atlanteren sett fra verdensrommet. I positiv fase er både lavtrykket ved Island og høytrykket ved Asorene sterkere enn vanlig. Jetstrømmen er sterkere, og stormbanen ligger lenger nord. Nord-Europa får mer storm og nedbør og blir mildere, Sør-Europa får mindre storm og nedbør. I negativ fase er trykkforskjellen svakere, og jetstrømmen og stormbanen går mer rett vest–øst. Nord-Europa får mindre storm og nedbør og blir kaldere, Sør-Europa får mer storm og nedbør og blir varmere.",
+    "Nord-Atlanteren sett fra verdensrommet. I positiv fase er både lavtrykket ved Island og høytrykket ved Asorene sterkere enn vanlig. Jetstrømmen er sterkere, og stormbanen ligger lenger nord. Nord-Europa får mer storm og nedbør og blir mildere, Sør-Europa får mindre storm og nedbør. I negativ fase er trykkforskjellen svakere. Jetstrømmen er svakere, og stormbanen ligger lenger sør og mer rett vest–øst. Nord-Europa får mindre storm og nedbør og blir kaldere, Sør-Europa får mer storm og nedbør og blir varmere.",
   caption:
-    "Positiv og negativ fase av den nordatlantiske oscillasjonen (NOAA, u.å.-b). Skjematisk, sammenlignet med gjennomsnittet. Kartdata: Natural Earth.",
+    "Positiv og negativ fase av den nordatlantiske oscillasjonen (NOAA, u.å.-b). Ved negativ NAO er jetstrømmen svakere, og stormbanen ligger lenger sør. Skjematisk, sammenlignet med gjennomsnittet. Kartdata: Natural Earth.",
 };
 
 export const JET_OMEGA_TEKST = {
-  heading: "Omega: når jetstrømmen slynger seg rundt et høytrykk",
+  heading: "Figur 7.12 – Omega: når jetstrømmen slynger seg rundt et høytrykk",
   title:
     "Kart sett ovenfra, nord opp. Først går jetstrømmen fra vest mot øst. Så slynger den seg mer. Vest for høytrykket bøyer den mot sør, så går den nord over høytrykket og mot sør igjen øst for det, som bokstaven omega (Ω), med et lavtrykk på hver side.",
   caption:
@@ -67,7 +67,7 @@ export const JET_OMEGA_TEKST = {
 };
 
 export const STORMBANE_TEKST = {
-  heading: "Stormbanen langs polarfronten",
+  heading: "Figur 7.10 – Stormbanen langs polarfronten",
   title:
     "Nord-Atlanteren sett fra verdensrommet. Polarfronten skiller kald luft i nord fra varm luft i sør, med jetstrømmen i høyden like over. Langs polarfronten dannes lavtrykk som vandrer mot øst, omtrent med vinden i høyden.",
   caption:

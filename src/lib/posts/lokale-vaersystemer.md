@@ -87,12 +87,24 @@ Orografisk nedbør utløses når fuktig luft tvinges til å stige av terrenget. 
 
 Regnskygge er et nedbørfattig område på lesiden. Den stigende bevegelsen, som nedbør krever, svekkes eller avløses av synkende bevegelse. I vestavindsbeltet ligger slike områder på østsiden av fjellkjeder som går nord–sør, mest markert høst og vinter. De øvre dalførene på Østlandet ligger i utpreget regnskygge. I Ottadalen er årsnedbøren så lav som ned mot 200 millimeter, mens det få kilometer unna, på Jostedalsbreen, faller omkring 3000 millimeter i året (Store norske leksikon, u.å.-d).
 
+Figur 6.5 viser skydekket 13. mars 2015. Skyene ligger over havet og langs vestkysten, mens Sør-Sverige er nesten skyfritt.
+
+```widget
+SatellittNorgeSverigeFoto
+```
+
 Føn er en forholdsvis varm, tørr vind som slår ned i lavlandet etter å ha passert et fjellområde. Luft som synker på lesiden, kommer under høyere lufttrykk og varmes med omtrent én grad celsius per hundre meter. Det kalles adiabatisk oppvarming. Når lufta varmes uten at det tilføres fuktighet, synker den relative fuktigheten. Kondensasjon og regn på luvsiden kan spille en rolle, men har mindre betydning enn det som tidligere var antatt. Selve synkingen kan komme av fjellbølger (bølger i lufta over fjellet), hydrauliske sprang eller le-virvler (virvler på lesiden) (Store norske leksikon, u.å.-g).
 
 I Norge forekommer føn på begge sider av fjellkjedene. Effekten er størst ved vind fra sør og sørøst over de høyere delene av Langfjella, og ned i fjordstrøkene i indre deler av Møre og Romsdal. I Tafjord ble det målt 21,8 °C i november 2003 på grunn av fønvind. Fjellbølger gav da nedslag av varm luft fra høyden (Store norske leksikon, u.å.-g).
 
 ```widget
 FoehnAdiabatic
+```
+
+Figur 6.7 viser en fønvegg over Alpene, med klar luft på lesiden.
+
+```widget
+FonveggAlpeneFoto
 ```
 
 ```widget
@@ -120,6 +132,12 @@ Når den kalde lufta har lagt seg nede, skal det kraftig vind til for å blande 
 
 ```widget
 TemperatureInversion
+```
+
+Figur 6.10 viser tåke i dalbunnen under en bakkeinversjon.
+
+```widget
+TaakeInversjonWalesFoto
 ```
 
 ```widget
