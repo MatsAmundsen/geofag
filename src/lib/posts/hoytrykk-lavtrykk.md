@@ -51,13 +51,13 @@ I et **lavtrykk (L)** stiger lufta. Når luft stiger opp fra et område, presser
 
 I et **høytrykk (H)** synker lufta. Det samler seg mer luft over bakken, og trykket blir høyere enn i områdene rundt. Langs bakken strømmer lufta ut til sidene. Når luft strømmer fra hverandre horisontalt, kaller vi det **divergens**. Den synkende lufta varmes opp, skyene løses opp, og været blir stabilt og ofte klart.
 
-Vind er luft som strømmer fra høyt mot lavt trykk. Jo større trykkforskjellen er, desto sterkere blir vinden. Fordi jorda roterer, bøyes vinden av mot høyre på den nordlige halvkulen. Denne avbøyningen kaller vi **corioliseffekten**. Derfor blåser vinden ikke rett inn i lavtrykket, men skrått inn og rundt det. På den nordlige halvkulen går lufta mot klokka rundt et lavtrykk og med klokka rundt et høytrykk. Hvordan avbøyningen virker, tar vi grundigere i kapitlet [Corioliseffekten](/tema/coriolis).
+Vind er luft som strømmer fra høyt mot lavt trykk. Jo større trykkforskjellen er over en gitt avstand, desto sterkere blir vinden. Fordi jorda roterer, bøyes vinden av mot høyre på den nordlige halvkulen. Denne avbøyningen kaller vi **corioliseffekten**. Derfor blåser vinden ikke rett inn i lavtrykket, men skrått inn og rundt det. På den nordlige halvkulen går lufta mot klokken rundt et lavtrykk og med klokken rundt et høytrykk. Hvordan avbøyningen virker, tar vi grundigere i kapitlet [Corioliseffekten](/tema/coriolis).
 
 | | Lavtrykk (L) | Høytrykk (H) |
 |---|---|---|
 | Lufta | stiger | synker |
 | Ved bakken | strømmer inn (konvergens) | strømmer ut (divergens) |
-| Rotasjon på den nordlige halvkulen | mot klokka | med klokka |
+| Rotasjon på den nordlige halvkulen | mot klokken | med klokken |
 | Typisk vær | skyer, nedbør og vind | oppholdsvær, ofte klart og stabilt |
 
 ```dybdeforklaring Syklon, antisyklon og kretsløpet mellom høytrykk og lavtrykk
@@ -68,7 +68,7 @@ Mellom et høytrykk og et lavtrykk går det en sammenhengende strøm av luft. Lu
 
 ## Høytrykk og lavtrykk er relative begreper
 
-Et lavtrykk og et høytrykk er alltid definert i forhold til områdene rundt. En vanlig misforståelse er at et fast tall skiller dem, for eksempel at alt over gjennomsnittet ved havnivå er høytrykk og alt under er lavtrykk. Slik er det ikke (Velle, 2024; Harstveit & Velle, 2026).
+Et lavtrykk og et høytrykk er alltid definert i forhold til områdene rundt. En vanlig misforståelse er at et fast tall skiller dem, for eksempel at alt over gjennomsnittet ved havnivå er høytrykk og alt under er lavtrykk. Slik er det ikke (Harstveit og Velle, 2026; Velle, 2024).
 
 Tenk deg to dager med samme barometerverdi, 1015 hPa. Den ene dagen er trykket lavere enn rundt, og da er 1015 hPa et lavtrykk. Den andre dagen er trykket høyere enn rundt, og da er samme tall et høytrykk. Svaret på «Hva tror du?» er at 1015 hPa ikke forteller deg om det er høytrykk. Det avgjør trykket rundt.
 
@@ -87,7 +87,7 @@ På værkart tegnes linjer som kalles **isobarer**. En isobar binder sammen sted
 Du kan prøve dette senere i figur 2.3 med glidebryteren **Trykkforskjell (liten til stor)**. Hvordan L, H, isobarer og fronter tegnes på et kart, tar vi i kapitlet [Værkart og værutvikling](/tema/vaerkart).
 
 ```dybdeforklaring Stegene i figur 2.2
-Steg 1 viser at trykket er relativt. Steg 2 viser trykkgradientkraften, som setter lufta i bevegelse fra høyt mot lavt trykk. Steg 3 viser at corioliseffekten bøyer vinden. Steg 4 viser at friksjon mot bakken bremser vinden, slik at den går mer på skrå inn mot lavtrykket. Steg 5 viser spiralen rundt trykksenteret og den loddrette søylen, med konvergens og stigning i lavtrykk og divergens og nedsynking i høytrykk.
+Steg 1 viser at trykket er relativt. Steg 2 viser trykkgradientkraften, som setter lufta i bevegelse fra høyt mot lavt trykk. Steg 3 viser at corioliseffekten bøyer vinden. Steg 4 viser at trykkgradientkraften og corioliseffekten holder hverandre i balanse, slik at vinden går rundt trykksenteret. Steg 5 viser at friksjon mot bakken bremser vinden, slik at den går i spiral inn mot lavtrykket og ut fra høytrykket. Steget viser også den loddrette søylen, med konvergens og stigning i lavtrykk og divergens og nedsynking i høytrykk.
 
 Kapitlet [Corioliseffekten](/tema/coriolis) går grundigere inn i avbøyningen.
 ```
@@ -108,9 +108,9 @@ Luft kan bare inneholde en viss mengde vanndamp ved en gitt temperatur. Når luf
 
 Når luft stiger, skjer tre ting etter hverandre.
 
-1. Luftpakken stiger, utvider seg og avkjøles med om lag 1 °C per 100 m.
+1. Luftpakken stiger, utvider seg og avkjøles med om lag 1,0 °C per 100 m.
 2. Ved skybasen er lufta mettet, og vanndampen kondenserer til skydråper.
-3. Kondensasjonen frigjør latent varme, og derfor avkjøles lufta langsommere inne i skyen.
+3. Kondensasjonen frigjør latent varme, og derfor avkjøles lufta langsommere inne i skyen, med om lag 0,6 °C per 100 m.
 
 Nesten alt vær skjer i troposfæren, det nederste laget i atmosfæren. Når den stigende lufta når tropopausen, slutter den å stige og sprer seg ut til sidene. Skyene flater da ut.
 
@@ -128,13 +128,13 @@ Til venstre viser tverrsnittet oransje piler opp i lavtrykk og blå piler ned i 
 > 2. Se på kartet til høyre. Endre **Trykkforskjell (liten til stor)** fra 4 hPa til 24 hPa. Hva skjer med isobarene og de grønne vindpilene?
 
 ```dybdeforklaring DALR, skybase, SALR og tropopausen
-Før lufta er mettet, avkjøles den med om lag 1 °C per 100 m. Dette kalles den tørradiabatiske temperaturgradienten. Den engelske forkortelsen er DALR (Sivle, 2025a).
+Før lufta er mettet, avkjøles den med om lag 1,0 °C per 100 m. Dette kalles den tørradiabatiske temperaturgradienten. Den engelske forkortelsen er DALR (Sivle, 2025a).
 
 Høyden der luftpakken blir mettet, kalles løftingskondensasjonsnivået, eller skybasen. Den engelske forkortelsen er LCL.
 
-Inne i skyen avkjøles mettet luft langsommere. Modell A bruker 0,6 °C per 100 m over skybasen. Verdien varierer med temperaturen, typisk 0,5–0,6 °C per 100 m. Den våte temperaturgradienten kalles SALR på engelsk (Sivle, 2025a). Så lenge lufta i skyen er varmere og lettere enn lufta rundt, fortsetter den å stige. Slik kan det bygge seg opp høye bygeskyer, såkalte cumulonimbus.
+Inne i skyen avkjøles mettet luft langsommere. Modellen i figur 2.3 bruker 0,6 °C per 100 m over skybasen. Verdien varierer med temperaturen, typisk 0,5–0,6 °C per 100 m. Den våte temperaturgradienten kalles SALR på engelsk (Sivle, 2025a). Så lenge lufta i skyen er varmere og lettere enn lufta rundt, fortsetter den å stige. Slik kan det bygge seg opp høye bygeskyer, såkalte cumulonimbus.
 
-Over troposfæren ligger stratosfæren. Grensen mellom dem heter tropopausen og ligger ca. 8–11 km over Norge (NOAA, u.å.-b). I stratosfæren øker temperaturen med høyden fordi ozonlaget tar opp ultrafiolett stråling fra solen. Når lufta når tropopausen, er den kaldere og tyngre enn lufta over. Divergens i høyden gir toppen av bygeskyen en flat amboltform. Modell A går bare fra 0 til 3000 m og viser ikke dette nivået.
+Over troposfæren ligger stratosfæren. Grensen mellom dem heter tropopausen og ligger ca. 8–11 km over Norge (NOAA, u.å.-b). I stratosfæren øker temperaturen med høyden fordi ozonlaget tar opp ultrafiolett stråling fra solen. Ved tropopausen blir den stigende lufta etter hvert kaldere og tyngre enn lufta rundt, og den slutter å stige. Divergens i høyden gir toppen av bygeskyen en flat amboltform. Figur 2.3 går bare fra 0 til 3000 m og viser ikke dette nivået.
 
 Dynamiske lavtrykk dannes langs polarfronten, for oss særlig over Nord-Atlanteren, der kald polarluft fra nord møter mild, subtropisk luft fra sør. Bølger i jetstrømmen i øvre troposfære fører luft bort i høyden. Les mer om jetstrømmen i kapitlet [Jetstrømmer](/tema/jetstrommer).
 ```
@@ -147,7 +147,7 @@ SjekkHoytrykk2
 
 Et høytrykk er det motsatte av et lavtrykk. Luft strømmer sammen i øvre troposfære. Det blir et overskudd av luft der oppe, og lufta synker langsomt mot bakken.
 
-På vei ned kommer lufta inn i lag med stadig høyere trykk. Trykket presser luftpakken sammen, og temperaturen stiger med om lag 1 °C per 100 m. **Relativ fuktighet** sier hvor nær lufta er metning. Når lufta synker og varmes opp uten å få tilført ny fuktighet, faller den relative fuktigheten. Da fordamper skydråpene til usynlig vanndamp. Skyene i et høytrykk blåser altså ikke bort. De løses opp i den varme, tørre lufta som synker.
+På vei ned kommer lufta inn i lag med stadig høyere trykk. Trykket presser luftpakken sammen, og temperaturen stiger med om lag 1,0 °C per 100 m. **Relativ fuktighet** sier hvor nær lufta er metning. Når lufta synker og varmes opp uten å få tilført ny fuktighet, faller den relative fuktigheten. Da fordamper skydråpene til usynlig vanndamp. Skyene i et høytrykk blåser altså ikke bort. De løses opp i den varme, tørre lufta som synker.
 
 Når den synkende lufta når bakken, blir det et overskudd av luft der. Trykket stiger, og lufta strømmer ut til alle sider langs bakken.
 
@@ -157,14 +157,14 @@ I Norge gir høytrykk ulikt vær om sommeren og om vinteren.
 
 Om sommeren er dagene lange. Uten skyer slipper mye solstråling ned til bakken. Sammen med oppvarmingen av den synkende lufta kan det gi høye temperaturer, tørke og stor skogbrannfare. Tørke kommer særlig når et stabilt høytrykk blir liggende over Skandinavia i ukevis (Velle, 2024).
 
-Om vinteren står solen lavt, og det er langt færre soltimer. Uten skyer mister bakken mye varme som langbølget stråling ut mot verdensrommet. På steder som Røros og Finnmarksvidda kan bakken og det nederste luftlaget bli svært kaldt. Da kan det oppstå bakkeinversjon. Lufta i dalbunnen blir kald og tung, mens det er mildere lenger opp. Det mildere laget ligger som et lokk over den kalde lufta, og lufta sirkulerer lite. Forurensning og vedrøyk blir da liggende i dalbunnen (Sivle, 2025b).
+Om vinteren står solen lavt, og det er langt færre soltimer. Uten skyer mister bakken mye varme som langbølget stråling ut mot verdensrommet. På steder som Røros og Finnmarksvidda kan bakken og det nederste luftlaget bli svært kalde. Da kan det oppstå bakkeinversjon. Lufta i dalbunnen blir kald og tung, mens det er mildere lenger opp. Det mildere laget ligger som et lokk over den kalde lufta, og lufta sirkulerer lite. Forurensning og vedrøyk blir da liggende i dalbunnen (Sivle, 2025b).
 
 > **Prøv i modellen**
 >
-> Velg **Høytrykk** og **Vinter (bakkeinversjon)**. Les av **Temperaturprofil** ved 0 m, 400 m og 1000 m. Hvor er det varmest, og hvorfor kan vedrøyk bli liggende i dalbunnen?
+> Gå tilbake til figur 2.3. Velg **Høytrykk** og **Vinter (bakkeinversjon)**. Les av **Temperaturprofil** ved 0 m, 400 m og 1000 m. Hvor er det varmest, og hvorfor kan vedrøyk bli liggende i dalbunnen?
 
 ```dybdeforklaring Subsidens, molekyler og blokkerende høytrykk
-Langsom nedsynking av luft over et stort område i et høytrykk kalles subsidens. På vei ned presses luftpakken sammen. Molekylene beveger seg raskere, og temperaturen stiger. Synkende luft varmes med om lag 1 °C per 100 m når den ikke er mettet (Sivle, 2025a).
+Langsom nedsynking av luft over et stort område i et høytrykk kalles subsidens. På vei ned presses luftpakken sammen. Molekylene beveger seg raskere, og temperaturen stiger. Synkende luft varmes med om lag 1,0 °C per 100 m når den ikke er mettet (Sivle, 2025a).
 
 Uten skyer om vinteren mister bakken varme som langbølget stråling. Den kalde lufta blir liggende nederst.
 
@@ -182,7 +182,7 @@ Kjeden er den samme hver gang, men utfallet avhenger av fuktighet, årstid og hv
 
 Et dypt lavtrykk over Norskehavet om høsten eller vinteren fører fuktig luft inn mot Vestlandet. Der tvinges lufta opp over fjellene, og det kan falle mye nedbør. Dette kalles orografisk heving. Les mer i [lokale værsystemer](/tema/lokale-vaersystemer) og om banen til lavtrykkene i [jetstrømmer](/tema/jetstrommer).
 
-Høytrykk er ikke det samme som alltid fint vær, og lavtrykk er ikke det samme som alltid regn. Et vinterhøytrykk kan gi kulde, tåke i dalbunnen og dårlig luftkvalitet. Et lavtrykk over tørt land om sommeren kan gi byger bare der lufta er fuktig nok. Det er stigningen, fuktigheten og temperaturen i høyden som avgjør skyene, ikke bokstaven L eller H alene (Velle, 2024; Harstveit & Velle, 2026).
+Høytrykk er ikke det samme som alltid fint vær, og lavtrykk er ikke det samme som alltid regn. Et vinterhøytrykk kan gi kulde, tåke i dalbunnen og dårlig luftkvalitet. Et lavtrykk over tørt land om sommeren kan gi byger bare der lufta er fuktig nok. Det er stigningen, fuktigheten og temperaturen i høyden som avgjør skyene, ikke bokstaven L eller H alene (Harstveit og Velle, 2026; Velle, 2024).
 
 ```widget
 SjekkHoytrykk3

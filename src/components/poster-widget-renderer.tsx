@@ -791,7 +791,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       src="/images/fig-belter-epic.jpg"
       alt="Jorda sett fra DSCOVR med Afrika i midten, Sahara, grønt belte nær ekvator, Europa og skybelter mot nord"
       heading="Figur 3.6 – Klimabeltene sett fra rommet"
-      caption="Satellittbilde fra NASAs DSCOVR/EPIC 6. juli 2015. Afrika ligger midt i bildet. Det grønne beltet nær ekvator er tropisk vegetasjon der lufta stiger. Sahara er det tørre beltet nær 30°. Lenger nord ligger Europa og skyene i vestavindsbeltet. Kilde: NASA (2015)."
+      caption="Satellittbilde fra NASAs DSCOVR/EPIC 6. juli 2015. Afrika ligger midt i bildet. Det grønne beltet nær ekvator er tropisk vegetasjon der lufta stiger. Sahara er det tørre beltet nær 30°. Lenger nord ligger Europa og skyene i vestavindsbeltet. Kilde: NASA (2015), offentlig eiendom."
       marks={[
         { x: 36, y: 56, n: "1", text: "Tropisk vegetasjon nær ekvator", tone: "teal" },
         { x: 38, y: 38, n: "2", text: "Sahara, nedsynking nær 30°", tone: "warm" },

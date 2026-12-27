@@ -18,7 +18,7 @@ I kapitlet om [høytrykk og lavtrykk](/tema/hoytrykk-lavtrykk) så du at tempera
 
 Solen varmer ikke jorda jevnt. Fordi jorda er en kule, varmes tropene mer enn polområdene. Atmosfæren og havet flytter varme fra ekvator mot polene. Denne varmetransporten kaller vi jordas varmemotor (National Aeronautics and Space Administration [NASA], u.å.).
 
-I tropene er det et energioverskudd, fordi mer sollys blir absorbert enn varme som stråles ut. I polområdene er det et energiunderskudd, fordi mer varme stråles ut enn sollys som blir absorbert. På midlere breddegrader er det om lag balanse (NASA, u.å.). Uten transport ville tropene blitt for varme og polene for kalde.
+I tropene er det et energioverskudd, fordi mer sollys blir absorbert enn varme som stråles ut. I polområdene er det et energiunderskudd, fordi mer varme stråles ut enn sollys som blir absorbert. Rundt 35–40° bredde er det om lag balanse (NASA, u.å.). Uten transport ville tropene blitt for varme og polene for kalde.
 
 **Strålingsbalanse** er forskjellen mellom absorbert solinnstråling og utgående varmestråling. Globalt, over et år, er netto om lag null. Regionalt er det overskudd i tropene og underskudd mot polene. Når selve balansen endres, for eksempel fordi det blir mer CO₂ i lufta, kalles endringen et **strålingspådriv** (Gjelten, 2023). Hva det betyr for klimaet, tar vi i [klimakapitlet](/tema/klima).
 
@@ -34,7 +34,7 @@ I figur 3.1 skal du sammenligne innstrålingen ved ekvator og ved 60° N.
 InsolationItczModel
 ```
 
-Velg **Mars** og sammenlign **0° (ekvator)** med **60° N**. De hvite strekene viser at strålebunterne er like brede, og den oransje streken viser hvor stort område energien fordeles over. Det gule punktet på jordkloden viser hvor solen står rett over hodet, i senit.
+Velg **Mars** og sammenlign **0° (ekvator)** med **60° N**. De hvite strekene viser at strålebuntene er like brede, og den oransje streken viser hvor stort område energien fordeles over. Det gule punktet på jordkloden viser hvor solen står rett over hodet, i senit.
 
 > **Prøv i modellen**
 >
@@ -74,7 +74,7 @@ Kjeden er denne.
 | Omtrentlig belte | tropene og subtropene, høytrykk nær 30° | om lag 30°–60°, med vestavind ved bakken | fra om lag 60° til polen |
 | Lufta | stiger ved ekvator og synker nær 30° | synker nær 30° og stiger nær 50–60° | stiger nær 50–60° og synker over polen |
 | Ved bakken | passatvind inn mot ekvator | vestavind mot polen | polare østavinder ut fra polen |
-| Hva som driver den | oppvarming ved ekvator | vandrende lavtrykk og høytrykk | kald luft som synker over polen |
+| Hva som driver den | oppvarming ved ekvator | vandrende lavtrykk og høytrykk, indirekte av Hadley-cellen og polarcellen | kald luft som synker over polen |
 
 Høytrykksbeltene ligger nær 30° og over polene. Lavtrykksbeltene ligger ved ekvator og nær 50–60° (NOAA, u.å.-a).
 
@@ -89,7 +89,7 @@ Lufta stiger ved ekvator og nær 60° N og synker nær 30° N og over Nordpolen.
 ```dybdeforklaring Hadley i 1735, Ferrel-cellen og jetstrømmene
 George Hadley foreslo i 1735 én celle på hver av de to halvkulene (NOAA, u.å.-a). Rotasjonen gjør at den øvre strømmen bøyes, lufta synker nær 30°, og vi får tre celler.
 
-Hadley-cellen og polarcellen drives av oppvarming og avkjøling. Varm luft stiger, og kald luft synker. Ferrel-cellen drives ikke slik. Den holdes i gang av vandrende lavtrykk og høytrykk ved midlere breddegrader, og den drives indirekte av nabocellene (NOAA, u.å.-a; American Meteorological Society [AMS], u.å.).
+Hadley-cellen og polarcellen drives av oppvarming og avkjøling. Varm luft stiger, og kald luft synker. Ferrel-cellen drives ikke slik. Den holdes i gang av vandrende lavtrykk og høytrykk ved midlere breddegrader, og den drives indirekte av nabocellene (American Meteorological Society [AMS], u.å.; NOAA, u.å.-a).
 
 Over grensene mellom cellene ligger jetstrømmer. Den subtropiske jetstrømmen ligger nær 30°, og polarfrontjeten ligger nær 50–60°. Figur 3.2 merker dem som STJ og PFJ i siste steg.
 ```
@@ -100,9 +100,9 @@ SjekkVindsystemet1
 
 ## Den intertropiske konvergenssonen
 
-Den intertropiske konvergenssonen er beltet der passatene møtes (NOAA, u.å.-b). Intertropisk betyr i det varme beltet rundt ekvator. Konvergens betyr at nordøstpassaten og sørøstpassaten strømmer sammen. Sone betyr et belte, ikke en strek. Beltet vises som et bånd av skyer, byger og av og til torden rundt jorda (NOAA, u.å.-b; Schyberg & Knudsen, 2024).
+Den intertropiske konvergenssonen er beltet der passatene møtes (NOAA, u.å.-b). Intertropisk betyr i det varme beltet rundt ekvator. Konvergens betyr at nordøstpassaten og sørøstpassaten strømmer sammen. Sone betyr et belte, ikke en strek. Beltet vises som et bånd av skyer, byger og av og til torden rundt jorda (NOAA, u.å.-b; Schyberg og Knudsen, 2024).
 
-Når de to passatene møtes, stiger lufta. Er lufta fuktig, kondenserer vanndampen, og det dannes skyer (Schyberg & Knudsen, 2024). Kondensasjonen frigjør latent varme, så lufta i skyen holder seg lettere enn lufta rundt.
+Når de to passatene møtes, stiger lufta. Er lufta fuktig, kondenserer vanndampen, og det dannes skyer (Schyberg og Knudsen, 2024). Kondensasjonen frigjør latent varme, så lufta i skyen holder seg lettere enn lufta rundt.
 
 I figur 3.3 skal du følge lufta fra tropisk hav til Sahara.
 
@@ -114,16 +114,16 @@ Til venstre stiger fuktig luft over tropisk hav ved ITCZ. I høyden strømmer t�
 
 ## Hvorfor det er tørt rundt 30°
 
-I høyden over konvergenssonen er lufta tørr. Den har sluppet nedbøren. Den strømmer mot polen og synker nær 30°. Når lufta synker, presses den sammen og varmes opp. Den relative fuktigheten faller, og skyene løses opp. Ved bakken ligger høytrykk, med klarvær og tørke (NOAA, u.å.-a).
+I høyden over konvergenssonen er lufta tørr. Den har mistet mye av vanndampen gjennom nedbør. Den strømmer mot polen og synker nær 30°. Når lufta synker, presses den sammen og varmes opp. Den relative fuktigheten faller, og skyene løses opp. Ved bakken ligger høytrykk, med klarvær og tørke (NOAA, u.å.-a).
 
-Derfor ligger mange ørkener nær 30° N, blant annet Sahara. Hadley-cellen gjør subtropene tørre, mens regnskogen ligger nær ekvator, som i Amazonas, Indonesia og Kongo (Store norske leksikon, 2018). Sahara er tørr fordi lufta synker. Ørken betyr lite nedbør. Det er svaret på «Hva tror du?».
+Derfor ligger mange ørkener nær 30° N, blant annet Sahara. Hadley-cellen gjør subtropene tørre, mens regnskogen ligger nær ekvator, som i Amazonas, Indonesia og Kongo («Hadleycellen», 2018). Sahara er tørr fordi lufta synker. Ørken betyr lite nedbør. Det er svaret på «Hva tror du?».
 
 Se tilbake på høyre side av figur 3.3, der pilen er merket **Subsidens**. Subsidens betyr storskala nedsynking av luft.
 
 ```dybdeforklaring Hvorfor Florida og Sør-Kina er fuktige nær 30°
 Florida og Sør-Kina ligger på østsiden av kontinentene. Der kommer det ofte fuktig luft inn fra havet. Sahara ligger der lufta i hovedsak synker, eller der lufta kommer fra land. Derfor kan to steder på omtrent samme breddegrad ha svært ulik nedbør (NOAA, u.å.-a).
 
-Ved havflaten i konvergenssonen blir vinden ofte svak og skiftende, fordi lufta stiger i stedet for å strømme sidelengs. Dette stillebeltet har vært vanskelig for seilskuter (Store norske leksikon, 2018).
+Ved havflaten i konvergenssonen blir vinden ofte svak og skiftende, fordi lufta stiger i stedet for å strømme sidelengs. Dette stillebeltet har vært vanskelig for seilskuter («Hadleycellen», 2018).
 ```
 
 ```widget
@@ -132,11 +132,11 @@ SjekkVindsystemet2
 
 ## Konvergenssonen flytter seg
 
-Konvergenssonen ligger ikke fast på ekvator. Den flytter seg mot den halvkulen der oppvarmingen er sterkest. Den flytter seg lenger over land enn over hav. Derfor har tropene våte og tørre årstider (NOAA, u.å.-b; Schyberg & Knudsen, 2024).
+Konvergenssonen ligger ikke fast på ekvator. Den flytter seg mot den halvkulen der oppvarmingen er sterkest. Den flytter seg lenger over land enn over hav. Derfor har tropene våte og tørre årstider (NOAA, u.å.-b; Schyberg og Knudsen, 2024).
 
-Nær ekvator står solen rett over hodet to ganger i året, i mars og september. Da kan det bli to regntider. Lenger fra ekvator smelter de to regntidene sammen til én. Klimaet blir mer monsunpreget, med én regntid og én tørketid (Schyberg & Knudsen, 2024). Mellom om lag 10° og 20° gir det savanne. Savanne er tropisk gressland med spredte trær.
+Ved ekvator står solen i senit to ganger i året, i mars og september. Da kan det bli to regntider. Lenger fra ekvator smelter de to regntidene sammen til én. Klimaet blir mer monsunpreget, med én regntid og én tørketid (Schyberg og Knudsen, 2024). Mellom om lag 10° og 20° gir det savanne. Savanne er tropisk gressland med spredte trær.
 
-Monsun er vind som skifter retning med årstiden. Land varmes raskere enn hav. Om våren og forsommeren stiger varm luft over land, trykket ved bakken faller, og fuktig luft strømmer inn fra havet. Asia har den sterkeste monsunen. Om sommeren blåser fuktig luft inn over India og gir regntid. Om vinteren blåser tørrere luft ut fra Asia (Dannevig, 2025b; NOAA, u.å.-b).
+Monsun er vind som skifter retning med årstiden. Land varmes raskere enn hav. Om våren og forsommeren stiger varm luft over land, trykket ved bakken faller, og fuktig luft strømmer inn fra havet. Asia har den sterkeste monsunen. Om sommeren blåser fuktig luft inn over India og gir regntid. Om vinteren blåser tørrere luft ut fra Asia (Dannevig, 2025a; NOAA, u.å.-b).
 
 Åpne [ITCZ-fanen i figur 3.1](#itcz-og-monsun) for å følge regnbåndet, passatene og monsunen måned for måned. Den hvite linjen er ITCZ, og det blå båndet er regnbåndet. A er savanne ved 12° N, B er savanne ved 12° S, og C er India. Grønne piler viser fuktig sommermonsun, og gule piler viser tørrere vintermonsun. Nedbørgrafene viser relative nivåer, ikke målte millimeter.
 
@@ -145,20 +145,20 @@ Monsun er vind som skifter retning med årstiden. Land varmes raskere enn hav. O
 > Åpne **ITCZ og monsun** og bytt mellom **Juli** og **Januar**. Hva skjer med regnbåndet ved A (savanne 12° N) og B (savanne 12° S)? Hvilken vei blåser monsunen ved C (India) i de to månedene?
 
 ```dybdeforklaring To regntider og ITCZ over Asia
-Nær ekvator kan det bli to regntider fordi solen står i senit to ganger i året, rundt jevndøgn. Lenger nord og sør blir det én lang våt årstid når konvergenssonen er nærmest.
+Ved ekvator kan det bli to regntider fordi solen står i senit to ganger i året, i mars og september. Lenger nord og sør blir det én lang våt årstid når konvergenssonen er nærmest.
 
-Om sommeren på den nordlige halvkulen kan ITCZ flytte seg langt nord over Asia. Landet varmes sterkt, det blir lavtrykk over kontinentet, og fuktig luft trekkes inn fra havet. Det forsterker sommermonsunen (Dannevig, 2025b; NOAA, u.å.-b).
+Om sommeren på den nordlige halvkulen kan ITCZ flytte seg langt nord over Asia. Landet varmes sterkt, det blir lavtrykk over kontinentet, og fuktig luft trekkes inn fra havet. Det forsterker sommermonsunen (Dannevig, 2025a; NOAA, u.å.-b).
 ```
 
 ## Vindene ved bakken
 
 Lufta som sank nær 30°, må strømme bort langs bakken. Noe går mot ekvator, noe mot polene. Corioliseffekten dreier begge. Vinden har navn etter retningen den kommer fra.
 
-Passatvindene blåser fra høytrykket nær 30° N inn mot konvergenssonen. På den nordlige halvkulen er den framherskende retningen nordøst. På den sørlige halvkulen kommer passaten fra sørøst (Dannevig, 2025a; NOAA, u.å.-a).
+Passatvindene blåser fra høytrykket nær 30° inn mot konvergenssonen. På den nordlige halvkulen er den framherskende retningen nordøst. På den sørlige halvkulen kommer passaten fra sørøst (Dannevig, 2025b; NOAA, u.å.-a).
 
-Vestavindene blåser fra om lag 30° N mot lavtrykkene nær 60° N. På den nordlige halvkulen dreies lufta mot høyre, så vinden kommer fra vest og går mot øst. Norge ligger i dette beltet (NOAA, u.å.-a; AMS, u.å.).
+Vestavindene blåser fra om lag 30° N mot lavtrykkene nær 60° N. På den nordlige halvkulen dreies lufta mot høyre, så vinden kommer fra vest og går mot øst. Norge ligger i dette beltet (AMS, u.å.; NOAA, u.å.-a).
 
-Kald luft synker over polene og strømmer ut langs bakken. På den nordlige halvkulen dreies den mot høyre og blir en kald, tørr østavind.
+Kald luft synker over polene og strømmer ut langs bakken. På den nordlige halvkulen dreies den mot høyre og blir en kald, tørr østavind som kommer fra nordøst.
 
 I figur 3.4 skal du se de tre vindbeltene på den nordlige halvkulen.
 
@@ -169,7 +169,7 @@ SurfaceWindsDiagram
 Fra 30° N går lufta både sørover som nordøstpassat og nordover som vestavind. Finn Norge i vestavindsbeltet.
 
 ```dybdeforklaring Passatbeltene og polarhøytrykket gjennom året
-I januar dekker nordøstpassaten mesteparten av beltet fra om lag 0° til 30° nord. I juli ligger beltet lenger nord (Dannevig, 2025a). Polarhøytrykket er ikke et like fast belte som høytrykket nær 30° (NOAA, u.å.-a).
+I januar dekker nordøstpassaten mesteparten av beltet fra om lag 0° til 30° nord. I juli ligger beltet lenger nord (Dannevig, 2025b). Polarhøytrykket er ikke et like fast belte som høytrykket nær 30° (NOAA, u.å.-a).
 ```
 
 ```widget
@@ -188,7 +188,7 @@ Reiser du fra ekvator mot Nordpolen, skifter landskapet i et gjenkjennelig møns
 | Om lag 45–65° N | stiger langs polarfronten | vandrende lavtrykk, temperert skog og barskog |
 | Over polene | synker | tundra og is, med lite fuktighet |
 
-Der lufta stiger, blir det skyer og nedbør. Der den synker, tørker landskapet (NOAA, u.å.-a; Store norske leksikon, 2018).
+Der lufta stiger, blir det skyer og nedbør. Der den synker, blir landskapet tørt («Hadleycellen», 2018; NOAA, u.å.-a).
 
 I figur 3.5 skal du se hvordan beltene ligger fra ekvator mot polen.
 
@@ -206,13 +206,13 @@ I figur 3.6, satellittbildet fra 6. juli 2015, viser merke 1 tropisk vegetasjon 
 
 ## Polarfronten og været i Norge
 
-Polarfronten er grensen mellom kald luft fra høye breddegrader og varm luft fra subtropene. På den nordlige halvkulen ligger den vanligvis mellom 40° og 70°. Langs fronten går vandrende lavtrykk, og de gir mye av nedbøren i den tempererte sonen (Dannevig & Evans, 2026). En varmfront er der mild luft rykker fram, og en kaldfront er der kald luft rykker fram. Hvordan frontene tegnes, tar vi i kapitlet [Værkart og værutvikling](/tema/vaerkart).
+Polarfronten er grensen mellom kald luft fra høye breddegrader og varm luft fra subtropene. På den nordlige halvkulen ligger den vanligvis mellom 40° og 70°. Langs fronten går vandrende lavtrykk, og de gir mye av nedbøren i den tempererte sonen (Dannevig og Evans, 2026). En varmfront er der mild luft rykker fram, og en kaldfront er der kald luft rykker fram. Hvordan frontene tegnes, tar vi i kapitlet [Værkart og værutvikling](/tema/vaerkart).
 
-Norge ligger i vestavindsbeltet. Lavtrykk som dannes over Atlanteren, følger den øvre vinden inn mot kysten. På veien har lufta tatt opp vanndamp. Klimaet i Norge er mildere enn breddegraden skulle tilsi, fordi havstrømmer og vind frakter varme hit (Dannevig & Harstveit, 2026).
+Norge ligger i vestavindsbeltet. Lavtrykk som dannes over Atlanteren, følger den øvre vinden inn mot kysten. På veien har lufta tatt opp vanndamp. Klimaet i Norge er mildere enn breddegraden skulle tilsi, fordi havstrømmer og vind frakter varme hit (Dannevig og Harstveit, 2026).
 
-Nedbøren følger vinden og terrenget. Innenfor vestkysten forsterkes bygene når lufta heves mot fjellene. I Ottadalen faller det ned mot 200 mm i året, mens det på Jostedalsbreen, få mil unna, faller omkring 3000 mm (Store norske leksikon, 2024).
+Nedbøren følger vinden og terrenget. Innenfor vestkysten forsterkes bygene når lufta heves mot fjellene. I Ottadalen faller det ned mot 200 mm i året, mens det på Jostedalsbreen, få mil unna, faller omkring 3000 mm («Regnskygge», 2024).
 
-Orografisk nedbør er nedbør som løses ut fordi terrenget tvinger fuktig luft til å stige. Lufta avkjøles. Når den blir mettet, kondenserer vanndampen, og det kan falle nedbør på luvsiden, siden vinden treffer. På lesiden, siden i le, synker lufta, varmes opp og er tørrere, fordi mye av vannet er lagt igjen i fjellet. Skyene løses opp (Store norske leksikon, 2026). Hvordan lufta varmes eller avkjøles per 100 m, står i kapitlene om [høytrykk og lavtrykk](/tema/hoytrykk-lavtrykk) og [lokale værsystemer](/tema/lokale-vaersystemer).
+Orografisk nedbør er nedbør som løses ut fordi terrenget tvinger fuktig luft til å stige. Lufta avkjøles. Når den blir mettet, kondenserer vanndampen, og det kan falle nedbør på luvsiden, siden vinden treffer. På lesiden synker lufta, varmes opp og er tørrere, fordi mye av vannet er lagt igjen i fjellet. Skyene løses opp («Orografisk nedbør», 2026). Hvordan lufta varmes eller avkjøles per 100 m, står i kapitlene om [høytrykk og lavtrykk](/tema/hoytrykk-lavtrykk) og [lokale værsystemer](/tema/lokale-vaersystemer).
 
 I figur 3.7 skal du se polarfronten og tverrsnittet over Langfjella.
 
@@ -225,9 +225,9 @@ Kartet til venstre i figur 3.7 viser kald polarluft fra nord og mild, fuktig atl
 ```dybdeforklaring Jetstrømmen og flere nedbørtall
 Over grensen mellom varm og kald luft ligger jetstrømmen. Polarjeten ligger mellom om lag 50° og 60° på begge halvkulene. Den bukter seg, skifter bredde og kan dele seg (NOAA, u.å.-c). Hvordan jetstrømmen styrer lavtrykkene, tar vi i kapitlet om [jetstrømmer](/tema/jetstrommer).
 
-Innenfor vestkysten er det soner med over 2000 mm i året, stedvis over 3000 mm. I regnskyggen øst for Breheimen faller det til dels under 300 mm (Dannevig & Harstveit, 2026).
+Innenfor vestkysten er det soner med over 2000 mm i året, stedvis over 3000 mm. I regnskyggen øst for Breheimen faller det til dels under 300 mm (Dannevig og Harstveit, 2026).
 
-Cellene i trecellemodellen viser et gjennomsnitt over lang tid. Over Norge ser du sjelden jevn Ferrel-sirkulasjon. Her dominerer vandrende lavtrykk langs polarfronten (Dannevig & Evans, 2026).
+Cellene i trecellemodellen viser et gjennomsnitt over lang tid. Over Norge ser du sjelden jevn Ferrel-sirkulasjon. Her dominerer vandrende lavtrykk langs polarfronten (Dannevig og Evans, 2026).
 ```
 
 ```widget
@@ -239,7 +239,7 @@ SjekkVindsystemet4
 1. **Energikilden.** Ujevn innstråling gir overskudd i tropene og underskudd ved polene (NASA, u.å.).
 2. **Rotasjonen.** Én celle holder ikke. Vi får tre celler på hver av de to halvkulene (NOAA, u.å.-a).
 3. **Klimabeltene.** Stigende luft gir ofte lavtrykk og regn. Synkende luft gir ofte høytrykk og tørke.
-4. **Norge.** Vestavindsbeltet og polarfronten sender fuktige lavtrykk mot kysten. Fjellene gir orografisk nedbør i vest og regnskygge i øst (Dannevig & Harstveit, 2026; Store norske leksikon, 2026).
+4. **Norge.** Vestavindsbeltet og polarfronten sender fuktige lavtrykk mot kysten. Fjellene gir orografisk nedbør i vest og regnskygge i øst (Dannevig og Harstveit, 2026; «Orografisk nedbør», 2026).
 
 Figur 3.8 samler breddegrad, trykk, vindretning og loddrett luftstrøm.
 
@@ -247,7 +247,7 @@ Figur 3.8 samler breddegrad, trykk, vindretning og loddrett luftstrøm.
 GlobalWindInteractiveModel
 ```
 
-Fanen **Vinder ved bakken** viser grønn heltrukket bane med corioliseffekt og grå stiplet bane uten. Fanen **Trecellemodellen** viser oransje piler der lufta stiger og blå piler der lufta synker.
+Fanen **Vinder ved bakken** viser grønn heltrukket bane med corioliseffekt og hvit stiplet bane uten. Fanen **Trecellemodellen** viser oransje piler der lufta stiger og blå piler der lufta synker.
 
 > **Prøv i modellen**
 >
@@ -262,13 +262,13 @@ Fanen **Vinder ved bakken** viser grønn heltrukket bane med corioliseffekt og g
 
 **Subsidens:** Storskala nedsynking av luft. Nær 30° varmes den synkende lufta, skyene løses opp, og de store ørkenene ligger her (NOAA, u.å.-a).
 
-**Passatvinder:** Stødige overflatevinder mot konvergenssonen. Nordøstpassat i nord og sørøstpassat i sør (Dannevig, 2025a).
+**Passatvinder:** Stødige overflatevinder mot konvergenssonen. Nordøstpassat i nord og sørøstpassat i sør (Dannevig, 2025b).
 
 **Vestavindsbeltet:** Vindbeltet der corioliseffekten dreier lufta slik at den kommer fra vest, mellom om lag 30° og 60°. Her ligger Norge (NOAA, u.å.-a).
 
-**Polarfronten:** Grenseflaten mellom kald polarluft og varm subtropisk luft, vanligvis mellom 40° og 70°. Her dannes lavtrykk (Dannevig & Evans, 2026).
+**Polarfronten:** Grenseflaten mellom kald polarluft og varm subtropisk luft, vanligvis mellom 40° og 70°. Her dannes lavtrykk (Dannevig og Evans, 2026).
 
-**Orografisk nedbør:** Nedbør når fuktig vind tvinges opp av fjell på luvsiden. På lesiden ligger regnskyggen (Store norske leksikon, 2024, 2026).
+**Orografisk nedbør:** Nedbør når fuktig vind tvinges opp av fjell på luvsiden. På lesiden ligger regnskyggen («Orografisk nedbør», 2026; «Regnskygge», 2024).
 
 ## Sammendrag
 

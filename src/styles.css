@@ -1039,7 +1039,34 @@ article :is(p, li, figcaption, td, th, dd, blockquote) a:not(.no-underline):not(
 }
 
 .kapittel-lys .kapittel-callout :is(strong, b) {
-  font-weight: 700;
+  font-weight: 600;
+}
+
+.kapittel-lys .kapittel-callout > p:first-child {
+  margin-bottom: 0.7rem;
+}
+
+/*
+ * Lyst kapitteltema: calloutene, også «Prøv i modellen», får lys grønn flate,
+ * mørk tekst og grønn venstrekant. Mørkt tema beholder den mørkegrønne boksen.
+ */
+:root:not([data-tema="mork"]):has(.kapittel-lys) .kapittel-lys .kapittel-callout {
+  --callout-bg: #e7f3ec;
+  --callout-fg: #14261d;
+  --callout-link: #145a40;
+  --callout-link-hover: #0f3f2c;
+  --callout-accent: #145a40;
+  --callout-soft: #d5e8dc;
+  --callout-line: #9cc3ab;
+  background: var(--callout-bg);
+  color: var(--callout-fg);
+  border: 1px solid #9cc3ab;
+  border-left: 0.25rem solid var(--callout-accent);
+}
+
+:root:not([data-tema="mork"]):has(.kapittel-lys) .kapittel-lys .kapittel-callout :is(strong, b) {
+  font-weight: 600;
+  color: #0f241c;
 }
 
 .kapittel-lys .kapittel-callout a:not(.no-underline):not(.flex):not(:has(p, h1, h2, h3, h4, img)) {

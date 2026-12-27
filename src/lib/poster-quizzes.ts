@@ -162,10 +162,10 @@ export const QUIZ_SJEKK_HOYTRYKK_2: QuizQuestion[] = [
     options: [
       "Fordi kondensasjon frigjør latent varme",
       "Fordi mettet luft er tyngre",
-      "Fordi sola varmer skyene",
+      "Fordi solen varmer skyene",
     ],
     answer: 0,
-    explain: "Når vanndamp kondenserer, frigjøres latent varme. Da faller temperaturen langsommere. Modell A bruker 0,6 °C per 100 m.",
+    explain: "Når vanndamp kondenserer, frigjøres latent varme. Da faller temperaturen langsommere. Modellen i figur 2.3 bruker 0,6 °C per 100 m.",
   },
 ];
 
@@ -3060,7 +3060,7 @@ export const QUIZ_VINDSYSTEMET: QuizQuestion[] = [
     ],
     answer: 1,
     explain:
-      "Innenfor vestkysten er det soner med stedvis over 3000 mm. Øst for Breheimen faller det til dels under 300 mm, og i Ottadalen ned mot 200 mm (Dannevig & Harstveit, 2026; Store norske leksikon, 2024).",
+      "Innenfor vestkysten er det soner med stedvis over 3000 mm. Øst for Breheimen faller det til dels under 300 mm, og i Ottadalen ned mot 200 mm (Dannevig og Harstveit, 2026; «Regnskygge», 2024).",
   },
 ];
 
@@ -4941,7 +4941,7 @@ export const QUIZ_SJEKK_VINDSYSTEMET_2: QuizQuestion[] = [
     options: [
       "Fordi det ikke finnes elver der",
       "Fordi lufta synker, varmes opp og skyene løses opp",
-      "Fordi sola skinner svakere der",
+      "Fordi solen skinner svakere der",
     ],
     answer: 1,
     explain: "Synkende luft presses sammen og varmes. Den relative fuktigheten faller, og det blir høytrykk og tørke.",

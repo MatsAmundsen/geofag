@@ -981,7 +981,7 @@ export function PolarFrontNorwayDiagram() {
     <Diagram
       title="Polarfronten og været i Norge"
       heading="Figur 3.7 – Polarfronten og været i Norge"
-      caption="Ved ca. 60° N møtes kald polarluft fra nord og mild, fuktig luft fra Atlanterhavet. Grenseflaten kalles polarfronten. Vestavindsbeltet fører lavtrykkene mot Norge. Når den fuktige vestavinden treffer kysten, tvinges den til værs over Langfjella. Vestlandet får mye orografisk nedbør på luvsiden, mens indre dalfører som Ottadalen ligger i regnskygge på lesiden. I Ottadalen faller det ned mot 200 mm i året (Store norske leksikon, 2024). Kartet til venstre viser fronten. Snittet til høyre viser fjellet."
+      caption="Ved ca. 60° N møtes kald polarluft fra nord og mild, fuktig luft fra Atlanterhavet. Grenseflaten kalles polarfronten. Vestavindsbeltet fører lavtrykkene mot Norge. Når den fuktige vestavinden treffer kysten, tvinges den til værs over Langfjella. Vestlandet får mye orografisk nedbør på luvsiden, mens indre dalfører som Ottadalen ligger i regnskygge på lesiden. I Ottadalen faller det ned mot 200 mm i året («Regnskygge», 2024). Kartet til venstre viser fronten. Snittet til høyre viser fjellet."
       viewBox="0 0 940 430"
       wide
     >
