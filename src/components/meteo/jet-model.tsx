@@ -10,6 +10,14 @@ import { FLOW_TEXT, LEGEND_TEXT, MODEL_DISCLAIMER } from "@/lib/meteo/fagtekst";
 import { activeFlows } from "@/lib/meteo/moisture-flows";
 import { ensoAmp, iodAmp, monthName } from "@/lib/meteo/physics";
 import { readMoreOpen, useClimateModes, useJetStore } from "@/lib/meteo/store";
+import { JetNorgeModel } from "@/components/meteo/jet-norge-model";
+
+type JetFane = "norge" | "verdenskart";
+
+const FANER: { id: JetFane; navn: string }[] = [
+  { id: "norge", navn: "Jetstrømmen og Norge" },
+  { id: "verdenskart", navn: "Verdenskart" },
+];
 
 /** UI-tekst (ikke fagtekst), fra DesignBOT spes. v2. */
 const HOW_TO =
@@ -64,7 +72,7 @@ function Legend({ overlay }: { overlay: boolean }) {
   );
 }
 
-export function JetModel({ heading }: { heading?: string } = {}) {
+function VerdenskartJet({ heading }: { heading?: string } = {}) {
   const month = useJetStore((s) => s.month);
   const jets = useJetStore((s) => s.jets);
   const playing = useJetStore((s) => s.playing);
@@ -85,7 +93,7 @@ export function JetModel({ heading }: { heading?: string } = {}) {
   }, []);
 
   return (
-    <div ref={rootRef} className="jet-root flex flex-col overflow-hidden rounded-xl border border-border bg-card text-foreground" data-testid="jet-model">
+    <div ref={rootRef} className="jet-root flex flex-col overflow-hidden rounded-xl border border-border bg-card text-foreground" data-testid="jet-verdenskart">
       <header className="flex shrink-0 flex-col gap-3 border-b border-border px-4 py-3 lg:px-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -170,6 +178,71 @@ export function JetModel({ heading }: { heading?: string } = {}) {
         </div>
       </div>
       <RegionZoom />
+    </div>
+  );
+}
+
+export function JetModel({ heading }: { heading?: string } = {}) {
+  const [fane, setFane] = useState<JetFane>("norge");
+  const faneRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const velgFane = (id: JetFane) => {
+    setFane(id);
+    const indeks = FANER.findIndex((item) => item.id === id);
+    faneRefs.current[indeks]?.focus();
+  };
+
+  return (
+    <div className="flex flex-col gap-3" data-testid="jet-model">
+      <div
+        className="grid grid-cols-1 gap-2 sm:grid-cols-2"
+        role="tablist"
+        aria-label="Visning av jetmodellen"
+        onKeyDown={(event) => {
+          const indeks = FANER.findIndex((item) => item.id === fane);
+          let neste: number | null = null;
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") neste = indeks >= FANER.length - 1 ? 0 : indeks + 1;
+          else if (event.key === "ArrowLeft" || event.key === "ArrowUp") neste = indeks <= 0 ? FANER.length - 1 : indeks - 1;
+          else if (event.key === "Home") neste = 0;
+          else if (event.key === "End") neste = FANER.length - 1;
+          if (neste === null) return;
+          event.preventDefault();
+          velgFane(FANER[neste].id);
+        }}
+      >
+        {FANER.map((item, indeks) => {
+          const valgt = fane === item.id;
+          return (
+            <button
+              key={item.id}
+              ref={(el) => {
+                faneRefs.current[indeks] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`jet-fane-${item.id}`}
+              aria-selected={valgt}
+              aria-controls={`jet-panel-${item.id}`}
+              tabIndex={valgt ? 0 : -1}
+              className={
+                valgt
+                  ? "min-h-11 rounded-lg border border-primary bg-primary px-4 py-2 text-sm font-medium text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  : "min-h-11 rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              }
+              onClick={() => setFane(item.id)}
+            >
+              {item.navn}
+            </button>
+          );
+        })}
+      </div>
+      <div
+        role="tabpanel"
+        id={`jet-panel-${fane}`}
+        aria-labelledby={`jet-fane-${fane}`}
+      >
+        {fane === "norge" ? <JetNorgeModel /> : <VerdenskartJet heading={heading} />}
+      </div>
     </div>
   );
 }
