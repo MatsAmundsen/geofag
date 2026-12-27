@@ -1169,7 +1169,7 @@ export function KatabaticWindDiagram() {
       action={a.knapp}
       title="Katabatisk fallvind og dannelse av temperaturinversjon"
       heading="Figur 6.4 – Katabatisk vind: kald luft renner ned og samles i dalen"
-      caption="Katabatisk vind blåser nedover en helling fordi kald luft er tyngre enn varm luft. En klar vinternatt mister snøen varme ved utstråling, og lufta nærmest snøen blir kald. Den kalde lufta følger senkninger i terrenget, omtrent som vann, og kan hope seg opp i dalbunnen. Da blir det kaldere nede i dalen enn litt lenger opp, altså en inversjon. I Norge er katabatisk vind relativt mild og når sjelden mer enn frisk bris. Under inversjonen kan lokale utslipp bli liggende nær bakken (Store norske leksikon, u.å.-j; Store norske leksikon, u.å.-k; Store norske leksikon, u.å.-m). Skjematisk, uten målte verdier."
+      caption="Katabatisk vind blåser nedover en helling fordi kald luft er tyngre enn varm luft. En klar vinternatt mister snøen varme ved utstråling, og lufta nærmest snøen blir kald. Den kalde lufta følger senkninger i terrenget, omtrent som vann, og kan hope seg opp i dalbunnen. Da blir det kaldere nede i dalen enn litt lenger opp, altså en inversjon. I Norge er katabatisk vind relativt mild og når sjelden mer enn frisk bris. Under inversjonen kan lokale utslipp bli liggende nær bakken (Seter, 2024b; Seter, 2025; Sivle, 2025b). Skjematisk, uten målte verdier."
       viewBox="0 0 940 520"
       wide
     >

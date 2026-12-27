@@ -1,6 +1,6 @@
 /**
  * Figurene i kapitlet Jetstrømmer (Geofag 2), bygget på prosess-kit (felles avspilling, tidslinje og steg).
- * Alt i figurene står i jetstrommer.md (NOAA u.å.-a og u.å.-b, AMS u.å., SNL u.å.) eller i fagsjekken til
+ * Alt i figurene står i jetstrommer.md (NOAA u.å., AMS u.å.-a og u.å.-b, Lindsey og Dahlman 2009, Dannevig og Evans 2026, MetLex 2023) eller i fagsjekken til
  * Fagredaktør Geo (FIGURPLAN.md og fagsjekk-geo.md i figurloftet). Ingen tall, stedsnavn eller hPa-verdier
  * uten dekning i teksten. Kyster: Natural Earth 1:50m (klima-kart.ts).
  *
@@ -798,7 +798,7 @@ const slynger: Def<{ a: number; stig: number; del: number; gap: number }> = {
 export const JetSlyngerFigur = lagFigur(slynger);
 
 /* =====================================================================
- * P5 JetSeason: jetstrømmen følger sola (globus)
+ * P5 JetSeason: jetstrømmen følger solen (globus)
  * ===================================================================== */
 
 const GRENSE = klodeSti(rundt(() => 49, -123, -95, 2));
@@ -808,7 +808,7 @@ const sesong: Def<{ lat: number; w: number }> = {
   faser: ["Vinter", "Vår", "Sommer", "Høst"],
   status: [
     "1. Om vinteren er skillet mellom varm og kald luft tydeligst, og polarjeten er sterkest.",
-    "2. Om våren, når sola står høyere, flytter gjennomsnittsbanen seg mot polen.",
+    "2. Om våren, når solen står høyere, flytter gjennomsnittsbanen seg mot polen.",
     "3. Om sommeren på den nordlige halvkule ligger polarjeten typisk nær grensen mellom USA og Canada. Den er svakere.",
     "4. Utover høsten flytter polarjeten seg mot ekvator igjen.",
   ],

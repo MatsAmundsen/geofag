@@ -26,7 +26,7 @@ function JetstrommerPage() {
   return (
     <TopicLayout
       kicker="Den globale atmosfæren"
-      title="Jetstrømmer og stormbaner"
+      title="Jetstrømmer og atmosfæriske elver"
       banner="/images/fig-jet.jpg"
       bannerAlt="Tynn, rask skyelv høyt over havet mot jordas krumning"
       prev={{ to: "/tema/skyer-nedbor-klimasoner", label: "Forrige: Skyer, nedbør og klimasoner" }}

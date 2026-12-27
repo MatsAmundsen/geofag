@@ -6,7 +6,7 @@ type Oppsett = { start: number; base: number; pass: number; dal: number; torr: b
 const VARIGHET = 11;
 
 const FORVALG: { navn: string; oppsett: Oppsett }[] = [
-  { navn: "Bokas eksempel", oppsett: { start: 12, base: 1000, pass: 2000, dal: 0, torr: false } },
+  { navn: "Bokens eksempel", oppsett: { start: 12, base: 1000, pass: 2000, dal: 0, torr: false } },
   { navn: "Tørr luft uten skydannelse", oppsett: { start: 12, base: 2400, pass: 2000, dal: 0, torr: true } },
   { navn: "Vestlandet mot Skjåk", oppsett: { start: 12, base: 400, pass: 2400, dal: 400, torr: false } },
 ];

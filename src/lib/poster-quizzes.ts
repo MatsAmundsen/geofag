@@ -242,12 +242,12 @@ export const QUIZ_SJEKK_JET_1: QuizQuestion[] = [
   {
     prompt: "Hvorfor blåser jetstrømmen fra vest mot øst?",
     options: [
-      "Fordi sola står opp i øst",
+      "Fordi solen står opp i øst",
       "Fordi lufta som går mot polen, beholder den østlige farten fra jordrotasjonen",
       "Fordi havstrømmene drar lufta med seg",
     ],
     answer: 1,
-    explain: "Bakken roterer saktere nær polen, så lufta beveger seg mot øst i forhold til bakken. Det er corioliseffekten.",
+    explain: "Luft som går mot polen, tar med seg farten østover inn over bakke som roterer saktere. Farten østover øker også fordi impulsmomentet bevares når lufta kommer nærmere jordaksen. Se «Hvorfor oppstår jetstrømmene?».",
   },
   {
     prompt: "Hvor er jetstrømmen sterkest?",
@@ -275,7 +275,7 @@ export const QUIZ_SJEKK_JET_2: QuizQuestion[] = [
   {
     prompt: "Hvorfor flytter polarjeten seg nordover om sommeren?",
     options: [
-      "Den følger sola og grensen mellom varm og kald luft",
+      "Den følger solen og grensen mellom varm og kald luft",
       "Den skyves av havstrømmene",
       "Den følger fjellkjedene",
     ],
@@ -1211,7 +1211,7 @@ export const QUIZ_JET: QuizQuestion[] = [
     prompt: "Når er jetstrømmene sterkest, og hvorfor?",
     options: [
       "Om vinteren, fordi skillet mellom varm og kald luft er tydeligst da.",
-      "Om sommeren, fordi sola varmer jetstrømmen direkte.",
+      "Om sommeren, fordi solen varmer jetstrømmen direkte.",
       "De er like sterke hele året, fordi jorda roterer like fort.",
     ],
     answer: 0,
@@ -1227,7 +1227,7 @@ export const QUIZ_JET: QuizQuestion[] = [
     ],
     answer: 2,
     explain:
-      "Positiv NAO er en sterkere trykkforskjell mellom Island og Asorene. Den atlantiske jetstrømmen blir sterkere, og stormbanen ligger lenger nord. Se «Slynger, årstid og stormbane».",
+      "Positiv NAO er en sterkere trykkforskjell mellom Island og Asorene. Den atlantiske jetstrømmen blir sterkere, og stormbanen ligger lenger nord. Se «Stormbaner, NAO og blokkering».",
   },
   {
     prompt: "Hvorfor er jetstrømmen tegnet som en strek på værkartet en forenkling?",
@@ -1239,6 +1239,17 @@ export const QUIZ_JET: QuizQuestion[] = [
     answer: 1,
     explain:
       "Jetstrømmen er et belte der vinden er sterkest i kjernen, omtrent som strømmen midt i en elv. Se «Hva er en jetstrøm?».",
+  },
+  {
+    prompt: "Hva er en atmosfærisk elv?",
+    options: [
+      "En elv som renner ut i havet og lager lavtrykk.",
+      "En smal korridor med sterk transport av vanndamp, ofte foran kaldfronten i et lavtrykk.",
+      "Jetstrømmen når den ligger rett over Norge.",
+    ],
+    answer: 1,
+    explain:
+      "En atmosfærisk elv er fuktig luft, ikke flytende vann. Når den treffer kystfjell, kan den gi kraftig orografisk nedbør. Se «Atmosfæriske elver».",
   },
 ];
 
@@ -2857,13 +2868,13 @@ export const QUIZ_LOKALE: QuizQuestion[] = [
   {
     prompt: "Hvorfor er fønvind varm?",
     options: [
-      "Luft som synker på lesiden varmes med omtrent én grad per hundre meter. Regn på losiden kan bidra, men betyr mindre enn man før trodde.",
+      "Luft som synker på lesiden varmes med omtrent én grad per hundre meter. Regn på luvsiden kan bidra, men betyr mindre enn tidligere antatt.",
       "Føn blir varm bare fordi det regner på lesiden.",
       "Føn er kald vind, fordi lufta alltid avkjøles når den synker.",
     ],
     answer: 0,
     explain:
-      "Synkende luft kommer under høyere trykk og varmes adiabatisk. Kondensasjon på losiden kan spille en rolle, men har mindre betydning enn tidligere antatt. Se «Orografisk nedbør og føn».",
+      "Synkende luft kommer under høyere trykk og varmes adiabatisk. Kondensasjon på luvsiden kan spille en rolle, men har mindre betydning enn tidligere antatt. Se «Orografisk nedbør, regnskygge og føn».",
   },
   {
     prompt: "Hva er en temperaturinversjon, og hvorfor kan lufta i en dal bli dårlig?",
@@ -2885,7 +2896,7 @@ export const QUIZ_LOKALE: QuizQuestion[] = [
     ],
     answer: 1,
     explain:
-      "Kaldfronten går raskere enn varmfronten. Når den tar igjen varmfronten, løftes den varme lufta, og fronten kalles okkludert. Se «Polarfrontsyklonen».",
+      "Kaldfronten går raskere enn varmfronten. Når den tar igjen varmfronten, løftes den varme lufta, og fronten kalles okkludert. Se «Polarfrontsyklonen og samspillet med lokalt vær».",
   },
 ];
 

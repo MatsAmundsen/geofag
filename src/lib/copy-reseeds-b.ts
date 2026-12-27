@@ -259,4 +259,8 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g2-lokale-vaersystemer-steg1-figurer-2026-12-27", slug: "lokale-vaersystemer", stale: ["u.å.-d).\n\nFøn er"] },
   // Geofag 2 kap. 7: ekte bilder og kart, figurrettelser, flyttet JetForms og JetSeason, og figurnummer.
   { flag: "g2-jetstrommer-steg1-figurer-2026-12-27", slug: "jetstrommer", stale: ["```widget\nNao\n```\n\n```widget\nJetForms"] },
+  // Geofag 2 kap. 6: tolags tekstmal med dybdeforklaring, «Prøv i modellen» og APA 7-kilder.
+  { flag: "g2-lokale-vaersystemer-steg3-tekst-2026-12-27", slug: "lokale-vaersystemer", stale: ["[Lokale og regionale værsystemer](/tema/lokale-vaersystemer)", "Store norske leksikon, u.å.-e"] },
+  // Geofag 2 kap. 7: tolags tekstmal med dybdeforklaring, «Prøv i modellen» og APA 7-kilder.
+  { flag: "g2-jetstrommer-steg3-tekst-2026-12-27", slug: "jetstrommer", stale: ["[Jetstrømmer og stormbaner](/tema/jetstrommer)", "442 kilometer i timen"] },
 ];

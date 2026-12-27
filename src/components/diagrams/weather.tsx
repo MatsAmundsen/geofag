@@ -175,7 +175,7 @@ export function FoehnAdiabaticDiagram({ geografi = false }: { geografi?: boolean
       action={a.knapp}
       title="Føn: lufta varmes når den synker på lesiden"
       heading="Figur 6.6 – Hvorfor blir lufta varmere og tørrere på lesiden?"
-      caption="Lufta som passerer fjellet, synker på lesiden. Der kommer den under høyere lufttrykk og varmes med omtrent 1 °C per 100 m (tørradiabatisk). Den relative fuktigheten synker fordi lufta varmes uten å få tilført fuktighet. Lufta kan bli særlig varm hvis den kommer ned fra høye luftlag. Kondensasjon og regn på luvsiden kan bidra litt, men betyr mindre enn tidligere antatt (Store norske leksikon, u.å.-g). I skyen avkjøles lufta langsommere, i gjennomsnitt ca. 0,5 °C per 100 m. Tallet varierer fra ca. 0,4 i varm, fuktig luft til nær 1 i kald luft høyt oppe (Store norske leksikon, u.å.-n; NOAA, u.å.-c). Alle tall i figuren er et forenklet regneeksempel, ikke målinger."
+      caption="Lufta som passerer fjellet, synker på lesiden. Der kommer den under høyere lufttrykk og varmes med omtrent 1 °C per 100 m (tørradiabatisk). Den relative fuktigheten synker fordi lufta varmes uten å få tilført fuktighet. Lufta kan bli særlig varm hvis den kommer ned fra høye luftlag. Kondensasjon og regn på luvsiden kan bidra litt, men betyr mindre enn tidligere antatt (Harstveit, 2024). I skyen avkjøles lufta langsommere, i gjennomsnitt ca. 0,5 °C per 100 m. Tallet varierer fra ca. 0,4 i varm, fuktig luft til nær 1 i kald luft høyt oppe (Sivle, 2025a; NOAA, 2023c). Alle tall i figuren er et forenklet regneeksempel, ikke målinger."
       viewBox="0 0 900 480"
       wide
     >
@@ -313,7 +313,7 @@ export function TemperatureInversionDiagram() {
       action={a.knapp}
       title="Temperaturinversjon: Normal atmosfærisk temperaturprofil kontra bakkeinversjon"
       heading="Figur 6.9 – Temperaturinversjon: et lokk av varmere luft"
-      caption="Vanligvis avtar temperaturen oppover, fordi atmosfæren varmes nedenfra og konveksjon blander lufta (venstre). I en inversjon stiger temperaturen med høyden (høyre). Begge profilene bruker samme lineære temperaturakse. En klar vinternatt mister bakken varme ved utstråling, og kald, tung luft legger seg i daler og fjorder. Lufta nær bakken blandes dårlig med lufta over, og utslipp fra skip, veitrafikk og vedfyring kan samle seg og gi dårlig luftkvalitet (Store norske leksikon, u.å.-m). Temperaturene er tenkte eksempler."
+      caption="Vanligvis avtar temperaturen oppover, fordi atmosfæren varmes nedenfra og konveksjon blander lufta (venstre). I en inversjon stiger temperaturen med høyden (høyre). Begge profilene bruker samme lineære temperaturakse. En klar vinternatt mister bakken varme ved utstråling, og kald, tung luft legger seg i daler og fjorder. Lufta nær bakken blandes dårlig med lufta over, og utslipp fra skip, veitrafikk og vedfyring kan samle seg og gi dårlig luftkvalitet (Sivle, 2025b). Temperaturene er tenkte eksempler."
       viewBox="0 0 920 440"
       wide
     >
