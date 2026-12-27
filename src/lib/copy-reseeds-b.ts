@@ -245,4 +245,8 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g2-hoytrykk-lavtrykk-dybde-2026-12-27", slug: "hoytrykk-lavtrykk", stale: ["USAs hav- og atmosfæremyndighet", "ca. 0,5 °C per 100 meter"] },
   // Geofag 2 kap. 3: tolags tekstmal, ITCZ forklart først, Ferrel-cellen og APA 7-kilder.
   { flag: "g2-vindsystemet-dybde-2026-12-27", slug: "vindsystemet", stale: ["Den sterkeste motoren sitter i tropene", "Tre-celle-modellen"] },
+  // Geofag 2 kap. 4: ekte bilder, figurnummer og samordnet ekmandyp.
+  { flag: "g2-coriolis-steg1-figurer-2026-12-27", slug: "coriolis", stale: ["45–300 m"] },
+  // Geofag 2 kap. 5: ekte bilder, figurnummer og «mot klokken».
+  { flag: "g2-vaerkart-steg1-figurer-2026-12-27", slug: "vaerkart", stale: ["mot klokka"] },
 ];

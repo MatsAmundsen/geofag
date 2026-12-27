@@ -42,6 +42,12 @@ IsobarForklaring
 SynopticChart
 ```
 
+Figur 5.2 er en ekte bakkeanalyse fra NOAA, med isobarer for hver 4 hPa.
+
+```widget
+NoaaBakkeanalyseFoto
+```
+
 Nær bakken bremser friksjonen vinden. Da krysser vinden isobarene på skrå inn mot lavtrykket og ut fra høytrykket. Hvorfor corioliseffekten svekkes når farten faller, står i [corioliseffekten](/tema/coriolis).
 
 ```widget
@@ -92,7 +98,7 @@ SjekkVaerkart2
 
 Den norske syklonmodellen viser hvordan et lavtrykk og frontene utvikler seg gjennom livsløpet. Den kalles også Bjerknes-modellen. Modellen ble utviklet ved Bergensskolen av Jacob Bjerknes og Halvor Solberg. Jacob Bjerknes beskrev frontene i en syklon i 1919, og sammen publiserte de livsløpet til syklonen i 1922 (Norsk biografisk leksikon, u.å.; Bjerknes og Solberg, 1922). NOAA beskriver det samme livsløpet (NOAA, u.å.-b).
 
-Ifølge modellen fører bølger i en stasjonær front til en varmfront og en kaldfront, og til syklonal sirkulasjon, mot klokka på den nordlige halvkule. Dette steget kalles syklogenese, det vil si dannelsen av et lavtrykk. I det modne stadiet beveger kaldfronten seg raskere enn varmfronten. Der kaldfronten har tatt igjen varmfronten, dannes en okkludert front, og varmsektoren løftes opp over bakken. Til slutt svekkes lavtrykket (Store norske leksikon, u.å.-d).
+Ifølge modellen fører bølger i en stasjonær front til en varmfront og en kaldfront, og til syklonal sirkulasjon, mot klokken på den nordlige halvkule. Dette steget kalles syklogenese, det vil si dannelsen av et lavtrykk. I det modne stadiet beveger kaldfronten seg raskere enn varmfronten. Der kaldfronten har tatt igjen varmfronten, dannes en okkludert front, og varmsektoren løftes opp over bakken. Til slutt svekkes lavtrykket (Store norske leksikon, u.å.-d).
 
 NOAA beskriver løpet slik:
 
@@ -109,6 +115,12 @@ Weather24h
 
 ```widget
 SjekkVaerkart3
+```
+
+De fleste lavtrykk kommer inn mot Vestlandet fra Atlanteren. Under ekstremværet «Hans» i august 2023 kom fuktig luft i stedet fra sørøst inn over Østlandet og Innlandet (figur 5.6).
+
+```widget
+Hans2023Foto
 ```
 
 ## Stasjonsplott
@@ -146,7 +158,7 @@ SjekkVaerkart4
 Værkart, radar og satellittbilder har tidspunkt i UTC (NOAA, u.å.-e). Radar og satellitt viser nedbør og skyer som allerede er der. De brukes sammen med kartet når du skal si noe om de nærmeste timene.
 
 ```widget
-RadarNowcast
+SatellittVisIrFoto
 ```
 
 ### Værradar

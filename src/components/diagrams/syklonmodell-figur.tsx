@@ -244,7 +244,7 @@ function etiketter(s: Tilstand): Lab[] {
     });
     if (s.a >= 0.85)
       out.push({
-        text: "Mot klokka",
+        text: "Mot klokken",
         // vest for buen og sør for lavtrykket i høyden; vises når kaldfronten har svingt sørover
         x: g.L[0] - 150,
         y: g.L[1] + 50,
@@ -301,7 +301,7 @@ function etiketter(s: Tilstand): Lab[] {
     });
     out.push({
       text: "Lavtrykket svekkes",
-      // sør for L og under «Mot klokka», så pekelinja går øst for den teksten
+      // sør for L og under «Mot klokken», så pekelinja går øst for den teksten
       x: g.L[0] - 60,
       y: g.L[1] + 140,
       anchor: "end",

@@ -71,7 +71,7 @@ export const TILPASNING_TEKST = {
 export const EKMANSPIRAL_TEKST = {
   heading: "Ekmanspiralen og ekmantransporten",
   title:
-    "Havet sett ovenfra, nordlige halvkule. Vinden drar i overflaten, og overflatestrømmen går til høyre for vinden. Hvert dypere lag går saktere og avbøyes også mot høyre, så lagene danner en spiral. De dypeste lagene kan gå motsatt vei av overflatestrømmen, og bevegelsen dør ut på om lag 100 meters dyp. Netto transport av hele laget går 90° til høyre for vinden.",
+    "Havet sett ovenfra, nordlige halvkule. Vinden drar i overflaten, og overflatestrømmen går til høyre for vinden. Hvert dypere lag går saktere og avbøyes også mot høyre, så lagene danner en spiral. De dypeste lagene kan gå motsatt vei av overflatestrømmen, og bevegelsen dør ut i et lag som sjelden er dypere enn om lag 100 m. Netto transport av hele laget går 90° til høyre for vinden.",
   caption:
     "Hvert dypere lag går saktere og avbøyes også, så lagene danner en spiral. De dypeste lagene kan gå motsatt vei av overflatestrømmen (NOAA, u.å.-b). Netto går ekmantransporten 90° til høyre for vinden på den nordlige halvkule (Stewart, 2008). Sett ovenfra, skjematisk.",
 };

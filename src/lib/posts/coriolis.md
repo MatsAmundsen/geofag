@@ -87,6 +87,12 @@ Størrelsen som måler dette, kalles *coriolisparameteren*. Den brukes til å be
 | Avbøyning | til høyre for bevegelsen | til venstre for bevegelsen | ingen |
 | Coriolisparameteren | positiv | negativ | null |
 
+Foucault-pendelen i figur 4.6 viser at bakken dreier rundt seg selv.
+
+```widget
+FoucaultPendelFoto
+```
+
 Corioliseffekten forklarer også hvorfor lufta virvler rundt et lavtrykk. Det skjer i fire ledd:
 
 1. Lufta strømmer inn mot lavtrykket fra alle kanter.
@@ -100,6 +106,12 @@ Rotasjonen er en forutsetning for at *tropiske sykloner* kan dannes. Det er kraf
 
 ```widget
 SyklonDiagram
+```
+
+Figur 4.8 viser et ekte lavtrykk sørvest for Island, der skyene virvler mot klokken inn mot sentrum.
+
+```widget
+LavtrykkIslandFoto
 ```
 
 ## Vind, isobarer og friksjon
@@ -150,7 +162,7 @@ EkmanForklaring
 EkmanSpiral
 ```
 
-Laget som vinden setter i gang, kalles *ekmanlaget*. Tykkelsen varierer fra om lag 45 til 300 m, avhengig av vind og breddegrad (Stewart, 2008). Det meste av transporten skjer i den øverste delen av laget, ofte oppgitt som de øverste 50 meterne (Store norske leksikon, u.å.-e).
+Laget som vinden setter i gang, kalles *ekmanlaget*. Det er typisk noen titalls meter tykt og sjelden dypere enn om lag 100 m (Stewart, 2008). Det meste av transporten skjer i den øverste delen av laget, ofte oppgitt som de øverste 50 meterne (Store norske leksikon, u.å.-e).
 
 Legger vi sammen bevegelsen i alle lagene i spiralen, får vi *nettotransporten*, det vil si summen av hvor alt vannet i laget flyttes. Den går 90° til høyre for vinden på den nordlige halvkule (Stewart, 2008). Denne transporten på tvers av vindretningen kaller vi *ekmantransport*.
 
@@ -220,11 +232,11 @@ SjekkCoriolis3
 
 **Geostrofisk vind:** Vind i balanse mellom trykkraft og coriolisavbøyning, parallelt med isobarene når friksjonen er liten.
 
-**Ekmanlag:** Det øverste havlaget vinden setter i gang. Tykkelsen er typisk 45–300 m.
+**Ekmanlag:** Det øverste havlaget vinden setter i gang. Tykkelsen er typisk noen titalls meter, sjelden over om lag 100 m.
 
 **Ekmantransport:** Transport av havets overflatelag på tvers av vinden, til høyre på den nordlige halvkule.
 
-**Ekmanspiralen:** Spiralen i ekmanlaget, om lag de øverste 45–300 meterne, der hvert dypere lag går saktere og er mer avbøyd.
+**Ekmanspiralen:** Spiralen i ekmanlaget, typisk noen titalls meter dypt og sjelden dypere enn om lag 100 m, der hvert dypere lag går saktere og er mer avbøyd.
 
 **Oppvelling:** At vann løftes fra dypere nivåer til overflaten når overflatelaget skyves til siden.
 

@@ -302,7 +302,7 @@ const karusell: Def<{ b: number; kar: number; ingen: number }> = {
       { text: "Sett utenfra, uten rotasjon (treghetssystem)", x: K_V[0], y: 64, anchor: "middle", color: F.tekst, weight: 800, size: 15, badge: [250, 70] },
       { text: "Sett fra karusellen", x: K_H[0], y: 64, anchor: "middle", color: F.tekst, weight: 800, size: 15, badge: [710, 70] },
       { text: "mot klokken", x: K_V[0] + 150, y: 152, anchor: "start", color: F.teal, at: polar(K_V, K_R + 16, 35), badge: [480, 170] },
-      { text: "kaster", x: 440, y: 350, anchor: "start", color: F.dempet, at: [K_V[0] + 10, K_V[1] + 6], badge: [480, 330] },
+      { text: "kaster", x: 440, y: 350, anchor: "start", color: F.ball, weight: 700, at: [K_V[0], K_V[1]], badge: [480, 330] },
       { text: "venn", x: vennV[0] - 30, y: vennV[1] - 18, anchor: "end", color: F.teal, at: vennV, badge: [60, 110] },
       { text: "venn", x: K_H[0] + 40, y: K_H[1] - K_R - 6, anchor: "start", color: F.teal, at: [K_H[0] + 6, K_H[1] - K_R], badge: [850, 90] },
     ];
@@ -328,12 +328,17 @@ const karusell: Def<{ b: number; kar: number; ingen: number }> = {
         {[K_V, K_H].map((c, i) => (
           <g key={i}>
             <circle cx={c[0]} cy={c[1]} r={K_R} fill={F.panel} stroke={F.linje} strokeWidth={2} />
-            {/* eiker: roterer i venstre panel (sett utenfra), står stille i høyre (sett fra karusellen) */}
+            {/* eiker: roterer i venstre panel (sett utenfra), står stille i høyre (sett fra karusellen). Eikene stopper utenfor kasteren, så den gule kula i midten er den som kaster. */}
             {[0, 60, 120].map((a) => {
               const v = a + (i === 0 ? rot : 0);
-              return <Strek key={a} pts={[polar(c, K_R, v), polar(c, K_R, v + 180)]} farge={F.linje} w={1.2} dash="5 7" />;
+              return (
+                <g key={a}>
+                  <Strek pts={[polar(c, 16, v), polar(c, K_R, v)]} farge={F.linje} w={1.2} dash="5 7" />
+                  <Strek pts={[polar(c, 16, v + 180), polar(c, K_R, v + 180)]} farge={F.linje} w={1.2} dash="5 7" />
+                </g>
+              );
             })}
-            <circle cx={c[0]} cy={c[1]} r={9} fill={F.dempet} />
+            <circle cx={c[0]} cy={c[1]} r={11} fill={F.ball} stroke="#0b1620" strokeWidth={2} />
           </g>
         ))}
         <Bane pts={langs((t) => polar(K_V, K_R + 16, 10 + 45 * t), 0, 1, 12)} farge={F.teal} w={3} />
@@ -783,7 +788,7 @@ const geostrofisk: Def<{ nh: number; sh: number }> = {
   faser: ["Uten rotasjon", "Nordlige halvkule", "Sørlige halvkule"],
   status: [
     "1. Vinden blåser fra høytrykk mot lavtrykk. Uten jordrotasjonen ville den gått rett fra høyt til lavt trykk.",
-    "2. På den nordlige halvkule avbøyer corioliskraften vinden mot høyre.",
+    "2. På den nordlige halvkule avbøyer corioliseffekten vinden mot høyre.",
     "3. På den sørlige halvkule avbøyes den mot venstre.",
   ],
   bilder: [
@@ -938,7 +943,7 @@ const ekmanSpiral: Def<{ lag: number; dyp: number; netto: number }> = {
   status: [
     "1. Vinden drar i overflaten. Overflatestrømmen går til høyre for vinden.",
     "2. Det øverste laget drar dypere lag med seg. Hvert dypere lag går saktere. Dypere vann avbøyes også mot høyre, så lagene danner en spiral.",
-    "3. De dypeste lagene kan gå motsatt vei av overflatestrømmen. Bevegelsen dør ut på om lag 100 meters dyp.",
+    "3. De dypeste lagene kan gå motsatt vei av overflatestrømmen. Bevegelsen dør ut i et lag som sjelden er dypere enn om lag 100 m.",
     "4. Netto transport av hele ekmanlaget går 90° til høyre for vinden på den nordlige halvkule. Det er ekmantransporten.",
   ],
   bilder: [
@@ -954,7 +959,7 @@ const ekmanSpiral: Def<{ lag: number; dyp: number; netto: number }> = {
       { text: "overflatestrømmen: til høyre for vinden", x: 590, y: 96, color: F.teal, weight: 700, at: ekTupp(45, 200), badge: [700, 130] },
     ];
     if (f >= 2) l.push({ text: "dypere lag: saktere, mot høyre", x: 660, y: 250, color: F.kald, at: ekTupp(115, 112), badge: [640, 450] });
-    if (f >= 3) l.push({ text: "dypest: motsatt vei av overflatestrømmen, om lag 100 m", x: 160, y: 470, color: F.venstre, at: ekTupp(225, 42), badge: [300, 470] });
+    if (f >= 3) l.push({ text: "dypest: motsatt vei, sjelden dypere enn om lag 100 m", x: 160, y: 470, color: F.venstre, at: ekTupp(225, 42), badge: [300, 470] });
     if (f === 4) l.push({ text: "netto: 90° til høyre for vinden", x: 660, y: 370, color: F.netto, weight: 800, at: [EK_C[0] + 190, EK_C[1]], badge: [760, 330] });
     return l;
   }),

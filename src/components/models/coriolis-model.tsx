@@ -16,7 +16,7 @@ type Direction = "north" | "south" | "east" | "west";
 
 const FS = 21;
 
-export function CoriolisModel() {
+export function CoriolisModel({ title = "Coriolis-laboratoriet" }: { title?: string } = {}) {
   const [activeTab, setActiveTab] = useState<Tab>("globe");
   const [hemisphere, setHemisphere] = useState<Hemisphere>("north");
   const [latitude, setLatitude] = useState<Latitude>(60);
@@ -29,7 +29,7 @@ export function CoriolisModel() {
   return (
     <ModelFrame
       kicker="Interaktiv simulator"
-      title="Coriolis-laboratoriet"
+      title={title}
       lead="Utforsk hvordan avbøyningen avhenger av halvkule, breddegrad og fartsretning, og hvordan friksjonen ved bakken endrer vinkelen mellom vinden og isobarene."
       toolbar={
         <div className="flex items-center gap-2">
@@ -55,6 +55,48 @@ export function CoriolisModel() {
         {/* ─── FANE 1: AVBØYNING ─── */}
         {activeTab === "globe" && (
           <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-12">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)_minmax(0,1.3fr)]">
+                <div className="min-w-0">
+                  <span className="text-xs font-semibold text-muted-foreground">Halvkule:</span>
+                  <div className="mt-1 flex flex-nowrap gap-1.5">
+                    <Button size="sm" variant={hemisphere === "north" ? "default" : "secondary"} onClick={() => setHemisphere("north")} className="min-w-0 flex-1 px-2 text-xs">
+                      Nordlig
+                    </Button>
+                    <Button size="sm" variant={hemisphere === "south" ? "default" : "secondary"} onClick={() => setHemisphere("south")} className="min-w-0 flex-1 px-2 text-xs">
+                      Sørlig
+                    </Button>
+                  </div>
+                </div>
+                <div className="min-w-0">
+                  <span className="text-xs font-semibold text-muted-foreground">Breddegrad:</span>
+                  <div className="mt-1 flex flex-nowrap gap-1.5">
+                    {([0, 30, 60, 90] as Latitude[]).map((lat) => (
+                      <Button key={lat} size="sm" variant={latitude === lat ? "default" : "secondary"} onClick={() => setLatitude(lat)} className="min-w-0 flex-1 px-1.5 font-mono text-xs">
+                        {lat}°
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+                <div className="min-w-0">
+                  <span className="text-xs font-semibold text-muted-foreground">Retning:</span>
+                  <div className="mt-1 flex flex-nowrap gap-1.5">
+                    {(["north", "south", "east", "west"] as Direction[]).map((d) => (
+                      <Button
+                        key={d}
+                        size="sm"
+                        variant={direction === d ? "default" : "secondary"}
+                        onClick={() => setDirection(d)}
+                        className="min-w-0 flex-1 px-1.5 text-xs"
+                        aria-label={d === "north" ? "Nord" : d === "south" ? "Sør" : d === "east" ? "Øst" : "Vest"}
+                      >
+                        {d === "north" ? "N" : d === "south" ? "S" : d === "east" ? "Ø" : "V"}
+                      </Button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
             <ModelPanel className="lg:col-span-8">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
                 <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -63,47 +105,6 @@ export function CoriolisModel() {
                 <span className="rounded bg-primary/15 px-2.5 py-1 text-xs font-bold text-primary">
                   Coriolisparameteren: {parameter}
                 </span>
-              </div>
-
-              <div className="mb-4 grid gap-3 sm:grid-cols-3">
-                <div>
-                  <span className="text-xs font-semibold text-muted-foreground">Halvkule:</span>
-                  <div className="mt-1 flex gap-1">
-                    <Button size="sm" variant={hemisphere === "north" ? "default" : "secondary"} onClick={() => setHemisphere("north")} className="w-full text-xs">
-                      Nordlig
-                    </Button>
-                    <Button size="sm" variant={hemisphere === "south" ? "default" : "secondary"} onClick={() => setHemisphere("south")} className="w-full text-xs">
-                      Sørlig
-                    </Button>
-                  </div>
-                </div>
-                <div>
-                  <span className="text-xs font-semibold text-muted-foreground">Breddegrad:</span>
-                  <div className="mt-1 flex gap-1">
-                    {([0, 30, 60, 90] as Latitude[]).map((lat) => (
-                      <Button key={lat} size="sm" variant={latitude === lat ? "default" : "secondary"} onClick={() => setLatitude(lat)} className="w-full font-mono text-xs">
-                        {lat}°
-                      </Button>
-                    ))}
-                  </div>
-                </div>
-                <div>
-                  <span className="text-xs font-semibold text-muted-foreground">Retning:</span>
-                  <div className="mt-1 flex gap-1">
-                    {(["north", "south", "east", "west"] as Direction[]).map((d) => (
-                      <Button
-                        key={d}
-                        size="sm"
-                        variant={direction === d ? "default" : "secondary"}
-                        onClick={() => setDirection(d)}
-                        className="w-full text-xs"
-                        aria-label={d === "north" ? "Nord" : d === "south" ? "Sør" : d === "east" ? "Øst" : "Vest"}
-                      >
-                        {d === "north" ? "N" : d === "south" ? "S" : d === "east" ? "Ø" : "V"}
-                      </Button>
-                    ))}
-                  </div>
-                </div>
               </div>
 
               <div className="relative overflow-hidden rounded-xl bg-slate-950 p-4">
