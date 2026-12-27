@@ -765,25 +765,25 @@ export function SurfaceWindsDiagram() {
             </L>
 
             {/* VINDPILER AVBØYD OVER KULEFLATEN */}
-            {/* 1. POLARE ØSTAVINDER (60°–90°N): Blåser fra nordøst mot sørvest */}
-            <Arrow d="M 285 55 Q 260 70 230 78" marker={m.cold} color={C.cold} width={3.2} />
-            <Arrow d="M 220 50 Q 195 65 170 75" marker={m.cold} color={C.cold} width={3.2} />
+            {/* 1. POLARE ØSTAVINDER (90°N → 60°N): starter sørover og bøyer mot høyre, mot vest */}
+            <Arrow d="M 258 50 C 258 66, 242 76, 214 86" marker={m.cold} color={C.cold} width={3.2} />
+            <Arrow d="M 220 48 C 218 64, 198 76, 168 84" marker={m.cold} color={C.cold} width={3.2} />
             <L x="-70" y="42" fill={C.cold} size={12} weight={800}>
               Polare østavinder
             </L>
 
-            {/* 2. VESTAVINDSBELTET (30°–60°N): Blåser fra sørvest mot nordøst (treffer Norge!) */}
-            <Arrow d="M 180 145 Q 210 115 245 92" marker={m.warm} color={C.warm} width={4} />
-            <Arrow d="M 250 148 Q 280 120 315 95" marker={m.warm} color={C.warm} width={4} />
-            <Arrow d="M 130 140 Q 155 115 185 98" marker={m.warm} color={C.warm} width={3.6} />
+            {/* 2. VESTAVINDSBELTET (30°N → 60°N): starter nordover og bøyer mot høyre, mot øst */}
+            <Arrow d="M 172 148 C 172 126, 196 108, 228 98" marker={m.warm} color={C.warm} width={3.6} />
+            <Arrow d="M 236 150 C 236 128, 258 110, 286 100" marker={m.warm} color={C.warm} width={4} />
+            <Arrow d="M 300 148 C 302 128, 322 112, 344 104" marker={m.warm} color={C.warm} width={3.6} />
             <L x="-70" y="168" fill={C.warm} size={12} weight={800}>
               Vestavindsbeltet
             </L>
 
-            {/* 3. NORDØSTPASSATEN (0°–30°N): Blåser fra nordøst mot sørvest */}
-            <Arrow d="M 330 148 Q 290 170 250 195" marker={m.teal} color={C.teal} width={3.6} />
-            <Arrow d="M 240 148 Q 200 170 160 195" marker={m.teal} color={C.teal} width={3.6} />
-            <Arrow d="M 160 148 Q 120 170 90 195" marker={m.teal} color={C.teal} width={3.6} />
+            {/* 3. NORDØSTPASSATEN (30°N → 0°): starter sørover og bøyer mot høyre, mot vest */}
+            <Arrow d="M 312 148 C 312 172, 286 188, 250 204" marker={m.teal} color={C.teal} width={3.6} />
+            <Arrow d="M 246 150 C 246 174, 214 192, 174 206" marker={m.teal} color={C.teal} width={3.6} />
+            <Arrow d="M 180 146 C 178 170, 148 190, 116 204" marker={m.teal} color={C.teal} width={3.6} />
             <L x="-70" y="268" fill={C.teal} size={12} weight={800}>
               Nordøstpassaten
             </L>
