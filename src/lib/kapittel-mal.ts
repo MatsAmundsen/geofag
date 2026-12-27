@@ -447,10 +447,10 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
     "De store havvirvlene går med klokka på den nordlige halvkule og mot klokka på den sørlige.",
   ],
   Vindsystemet: [
-    "Sola varmer tropene mer enn polene. Atmosfæren og havet flytter varme fra overskudd i tropene mot underskudd ved polene.",
-    "Fordi jorda roterer, deler sirkulasjonen seg i tre celler på hver halvkule: Hadley-cellen, Ferrel-cellen og polarcellen.",
+    "Solen varmer tropene mer enn polene. Atmosfæren og havet flytter varme fra overskudd i tropene mot underskudd ved polene.",
+    "Fordi jorda roterer, deler sirkulasjonen seg i tre celler på hver av de to halvkulene: Hadley-cellen, Ferrel-cellen og polarcellen.",
     "Lufta stiger i konvergenssonen ved ekvator og gir regn. Den synker nær 30° og gir høytrykk og ørken.",
-    "Ved bakken gir cellene passatvinder, vestavindsbeltet og polare østavinder. Corioliseffekten dreier dem mot høyre på den nordlige halvkule.",
+    "Ved bakken gir cellene passatvinder, vestavindsbeltet og polare østavinder. Corioliseffekten dreier dem mot høyre på den nordlige halvkulen.",
     "Norge ligger i vestavindsbeltet ved polarfronten. Fuktige lavtrykk og fjellene gir mye nedbør i vest og regnskygge i øst.",
   ],
   Vaerkart: [

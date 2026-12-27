@@ -605,7 +605,7 @@ export function InsolationItczModel() {
       className="modell-mork-lerret my-8 w-full rounded-2xl border border-slate-700 bg-slate-900 p-4 text-slate-100 sm:p-6"
       style={{ fontFamily: '"Source Sans 3", "Source Sans Fallback", ui-sans-serif, system-ui, sans-serif' }}
     >
-      <h2 className="text-2xl font-medium" style={{ fontFamily: "Fraunces, ui-serif, Georgia, serif" }}>Solinnstråling, årstider og ITCZ</h2>
+      <h2 className="text-2xl font-medium" style={{ fontFamily: "Fraunces, ui-serif, Georgia, serif" }}>Figur 3.1 – Solinnstråling, årstider og ITCZ</h2>
 
       <div className="mt-3 rounded-xl border border-slate-700 bg-slate-950 p-3">
         <div className="flex flex-wrap items-center gap-3">
@@ -707,7 +707,7 @@ export function InsolationItczModel() {
               ITCZ, den intertropiske konvergenssonen, er området der passatvindene fra den nordlige og den sørlige halvkulen møtes. Passatvinder er stabile vinder som blåser mot ekvatorområdet. Lufta stiger, og det dannes skyer og regn.
             </p>
             <p>
-              Monsun er et vindsystem som skifter retning med årstidene. Savanne er tropisk gressland med spredte trær. Kartet og nedbørgrafene er forenklet. Grafene viser relative nivåer, ikke målte nedbørmengder.
+              Monsun er et vindsystem som skifter retning med årstidene. Savanne er tropisk gressland med spredte trær. Kartet og nedbørgrafene er forenklet. Grafene viser relative nivåer, ikke målte nedbørmengder. Landkonturene er fra Natural Earth (u.å.).
             </p>
           </div>
         </div>

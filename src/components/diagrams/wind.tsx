@@ -570,11 +570,11 @@ export function WindCellsDiagram({ geografi = false }: { geografi?: boolean } = 
  * Nærbilde av Hadleycellen fra 0° til 30°N med varmt tropisk hav, ITCZ-konveksjon,
  * latent varmeavgivelse, tørr øvre transport, nedsynking over ørken og passatvindretur.
  */
-export function HadleyCloseupDiagram() {
+export function HadleyCloseupDiagram({ heading }: { heading?: string } = {}) {
   return (
     <Diagram
       title="Hadley-cellen i nærbilde: Fra ITCZ til 30° breddegrad"
-      heading="Hadley-cellen: Konveksjon ved ITCZ og ørkendannelse ved 30°"
+      heading={heading ?? "Hadley-cellen: Konveksjon ved ITCZ og ørkendannelse ved 30°"}
       caption="Hadley-cellen er den termiske sirkulasjonen i tropene. Ved den intertropiske konvergenssonen (ITCZ) møtes nordøstpassaten og sørøstpassaten over oppvarmet tropisk hav. Fuktig luft stiger og danner høye bygeskyer. Kondensasjonen frigjør latent varme, og lufta kan stige helt til tropopausen, om lag 16 km i tropene. I høyden strømmer den tørre lufta nordover, avkjøles og synker nær 30° bredde, der det ligger subtropisk høytrykk. Der varmes lufta adiabatisk, skyene løses opp, og de store varme ørkenene ligger i dette beltet. Langs havoverflaten strømmer lufta tilbake mot ITCZ som passatvind."
       viewBox="0 0 940 420"
       wide
@@ -703,7 +703,7 @@ export function SurfaceWindsDiagram() {
   return (
     <Diagram
       title="De globale overflatevindene på nordlig halvkule"
-      heading="De tre vindbeltene ved bakken: Passater, vestavinder og polare østavinder"
+      heading="Figur 3.4 – Vindbeltene ved bakken"
       caption="Vindene ved bakken drives av trykkgradienten mellom de globale trykkbeltene. Corioliseffekten avbøyer vinden til høyre på den nordlige halvkulen. 1) Nordøstpassaten (0°–30°N): Lufta trekkes sørover fra høytrykket ved 30° mot den intertropiske konvergenssonen (ITCZ), avbøyes mot høyre og blåser fra nordøst mot sørvest. 2) Vestavindsbeltet (30°–60°N): Lufta trekkes nordover mot lavtrykkene ved polarfronten og avbøyes mot høyre, slik at den blåser fra sørvest mot nordøst. Dette beltet treffer Norge og fører med seg mild atlanterhavsluft. 3) Polare østavinder (60°–90°N): Kald arktisk luft strømmer sørover fra polarhøytrykket og avbøyes mot vest, så vinden kommer fra øst. Vinden har navn etter retningen den kommer fra."
       viewBox="0 0 940 480"
       wide
@@ -865,7 +865,7 @@ export function GlobalClimateZonesDiagram({ geografi = false }: { geografi?: boo
   return (
     <Diagram
       title="Globale klimasoner og vegetasjonsbelter"
-      heading="Klimabeltene: der lufta stiger eller synker"
+      heading="Figur 3.5 – Klimabeltene"
       caption="Klimabeltene følger i grove trekk der lufta i gjennomsnitt stiger eller synker. 1) Ved den intertropiske konvergenssonen (ITCZ, 0°) stiger lufta. Mye nedbør gir tropisk regnskog, som i Amazonas, Kongo og Indonesia. 2) På 10°–20° bredde skifter årstidene mellom tørke og regn når konvergenssonen flytter seg, og det gir savanne. 3) Ved 30° synker lufta, skyene løses opp, og de store ørkenene ligger her, blant annet Sahara og Kalahari. 4) På 45°–60° ligger vestavindsbeltet med hyppige lavtrykk og frontnedbør, som gir temperert løvskog og boreal barskog (taiga). 5) Over polene synker kald luft i polarhøytrykket, og landskapet er tørr tundra og polarørken."
       viewBox="0 0 940 460"
       wide
@@ -901,7 +901,7 @@ export function GlobalClimateZonesDiagram({ geografi = false }: { geografi?: boo
               border: C.sand,
               zone: "Subtropisk ørkenbelte (20°–35°N)",
               mech: "Synkende tørr luft ved 30° (Hadley-subsidens) · Skyfritt og hett",
-              veg: "Knusktørt, sanddyner, oaser, kaktus (Sahara, Arabia)",
+              veg: "Tørt, sanddyner, oaser (Sahara, Arabia)",
               icon: "🏜️",
             },
             {
@@ -921,7 +921,7 @@ export function GlobalClimateZonesDiagram({ geografi = false }: { geografi?: boo
               border: C.teal,
               zone: "Tropisk regnskog (0°–10°N/S)",
               mech: "Kraftig oppdrift ved ITCZ · hyppige byger og mye regn",
-              veg: "Eviggrønn urskog, enormt artsmangfold (Amazonas, Kongo)",
+              veg: "Eviggrønn regnskog med stort artsmangfold (Amazonas, Kongo)",
               icon: "🌴",
             },
           ].map((z, idx) => (
@@ -980,8 +980,8 @@ export function PolarFrontNorwayDiagram() {
   return (
     <Diagram
       title="Polarfronten og været i Norge"
-      heading="Polarfronten: Der kald arktisk luft møter fuktig atlanterhavsluft"
-      caption="Ved ca. 60°N møtes kald polarluft fra Arktis og mild, fuktig luft fra Atlanterhavet. Grenseflaten kalles polarfronten. Temperatur- og tetthetsforskjellen gjør fronten ustabil, og det dannes bølger der ekstratropiske lavtrykk utvikler seg. Vestavindsbeltet fører lavtrykkene mot Norge. Når den fuktige vestavinden treffer kysten, tvinges den til værs over Langfjella. Vestlandet får mye orografisk nedbør på luvsiden, mens indre dalfører som Ottadalen og Gudbrandsdalen ligger i regnskygge på lesiden, stedvis under 400 mm i året. Kartet til venstre viser fronten. Snittet til høyre viser fjellet."
+      heading="Figur 3.7 – Polarfronten og været i Norge"
+      caption="Ved ca. 60° N møtes kald polarluft fra nord og mild, fuktig luft fra Atlanterhavet. Grenseflaten kalles polarfronten. Vestavindsbeltet fører lavtrykkene mot Norge. Når den fuktige vestavinden treffer kysten, tvinges den til værs over Langfjella. Vestlandet får mye orografisk nedbør på luvsiden, mens indre dalfører som Ottadalen ligger i regnskygge på lesiden. I Ottadalen faller det ned mot 200 mm i året («Regnskygge», 2024). Kartet til venstre viser fronten. Snittet til høyre viser fjellet."
       viewBox="0 0 940 430"
       wide
     >

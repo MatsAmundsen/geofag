@@ -19,7 +19,8 @@ import { GEO_MARIA_VIDEOS } from "./youtube-geo-maria.ts";
 
 export type PosterPart =
   | { type: "markdown"; value: string }
-  | { type: "widget"; id: string };
+  | { type: "widget"; id: string }
+  | { type: "dybde"; tittel: string; value: string };
 
 export const EARTH_LAYERS_PHOTO_SRC = "/images/geo-jordens-indre-lagdeling-3d.jpg";
 
@@ -161,17 +162,12 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
   {
     widgets: ["QuizHoytrykk"],
     afterHeading: "Test deg selv",
-    require: "løftingskondensasjonsnivå",
+    require: "skybasen",
   },
   {
     widgets: ["AtmosphericColumn"],
     beforeHeading: "Hva er høytrykk og lavtrykk?",
     require: "1 hPa for hver 8. meter",
-  },
-  {
-    widgets: ["MettetForklaring"],
-    afterHeading: "Hva skjer når lufta stiger?",
-    require: "duggpunktet",
   },
   {
     widgets: ["RelativePressure"],
@@ -180,8 +176,8 @@ const CHAPTER_INJECT_RULES: InjectRule[] = [
   },
   {
     widgets: ["AirParcelPressureModel"],
-    beforeHeading: "Høytrykk: nedsynking",
-    require: "løftingskondensasjonsnivå",
+    beforeHeading: "Høytrykk, nedsynking",
+    require: "skybasen",
   },
   { widgets: ["G1SkjelvSpenning"], beforeHeading: "Den seismiske syklusen" },
   {
@@ -458,6 +454,13 @@ export const CHAPTER_SCAN_WIDGET_IDS: string[] = CHAPTER_INJECT_RULES.flatMap(
 
 const WIDGET_FENCE = /```widget[ \t]*\r?\n([A-Za-z][A-Za-z0-9_-]*)[ \t]*\r?\n```/g;
 
+/** Lukket dybdeforklaring. Åpner på ```dybdeforklaring, med valgfri tittel på samme linje. */
+const DYBDE_FENCE =
+  /```dybdeforklaring(?:[ \t]+([^\n]*?))?[ \t]*\r?\n([\s\S]*?)\r?\n```/g;
+
+/** Åpen dybdeforklaring uten avsluttende gjerde. Innholdet skal vises som vanlig tekst. */
+const DYBDE_OPEN = /```dybdeforklaring(?:[ \t]+([^\n]*?))?[ \t]*\r?\n?([\s\S]*)$/;
+
 export function listedWidgetIds(markdown: string): Set<string> {
   const ids = new Set<string>();
   const re = new RegExp(WIDGET_FENCE.source, "g");
@@ -469,18 +472,61 @@ export function listedWidgetIds(markdown: string): Set<string> {
   return ids;
 }
 
+function dybdeTittelOgTekst(info: string | undefined, body: string): { tittel: string; value: string } {
+  const fromFence = (info ?? "").trim();
+  const trimmed = body.replace(/^\uFEFF/, "");
+  if (fromFence) return { tittel: fromFence, value: trimmed.replace(/^\n+/, "").replace(/\n+$/, "") };
+  const split = trimmed.split(/\r?\n/);
+  const first = (split[0] ?? "").trim();
+  if (first && split.length > 1) {
+    return { tittel: first, value: split.slice(1).join("\n").replace(/^\n+/, "").replace(/\n+$/, "") };
+  }
+  return { tittel: "", value: trimmed.trim() };
+}
+
+function utenApneDybdegjerder(markdown: string): string {
+  return markdown.replace(DYBDE_OPEN, (_all, info: string | undefined, body: string) => {
+    const { tittel, value } = dybdeTittelOgTekst(info, body ?? "");
+    return [tittel, value].filter(Boolean).join("\n\n");
+  });
+}
+
 export function parsePosterMarkdown(markdown: string): PosterPart[] {
   const parts: PosterPart[] = [];
-  const re = new RegExp(WIDGET_FENCE.source, "g");
-  let last = 0;
+  type Hit = { index: number; length: number; part: PosterPart };
+  const hits: Hit[] = [];
+
+  const widgetRe = new RegExp(WIDGET_FENCE.source, "g");
   let match: RegExpExecArray | null;
-  while ((match = re.exec(markdown))) {
-    const before = markdown.slice(last, match.index);
-    if (before.trim()) parts.push({ type: "markdown", value: before });
-    parts.push({ type: "widget", id: match[1] ?? "" });
-    last = match.index + match[0].length;
+  while ((match = widgetRe.exec(markdown))) {
+    hits.push({
+      index: match.index,
+      length: match[0].length,
+      part: { type: "widget", id: match[1] ?? "" },
+    });
   }
-  const rest = markdown.slice(last);
+
+  const dybdeRe = new RegExp(DYBDE_FENCE.source, "g");
+  while ((match = dybdeRe.exec(markdown))) {
+    const { tittel, value } = dybdeTittelOgTekst(match[1], match[2] ?? "");
+    hits.push({
+      index: match.index,
+      length: match[0].length,
+      part: { type: "dybde", tittel, value },
+    });
+  }
+
+  hits.sort((a, b) => a.index - b.index);
+
+  let last = 0;
+  for (const hit of hits) {
+    if (hit.index < last) continue;
+    const before = utenApneDybdegjerder(markdown.slice(last, hit.index));
+    if (before.trim()) parts.push({ type: "markdown", value: before });
+    parts.push(hit.part);
+    last = hit.index + hit.length;
+  }
+  const rest = utenApneDybdegjerder(markdown.slice(last));
   if (rest.trim()) parts.push({ type: "markdown", value: rest });
   if (parts.length === 0) parts.push({ type: "markdown", value: markdown });
   return parts;

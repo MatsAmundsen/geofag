@@ -241,4 +241,8 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g2-hoytrykk-lavtrykk-luftpakke-2026-12-27", slug: "hoytrykk-lavtrykk", stale: ["\nLowPressureCrossSection\n"] },
   // Geofag 2 kap. 3: interaktiv innstråling/ITCZ og ny global vindmodell.
   { flag: "g2-vindsystemet-interaktiv-2026-12-27", slug: "vindsystemet", stale: ["\nInsolationDiagram\n", "\nWindSystemModel\n"] },
+  // Geofag 2 kap. 2: tolags tekstmal med dybdeforklaring, prøv i modellen, 0,6 °C og figurnummer.
+  { flag: "g2-hoytrykk-lavtrykk-dybde-2026-12-27", slug: "hoytrykk-lavtrykk", stale: ["USAs hav- og atmosfæremyndighet", "ca. 0,5 °C per 100 meter"] },
+  // Geofag 2 kap. 3: tolags tekstmal, ITCZ forklart først, Ferrel-cellen og APA 7-kilder.
+  { flag: "g2-vindsystemet-dybde-2026-12-27", slug: "vindsystemet", stale: ["Den sterkeste motoren sitter i tropene", "Tre-celle-modellen"] },
 ];

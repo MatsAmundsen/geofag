@@ -743,7 +743,7 @@ function Steg5({ synlig, sek, m }: { synlig: number; sek: number; m: M }) {
 const def: Def<Bilde> = {
   id: "tre-celler-figur",
   tekst: {
-    heading: "Fra én celle til tre · tverrsnitt av den nordlige halvkulen",
+    heading: "Figur 3.2 – Fra én celle til tre",
     title:
       "Fem steg. Steg 1: Hadleys ene celle uten rotasjon. Steg 2: Corioliseffekten dreier den øvre strømmen østover i høyden, lufta hoper seg opp nær 30° og synker. Steg 3: Hadley-cellen med den intertropiske konvergenssonen (ITCZ), subsidens og nordøstpassat. Steg 4: Ferrel-cellen (indirekte) og polarcellen (direkte). Steg 5: hele systemet med trykkbelter, den subtropiske jetstrømmen (STJ) og polarfrontjeten (PFJ). Tverrsnitt av den nordlige halvkulen.",
     caption:

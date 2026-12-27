@@ -1,5 +1,22 @@
 import type { Kilde } from "@/lib/kilder";
 
+/** APA: samme forfatter sorteres alfabetisk, og u.å. kommer før daterte verk. */
+function sammenlignKilder(a: Kilde, b: Kilde): number {
+  const nokkel = (kilde: Kilde): [string, string, string] => {
+    const i = kilde.prefix.search(/\s\((?:u\.å\.|\d{4})/);
+    const forfatter = i === -1 ? kilde.prefix : kilde.prefix.slice(0, i);
+    const rest = i === -1 ? "" : kilde.prefix.slice(i);
+    return [forfatter, rest.startsWith(" (u.å.") ? `0${rest}` : `1${rest}`, kilde.italic];
+  };
+  const x = nokkel(a);
+  const y = nokkel(b);
+  for (let n = 0; n < 3; n++) {
+    const c = x[n]!.localeCompare(y[n]!, "nb", { sensitivity: "base" });
+    if (c !== 0) return c;
+  }
+  return 0;
+}
+
 export function Kildeliste({
   kilder,
   bilde,
@@ -10,9 +27,7 @@ export function Kildeliste({
 }) {
   if (kilder.length === 0) return null;
 
-  const sorted = [...kilder].sort((a, b) =>
-    a.prefix.localeCompare(b.prefix, "nb", { sensitivity: "base" }),
-  );
+  const sorted = [...kilder].sort(sammenlignKilder);
 
   return (
     <section className="mt-14 border-t border-border pt-8" aria-labelledby="kildeliste-heading">
