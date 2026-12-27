@@ -467,7 +467,7 @@ export function GlobalWindInteractiveModel() {
                     {b.grad === 90 ? (
                       <>
                         <line x1={215} y1={y} x2={pol[0] - 16} y2={pol[1]} stroke={b.farge} strokeWidth={1.5} opacity={0.8} />
-                        <text x={pol[0] - 24} y={pol[1] + 6} textAnchor="end" fill="#e0f2fe" stroke="#102a4a" strokeWidth={5} paintOrder="stroke" strokeLinejoin="round" fontSize={16} fontWeight={600} pointerEvents="none">
+                        <text x={pol[0] + 22} y={pol[1] - 16} textAnchor="start" fill="#e0f2fe" stroke="#102a4a" strokeWidth={5} paintOrder="stroke" strokeLinejoin="round" fontSize={16} fontWeight={600} pointerEvents="none">
                           {sor ? "Sørpolen" : "Nordpolen"}
                         </text>
                       </>

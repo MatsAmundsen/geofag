@@ -214,7 +214,7 @@ function Perspective({ month }: { month: number }) {
 
   return (
     <div className="grid items-center gap-2 bg-[#0f172a] text-slate-100 md:grid-cols-[3fr_2fr]">
-      <svg viewBox="0 0 700 275" className="block h-auto w-full" role="img" aria-label="Jordas bane rundt solen sett ovenfra. Nordenden av jordaksen peker samme vei hele året.">
+      <svg viewBox="0 0 700 308" className="block h-auto w-full" role="img" aria-label="Jordas bane rundt solen sett ovenfra. Nordenden av jordaksen peker samme vei hele året.">
         <text x="24" y="26" fontSize="18" fontWeight="600" fill="#f8fafc">Jordas bane rundt solen, sett ovenfra</text>
         <ellipse cx={orbit.x} cy={orbit.y} rx={orbit.rx} ry={orbit.ry} fill="none" stroke="#475569" strokeWidth="2" />
         <circle cx={orbit.x} cy={orbit.y} r="19" fill="#facc15" />
@@ -246,7 +246,7 @@ function Perspective({ month }: { month: number }) {
             </g>
           );
         })}
-        <text x="24" y="265" fontSize="15" fill="#cbd5e1">De hvite pilene viser hvor nordenden av aksen heller.</text>
+        <text x="24" y="296" fontSize="15" fill="#cbd5e1">De hvite pilene viser hvor nordenden av aksen heller.</text>
       </svg>
       <div className="border-slate-700 p-4 text-sm leading-relaxed md:border-l">
         <p className="mb-2 text-base font-semibold">Slik ser du helningen i 3D</p>
