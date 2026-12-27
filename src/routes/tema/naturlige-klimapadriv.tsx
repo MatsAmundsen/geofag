@@ -30,7 +30,7 @@ function NaturligePage() {
       banner={tema.image}
       bannerAlt={tema.alt}
       prev={{ to: "/tema/milankovitch", label: "Forrige: Istider" }}
-      next={{ to: "/tema/vaerkatastrofer", label: "Neste: Værkatastrofer" }}
+      next={{ to: "/tema/klimaendring-menneskeskapt", label: "Neste: Klimaendring og mennesket" }}
       kilder={KILDER_B.naturlige}
       lead={CHAPTER_INGRESS["naturlige-klimapadriv"]}
       posterSlug="naturlige-klimapadriv"

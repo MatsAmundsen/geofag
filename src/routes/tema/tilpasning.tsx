@@ -33,7 +33,7 @@ function TilpasningPage() {
       lead={CHAPTER_INGRESS["tilpasning"]}
       banner="/images/tema-katastrofer.jpg"
       bannerAlt="En atlantisk orkan sett fra verdensrommet, med tydelig øye"
-      prev={{ to: "/tema/vaerkatastrofer", label: "Forrige: Værkatastrofer" }}
+      prev={{ to: "/tema/klimatiltak", label: "Forrige: Klimatiltak" }}
       next={{ to: "/tema/energi-hav-luft", label: "Neste: Energi fra hav og luft" }}
       kilder={TILPASNING_KILDER}
       posterSlug="tilpasning"

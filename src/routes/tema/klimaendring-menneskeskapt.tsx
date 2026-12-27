@@ -29,8 +29,8 @@ function KlimaMenneskePage() {
       lead="Mennesket har varmet jorda med om lag 1,1 °C. Her ser du hvordan karbon går rundt, hvorfor CO₂ er hovedårsaken, hva karbonbudsjettet sier, og hva scenariene og Parisavtalen betyr."
       banner="/images/fig-drivhus.jpg"
       bannerAlt="Jordas kant sett fra bane, med lys fra byer på nattsiden"
-      prev={{ to: "/tema/energi-regning", label: "Forrige: Å regne med energi" }}
-      next={{ to: "/tema/klimatiltak", label: "Neste: Klimatiltak" }}
+      prev={{ to: "/tema/naturlige-klimapadriv", label: "Forrige: Naturlige klimapådriv" }}
+      next={{ to: "/tema/numeriske-modeller", label: "Neste: Numeriske modeller" }}
       kilder={KILDER_G2_A.klimaendringMenneskeskapt}
       posterSlug="klimaendring-menneskeskapt"
       post={post}

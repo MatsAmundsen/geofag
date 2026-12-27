@@ -29,8 +29,8 @@ function KlimatiltakPage() {
       lead="Hvor mye må utslippene ned, hvilke tiltak finnes, og hvilke virkemidler får dem gjennomført? Kapitlet tar også for seg rettferdighet, CO₂-fangst og lagring og fjerning av CO₂ fra lufta."
       banner="/images/banner-vind.jpg"
       bannerAlt="Jordas atmosfære med skyer og den tynne blå kanten mot rommet"
-      prev={{ to: "/tema/klimaendring-menneskeskapt", label: "Forrige: Klimaendring og mennesket" }}
-      next={{ to: "/tema/klimaforskning", label: "Neste: Hvordan vet vi det? Klimaforskning" }}
+      prev={{ to: "/tema/vaerkatastrofer", label: "Forrige: Værkatastrofer" }}
+      next={{ to: "/tema/tilpasning", label: "Neste: Konsekvenser og tilpasning" }}
       kilder={KILDER_G2_A.klimatiltak}
       posterSlug="klimatiltak"
       post={post}

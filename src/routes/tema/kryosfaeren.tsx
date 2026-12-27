@@ -33,7 +33,7 @@ function KryosfaerenPage() {
       banner="/images/fig-albedo.jpg"
       bannerAlt="Is og snø mot mørkt hav — albedoen som styrer jordas strålingsbalanse"
       prev={{ to: "/tema/klima/amoc", label: "Forrige: AMOC" }}
-      next={{ to: "/tema/numeriske-modeller", label: "Neste: Numeriske modeller" }}
+      next={{ to: "/tema/paleoklima", label: "Neste: Paleoklima" }}
       kilder={KRYOSFAEREN_KILDER}
       lead={CHAPTER_INGRESS["kryosfaeren"]}
       posterSlug="kryosfaeren"

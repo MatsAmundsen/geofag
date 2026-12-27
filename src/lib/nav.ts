@@ -57,35 +57,35 @@ export const NAV_GF2 = [
   { to: "/eksamen", label: "Eksamen" },
   { to: "/tema/hoytrykk-lavtrykk", label: "Trykk" },
   { to: "/tema/vindsystemet", label: "Vind" },
+  { to: "/tema/coriolis", label: "Coriolis" },
   { to: "/tema/vaerkart", label: "Værkart" },
   { to: "/tema/lokale-vaersystemer", label: "Lokalt" },
   { to: "/tema/skyer-nedbor-klimasoner", label: "Skyer" },
   { to: "/tema/jetstrommer", label: "Jet" },
-  { to: "/tema/coriolis", label: "Coriolis" },
   { to: "/tema/havstrommer", label: "Hav" },
   { to: "/tema/klima", label: "Klima" },
   { to: "/tema/kryosfaeren", label: "Is" },
-  { to: "/tema/numeriske-modeller", label: "Modeller" },
   { to: "/tema/paleoklima", label: "Paleo" },
   { to: "/tema/milankovitch", label: "Istider" },
   { to: "/tema/naturlige-klimapadriv", label: "Naturlig" },
+  { to: "/tema/klimaendring-menneskeskapt", label: "Menneske" },
+  { to: "/tema/numeriske-modeller", label: "Modeller" },
+  { to: "/tema/klimaforskning", label: "Forskning" },
   { to: "/tema/vaerkatastrofer", label: "Farer" },
+  { to: "/tema/klimatiltak", label: "Tiltak" },
   { to: "/tema/tilpasning", label: "Tilpasning" },
   { to: "/tema/energi-hav-luft", label: "Energi" },
   { to: "/tema/energi-regning", label: "Regning" },
-  { to: "/tema/klimaendring-menneskeskapt", label: "Menneske" },
-  { to: "/tema/klimatiltak", label: "Tiltak" },
-  { to: "/tema/klimaforskning", label: "Forskning" },
   { to: "/tema/felt-hav-luft-is", label: "Felt" },
   { to: "/poster", label: "Poster" },
 ] as const;
 
 /**
  * Geofag 2-menyen er for lang til én rad innenfor max-w-6xl.
- * Rad 1 er inngang, vær og hav. Rad 2 er klima, is, samfunn og metode.
+ * Rad 1 er inngang, fysikk, vær og hav. Rad 2 er klima, modeller, samfunn og felt.
  * Rekkefølgen er den samme som NAV_GF2.
  */
-export const NAV_GF2_ROWS = [NAV_GF2.slice(0, 13), NAV_GF2.slice(13)] as const;
+export const NAV_GF2_ROWS = [NAV_GF2.slice(0, 11), NAV_GF2.slice(11)] as const;
 
 /** Henter lenker fra NAV_GF2 i den rekkefølgen de står her. Kaster hvis en lenke ikke finnes. */
 function gf2(...to: string[]): readonly NavItem[] {
@@ -97,43 +97,51 @@ function gf2(...to: string[]): readonly NavItem[] {
 }
 
 /**
- * Mobilmenyens grupper for Geofag 2, etter tema: atmosfære, hav, kryosfære og klima.
+ * Mobilmenyens grupper for Geofag 2, etter de fem delene i fagboka.
  * Lenkenavnene er de samme som i NAV_GF2. Hver lenke står i nøyaktig én gruppe.
  * Overskriftene er bare struktur og er ikke lenker.
  */
 export const NAV_GF2_GROUPS: readonly NavGroup[] = [
   { label: "Start", items: gf2("/", "/geofag-2", "/eksamen") },
   {
-    label: "Atmosfære",
+    label: "Del 1 · Fysikk og jordsystemet",
+    items: gf2("/tema/hoytrykk-lavtrykk", "/tema/vindsystemet", "/tema/coriolis"),
+  },
+  {
+    label: "Del 2 · Vær, atmosfære og hav",
     items: gf2(
-      "/tema/coriolis",
-      "/tema/hoytrykk-lavtrykk",
-      "/tema/vindsystemet",
       "/tema/vaerkart",
       "/tema/lokale-vaersystemer",
       "/tema/skyer-nedbor-klimasoner",
       "/tema/jetstrommer",
-      "/tema/vaerkatastrofer",
+      "/tema/havstrommer",
     ),
   },
-  { label: "Hav", items: gf2("/tema/havstrommer") },
-  { label: "Kryosfære", items: gf2("/tema/kryosfaeren") },
   {
-    label: "Klima",
+    label: "Del 3 · Klima, is og fortidsklima",
     items: gf2(
       "/tema/klima",
-      "/tema/numeriske-modeller",
+      "/tema/kryosfaeren",
       "/tema/paleoklima",
       "/tema/milankovitch",
       "/tema/naturlige-klimapadriv",
       "/tema/klimaendring-menneskeskapt",
-      "/tema/klimatiltak",
-      "/tema/klimaforskning",
-      "/tema/tilpasning",
     ),
   },
-  { label: "Energi", items: gf2("/tema/energi-hav-luft", "/tema/energi-regning") },
-  { label: "Annet", items: gf2("/tema/felt-hav-luft-is", "/poster") },
+  {
+    label: "Del 4 · Modeller, naturfarer, tiltak og energi",
+    items: gf2(
+      "/tema/numeriske-modeller",
+      "/tema/klimaforskning",
+      "/tema/vaerkatastrofer",
+      "/tema/klimatiltak",
+      "/tema/tilpasning",
+      "/tema/energi-hav-luft",
+      "/tema/energi-regning",
+    ),
+  },
+  { label: "Del 5 · Feltarbeid og eksamen", items: gf2("/tema/felt-hav-luft-is") },
+  { label: "Annet", items: gf2("/poster") },
 ];
 
 /** Mobilmenyens grupper for forsiden (hub-lenker, ingen overskrifter). */
@@ -394,11 +402,23 @@ export function brandForPath(pathname: string) {
   return { title: "Geofag", sub: "Naturfarer, vær og klima" };
 }
 
+/** Inngang til kapittel 1. Egen underside under klima, ikke et av de 22 temakortene. */
+export const GF2_KAP1 = {
+  to: "/tema/klima/oversikt",
+  title: "Jordsystemet og strålingsbalansen",
+  bok: "Kap. 1 i boka",
+  image: "/images/fig-klimasystem.jpg",
+  alt: "Jorda fra verdensrommet med tynn atmosfære, hav og is",
+  blurb:
+    "Atmosfæren, havet, isen og landjorda virker sammen, drevet av solenergi. Her får du oversikten over jordsystemet og strålingsbalansen.",
+} as const;
+
 export const GF2_THEMES = [
   {
     to: "/tema/hoytrykk-lavtrykk",
     title: "Høytrykk og lavtrykk",
     kicker: "Atmosfæren",
+    bok: "Kap. 2 i boka",
     image: "/images/banner-trykk.jpg",
     alt: "Kyst i to slags vær: storm til venstre, klar himmel til høyre",
     blurb:
@@ -409,6 +429,7 @@ export const GF2_THEMES = [
     to: "/tema/vindsystemet",
     title: "Det globale vindsystemet",
     kicker: "Atmosfæren",
+    bok: "Kap. 3 i boka",
     image: "/images/tema-vind.jpg",
     alt: "Skybånd og værsystemer over Nord-Atlanteren sett fra satellitt",
     blurb:
@@ -416,9 +437,21 @@ export const GF2_THEMES = [
     status: "klar" as const,
   },
   {
+    to: "/tema/coriolis",
+    title: "Corioliseffekten",
+    kicker: "Jordrotasjon",
+    bok: "Kap. 4 i boka",
+    image: "/images/banner-coriolis.jpg",
+    alt: "Jorda med spiralformede syklonskyer",
+    blurb:
+      "Trykk setter lufta i gang. Rotasjonen dreier den. Derfor spinner lavtrykk, og vasken er et dårlig bevis.",
+    status: "klar" as const,
+  },
+  {
     to: "/tema/vaerkart",
     title: "Værkart og værutvikling",
     kicker: "Atmosfæren",
+    bok: "Kap. 5 i boka",
     image: "/images/fig-lavtrykk-hav.jpg",
     alt: "Lavtrykk over hav med spiralformede skyer — utgangspunktet for et synoptisk kart",
     blurb:
@@ -429,6 +462,7 @@ export const GF2_THEMES = [
     to: "/tema/lokale-vaersystemer",
     title: "Lokale og regionale værsystemer",
     kicker: "Atmosfæren",
+    bok: "Kap. 6 i boka",
     image: "/images/fig-polarfront.jpg",
     alt: "Polarfronten som bølge mellom kald og varm luft, med lavtrykk i bølgen",
     blurb:
@@ -439,6 +473,7 @@ export const GF2_THEMES = [
     to: "/tema/skyer-nedbor-klimasoner",
     title: "Skyer, nedbør og klimasoner",
     kicker: "Atmosfæren",
+    bok: "Kap. 5–6 i boka",
     image: "/images/fig-stigende.jpg",
     alt: "Mørke, høye skyer med nedbør under",
     blurb:
@@ -449,6 +484,7 @@ export const GF2_THEMES = [
     to: "/tema/jetstrommer",
     title: "Jetstrømmer",
     kicker: "Atmosfæren",
+    bok: "Kap. 7 i boka",
     image: "/images/fig-jet.jpg",
     alt: "Tynn, rask skyelv høyt over havet mot jordas krumning",
     blurb:
@@ -456,19 +492,10 @@ export const GF2_THEMES = [
     status: "klar" as const,
   },
   {
-    to: "/tema/coriolis",
-    title: "Corioliseffekten",
-    kicker: "Jordrotasjon",
-    image: "/images/banner-coriolis.jpg",
-    alt: "Jorda med spiralformede syklonskyer",
-    blurb:
-      "Trykk setter lufta i gang. Rotasjonen dreier den. Derfor spinner lavtrykk, og vasken er et dårlig bevis.",
-    status: "klar" as const,
-  },
-  {
     to: "/tema/havstrommer",
     title: "Havstrømmer",
     kicker: "Havet",
+    bok: "Kap. 8 i boka",
     image: "/images/tema-strommer.jpg",
     alt: "Nord-Atlanteren med fargekontrast som minner om en vestlig randstrøm",
     blurb:
@@ -479,16 +506,18 @@ export const GF2_THEMES = [
     to: "/tema/klima",
     title: "Klima",
     kicker: "Jordsystemet",
+    bok: "Kap. 9–11 i boka",
     image: "/images/banner-klima.jpg",
     alt: "Grønlands innlandsis mot mørkt polarhav",
     blurb:
-      "Kart over klimasystemet. Stråling og tilbakekobling står i oversikten. ENSO, IOD, NAO og AMOC har hver sin side.",
+      "Kart over klimasystemet, med undersider for oversikt, ENSO, NAO, IOD og AMOC. Stråling og tilbakekobling står i oversikten.",
     status: "klar" as const,
   },
   {
     to: "/tema/kryosfaeren",
     title: "Kryosfæren",
     kicker: "Is og snø",
+    bok: "Kap. 12 i boka",
     image: "/images/fig-albedo.jpg",
     alt: "Is og snø mot mørkt hav — albedoen som styrer massebalansen i år",
     blurb:
@@ -496,19 +525,10 @@ export const GF2_THEMES = [
     status: "klar" as const,
   },
   {
-    to: "/tema/numeriske-modeller",
-    title: "Numeriske modeller",
-    kicker: "Modeller",
-    image: "/images/fig-klimasystem.jpg",
-    alt: "Jorda fra verdensrommet med tynn atmosfære, hav og is — det modellene beskriver",
-    blurb:
-      "Rutenett, parameterisering, dataassimilering og ensembler, og de norske modellene MEPS, AROME-Arctic, Norkyst og NorESM.",
-    status: "klar" as const,
-  },
-  {
     to: "/tema/paleoklima",
     title: "Paleoklima",
     kicker: "Arkiv",
+    bok: "Kap. 13 i boka",
     image: "/images/fig-paleo.jpg",
     alt: "Lagdelt blå breis med bølgende bånd av gammel is",
     blurb:
@@ -519,6 +539,7 @@ export const GF2_THEMES = [
     to: "/tema/milankovitch",
     title: "Istider",
     kicker: "Istider",
+    bok: "Kap. 13 i boka",
     image: "/images/tema-milankovitch.jpg",
     alt: "Innlandsis som kalver i mørkt polarhav, med isfjell og isdekt kyst i bakgrunnen",
     blurb:
@@ -529,6 +550,7 @@ export const GF2_THEMES = [
     to: "/tema/naturlige-klimapadriv",
     title: "Naturlige klimapådriv",
     kicker: "Klima over tid",
+    bok: "Kap. 9 og 13 i boka",
     image: "/images/banner-naturlige-padriv.jpg",
     alt: "Lav sol over horisonten, et vulkanutbrudd med askesky og en brefront mot mørkt hav med isflak",
     blurb:
@@ -536,9 +558,43 @@ export const GF2_THEMES = [
     status: "klar" as const,
   },
   {
+    to: "/tema/klimaendring-menneskeskapt",
+    title: "Klimaendring og mennesket",
+    kicker: "Menneskeskapt klimapåvirkning",
+    bok: "Kap. 9 i boka",
+    image: "/images/fig-drivhus.jpg",
+    alt: "Jordas kant sett fra bane, med lys fra byer på nattsiden",
+    blurb:
+      "Karbonkretsløpet, drivhusgasser og GWP, utslipp, karbonbudsjett, SSP-scenarier, Parisavtalen og norske utslipp.",
+    status: "klar" as const,
+  },
+  {
+    to: "/tema/numeriske-modeller",
+    title: "Numeriske modeller",
+    kicker: "Modeller",
+    bok: "Kap. 14 i boka",
+    image: "/images/fig-klimasystem.jpg",
+    alt: "Jorda fra verdensrommet med tynn atmosfære, hav og is — det modellene beskriver",
+    blurb:
+      "Rutenett, parameterisering, dataassimilering og ensembler, og de norske modellene MEPS, AROME-Arctic, Norkyst og NorESM.",
+    status: "klar" as const,
+  },
+  {
+    to: "/tema/klimaforskning",
+    title: "Hvordan vet vi det? Klimaforskning",
+    kicker: "Observasjoner og IPCC",
+    bok: "Kap. 9 og 14 i boka",
+    image: "/images/banner-klima.jpg",
+    alt: "Iskant ved en stor isbre mot åpent polarhav",
+    blurb:
+      "IPCC og usikkerhetsspråk, målinger fra stasjoner, Argo, satellitter og droner, proxyer og fingeravtrykk.",
+    status: "klar" as const,
+  },
+  {
     to: "/tema/vaerkatastrofer",
     title: "Værkatastrofer",
     kicker: "Naturfarer",
+    bok: "Kap. 15 i boka",
     image: "/images/tema-katastrofer.jpg",
     alt: "En atlantisk orkan sett fra verdensrommet, med tydelig øye",
     blurb:
@@ -546,9 +602,21 @@ export const GF2_THEMES = [
     status: "klar" as const,
   },
   {
+    to: "/tema/klimatiltak",
+    title: "Klimatiltak",
+    kicker: "Redusere utslipp",
+    bok: "Kap. 16 i boka",
+    image: "/images/banner-vind.jpg",
+    alt: "Jordas atmosfære med skyer og den tynne blå kanten mot rommet",
+    blurb:
+      "Hva som må kuttes, tiltak i energi, arealbruk og etterspørsel, virkemidler, rettferdighet, CCS og CDR.",
+    status: "klar" as const,
+  },
+  {
     to: "/tema/tilpasning",
     title: "Konsekvenser og tilpasning",
     kicker: "Samfunn",
+    bok: "Kap. 16 i boka",
     image: "/images/fig-stormflo.jpg",
     alt: "Stormflo mot kai og bebyggelse — der fysikk blir skade",
     blurb:
@@ -559,6 +627,7 @@ export const GF2_THEMES = [
     to: "/tema/energi-hav-luft",
     title: "Energi fra hav og atmosfære",
     kicker: "Ressurser",
+    bok: "Kap. 17 i boka",
     image: "/images/fig-passat.jpg",
     alt: "Passatskyer over hav — vinden som energikilde, før den blir kilowatt",
     blurb:
@@ -568,47 +637,19 @@ export const GF2_THEMES = [
   {
     to: "/tema/energi-regning",
     title: "Å regne med energi",
-    kicker: "Ressurser",
+    kicker: "Regneverktøy",
+    bok: "Kap. 17 i boka",
     image: "/images/fig-innstraling.jpg",
     alt: "Jorda sett fra verdensrommet med sollys inn fra siden — energien alle ressursene bygger på",
     blurb:
-      "Fra joule til terawattime, fra effekt til årsproduksjon. Regn brukstid og kapasitetsfaktor for Fosen Vind og Furuseth, og se hvordan kraftmarkedet og prisområdene virker.",
-    status: "klar" as const,
-  },
-  {
-    to: "/tema/klimaendring-menneskeskapt",
-    title: "Klimaendring og mennesket",
-    kicker: "Menneskeskapt klimapåvirkning",
-    image: "/images/fig-drivhus.jpg",
-    alt: "Jordas kant sett fra bane, med lys fra byer på nattsiden",
-    blurb:
-      "Karbonkretsløpet, drivhusgasser og GWP, utslipp, karbonbudsjett, SSP-scenarier, Parisavtalen og norske utslipp.",
-    status: "klar" as const,
-  },
-  {
-    to: "/tema/klimatiltak",
-    title: "Klimatiltak",
-    kicker: "Redusere utslipp",
-    image: "/images/banner-vind.jpg",
-    alt: "Jordas atmosfære med skyer og den tynne blå kanten mot rommet",
-    blurb:
-      "Hva som må kuttes, tiltak i energi, arealbruk og etterspørsel, virkemidler, rettferdighet, CCS og CDR.",
-    status: "klar" as const,
-  },
-  {
-    to: "/tema/klimaforskning",
-    title: "Hvordan vet vi det? Klimaforskning",
-    kicker: "Observasjoner og IPCC",
-    image: "/images/banner-klima.jpg",
-    alt: "Iskant ved en stor isbre mot åpent polarhav",
-    blurb:
-      "IPCC og usikkerhetsspråk, målinger fra stasjoner, Argo, satellitter og droner, proxyer og fingeravtrykk.",
+      "Regneverktøy og regneeksempler til energi. Fra joule til terawattime, fra effekt til årsproduksjon. Regn brukstid og kapasitetsfaktor for Fosen Vind og Furuseth, og se hvordan kraftmarkedet og prisområdene virker.",
     status: "klar" as const,
   },
   {
     to: "/tema/felt-hav-luft-is",
     title: "Feltarbeid i hav, luft og is",
     kicker: "Metode",
+    bok: "Kap. 18 i boka",
     image: "/images/fig-hoytrykk-fjell.jpg",
     alt: "Norsk fjell under klarvær — felt i luft og is, ikke bergartssnitt",
     blurb:
@@ -616,6 +657,66 @@ export const GF2_THEMES = [
     status: "klar" as const,
   },
 ] as const;
+
+export const GF2_DELER = [
+  {
+    id: "del-1",
+    tittel: "Del 1 · Fysikk og jordsystemet",
+    ingress: "Trykk, vind og jordrotasjon. Kapittel 1 står som inngang over temakortene.",
+    temaer: ["/tema/hoytrykk-lavtrykk", "/tema/vindsystemet", "/tema/coriolis"],
+  },
+  {
+    id: "del-2",
+    tittel: "Del 2 · Vær, atmosfære og hav",
+    ingress: "Værkart, lokale værsystemer, skyer, jetstrømmer og havstrømmer.",
+    temaer: [
+      "/tema/vaerkart",
+      "/tema/lokale-vaersystemer",
+      "/tema/skyer-nedbor-klimasoner",
+      "/tema/jetstrommer",
+      "/tema/havstrommer",
+    ],
+  },
+  {
+    id: "del-3",
+    tittel: "Del 3 · Klima, is og fortidsklima",
+    ingress: "Klimasystemet, kryosfæren, fortidsklima og menneskeskapt klimaendring.",
+    temaer: [
+      "/tema/klima",
+      "/tema/kryosfaeren",
+      "/tema/paleoklima",
+      "/tema/milankovitch",
+      "/tema/naturlige-klimapadriv",
+      "/tema/klimaendring-menneskeskapt",
+    ],
+  },
+  {
+    id: "del-4",
+    tittel: "Del 4 · Modeller, naturfarer, tiltak og energi",
+    ingress: "Modeller, forskning, værkatastrofer, tiltak, tilpasning og energi.",
+    temaer: [
+      "/tema/numeriske-modeller",
+      "/tema/klimaforskning",
+      "/tema/vaerkatastrofer",
+      "/tema/klimatiltak",
+      "/tema/tilpasning",
+      "/tema/energi-hav-luft",
+      "/tema/energi-regning",
+    ],
+  },
+  {
+    id: "del-5",
+    tittel: "Del 5 · Feltarbeid og eksamen",
+    ingress: "Feltarbeid i hav, luft og is, og veien videre til eksamen.",
+    temaer: ["/tema/felt-hav-luft-is"],
+  },
+] as const;
+
+export function gf2Tema(to: string) {
+  const tema = GF2_THEMES.find((t) => t.to === to);
+  if (!tema) throw new Error(`GF2_THEMES mangler ${to}`);
+  return tema;
+}
 
 export const THEMES = GF2_THEMES;
 
