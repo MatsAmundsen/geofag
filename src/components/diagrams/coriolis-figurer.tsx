@@ -1,7 +1,7 @@
 /**
  * Figurene i kapitlet Corioliseffekten (Geofag 2), bygget på prosess-kit (felles avspilling, tidslinje og steg).
  * Alt i figurene står i coriolis.md eller i fagsjekken til Fagredaktør Geo (fagsjekk-geo.md, 18.10.2026):
- * Store norske leksikon (u.å.-a til -e), NOAA (u.å.-a til -d), NOAA AOML (u.å.) og Stewart (2008).
+ * «Corioliskraften» (2026), Barthel og Tjernshaugen (2025), Dannevig og Harstveit (2024), Barthel (2021b), Landsea (u.å.), NOAA (u.å.-a, u.å.-c, u.å.-d) og Stewart (2008).
  * Ingen tall, stedsnavn, formler eller hPa-verdier uten dekning i teksten.
  *
  * De gamle komponentene i coriolis.tsx står urørt (CoriolisDiagram og CoriolisLatitudeDiagram brukes i eksamen).
