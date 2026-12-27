@@ -189,3 +189,12 @@ test("kapitteltekst fra ekte md-fil: widget-blokker er borte og teksten er der",
   assert.ok(!x.some((s) => s.includes("```")));
   assert.ok(x.some((s) => /magma/i.test(s)));
 });
+
+test("dybdeforklaring kommer med i søkeindeksen", () => {
+  const { x } = kapittelTekst(
+    "Hovedlag.\n\n```dybdeforklaring Skjult fagord\nHer står subsidens forklart.\n```\n",
+  );
+  assert.ok(x.some((s) => /subsidens/i.test(s)));
+  assert.ok(x.some((s) => /Skjult fagord/.test(s)));
+  assert.ok(!x.some((s) => s.includes("```")));
+});

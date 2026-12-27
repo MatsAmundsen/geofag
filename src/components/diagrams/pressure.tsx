@@ -11,7 +11,7 @@ export function AtmosphericColumnDiagram() {
   return (
     <Diagram
       title="Luftsøylen og trykkfall med høyden"
-      heading="Luftsøylen: Lufttrykk er vekten av lufta over deg"
+      heading="Figur 2.1 – Luftsøylen og trykkfall med høyden"
       caption="Lufttrykket er vekten av hele luftsøylen over et sted, helt opp til verdensrommet. Søylen og lufttrykket fortsetter over tropopausen. Ved havnivå er gjennomsnittet ca. 1013 hPa. Lufta er tettest nær bakken, fordi de nederste lagene bærer vekten av lufta over. Nær bakken faller trykket med om lag 1 hPa for hver 8. meter. I om lag 5,5 km høyde er trykket ca. 500 hPa, og halvparten av lufta i atmosfæren ligger under denne høyden."
       viewBox="-140 0 1070 540"
       wide
@@ -328,7 +328,7 @@ export function RelativePressureDiagram() {
   return (
     <Diagram
       title="Trykk er relativt: Samme verdi kan være lavtrykk eller høytrykk"
-      heading="Trykk er relativt: 1015 hPa kan være lavtrykk eller høytrykk"
+      heading="Figur 2.2 – Samme trykk kan være lavtrykk eller høytrykk"
       caption="Et lavtrykk og et høytrykk er alltid definert i forhold til områdene rundt. På kart A er et senter med 1015 hPa et lavtrykk (L), fordi det er omgitt av høyere trykk på 1025 hPa. Lufta strømmer inn, stiger, og det dannes skyer. På kart B er det samme trykket et høytrykk (H), fordi det ligger mellom lavtrykk på 995 hPa. Lufta strømmer ut, synker, og det blir ofte tørt og klart."
       viewBox="0 0 940 700"
       wide

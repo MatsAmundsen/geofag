@@ -271,12 +271,13 @@ export function AirParcelPressureModel() {
 
   return (
     <section
+      id="modell-a"
       className="modell-mork-lerret my-8 rounded-2xl border border-slate-700 bg-slate-900 p-4 text-slate-100 sm:p-6"
       style={{ fontFamily: '"Source Sans 3", "Source Sans Fallback", ui-sans-serif, system-ui, sans-serif' }}
       aria-labelledby={`${id}-overskrift`}
     >
       <h2 id={`${id}-overskrift`} className="text-2xl font-medium" style={{ fontFamily: "Fraunces, ui-serif, Georgia, serif" }}>
-        Lavtrykk, høytrykk og luftpakker
+        Figur 2.3 – Lavtrykk, høytrykk og luftpakker
       </h2>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">

@@ -1,6 +1,6 @@
-import { Suspense, type ReactNode } from "react";
+import { Suspense, useEffect, useId, useRef, type ReactNode } from "react";
 import { lazyWithReload as lazy } from "@/lib/lazy-with-reload";
-import { ScanSearch } from "lucide-react";
+import { ChevronDown, ScanSearch } from "lucide-react";
 import { lastMarkdownHeading, Markdown } from "@/components/markdown";
 import { TsunamiPlass } from "@/components/tsunami-plass";
 import { cn } from "@/lib/utils";
@@ -134,6 +134,69 @@ function ReservertRamme({ id, children }: { id: string; children: ReactNode }) {
   );
 }
 
+/**
+ * Sammenleggbar dybdeforklaring fra markdown-gjerdet ```dybdeforklaring.
+ * Lukket som standard. Åpnes med klikk, tastatur, søketreff og utskrift.
+ */
+function Dybdeforklaring({
+  tittel,
+  children,
+  scrollTables,
+  wrapTables,
+  wordTables,
+}: {
+  tittel: string;
+  children: string;
+  scrollTables?: boolean;
+  wrapTables?: boolean;
+  wordTables?: boolean;
+}) {
+  const reactId = useId();
+  const panelId = `dybde-panel-${reactId}`;
+  const ref = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const apneForPrint = () => {
+      el.dataset.varApen = el.open ? "1" : "0";
+      el.open = true;
+    };
+    const lukkEtterPrint = () => {
+      if (el.dataset.varApen === "1") return;
+      el.open = false;
+    };
+    window.addEventListener("beforeprint", apneForPrint);
+    window.addEventListener("afterprint", lukkEtterPrint);
+    return () => {
+      window.removeEventListener("beforeprint", apneForPrint);
+      window.removeEventListener("afterprint", lukkEtterPrint);
+    };
+  }, []);
+
+  return (
+    <details ref={ref} className="dybdeforklaring">
+      <summary className="dybdeforklaring__summary" aria-controls={panelId}>
+        <span className="dybdeforklaring__tekst">
+          <span className="dybdeforklaring__etikett">Dybdeforklaring</span>
+          {tittel ? <span className="dybdeforklaring__tittel">{tittel}</span> : null}
+        </span>
+        <ChevronDown aria-hidden="true" className="dybdeforklaring__chevron" />
+      </summary>
+      <div className="dybdeforklaring__innhold" id={panelId}>
+        <Markdown
+          scrollTables={scrollTables}
+          wrapTables={wrapTables}
+          wordTables={wordTables}
+          searchable
+        >
+          {children}
+        </Markdown>
+      </div>
+    </details>
+  );
+}
+
 /** Innblikk-boks (Geografi): samme grønne familie som callout-ene, egen etikett og ikon. */
 function InnblikkBoks({
   nr,
@@ -206,6 +269,19 @@ export function PosterBody({
               <PosterWidget id={part.id} />
             </Suspense>
           </ReservertRamme>
+        );
+      }
+      if (part.type === "dybde") {
+        return (
+          <Dybdeforklaring
+            key={`${prefix}d-${index}`}
+            tittel={part.tittel}
+            scrollTables={scrollTables}
+            wrapTables={wrapTables}
+            wordTables={wordTables}
+          >
+            {part.value}
+          </Dybdeforklaring>
         );
       }
       const captionFallback = runningHeading;

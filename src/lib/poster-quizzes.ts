@@ -165,7 +165,7 @@ export const QUIZ_SJEKK_HOYTRYKK_2: QuizQuestion[] = [
       "Fordi sola varmer skyene",
     ],
     answer: 0,
-    explain: "Når vanndamp kondenserer, frigjøres latent varme. Da faller temperaturen bare om lag 0,5 °C per 100 m.",
+    explain: "Når vanndamp kondenserer, frigjøres latent varme. Da faller temperaturen langsommere. Modell A bruker 0,6 °C per 100 m.",
   },
 ];
 
@@ -3016,7 +3016,7 @@ export const QUIZ_VINDSYSTEMET: QuizQuestion[] = [
     ],
     answer: 1,
     explain:
-      "Hadley foreslo én celle i 1735. Rotasjonen gjør at den øvre strømmen blir vestavind, lufta synker nær 30°, og vi får tre celler (NOAA).",
+      "Hadley foreslo én celle i 1735. Rotasjonen gjør at den øvre strømmen blir vestavind, lufta synker nær 30°, og vi får tre celler (NOAA, u.å.-a).",
   },
   {
     prompt: "Hva kjennetegner den intertropiske konvergenssonen?",
@@ -3060,7 +3060,7 @@ export const QUIZ_VINDSYSTEMET: QuizQuestion[] = [
     ],
     answer: 1,
     explain:
-      "SNL beskriver soner med stedvis over 3000 mm innenfor vestkysten, under 300 mm øst for Breheimen, og ned mot 200 mm i Ottadalen.",
+      "Innenfor vestkysten er det soner med stedvis over 3000 mm. Øst for Breheimen faller det til dels under 300 mm, og i Ottadalen ned mot 200 mm (Dannevig & Harstveit, 2026; Store norske leksikon, 2024).",
   },
 ];
 
@@ -4960,7 +4960,7 @@ export const QUIZ_SJEKK_VINDSYSTEMET_2: QuizQuestion[] = [
 
 export const QUIZ_SJEKK_VINDSYSTEMET_3: QuizQuestion[] = [
   {
-    prompt: "Fra hvilken retning blåser passaten på den nordlige halvkule?",
+    prompt: "Fra hvilken retning blåser passaten på den nordlige halvkulen?",
     options: [
       "Nordøst",
       "Sørvest",
@@ -4973,7 +4973,7 @@ export const QUIZ_SJEKK_VINDSYSTEMET_3: QuizQuestion[] = [
     prompt: "Hvorfor flytter konvergenssonen seg gjennom året?",
     options: [
       "Fordi havstrømmene snur",
-      "Fordi den følger sola nordover og sørover",
+      "Fordi den flytter seg mot den halvkulen der oppvarmingen er sterkest",
       "Fordi jetstrømmen skyver den",
     ],
     answer: 1,

@@ -678,7 +678,9 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   InsolationDiagram: () => <InsolationDiagram />,
   InsolationItczModel: () => <InsolationItczModel />,
   TreCellerFigur: () => <TreCellerFigur />,
-  HadleyCloseupDiagram: () => <HadleyCloseupDiagram />,
+  HadleyCloseupDiagram: () => (
+    <HadleyCloseupDiagram heading="Figur 3.3 – Hadley-cellen fra ITCZ til 30°" />
+  ),
   SurfaceWindsDiagram: () => <SurfaceWindsDiagram />,
   GlobalClimateZonesDiagram: () => <GlobalClimateZonesDiagram />,
   PolarFrontNorwayDiagram: () => <PolarFrontNorwayDiagram />,
@@ -788,8 +790,8 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     <PhotoFigure
       src="/images/fig-belter-epic.jpg"
       alt="Jorda sett fra DSCOVR med Afrika i midten, Sahara, grønt belte nær ekvator, Europa og skybelter mot nord"
-      heading="Klimabeltene sett fra rommet"
-      caption="Satellittbilde fra NASAs DSCOVR/EPIC 6. juli 2015. Afrika ligger midt i bildet. Det grønne beltet nær ekvator er tropisk vegetasjon der lufta stiger. Sahara er det tørre beltet nær 30°. Lenger nord ligger Europa og skyene i vestavindsbeltet. Kilde: NASA Earth Observatory (offentlig eiendom). https://www.nasa.gov/image-article/africa-europe-from-million-miles-away/"
+      heading="Figur 3.6 – Klimabeltene sett fra rommet"
+      caption="Satellittbilde fra NASAs DSCOVR/EPIC 6. juli 2015. Afrika ligger midt i bildet. Det grønne beltet nær ekvator er tropisk vegetasjon der lufta stiger. Sahara er det tørre beltet nær 30°. Lenger nord ligger Europa og skyene i vestavindsbeltet. Kilde: NASA (2015)."
       marks={[
         { x: 36, y: 56, n: "1", text: "Tropisk vegetasjon nær ekvator", tone: "teal" },
         { x: 38, y: 38, n: "2", text: "Sahara, nedsynking nær 30°", tone: "warm" },

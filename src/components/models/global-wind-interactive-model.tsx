@@ -344,6 +344,7 @@ export function GlobalWindInteractiveModel() {
 
   return (
     <div
+      id="modell-c"
       className="gwm-rot modell-mork-lerret my-8 w-full rounded-2xl border border-slate-700 bg-slate-900 p-4 text-slate-100 sm:p-6"
       style={{ fontFamily: '"Source Sans 3", "Source Sans Fallback", ui-sans-serif, system-ui, sans-serif' }}
     >
@@ -351,7 +352,7 @@ export function GlobalWindInteractiveModel() {
 
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-2xl font-medium" style={{ fontFamily: "Fraunces, ui-serif, Georgia, serif" }}>
-          Jordas globale vinder
+          Figur 3.8 – Jordas globale vinder
         </h2>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Velg visning">
           {([["bakke", "Vinder ved bakken"], ["celler", "Trecellemodellen"]] as const).map(([verdi, tekst]) => (
@@ -741,7 +742,7 @@ export function GlobalWindInteractiveModel() {
           <p className="mt-3 rounded-xl border border-slate-700 bg-slate-950 p-3">
             En celle er en sluttet sirkulasjon av luft i troposfæren, det nederste laget i atmosfæren. Lufta som stiger ved
             60°, er varmere enn polarlufta den møter, selv om den er kjøligere enn lufta ved ekvator. Ferrel-cellen drives
-            indirekte av Hadley-cellen og polarcellen.
+            av vandrende lavtrykk og høytrykk, og den drives indirekte av nabocellene.
           </p>
         </>
       )}

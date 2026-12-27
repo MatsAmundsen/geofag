@@ -7,7 +7,7 @@ import {
 import { delISetninger, markdownTilBlokker } from "./markdown-tekst.ts";
 
 /** Øk når formatet eller tekstuttrekket endres, så gamle indekser i cachen ikke brukes. */
-export const SOK_INDEKS_FORMAT = 1;
+export const SOK_INDEKS_FORMAT = 2;
 
 export type SokKapittel = {
   /** slug */
@@ -75,15 +75,24 @@ export function kapittelTekst(bodyMarkdown: string): { x: string[]; o: number[] 
   const parts = parsePosterMarkdown(injectPosterWidgets(content));
   const x: string[] = [];
   const o: number[] = [];
-  for (const part of parts) {
-    if (part.type !== "markdown") continue;
-    for (const blokk of markdownTilBlokker(part.value)) {
+  const taMed = (markdown: string) => {
+    for (const blokk of markdownTilBlokker(markdown)) {
       if (blokk.overskrift) {
         o.push(x.length);
         x.push(blokk.tekst);
       } else {
         for (const s of delISetninger(blokk.tekst)) x.push(s);
       }
+    }
+  };
+  for (const part of parts) {
+    if (part.type === "markdown") taMed(part.value);
+    if (part.type === "dybde") {
+      if (part.tittel) {
+        o.push(x.length);
+        x.push(part.tittel);
+      }
+      taMed(part.value);
     }
   }
   return { x, o };

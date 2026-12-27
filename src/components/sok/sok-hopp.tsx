@@ -161,8 +161,15 @@ export function SokHopp({ slug }: { slug?: string }) {
       if (!valgt) return false;
       const range = rangeFor(dom, valgt.start, valgt.slutt);
       if (!range) return false;
-      sentrer(range);
-      rydd = visMarkering(range, redusert);
+      const treffEl =
+        range.startContainer instanceof Element
+          ? range.startContainer
+          : range.startContainer.parentElement;
+      const dybde = treffEl?.closest("details.dybdeforklaring");
+      if (dybde instanceof HTMLDetailsElement && !dybde.open) dybde.open = true;
+      const synlig = rangeFor(samleTekst(), valgt.start, valgt.slutt) ?? range;
+      sentrer(synlig);
+      rydd = visMarkering(synlig, redusert);
       ferdig = true;
       setSynlig(null);
       const nr = treff.indexOf(valgt) + 1;
@@ -176,7 +183,7 @@ export function SokHopp({ slug }: { slug?: string }) {
         /* eldre nettlesere */
       }
       // Gi tastaturbrukere fokus på avsnittet, uten å scrolle på nytt.
-      const blokk = (range.startContainer.parentElement?.closest(
+      const blokk = (synlig.startContainer.parentElement?.closest(
         "p, li, h1, h2, h3, h4, h5, h6, td, th, blockquote",
       ) ?? null) as HTMLElement | null;
       if (blokk) {
@@ -191,9 +198,9 @@ export function SokHopp({ slug }: { slug?: string }) {
         sjekkTimers.push(
           window.setTimeout(() => {
             if (avbrutt || brukerHarScrollet) return;
-            const r = range.getBoundingClientRect();
+            const r = synlig.getBoundingClientRect();
             const midt = window.innerHeight / 2;
-            if (Math.abs(r.top + r.height / 2 - midt) > window.innerHeight * 0.2) sentrer(range);
+            if (Math.abs(r.top + r.height / 2 - midt) > window.innerHeight * 0.2) sentrer(synlig);
           }, ms),
         );
       }

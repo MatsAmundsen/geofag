@@ -38,6 +38,33 @@ describe("parsePosterMarkdown", () => {
     const parts = parsePosterMarkdown("Bare tekst");
     assert.deepEqual(parts, [{ type: "markdown", value: "Bare tekst" }]);
   });
+
+  it("parses a dybdeforklaring fence with the title after the language key", () => {
+    const parts = parsePosterMarkdown(
+      "Før\n\n```dybdeforklaring Tetthet og trykkfall\nLufta er tettest nederst.\n\n- punkt\n```\n\nEtter",
+    );
+    assert.deepEqual(
+      parts.map((part) => part.type),
+      ["markdown", "dybde", "markdown"],
+    );
+    assert.equal(parts[1]?.type === "dybde" ? parts[1].tittel : "", "Tetthet og trykkfall");
+    assert.equal(parts[1]?.type === "dybde" ? parts[1].value.includes("- punkt") : false, true);
+  });
+
+  it("takes the title from the first line when the fence has no title", () => {
+    const parts = parsePosterMarkdown("```dybdeforklaring\nKretsløpet\nLufta synker i høytrykket.\n```");
+    assert.equal(parts[0]?.type, "dybde");
+    assert.equal(parts[0]?.type === "dybde" ? parts[0].tittel : "", "Kretsløpet");
+    assert.equal(parts[0]?.type === "dybde" ? parts[0].value : "", "Lufta synker i høytrykket.");
+  });
+
+  it("shows an unclosed dybdeforklaring as ordinary text", () => {
+    const parts = parsePosterMarkdown("```dybdeforklaring Uten slutt\nInnholdet blir stående.");
+    assert.equal(parts.length, 1);
+    assert.equal(parts[0]?.type, "markdown");
+    assert.equal(parts[0]?.type === "markdown" ? parts[0].value.includes("```") : true, false);
+    assert.equal(parts[0]?.type === "markdown" ? parts[0].value.includes("Innholdet blir stående.") : false, true);
+  });
 });
 
 describe("injectPosterWidgets", () => {
@@ -118,22 +145,25 @@ describe("injectPosterWidgets", () => {
       "AtmosphericColumn",
       "RelativePressure",
       "AirParcelPressureModel",
-      "MettetForklaring",
     ]) {
       assert.equal(ids.has(id), true, `hoytrykk missing ${id}`);
       assert.equal((injected.match(new RegExp(id, "g")) ?? []).length, 1, id);
     }
+    assert.equal(ids.has("MettetForklaring"), false);
     assert.equal(ids.has("QuizVulkaner"), false);
     assert.equal(hoytrykk.includes("10 tonn"), false);
     assert.equal(hoytrykk.includes("fuktadiabatisk"), false);
     assert.equal(hoytrykk.includes("Det ser vi nærmere på nedenfor"), false);
     assert.equal(hoytrykk.includes("Hva betyr «mettet»?"), false);
-    assert.equal(hoytrykk.includes("**Mettet luft:**"), true);
-    assert.equal(hoytrykk.includes("**Duggpunkt:**"), true);
+    assert.equal(hoytrykk.includes("mettet"), true);
+    assert.equal(hoytrykk.includes("duggpunkt"), true);
+    assert.equal(hoytrykk.includes("```dybdeforklaring"), true);
+    assert.equal(hoytrykk.includes("Prøv i modellen"), true);
     assert.equal(hoytrykk.includes("## Hva er høytrykk og lavtrykk?"), true);
     assert.equal(hoytrykk.includes("LowPressureCrossSection"), false);
     assert.equal(hoytrykk.includes("HighPressureCrossSection"), false);
     assert.equal(hoytrykk.includes("<"), false);
+    assert.equal(hoytrykk.includes("!"), false);
   });
 
   it("keeps the vindsystemet poster on the template", () => {
@@ -142,12 +172,9 @@ describe("injectPosterWidgets", () => {
     const injected = injectPosterWidgets(md);
     const ids = listedWidgetIds(injected);
     for (const id of [
-      "StralingsbalanseForklaring",
       "InsolationItczModel",
-      "TermiskDirekteForklaring",
       "TreCellerFigur",
       "HadleyCloseupDiagram",
-      "SubsidensForklaring",
       "SurfaceWindsDiagram",
       "GlobalClimateZonesDiagram",
       "VindBelterFoto",
@@ -158,12 +185,17 @@ describe("injectPosterWidgets", () => {
       assert.equal(ids.has(id), true, `vindsystemet missing ${id}`);
       assert.equal((injected.match(new RegExp(id, "g")) ?? []).length, 1, id);
     }
+    assert.equal(ids.has("StralingsbalanseForklaring"), false);
+    assert.equal(ids.has("TermiskDirekteForklaring"), false);
+    assert.equal(ids.has("SubsidensForklaring"), false);
     assert.equal(md.includes("!"), false);
     assert.equal(md.includes("<"), false);
     assert.equal(md.includes("Her kan du redigere"), false);
     assert.equal(md.includes("InsolationDiagram"), false);
     assert.equal(md.includes("WindSystemModel"), false);
     assert.equal(md.includes("#itcz-og-monsun"), true);
+    assert.equal(md.includes("```dybdeforklaring"), true);
+    assert.equal(md.includes("Prøv i modellen"), true);
     assert.equal(md.includes("Kompetansemål i Geofag 2 (LK20)"), true);
     assert.equal(md.includes("## Viktige begreper"), true);
     assert.equal(md.includes("2,5 MJ"), false);
@@ -896,7 +928,7 @@ describe("chapter posters from this pull request", () => {
     assert.equal(md.includes("Her kan du redigere"), false);
     assert.equal(md.includes("65 °N"), false);
     assert.equal(md.includes("65°N"), true);
-    assert.equal(md.includes("Weichsel"), true);
+    assert.equal(md.includes("weichsel"), true);
     assert.equal(md.includes("Dagens breer er ikke kvartærtidens innlandsis."), false);
     assert.equal(md.includes("Kompetansemål i Geofag 2"), true);
     assert.equal(md.includes("## Viktige begreper"), true);

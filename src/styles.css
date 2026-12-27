@@ -1310,6 +1310,97 @@ article :is(p, li, figcaption, td, th, dd, blockquote) a:not(.no-underline):not(
   .geo-plass[data-widget="GeoFeltMikroklimaEget"] { --geo-slot: 524px; }
 }
 
+/*
+ * Dybdeforklaring (poster-body.tsx): lukket boks med markdown inni.
+ * Mørkt tema er standard. Lyst kapitteltema overstyres under.
+ */
+.dybdeforklaring {
+  --dybde-flate: color-mix(in srgb, var(--color-card) 88%, var(--color-primary) 12%);
+  --dybde-kant: color-mix(in srgb, var(--color-border) 70%, var(--color-primary) 30%);
+  --dybde-strek: var(--color-primary);
+  margin-block: 1.25rem;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid var(--dybde-kant);
+  border-left: 0.25rem solid var(--dybde-strek);
+  border-radius: 0.75rem;
+  background: var(--dybde-flate);
+  overflow-wrap: anywhere;
+}
+.dybdeforklaring__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  list-style: none;
+  color: var(--color-foreground);
+}
+.dybdeforklaring__summary::-webkit-details-marker {
+  display: none;
+}
+.dybdeforklaring__summary:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+  border-radius: 0.75rem;
+}
+.dybdeforklaring__tekst {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.dybdeforklaring__etikett {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+.dybdeforklaring__tittel {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+.dybdeforklaring__chevron {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+  color: var(--color-muted-foreground);
+  transition: transform 0.18s ease;
+}
+.dybdeforklaring[open] .dybdeforklaring__chevron {
+  transform: rotate(180deg);
+  color: var(--color-primary);
+}
+.dybdeforklaring__innhold {
+  padding: 0 1rem 1rem;
+  border-top: 1px solid var(--dybde-kant);
+}
+.dybdeforklaring__innhold > :first-child {
+  margin-top: 0.85rem;
+}
+:root:not([data-tema="mork"]):has(.kapittel-lys) .dybdeforklaring {
+  --dybde-flate: #eef6f1;
+  --dybde-kant: #9cc3ab;
+  --dybde-strek: #145a40;
+}
+@media print {
+  .dybdeforklaring,
+  .dybdeforklaring__innhold {
+    break-inside: avoid;
+  }
+  .dybdeforklaring__innhold {
+    display: block !important;
+  }
+  .dybdeforklaring__chevron {
+    display: none;
+  }
+}
+
 /* Rullbare figur- og tabellrammer (role="region" tabIndex=0) får synlig tastaturfokus. */
 [role="region"][tabindex="0"]:focus-visible {
   outline: 2px solid var(--color-ring, currentColor);
