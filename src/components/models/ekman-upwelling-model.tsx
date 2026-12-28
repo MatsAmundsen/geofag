@@ -307,7 +307,7 @@ function KystFane() {
             </>
           ) : (
             <>
-              Ekmantransporten fører vannet mot kysten. Det hoper seg opp og presses nedover. Det kan også gi stormflo. <span className={KILDE}>(Barthel, 2021a)</span>
+              Ekmantransporten fører vannet mot kysten. Det hoper seg opp og presses nedover. Havnivået ved kysten stiger litt. Sammen med lavt lufttrykk kan det gi stormflo. <span className={KILDE}>(Barthel, 2021a)</span>
             </>
           )}
         </p>
@@ -491,14 +491,14 @@ function VirvelFane() {
 
 const FANER = ["1 Ekmanspiralen", "2 Oppvelling og nedvelling", "3 Havvirvel og geostrofisk strøm"];
 
-export function EkmanUpwellingModel() {
+export function EkmanUpwellingModel({ heading }: { heading?: string } = {}) {
   const uid = useId().replace(/:/g, "");
   // fane 2 åpnes først: modellen står i oppvellingsdelen av kapitlet
   const [fane, setFane] = useState(2);
   return (
     <ModelFrame
       kicker="Interaktiv modell"
-      title="Ekmanspiral, oppvelling og havvirvel"
+      title={heading ?? "Ekmanspiral, oppvelling og havvirvel"}
       lead="Velg en fane: ekmanspiralen sett ovenfra, oppvelling og nedvelling i et snitt langs kysten, eller hvordan vannet strømmer langs hellingen rundt en havvirvel."
       stackHeader
       toolbar={<Faner labels={FANER} valgt={fane} onVelg={setFane} label="Velg fane" idPrefix={uid} panelId={`${uid}-panel`} />}

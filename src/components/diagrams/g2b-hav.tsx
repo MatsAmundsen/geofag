@@ -11,17 +11,17 @@ const BADGER = [
   { n: 1, x: 163, m: -300, t: ["Kontinentalsokkel: ytterkant", "i gjennomsnitt 130 m"] },
   { n: 2, x: 250, m: 900, t: ["Kontinentalskråning: nedre", "grense omtrent 2 000 m"] },
   { n: 3, x: 296, m: 2300, t: ["Kontinentalfot: ned til", "omtrent 4 000 m"] },
-  { n: 4, x: 385, m: 5600, t: ["Dyphavsslette: 4 000–6 000 m,", "nesten 30 % av jordoverflaten"] },
-  { n: 5, x: 478, m: 2000, t: ["Midthavsrygg: omtrent 23 % av", "jordoverflaten. Ny basaltisk", "skorpe dannes her, mens", "platene glir fra hverandre."] },
+  { n: 4, x: 385, m: 5600, t: ["Dyphavsslette: 4 000–6 000 m,", "nesten 30 prosent av jordoverflaten"] },
+  { n: 5, x: 478, m: 2000, t: ["Midthavsrygg: omtrent 23 prosent av", "jordoverflaten. Ny basaltisk", "skorpe dannes her, mens", "platene glir fra hverandre."] },
   { n: 6, x: 664, m: 8000, t: ["Dyphavsgrav: opptil omtrent", "11 000 m"] },
 ];
 
-export function FigHavbunnenProfil() {
+export function FigHavbunnenProfil({ heading }: { heading?: string } = {}) {
   return (
     <G2Figur
       title="Havbunnens landskap"
       desc="Skjematisk tverrsnitt av havbunnen fra kyst til midthavsrygg og dyphavsgrav, med dybdeskala fra 0 til 11 000 meter. Kontinentalsokkelen har ytterkant i gjennomsnitt 130 meter. Kontinentalskråningen går ned til omtrent 2 000 meter. Kontinentalfoten går ned til omtrent 4 000 meter. Dyphavssletten ligger på 4 000 til 6 000 meter og dekker nesten 30 prosent av jordoverflaten. Midthavsryggen dekker omtrent 23 prosent av jordoverflaten og er stedet der ny basaltisk skorpe dannes. Dyphavsgraven går ned til omtrent 11 000 meter. Gjennomsnittsdypet for hele havet er 3 682 meter og Challenger Deep omtrent 10 935 meter."
-      heading="Havbunnens landskap"
+      heading={heading ?? "Havbunnens landskap"}
       caption="Skjematisk tverrsnitt. Dybdeskalaen er loddrett og fast, men dybdene er forenklet, og avstandene sidelengs og formene er ikke i målestokk. Toppen av midthavsryggen er ikke tegnet i målestokk. Kilder: Store norske leksikon (u.å.-b, snl.no/havbunnen); NOAA (u.å.-d, oceanservice.noaa.gov/facts/oceandepth.html)."
       narrow={{ w: 300, h: 848 }}
       wide={{ w: 720, h: 452 }}
@@ -35,7 +35,7 @@ export function FigHavbunnenProfil() {
         const xa = bred ? 76 : 62; // venstre kant av profilen
         // Profilpunkter (bred koordinat), dyp i meter
         const pts: [number, number][] = [
-          [76, 0], [130, 0], [136, 40], [196, 130], [206, 134], [236, 1980], [248, 2000], [330, 3990], [352, 4000],
+          [76, 0], [130, 0], [136, 40], [228, 130], [238, 134], [256, 1980], [268, 2000], [330, 3990], [352, 4000],
           [372, 4900], [400, 5000], [420, 4500], [450, 3000], [478, 2600], [506, 3000], [536, 4500], [556, 5000],
           [600, 5100], [626, 5300], [646, 8000], [664, 10935], [684, 8200], [700, 5600], [716, 5500],
         ];
@@ -86,13 +86,13 @@ export function FigHavbunnenProfil() {
               <>
                 {/* tekst bred */}
                 <T x={R(76)} y={Y(0) - 36} lines="Kyst" size={14} fill={C.muted} />
-                <T x={142} y={Y(0) - 36} lines={["Kontinentalsokkel: ytterkant i", "gjennomsnitt 130 m"]} size={14} lh={18} fill={C.fg} />
+                <T x={168} y={Y(0) - 36} lines={["Kontinentalsokkel: ytterkant i", "gjennomsnitt 130 m"]} size={14} lh={18} fill={C.fg} />
                 <T x={254} y={Y(500)} lines={["Kontinentalskråning:", "nedre grense omtrent 2 000 m"].map(M)} size={14} lh={18} fill={C.fg} />
                 <T x={330} y={Y(2100)} lines={["Kontinentalfot:", "ned til omtrent", "4 000 m"].map(M)} size={14} lh={18} fill={C.fg} />
                 <T x={R(572)} y={Y(1250)} lines={["Gjennomsnittsdyp for", "hele havet: 3 682 m"].map(M)} size={14} lh={18} fill={C.white} anchor="middle" />
-                <T x={92} y={Y(6000) + 40} lines={["Dyphavsslette", "4 000–6 000 m,", "nesten 30 % av", "jordoverflaten"].map(M)} size={14} lh={18} fill={C.fg} />
+                <T x={92} y={Y(6000) + 40} lines={["Dyphavsslette", "4 000–6 000 m,", "nesten 30 prosent av", "jordoverflaten"].map(M)} size={14} lh={18} fill={C.fg} />
                 <T x={R(478)} y={Y(4600) + 24} lines={["Platene glir", "fra hverandre"]} size={14} lh={18} fill={C.warm} weight={700} anchor="middle" />
-                <T x={290} y={Y(6000) + 40} lines={["Midthavsrygg: omtrent 23 % av", "jordoverflaten. Her dannes ny", "basaltisk skorpe."]} size={14} lh={18} fill={C.fg} />
+                <T x={290} y={Y(6000) + 40} lines={["Midthavsrygg: omtrent 23 prosent av", "jordoverflaten. Her dannes ny", "basaltisk skorpe."]} size={14} lh={18} fill={C.fg} />
                 <T x={636} y={Y(8000)} lines={["Dyphavsgrav:", "opptil omtrent", "11 000 m"].map(M)} size={14} lh={18} fill={C.fg} anchor="end" />
                 <T x={R(664) - 14} y={Y(10935) - 8} lines="Challenger Deep omtrent 10 935 m" size={14} fill="#f4a6a6" anchor="end" />
               </>
@@ -148,8 +148,8 @@ export function FigHavbunnenProfil() {
 const VM = [
   { n: 1, f: G.green, navn: "Antarktisk mellomvann (AAIW)", t: "Saltholdighetsminimum, omtrent 500–1 000 m, sør for 20° N. Opphav ved overflaten nær sørspissen av Sør-Amerika, sprer seg nordover." },
   { n: 2, f: G.amber, navn: "Middelhavsvann", t: "Saltholdighetsmaksimum, omtrent 1 000 m, mellom 30° og 40° N. Ved Gibraltar 13 °C og 38,45 psu." },
-  { n: 3, f: G.violet, navn: "Labradorhavsvann", t: "Omvelting ned til 1 500–2 000 m om vinteren. Saltholdighetsminimum og mye oksygen i den subpolare havvirvelen." },
-  { n: 4, f: C.cold, navn: "Nord-Atlantisk dypvann (NADW)", t: "Saltholdighetsmaksimum, 1 500–3 000 m, sør for 20° N. Nordisk overløpsvann kommer over tersklene i Danmarkstredet, mellom Island og Færøyene og i Færøy–Shetland-renna." },
+  { n: 3, f: G.violet, navn: "Labradorhavsvann", t: "Omveltning ned til 1 500–2 000 m om vinteren. Saltholdighetsminimum og mye oksygen i den subpolare havvirvelen." },
+  { n: 4, f: C.cold, navn: "nordatlantisk dypvann (NADW)", t: "Saltholdighetsmaksimum, 1 500–3 000 m, sør for 20° N. Nordisk overløpsvann kommer over tersklene i Danmarkstredet, mellom Island og Færøyene og i Færøy–Shetland-renna." },
   { n: 5, f: "#d7e3ec", navn: "Antarktisk bunnvann (AABW)", t: "Kaldt lag med lavere saltholdighet nær bunnen. Spores til omtrent 23° N." },
 ];
 
@@ -167,12 +167,12 @@ function brytt(tekst: string, maks: number): string[] {
   return ut;
 }
 
-export function FigVannmasserAtlanterhavet() {
+export function FigVannmasserAtlanterhavet({ heading }: { heading?: string } = {}) {
   return (
     <G2Figur
       title="Vannmasser i Atlanterhavet"
-      desc="Skjematisk nord–sør-snitt av Atlanterhavet med dyp nedover. Antarktisk mellomvann ligger på omtrent 500 til 1 000 meters dyp sør for 20 grader nord og kommer fra overflaten nær sørspissen av Sør-Amerika og sprer seg nordover. Labradorhavsvann dannes ved at overflatevann synker ned i den subpolare havvirvelen om vinteren. Middelhavsvann ligger på omtrent 1 000 meter mellom 30 og 40 grader nord. Labradorhavsvann går ned til 1 500 til 2 000 meter om vinteren. Nord-Atlantisk dypvann ligger på 1 500 til 3 000 meter sør for 20 grader nord og får nordisk overløpsvann over tersklene i Danmarkstredet, mellom Island og Færøyene og i Færøy–Shetland-renna. Antarktisk bunnvann ligger nær bunnen og spores til omtrent 23 grader nord."
-      heading="Vannmasser i Atlanterhavet"
+      desc="Skjematisk nord–sør-snitt av Atlanterhavet med dyp nedover. Antarktisk mellomvann ligger på omtrent 500 til 1 000 meters dyp sør for 20 grader nord og kommer fra overflaten nær sørspissen av Sør-Amerika og sprer seg nordover. Labradorhavsvann dannes ved at overflatevann synker ned i den subpolare havvirvelen om vinteren. Middelhavsvann ligger på omtrent 1 000 meter mellom 30 og 40 grader nord. Labradorhavsvann går ned til 1 500 til 2 000 meter om vinteren. Nordatlantisk dypvann ligger på 1 500 til 3 000 meter sør for 20 grader nord og får nordisk overløpsvann over tersklene i Danmarkstredet, mellom Island og Færøyene og i Færøy–Shetland-renna. Antarktisk bunnvann ligger nær bunnen og spores til omtrent 23 grader nord."
+      heading={heading ?? "Vannmasser i Atlanterhavet"}
       caption="Skjematisk nord–sør-snitt. Bare dypene og breddegradene i teksten er tegnet, formene og lagenes tykkelse er forenklet. Kilder: Talley (2019, talleylab.ucsd.edu/ltalley/sio210/Atlantic_deep/); Sælen og Barthel (2026, snl.no/hav)."
       narrow={{ w: 300, h: 960 }}
       wide={{ w: 720, h: 690 }}
@@ -229,16 +229,16 @@ export function FigVannmasserAtlanterhavet() {
             {/* strømpiler */}
             <Flow d={`M${xs(0.2)} ${Y(750)} L${LX(19)} ${Y(750)}`} color={C.fg} marker={mk.fg} w={2} />
             <Flow d={`M${xs(0.92)} ${Y(2200)} L${xs(0.3)} ${Y(2200)}`} color={C.fg} marker={mk.fg} w={2} />
-            <Flow d={`M${xs(0.1)} ${Y(3600)} L${LX(23) - 4} ${Y(3640)}`} color={C.bg} marker={mk.fg} w={2} />
+            <Flow d={`M${xs(0.1)} ${Y(3680)} L${LX(18)} ${Y(3720)}`} color={C.bg} marker={mk.fg} w={2} />
             {/* omvelting av overflatevann ned i Labradorhavsvannet */}
             {[-1, 0, 1].map((k) => (
               <Flow key={k} d={`M${lsw[0] + k * (bred ? 18 : 9)} ${Y(0) + 14} L${lsw[0] + k * (bred ? 18 : 9)} ${Y(lsw[1]) - (bred ? 24 : 21)}`} color={C.fg} marker={mk.fg} w={1.8} />
             ))}
             {/* Gibraltar-strøm */}
-            <Flow d={`M${gib} ${Y(0) - 28} L${gib} ${Y(0) - 4}`} color={G.amber} marker={mk.amber} w={2} />
+            <Flow d={`M${gib} ${Y(0)} L${gib} ${Y(mv[1]) - (bred ? 26 : 18)}`} color={G.amber} marker={mk.amber} w={2} />
             <T x={gib} y={Y(0) - 34} lines="Gibraltar" size={14} fill={G.amber} anchor="middle" />
             {/* merker */}
-            {badge(1, LX(5), Y(400))}
+            {badge(1, LX(5), Y(750))}
             {badge(2, mv[0], Y(mv[1]))}
             {badge(3, lsw[0], Y(lsw[1]))}
             {badge(4, xs(0.55), Y(2600))}

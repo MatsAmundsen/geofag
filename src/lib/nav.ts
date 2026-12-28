@@ -402,15 +402,17 @@ export function brandForPath(pathname: string) {
   return { title: "Geofag", sub: "Naturfarer, vær og klima" };
 }
 
-/** Inngang til kapittel 1. Egen underside under klima, ikke et av de 22 temakortene. */
+/** Klimaoversikten som kapittel 9. Egen underside under klima, ikke et av de 22 temakortene i GF2_THEMES. */
 export const GF2_KAP1 = {
   to: "/tema/klima/oversikt",
-  title: "Jordsystemet og strålingsbalansen",
-  bok: "Kap. 1 i boka",
+  title: "Klimasystemet",
+  kicker: "Jordsystemet",
+  bok: "Kap. 9 i boka",
   image: "/images/fig-klimasystem.jpg",
   alt: "Jorda fra verdensrommet med tynn atmosfære, hav og is",
   blurb:
     "Atmosfæren, havet, isen og landjorda virker sammen, drevet av solenergi. Her får du oversikten over jordsystemet og strålingsbalansen.",
+  status: "klar" as const,
 } as const;
 
 export const GF2_THEMES = [
@@ -662,7 +664,7 @@ export const GF2_DELER = [
   {
     id: "del-1",
     tittel: "Del 1 · Fysikk og jordsystemet",
-    ingress: "Trykk, vind og jordrotasjon. Kapittel 1 står som inngang over temakortene.",
+    ingress: "Trykk, vind og jordrotasjon.",
     temaer: ["/tema/hoytrykk-lavtrykk", "/tema/vindsystemet", "/tema/coriolis"],
   },
   {
@@ -682,6 +684,7 @@ export const GF2_DELER = [
     tittel: "Del 3 · Klima, is og fortidsklima",
     ingress: "Klimasystemet, kryosfæren, fortidsklima og menneskeskapt klimaendring.",
     temaer: [
+      "/tema/klima/oversikt",
       "/tema/klima",
       "/tema/kryosfaeren",
       "/tema/paleoklima",
@@ -713,6 +716,7 @@ export const GF2_DELER = [
 ] as const;
 
 export function gf2Tema(to: string) {
+  if (to === GF2_KAP1.to) return GF2_KAP1;
   const tema = GF2_THEMES.find((t) => t.to === to);
   if (!tema) throw new Error(`GF2_THEMES mangler ${to}`);
   return tema;

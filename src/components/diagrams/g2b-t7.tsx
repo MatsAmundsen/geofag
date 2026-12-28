@@ -31,17 +31,17 @@ const NRAD: Rad[] = [
   {
     id: "ned",
     navn: "Nedbør",
-    obs: [{ t: "omtrent +21 %", p: "1901 til 2024" }, { t: "omtrent +7 %", p: "1961–1990 til 1991–2020" }],
-    vt: "omtrent +11 %",
+    obs: [{ t: "omtrent +21 prosent", p: "1901 til 2024" }, { t: "omtrent +7 prosent", p: "1961–1990 til 1991–2020" }],
+    vt: "omtrent +11 prosent",
     vn: "Størst om høsten, minst om sommeren.",
   },
-  { id: "avr", navn: "Avrenning", obs: [{ t: "omtrent +5 %", p: "1961–1990 til 1991–2020" }], vt: "omtrent +10 %", vn: "" },
-  { id: "ford", navn: "Fordampning", obs: [{ t: "omtrent +10 %", p: "1961–1990 til 1991–2020" }], vt: "omtrent +20 %", vn: "" },
+  { id: "avr", navn: "Avrenning", obs: [{ t: "omtrent +5 prosent", p: "1961–1990 til 1991–2020" }], vt: "omtrent +10 prosent", vn: "" },
+  { id: "ford", navn: "Fordampning", obs: [{ t: "omtrent +10 prosent", p: "1961–1990 til 1991–2020" }], vt: "omtrent +20 prosent", vn: "" },
   {
     id: "hav",
     navn: "Havnivå",
     obs: [],
-    obsTekst: "Varierer langs kysten. 1960–2022: negativ relativ endring ved Oslofjorden og deler av Trøndelag og Nordland, positiv langs deler av Vest- og Sørlandet. Omtrent 60 % av kysten uten vesentlig endring.",
+    obsTekst: "Varierer langs kysten. 1960–2022: negativ relativ endring ved Oslofjorden og deler av Trøndelag og Nordland, positiv langs deler av Vest- og Sørlandet. Omtrent 60 prosent av kysten uten vesentlig endring.",
     vt: "omtrent 36 cm",
     vn: "relativ havnivåstigning i 2100, gjennomsnitt for Norge (SSP3-7.0)",
     ekstra: {
@@ -116,12 +116,12 @@ function norgeBlokker() {
   return { rader, h: y - 12 + 8 };
 }
 
-export function FigNorgeFramskrivninger() {
+export function FigNorgeFramskrivninger({ heading }: { heading?: string } = {}) {
   return (
     <G2Figur
       title="Norge mot 2100"
       desc="Fem paneler for fastlands-Norge med observert endring og videre endring fram mot slutten av århundret hvis utslippene fortsetter å øke. Temperatur: omtrent 1,4 grader varmere fra 1901 til 2024 og omtrent 1 grad fra 1961–1990 til 1991–2020, videre omtrent 3,4 grader. Nedbør: omtrent 21 prosent mer fra 1901 til 2024 og omtrent 7 prosent fra 1961–1990 til 1991–2020, videre omtrent 11 prosent. Avrenning: omtrent 5 prosent mer, videre omtrent 10 prosent. Fordampning: omtrent 10 prosent mer, videre omtrent 20 prosent. Havnivå: relativ havnivåstigning omtrent 36 centimeter i 2100 i gjennomsnitt for Norge (SSP3-7.0). Ved lav sannsynlighet og stor konsekvens omtrent 1 til 1,5 meter innen 2100 og opptil omtrent 4,5 til 5 meter innen 2150."
-      heading="Norge mot 2100"
+      heading={heading ?? "Norge mot 2100"}
       caption="Fastlands-Norge. Observert endring og videre endring fram mot slutten av århundret hvis utslippene fortsetter å øke. Kilde: Norsk klimaservicesenter (2025), Oppsummeringer fra Klima i Norge 2025."
       narrow={{ w: 300, h: norgeBlokker().h }}
       wide={{ w: 720, h: 678 }}

@@ -472,17 +472,18 @@ export function GyreFigur({ heading, caption }: { heading?: string; caption?: Re
             </g>
 
             <g opacity={s.kanari}>
-              <path d={SEG_KANARI} fill="none" stroke="#020617" strokeWidth={28} strokeLinecap="round" opacity={0.26} transform="translate(3,3)" />
-              <path d={SEG_KANARI} fill="none" stroke="#0ea5e9" strokeWidth={26} strokeLinecap="round" opacity={0.28} filter={`url(#${id("glow-xl")})`} />
-              <path d={SEG_KANARI} fill="none" stroke={`url(#${id("g-kanari")})`} strokeWidth={14} strokeLinecap="round" opacity={0.55} />
+              <path d={SEG_KANARI} fill="none" stroke="#020617" strokeWidth={42} strokeLinecap="round" opacity={0.18} transform="translate(3,3)" />
+              <path d={SEG_KANARI} fill="none" stroke="#0ea5e9" strokeWidth={40} strokeLinecap="round" opacity={0.16} filter={`url(#${id("glow-xl")})`} />
+              <path d={SEG_KANARI} fill="none" stroke={`url(#${id("g-kanari")})`} strokeWidth={24} strokeLinecap="round" opacity={0.32} />
               <path
                 d={SEG_KANARI}
                 fill="none"
                 stroke={`url(#${id("g-kanari")})`}
-                strokeWidth={7}
+                strokeWidth={9}
                 strokeLinecap="round"
                 markerEnd={`url(#${id("m-kanari")})`}
                 filter={`url(#${id("glow")})`}
+                opacity={0.7}
               />
               <circle cx={820} cy={550} r={5.5} fill="#0284c7" stroke="#e0f2fe" strokeWidth={1.3} />
             </g>
@@ -523,17 +524,6 @@ export function GyreFigur({ heading, caption }: { heading?: string; caption?: Re
                 <path d="M 600 400 C 585 370, 590 330, 615 310" fill="none" stroke="#99f6e4" strokeWidth={2.4} strokeLinecap="round" markerEnd={`url(#${id("m-gyre")})`} />
               </g>
               <circle cx={680} cy={360} r={18} fill="#0f2a28" stroke="#5eead4" strokeWidth={2} />
-              <text
-                x={680}
-                y={366}
-                fill="#99f6e4"
-                fontSize={18}
-                fontWeight={800}
-                textAnchor="middle"
-                fontFamily="Source Sans 3, Noto Sans, sans-serif"
-              >
-                H
-              </text>
             </g>
           </g>
         </>
