@@ -3,6 +3,7 @@ import { KvikkleireBakoverFigur, SkredKrefterFigur, SkredTyperFigur } from "@/co
 import { TermiskVindV5 } from "@/components/diagrams/termisk-vind-v5";
 import { TsunamiPlass } from "@/components/tsunami-plass";
 import { Suspense, useEffect, useState, type JSX } from "react";
+import { useRouterState } from "@tanstack/react-router";
 import { lazyWithReload as lazy } from "@/lib/lazy-with-reload";
 import {
   AdaptationExamFrameworkDiagram,
@@ -1091,7 +1092,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       </p>
     </Callout>
   ),
-    DrivkrefterDiagram: () => <OceanDriversDiagram />,
+    DrivkrefterDiagram: () => <OceanDriversDiagram heading="Figur 8.1 – Vind, rotasjon og tetthet" />,
     EkmanHavForklaring: () => (
     <Callout title="Hva betyr «ekmantransport»?">
       <p>
@@ -1101,11 +1102,55 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       </p>
     </Callout>
   ),
-    GyreDiagram: () => <GyreFigurLat />,
-    OppvellingDiagram: () => <OppvellingFigurLat />,
-    GolfDiagram: () => <GolfFigurLat />,
+    GyreDiagram: () => <GyreFigurLat heading="Figur 8.3 – Havvirvelen i Nord-Atlanteren" />,
+    OppvellingDiagram: () => <OppvellingFigurLat heading="Figur 8.4 – Oppvelling langs kysten" />,
+    GolfDiagram: () => <GolfFigurLat heading="Figur 8.7 – Golfstrømmen, tre strekninger, tre navn" />,
     NorskekystStrommer: () => <NorskekystFigurLat />,
-    TetthetDiagram: () => <DensityDiagram />,
+    TetthetDiagram: () => (
+      <BarePaHavstrommer heading="Figur 8.12 – Kaldt og salt synker, varmt og ferskt flyter">
+        {(heading) => <DensityDiagram heading={heading} />}
+      </BarePaHavstrommer>
+    ),
+    PlanktonBarentshavetFoto: () => (
+    <PhotoFigure
+      src="/images/kap8-plankton-barentshavet.jpg"
+      alt="Satellittbilde av planktonoppblomstring i Barentshavet, der det turkise vannet danner virvler og bånd nord for kysten"
+      heading="Figur 8.6 – Virvler i Barentshavet"
+      caption="Satellittbilde i ekte farger av en planktonoppblomstring i Barentshavet 3. august 2023. Det turkise vannet viser virvler og bånd. Havstrømmer er ikke smale, glatte elver, men består av mange virvler. Beskåret. Kilde: European Union, Copernicus Sentinel-3 imagery, fri bruk med kreditering."
+      fit="contain"
+      frameAspect="2000 / 1658"
+    />
+  ),
+    BergenNainJanuarFoto: () => (
+    <PhotoFigure
+      src="/images/kap8-bergen-nain-januar.png"
+      alt="Kart over Nord-Atlanteren med januarnormal 2,6 °C ved Bergen–Florida og −17,1 °C ved Nain på Labrador, 1991–2020"
+      heading="Figur 8.9 – Januar i Bergen og Nain"
+      caption="Januarnormaler 1991–2020. Ved Bergen–Florida (60,4° N) er normaltemperaturen 2,6 °C, mens den ved Nain på Labradorkysten (56,5° N) er −17,1 °C. Forskjellen er om lag 20 °C, selv om Bergen ligger nesten fire breddegrader lenger nord. Kilde: Geofag.com, CC BY 4.0, basert på månedsnormaler fra Meteorologisk institutt og Environment and Climate Change Canada. Kystlinjer fra Natural Earth, offentlig eiendom."
+      fit="contain"
+      frameAspect="2000 / 1683"
+    />
+  ),
+    HavetLagdeltFoto: () => (
+    <PhotoFigure
+      src="/images/kap8-havet-lagdelt.png"
+      alt="Temperatur, saltholdighet og tetthet mot dypet i Nord-Atlanteren ved 30° N og i Polhavet ved 84° N, med blandingslag, termoklin, haloklin og pyknoklin merket"
+      heading="Figur 8.11 – Lagdeling i havet"
+      caption="Lagdelingen i havet i to havområder. I Nord-Atlanteren ved 30° N (A) er blandingslaget om lag 20 m om sommeren, mens vind og avkjøling blander vannet ned til om lag 100 m om vinteren. Den permanente termoklinen ligger mellom om lag 400 og 1000 m, med kaldt dypvann under. Grafen til venstre viser 0–200 m, og grafen til høyre viser 200–2000 m. I Polhavet ved 84° N (B) er overflatevannet kaldt og ferskt, og en haloklin skiller det fra varmere og saltere atlanterhavsvann på om lag 200–700 m dyp. Kilde: Geofag.com, CC BY 4.0, basert på data fra World Ocean Atlas 2023 (Reagan mfl., 2024)."
+      fit="contain"
+      frameAspect="1622 / 2000"
+    />
+  ),
+    TermohalinSirkulasjonFoto: () => (
+    <PhotoFigure
+      src="/images/kap8-termohalin-sirkulasjon.png"
+      alt="Verdenskart over den termohaline sirkulasjonen, med røde varme overflatestrømmer, blå kalde dypstrømmer og områder for dypvannsdannelse, på bakgrunn av saltholdigheten i overflaten"
+      heading="Figur 8.15 – Den termohaline sirkulasjonen"
+      caption="Den globale termohaline sirkulasjonen. Varme overflatestrømmer (røde piler) går nordover i Atlanterhavet, vannet synker i områdene for dypvannsdannelse, og kalde dypstrømmer (blå stiplede piler) fører vannet tilbake. Bakgrunnen viser saltholdigheten i overflatevannet. Forenklet. Kilde: Geofag.com, CC BY 4.0, basert på Simmon og Rohde (2008), offentlig eiendom, med saltholdighet fra World Ocean Atlas 2023 (Reagan mfl., 2024) og kystlinjer fra Natural Earth, offentlig eiendom."
+      fit="contain"
+      frameAspect="1994 / 2000"
+    />
+  ),
     QuizHavstrommer: () => (
     <Quiz questions={QUIZ_HAVSTROMMER} heading={null} intro="Velg ett svar per spørsmål." />
   ),
@@ -1123,12 +1168,12 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     <PhotoFigure
       src="/images/fig-klimasystem.jpg"
       alt="Jorda fra verdensrommet med tynn atmosfære, hav, skyer og innlandsis"
-      heading="Ett system, flere etasjer"
+      heading="Figur 9.2 – Ett system, flere etasjer"
       caption="Det du ser her, er klimasystemet: luft, hav, is og land i samme bilde. Ingenting av dette virker alene."
       marks={[
-        { x: 4, y: 20, n: "1", text: "Atmosfære", tone: "teal" },
-        { x: 8, y: 52, n: "2", text: "Hav", tone: "cold" },
-        { x: 58, y: 48, n: "3", text: "Is", tone: "fg" },
+        { x: 36.4, y: 41, n: "1", text: "Atmosfære", tone: "teal", align: "right" },
+        { x: 52, y: 50, n: "2", text: "Hav", tone: "cold" },
+        { x: 47, y: 20, n: "3", text: "Is", tone: "fg" },
       ]}
       points={[
         { n: "1", label: "Tynn og rask. Flytter fukt og varme på dager." },
@@ -1139,12 +1184,12 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   ),
     StralingFotoPar: () => (
     <PhotoPair
-      heading="Samme jord, to ledd i energien"
-      caption="Venstre: Sola treffer mest ved ekvator, slik du har sett i vindsystemet. Høyre: Den tynne, glødende atmosfæren er teppet som bremser varmen på vei ut."
+      heading="Figur 9.4 – Samme jord, to ledd i energien"
+      caption="Venstre: Solen treffer mest ved ekvator, slik du har sett i vindsystemet. Høyre: Den tynne, glødende atmosfæren er teppet som bremser varmen på vei ut."
       left={{
         src: "/images/fig-innstraling.jpg",
         alt: "Jorda belyst sterkest ved ekvator",
-        title: "Inn: sola treffer ujevnt",
+        title: "Inn: solen treffer ujevnt",
         marks: [{ x: 6, y: 14, n: "1", text: "Mest inn ved ekvator", tone: "warm" }],
       }}
       right={{
@@ -1155,7 +1200,27 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       }}
     />
   ),
-    StralingDiagram: () => <EarthRadiationBudgetDiagram />,
+    StralingDiagram: () => <EarthRadiationBudgetDiagram heading="Figur 9.3 – Jordas energibudsjett" />,
+    GlobalTemperaturFoto: () => (
+    <PhotoFigure
+      src="/images/kap9-global-temperatur.png"
+      alt="Graf over global middeltemperatur 1880–2025 som avvik fra snittet for 1951–1980, med svarte årspunkter og en rød trendkurve som stiger etter 1980"
+      heading="Figur 9.1 – Global temperatur 1880–2025"
+      caption="Global middeltemperatur 1880–2025, vist som avvik fra snittet for 1951–1980, for land og hav samlet. Hvert svart punkt er ett år, og den røde kurven viser trenden. Enkeltårene svinger opp og ned, mens den langsiktige stigningen er klimaendringen. Kilde: Geofag.com, CC BY 4.0, basert på GISTEMP Team (2026) og Lenssen mfl. (2024), NASA GISS, offentlig eiendom."
+      fit="contain"
+      frameAspect="2000 / 1600"
+    />
+  ),
+    Co2OgTemperaturFoto: () => (
+    <PhotoFigure
+      src="/images/kap9-co2-og-temperatur.png"
+      alt="To grafer. Øverst CO₂ i lufta fra luftbobler i iskjerner og målinger på Mauna Loa, med 427,4 ppm i 2025. Nederst globalt temperaturavvik fra 1850–1900, med 1,60 °C i 2024"
+      heading="Figur 9.7 – CO₂ og temperatur"
+      caption="Øverst har innholdet av CO₂ i lufta steget fra rundt 280 ppm før industrialiseringen til 427,4 ppm på Mauna Loa i 2025. Nederst lå den globale temperaturen i 2024 1,60 °C over gjennomsnittet for 1850–1900. Kilde: Geofag.com, CC BY 4.0, basert på NOAA GML (2026), MacFarling Meure mfl. (2006) og Copernicus Climate Change Service (2026)."
+      fit="contain"
+      frameAspect="1687 / 2000"
+    />
+  ),
     DrivhusForklaring: () => (
     <Callout title="Hva betyr «drivhuseffekt»?">
       <p>
@@ -1176,45 +1241,29 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   ),
     AlbedoFoto: () => (
     <PhotoFigure
-      src="/images/fig-albedo.jpg"
-      alt="Arktisk iskant der hvit is møter mørkt åpent hav"
-      heading="To flater, to utfall"
-      caption="Samme sol. Hvit is sender mye tilbake. Mørkt vann tar det opp. Når iskanten trekker seg tilbake, vinner den mørke flaten. Det er en tilbakekobling, ikke det første pådrivet (NASA, 2009)."
-      marks={[
-        { x: 8, y: 16, n: "1", text: "Is kaster tilbake", tone: "fg" },
-        { x: 68, y: 38, n: "2", text: "Hav tar opp", tone: "cold", align: "right" },
-      ]}
-      points={[
-        { n: "1", label: "Høy albedo. Mye sollys reflekteres." },
-        { n: "2", label: "Lav albedo. Energien blir i havet og lufta over." },
-      ]}
+      src="/images/kap9-havis-barentshavet.jpg"
+      alt="Satellittbilde 31. mai 2022 av smeltende drivis i Barentshavet mellom Kolgujev og Novaja Semlja, med mørkt åpent hav og lys havis"
+      heading="Figur 9.5 – Smeltende havis i Barentshavet"
+      caption="Satellittbilde fra 31. mai 2022 av drivis som smelter i den sørøstlige delen av Barentshavet, mellom Kolgujev og Novaja Semlja. Den lyse havisen reflekterer mye sollys, mens det mørke, åpne havet tar opp mesteparten. Når isen smelter, tar havet opp mer solenergi. Bildet er beskåret nederst og dreid, slik at nord er omtrent opp. Kilde: NASA MODIS Land Rapid Response Team (2022), offentlig eiendom. Norske merker er lagt til av Geofag.com."
+      fit="contain"
+      frameAspect="1562 / 2000"
     />
   ),
     HavMinneFoto: () => (
     <PhotoFigure
-      src="/images/fig-amoc.jpg"
-      alt="Nord-Atlanteren med varm overflate nordover og kaldt dyp"
-      heading="Havet som klimaminne"
-      caption="Varmt nordover i lyset, kaldt sørover i mørket. Dette er tregere enn været, og derfor en del av klimaet, ikke av ukas prognose."
-      arrows={[
-        { d: "M 22 22 L 58 16", tone: "warm", width: 1.3 },
-        { d: "M 70 42 L 28 48", tone: "cold", width: 1.3 },
-      ]}
-      marks={[
-        { x: 8, y: 12, n: "1", text: "Varmt, tregt lager", tone: "warm" },
-        { x: 8, y: 50, n: "2", text: "Kaldt dyp sørover", tone: "cold" },
-      ]}
-      points={[
-        { n: "1", label: "Overflaten flytter og lagrer varme mot nord." },
-        { n: "2", label: "Dypet er returen. Ferskvann kan gjøre det vanskeligere for vannet å synke." },
-      ]}
+      src="/images/kap9-varme-i-havet.png"
+      alt="Graf over varmeinnholdet i havet fra slutten av 1950-tallet til 2020-tallet for 0–2000 m og 0–700 m, og en søyle som viser at om lag 89 prosent av den ekstra varmen gikk til havet"
+      heading="Figur 9.6 – Varmeinnholdet i havet"
+      caption="Varmeinnholdet i havet har økt kraftig siden 1950-tallet, og særlig raskt etter 1990, både i de øverste 700 meterne og ned til 2000 m. Den blå kurven gjelder 0–2000 m, og den stiplede oransje kurven gjelder 0–700 m. Verdiene er femårsmidler i zettajoule (ZJ), vist som avvik fra snittet for 1955–2006. Om lag 89 prosent av den ekstra varmen fra 1971 til 2020 havnet i havet. Kilde: Geofag.com, CC BY 4.0, basert på data fra NOAA NCEI (2026), offentlig eiendom, og fordelingen i von Schuckmann mfl. (2023), CC BY 4.0."
+      fit="contain"
+      frameAspect="1747 / 2000"
     />
   ),
     NorgeKlimaFoto: () => (
     <PhotoFigure
       src="/images/fig-norge-labrador.jpg"
       alt="Norsk kyst mot isete Labrador-landskap som kontrast"
-      heading="Samme bredde, ulikt klima"
+      heading="Figur 9.8 – Samme bredde, ulikt klima"
       caption="Norge er ikke mildt fordi vi ligger lenger sør. Vi er milde fordi luft og hav flytter varme hit (SNL, u.å.). Endres det samspillet, endres det norske klimaet."
       marks={[
         { x: 6, y: 16, n: "1", text: "Norsk kyst", tone: "teal" },
@@ -1513,11 +1562,15 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   // Coriolis (Geo N1): egen oppvellingsfigur; widgetlinja kommer i reseed-PR-en
   Oppvelling: () => <CoriolisOppvellingFigurLat heading="Figur 4.13 – Oppvelling langs en vestkyst" />,
   CoriolisModel: () => <CoriolisModel />,
-  OceanCurrentModel: () => <OceanCurrentModel />,
-  Ekman: () => <EkmanSpiralFigurLat />,
-  EkmanUpwellingModel: () => <EkmanUpwellingModel />,
-  ClimateContrast: () => <ClimateContrastDiagram />,
-  Amoc: () => <AmocDiagram />,
+  OceanCurrentModel: () => <OceanCurrentModel heading="Figur 8.13 – Dypvannsdannelse i Nord-Atlanteren" />,
+  Ekman: () => <EkmanSpiralFigurLat heading="Figur 8.2 – Ekmanspiralen, hvert lag litt mer til høyre" />,
+  EkmanUpwellingModel: () => <EkmanUpwellingModel heading="Figur 8.5 – Ekmanspiral, oppvelling og havvirvel" />,
+  ClimateContrast: () => <ClimateContrastDiagram heading="Figur 8.8 – Hvorfor Norge ikke er Labrador" />,
+  Amoc: () => (
+    <BarePaHavstrommer heading="Figur 8.14 – Varmt nordover i toppen, kaldt sørover i dypet">
+      {(heading) => <AmocDiagram heading={heading} />}
+    </BarePaHavstrommer>
+  ),
   GlacierMassBalance: () => <GlacierMassBalanceDiagram />,
   GlacierMassBalanceModel: () => <GlacierMassBalanceModel />,
   Permafrost: () => <PermafrostDiagram />,
@@ -2047,6 +2100,18 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     <Quiz questions={QUIZ_KLIMA} heading={null} intro="Velg ett svar per spørsmål." />
   ),
 };
+
+function BarePaHavstrommer({
+  heading,
+  children,
+}: {
+  heading: string;
+  children: (heading?: string) => JSX.Element;
+}) {
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const vis = path === "/tema/havstrommer" || path.startsWith("/poster/havstrommer");
+  return children(vis ? heading : undefined);
+}
 
 export function PosterWidget({ id }: { id: string }) {
   const render = POSTER_WIDGETS[id];

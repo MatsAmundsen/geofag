@@ -39,6 +39,12 @@ En mild januaruke er vær. At Vestlandet er vått, og at norskekysten på 60° N
 
 Derfor kan vi ikke «motbevise» klimaendring med én kald vinter. Og vi kan ikke «bevise» den med én varm uke. Vi trenger mønsteret.
 
+Figur 9.1 viser hvordan den globale middeltemperaturen har endret seg fra 1880 til 2025.
+
+```widget
+GlobalTemperaturFoto
+```
+
 ### Fem deler, ett system
 
 Klimasystemet er ikke bare luft. Atmosfæren, havet, isen, landoverflaten og livet bytter varme, vann og karbon. Endrer vi én del, svarer de andre.
@@ -198,6 +204,12 @@ CO₂ i lufta var i snitt 425,6 ppm (parts per million, milliondeler) globalt i 
 
 Grønlandsisen inneholder nok is til å heve havnivået globalt med ca. 7,4 meter, og den antarktiske innlandsisen ca. 58 meter (IPCC, 2021, kap. 9). Det er ikke en prognose. IPCC venter 0,28–1,01 m stigning innen 2100, sammenlignet med 1995–2014, avhengig av utslipp (IPCC, 2021).
 
+Figur 9.7 viser hvordan CO₂ i lufta og den globale temperaturen har steget.
+
+```widget
+Co2OgTemperaturFoto
+```
+
 ```widget
 SjekkOversikt5
 ```
@@ -215,14 +227,6 @@ NorgeKlimaFoto
 ### Norge mot 2100
 
 Norsk klimaservicesenter oppsummerer hva som har skjedd og hva framskrivningene viser for fastlands-Norge. Framskrivningene gjelder en framtid der utslippene av drivhusgasser fortsetter å øke (Norsk klimaservicesenter, 2025).
-
-| Størrelse | Observert | Videre endring fram mot slutten av århundret |
-| --- | --- | --- |
-| Temperatur | Økt omtrent 1,4 °C fra 1901 til 2024, og omtrent 1 °C fra 1961–1990 til 1991–2020 | Omtrent 3,4 °C. Mer i nord enn i sør, mer i øst enn i vest, mer om vinteren enn om sommeren |
-| Nedbør | Økt omtrent 21 prosent fra 1901 til 2024, og omtrent 7 prosent fra 1961–1990 til 1991–2020 | Omtrent 11 prosent. Størst om høsten, minst om sommeren |
-| Avrenning | Økt omtrent 5 prosent fra 1961–1990 til 1991–2020 | Omtrent 10 prosent |
-| Fordampning | Økt omtrent 10 prosent fra 1961–1990 til 1991–2020 | Omtrent 20 prosent |
-| Havnivå (SSP3-7.0) | Relativ endring varierer langs kysten | Relativ havnivåstigning på omtrent 36 cm i 2100 i gjennomsnitt for Norge |
 
 **Regn selv:** Norge får i gjennomsnitt omtrent 1330 mm nedbør i året. Elleve prosent av 1330 mm er omtrent 146 mm.
 

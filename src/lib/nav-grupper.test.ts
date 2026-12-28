@@ -65,8 +65,9 @@ test("GF2_THEMES og menyen følger samme faglige rekkefølge", () => {
     temaStier,
   );
   assert.deepEqual(
-    GF2_DELER.flatMap((d) => [...d.temaer]),
+    GF2_DELER.flatMap((d) => [...d.temaer]).filter((to) => to !== "/tema/klima/oversikt"),
     temaStier,
   );
+  assert.equal(GF2_DELER.find((d) => d.id === "del-3")?.temaer[0], "/tema/klima/oversikt");
   assert.equal(GF2_THEMES.length, 22);
 });

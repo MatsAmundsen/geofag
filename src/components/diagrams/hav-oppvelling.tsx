@@ -54,7 +54,7 @@ function grense(opp: number): [number, number][] {
   return pts;
 }
 
-const PLANKTON: [number, number][] = Array.from({ length: 22 }, (_, i) => [530 + ((i * 53) % 230), HAV_Y + 10 + ((i * 29) % 34)]);
+const PLANKTON: [number, number][] = Array.from({ length: 22 }, (_, i) => [530 + ((i * 53) % 230), HAV_Y + 28 + ((i * 29) % 28)]);
 
 export function OppvellingFigur({ heading, caption }: { heading?: string; caption?: React.ReactNode }) {
   const uid = useId().replace(/:/g, "");
@@ -74,8 +74,8 @@ export function OppvellingFigur({ heading, caption }: { heading?: string; captio
 
   // på smal skjerm slutter pilen inne i utsnittet
   const ekmanBane: [number, number][] = smal
-    ? [[KYST - 30, HAV_Y + 22], [600, HAV_Y + 22], [430, HAV_Y + 24]]
-    : [[KYST - 30, HAV_Y + 22], [520, HAV_Y + 22], [300, HAV_Y + 24], [150, HAV_Y + 26]];
+    ? [[KYST - 30, HAV_Y + 10], [600, HAV_Y + 10], [430, HAV_Y + 12]]
+    : [[KYST - 30, HAV_Y + 10], [520, HAV_Y + 10], [300, HAV_Y + 12], [150, HAV_Y + 14]];
   const oppBaner: [number, number][][] = [
     [[600, 520], [660, 430], [720, 300], [742, HAV_Y + 44]],
     [[520, 520], [600, 440], [680, 330], [704, HAV_Y + 50]],
@@ -110,8 +110,8 @@ export function OppvellingFigur({ heading, caption }: { heading?: string; captio
   if (s.ekman > 0.3) lab("Ekmantransport 90° til høyre for vinden: ut fra kysten", 24, HAV_Y - 18, smal ? [500, HAV_Y + 22] : [300, HAV_Y + 20], F.sjobris, "start", clamp((s.ekman - 0.3) / 0.4));
   if (s.opp > 0.3) {
     const op = clamp((s.opp - 0.3) / 0.4);
-    lab("Kaldere vann nedenfra", 420, 470, [600, 440], F.kald, "middle", op);
-    lab("omtrent 10 m per døgn", 420, 496, undefined, F.kald, "middle", op);
+    lab("Kaldere vann nedenfra", 300, 500, [560, 470], F.kald, "middle", op);
+    lab("omtrent 10 m per døgn", 300, 524, undefined, F.kald, "middle", op);
     labels[labels.length - 1].narrowHide = true;
   }
   if (s.plankton > 0.3) {

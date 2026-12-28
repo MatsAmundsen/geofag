@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { ModelFrame, ModelMarkers, ModelNote, ModelPanel } from "./model-chrome";
 
-export function OceanCurrentModel() {
+export function OceanCurrentModel({ heading }: { heading?: string } = {}) {
   const [meltPercent, setMeltPercent] = useState(0);
 
   const isFreezing = meltPercent < 30;
   const isMelting = meltPercent > 70;
   const iceScale = Math.max(0, 1 - meltPercent / 100);
-  const particleDur = isMelting ? "999s" : !isFreezing ? "20s" : "10s";
+  const particleDur = `${(10 + meltPercent * 0.28).toFixed(1)}s`;
   const meltLensOpacity = !isFreezing ? (meltPercent - 30) / 70 : 0;
 
   const status = isMelting
@@ -19,7 +19,7 @@ export function OceanCurrentModel() {
   return (
     <ModelFrame
       kicker="Interaktiv modell"
-      title="Dypvannsdannelse i Nord-Atlanteren"
+      title={heading ?? "Dypvannsdannelse i Nord-Atlanteren"}
       lead="Kald vind om vinteren avkjøler overflatevannet, så det blir tungt og synker. Smeltevann og mer nedbør kan legge et lett lokk over, så omveltningen bremser."
     >
       <ModelMarkers />
@@ -45,7 +45,7 @@ export function OceanCurrentModel() {
               aria-valuenow={meltPercent}
               aria-label="Klima ved polene, fra kraftig avkjøling til smelting"
             />
-            <div className="mt-2 flex justify-between text-xs text-muted-foreground">
+            <div className="mt-2 flex justify-between text-sm text-muted-foreground">
               <span>Kald polarvind</span>
               <span>Mildt / smelting</span>
             </div>
@@ -54,9 +54,9 @@ export function OceanCurrentModel() {
           <ModelNote title={status} tone={isFreezing ? "teal" : "warm"}>
             <p>
               {isMelting
-                ? "Ferskvannet fra smeltingen er lett og legger seg som et lokk. Vannet synker ikke like lett, og dypvannsdannelsen avtar. Det kan svekke AMOC over tid, men det er ikke en bryter som slås av på en dag (IPCC, 2021)."
+                ? "Ferskvannet fra smeltingen er lett og legger seg som et lokk. Vannet synker ikke like lett, og dypvannsdannelsen avtar. Sirkulasjonen blir svakere, men den stopper ikke. Det kan svekke AMOC over tid, men det er ikke en bryter som slås av på en dag (IPCC, 2021)."
                 : isFreezing
-                  ? "Kald polarluft avkjøler overflatevannet kraftig om vinteren. Kaldt vann er tyngre og synker. (Saltet som blir igjen når havis fryser, betyr mest rundt Antarktis.)"
+                  ? "Kald polarluft avkjøler overflatevannet kraftig om vinteren. Kaldt vann er tyngre og synker. Vinteravkjøling betyr mest for dypvannsdannelsen i Nord-Atlanteren. Salt som blir igjen når havis fryser, betyr mest rundt Antarktis."
                   : "Avkjølingen avtar, og overflatevannet blir ikke tungt nok til å synke like mye. Strømmen bremses."}
             </p>
           </ModelNote>
@@ -66,17 +66,25 @@ export function OceanCurrentModel() {
           <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-1/4 bg-gradient-to-b from-sky-900/50 to-transparent" />
 
           <div className="absolute left-6 top-4 z-10 flex flex-col items-center">
-            <p className="rounded bg-background/70 px-2 text-xs font-medium uppercase tracking-wider text-lava">
+            <p className="rounded bg-background/70 px-2 text-sm font-medium uppercase tracking-wider text-lava">
               Tropene
             </p>
           </div>
           <div className="absolute right-6 top-4 z-10 flex flex-col items-center">
-            <p className="rounded bg-background/70 px-2 text-xs font-medium uppercase tracking-wider text-primary">
+            <p className="rounded bg-background/70 px-2 text-sm font-medium uppercase tracking-wider text-primary">
               Arktis
             </p>
           </div>
 
           <svg viewBox="0 0 800 500" className="absolute inset-0 z-10 h-full w-full">
+            <defs>
+              <marker id="mdl-dyp" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                <path d="M0 0 L8 4 L0 8 z" fill="#7dd3fc" />
+              </marker>
+              <marker id="mdl-overflate" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                <path d="M0 0 L8 4 L0 8 z" fill="#ef4444" />
+              </marker>
+            </defs>
             <g opacity="0.7">
               <path
                 d="M 100,105 L 500,105"
@@ -96,7 +104,7 @@ export function OceanCurrentModel() {
                 className="model-ocean-wind"
                 style={{ animationDelay: "-0.5s" }}
               />
-              <text x="250" y="95" fill="#94a3b8" fontSize="14" fontStyle="italic">
+              <text x="250" y="92" fill="#94a3b8" fontSize="20" fontStyle="italic">
                 Vind skyver vannet
               </text>
             </g>
@@ -121,7 +129,7 @@ export function OceanCurrentModel() {
                 style={{ animationDelay: "-0.2s" }}
                 markerEnd="url(#mdl-polar)"
               />
-              <text x="630" y="70" fill="#38bdf8" fontSize="14" fontStyle="italic">
+              <text x="548" y="28" fill="#38bdf8" fontSize="20" fontStyle="italic">
                 Iskald polarvind
               </text>
             </g>
@@ -129,14 +137,14 @@ export function OceanCurrentModel() {
             <rect x="0" y="125" width="800" height="150" fill="#0ea5e9" opacity="0.3" />
             <rect x="0" y="275" width="800" height="225" fill="#1e3a8a" opacity="0.8" />
             <path d="M 0,275 Q 100,285 200,275 T 400,275 T 600,275 T 800,275" fill="none" stroke="#38bdf8" strokeWidth="3" strokeDasharray="10 5" />
-            <text x="20" y="295" fill="#7dd3fc" fontSize="14" fontStyle="italic">
+            <text x="20" y="298" fill="#7dd3fc" fontSize="20" fontStyle="italic">
               Lagdelingen (sperre for lett vann)
             </text>
 
             <g style={{ transform: `translate(650px, 105px) scale(${iceScale})` }}>
               <path d="M 0,20 L 20,0 L 120,5 L 140,25 L 0,20 Z" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" />
               <path d="M 0,20 L 140,25 L 130,45 L 10,40 Z" fill="#94a3b8" />
-              <text x="30" y="-10" fill="#e8eef2" fontSize="14" fontWeight="700">
+              <text x="30" y="-10" fill="#e8eef2" fontSize="20" fontWeight="700">
                 Havis
               </text>
             </g>
@@ -146,8 +154,13 @@ export function OceanCurrentModel() {
               <circle cx="30" cy="0" r="3" fill="#ffffff" className="model-salt" style={{ animationDelay: "0.5s" }} />
               <circle cx="50" cy="0" r="3" fill="#ffffff" className="model-salt" style={{ animationDelay: "1.0s" }} />
               <circle cx="70" cy="0" r="3" fill="#ffffff" className="model-salt" style={{ animationDelay: "1.5s" }} />
-              <text x="-60" y="40" fill="#ffffff" fontSize="12" fontStyle="italic" opacity="0.9">
-                Salt presses ut
+            </g>
+            <g style={{ display: isFreezing ? "block" : "none" }}>
+              <text x="24" y="338" fill="#ffffff" fontSize="18" fontStyle="italic" opacity="0.95">
+                Vinteravkjøling betyr mest her
+              </text>
+              <text x="24" y="360" fill="#ffffff" fontSize="17" fontStyle="italic" opacity="0.9">
+                Salt fra havis betyr mest ved Antarktis
               </text>
             </g>
 
@@ -160,7 +173,7 @@ export function OceanCurrentModel() {
               x="550"
               y="145"
               fill="#083344"
-              fontSize="14"
+              fontSize="20"
               fontWeight="700"
               style={{ opacity: meltLensOpacity, transition: "opacity 0.5s" }}
             >
@@ -168,13 +181,31 @@ export function OceanCurrentModel() {
             </text>
 
             <path
-              id="current-track"
-              d="M -50,180 L 600,180 Q 720,180 720,275 Q 720,400 600,400 L -50,400"
+              d="M -50,180 L 600,180 Q 720,180 720,275"
               fill="none"
               stroke="#ef4444"
               strokeWidth="12"
-              opacity="0.3"
+              opacity="0.35"
               strokeLinecap="round"
+              markerEnd="url(#mdl-overflate)"
+            />
+            <path
+              d="M 720,275 Q 720,400 600,400 L -50,400"
+              fill="none"
+              stroke="#38bdf8"
+              strokeWidth="12"
+              opacity="0.45"
+              strokeLinecap="round"
+              markerEnd="url(#mdl-dyp)"
+            />
+            <polygon points="280,168 300,180 280,192" fill="#fecaca" />
+            <polygon points="520,412 500,400 520,388" fill="#7dd3fc" />
+
+            <path
+              id="current-track"
+              d="M -50,180 L 600,180 Q 720,180 720,275 Q 720,400 600,400 L -50,400"
+              fill="none"
+              stroke="none"
             />
 
             <g>

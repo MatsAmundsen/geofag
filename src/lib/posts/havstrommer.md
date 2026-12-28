@@ -138,6 +138,12 @@ EkmanUpwellingModel
 
 Oppvelling skjer også i Norge. Når sterk nordavind blåser lenge langs vestkysten, føres overflatevannet ut fra kysten. Da kan nytt vann strømme inn i fjordene og fornye det oksygenfattige dypvannet der (Barthel, 2021b).
 
+Figur 8.6 viser hvordan vannet i en havstrøm danner virvler.
+
+```widget
+PlanktonBarentshavetFoto
+```
+
 ```widget
 SjekkHavstrommer3
 ```
@@ -184,6 +190,12 @@ Svaret på spørsmålet i starten av kapitlet er at havet og lufta virker sammen
 
 ```widget
 ClimateContrast
+```
+
+Figur 8.9 sammenligner januarnormalen i Bergen og i Nain på Labrador.
+
+```widget
+BergenNainJanuarFoto
 ```
 
 Havforskningsinstituttet måler temperaturen i Norskehavet langs faste snitt, blant annet fra Svinøy og Gimsøy, og har gjort det siden 1977. Atlanterhavsvannet har blitt varmere siden 1970-tallet, og 2007 var det varmeste året i Svinøy- og Gimsøysnittet. I 2025 var temperaturen i det innstrømmende atlanterhavsvannet i snitt omtrent 0,3 grader over normalen for 1991–2020 (Havforskningsinstituttet, u.å.). Langs kysten blir vannet gradvis varmere og ferskere. *Marine hetebølger* kommer også oftere enn før. Det er perioder der sjøvannet er uvanlig varmt i flere dager eller uker (Havforskningsinstituttet, 2026).
@@ -272,6 +284,12 @@ En termoklin ser ulik ut på ulike steder. I tropene er den mer eller mindre fas
 
 Under sprangsjiktet er havet kaldt og jevnt. I Atlanterhavet er vannet fra omtrent 500 meters dyp og nedover 2–4 °C (Store norske leksikon, u.å.-a). I Norskehavet er dypvannet kaldere enn −1 °C (Sælen og Barthel, 2026). Store temperaturforskjeller finnes bare i de øverste noen hundre meterne (Sælen og Barthel, 2026).
 
+Figur 8.11 viser lagdelingen i Nord-Atlanteren og i Polhavet.
+
+```widget
+HavetLagdeltFoto
+```
+
 ```widget
 SjekkHavstrommer8
 ```
@@ -294,6 +312,12 @@ Den delen av kretsløpet som går i Atlanterhavet, kalles *AMOC* (Atlantic Merid
 
 ```widget
 Amoc
+```
+
+Figur 8.15 viser hvordan overflatestrømmer og dypstrømmer henger sammen i verdenshavene.
+
+```widget
+TermohalinSirkulasjonFoto
 ```
 
 ```widget

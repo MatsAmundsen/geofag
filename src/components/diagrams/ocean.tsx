@@ -1,16 +1,16 @@
 import { FigureFrame } from "@/components/figure-frame";
 import { Arrow, C, Diagram, L } from "./svg-kit";
 
-export function OceanDriversDiagram() {
+export function OceanDriversDiagram({ heading }: { heading?: string } = {}) {
   return (
     <FigureFrame
-      heading="Vind, rotasjon og tetthet"
-      caption="Overflaten skyves av vinden og bøyes av corioliseffekten. Der havoverflaten heller, gir trykkforskjeller strøm. I dypet er det tetthet som gjelder: kaldt og salt vann synker. Tidevannet gir strømmer som skifter retning, men driver ikke de store havvirvlene."
+      heading={heading ?? "Vind, rotasjon og tetthet"}
+      caption="Overflatevannet drives av vinden og bøyes av corioliseffekten. Der havoverflaten heller, gir trykkforskjeller strøm. I dypet er det tetthet som gjelder: kaldt og salt vann synker. Tidevannet gir strømmer som skifter retning, men driver ikke de store havvirvlene."
     >
       <div className="grid gap-3 sm:grid-cols-3">
         {[
-          { n: "1", t: "Vind", d: "Passater og vestavind gir pådrag i overflaten." },
-          { n: "2", t: "Coriolis", d: "Bøyer strømmen til høyre i nord. Transporten går på tvers av vinden." },
+          { n: "1", t: "Vind", d: "Passatvind og vestavind setter overflatevannet i bevegelse." },
+          { n: "2", t: "Coriolis", d: "Bøyer strømmen til høyre på den nordlige halvkulen. Transporten går på tvers av vinden." },
           { n: "3", t: "Tetthet", d: "Temperatur og salt styrer hva som synker." },
         ].map((b) => (
           <div
@@ -226,31 +226,44 @@ export function GulfVsNacDiagram() {
   );
 }
 
-export function DensityDiagram() {
+export function DensityDiagram({ heading }: { heading?: string } = {}) {
   return (
     <Diagram
       title="Hva som gjør vann tettere"
-      heading="Kaldt og salt synker, varmt og ferskt flyter"
+      heading={heading ?? "Kaldt og salt synker, varmt og ferskt flyter"}
       caption="Tettheten øker når temperaturen synker og når saltholdigheten stiger. I Nord-Atlanteren blir overflatevannet tungt nok til å synke først og fremst fordi det blir kraftig avkjølt om vinteren. Saltet som blir igjen når havis fryser, betyr mest rundt Antarktis, der det meste av bunnvannet dannes."
       viewBox="0 0 820 300"
     >
-      {() => (
+      {(m) => (
         <>
           <rect x="80" y="60" width="260" height="180" rx="8" fill="#3a2a20" />
-          <rect x="80" y="60" width="260" height="70" fill={C.warm} opacity="0.55" />
-          <L x="210" y="102" fill={C.bg} size={15} anchor="middle" weight={600}>
+          <rect x="80" y="60" width="260" height="78" fill={C.warm} opacity="0.55" />
+          <L x="210" y="88" fill={C.bg} size={14} anchor="middle" weight={700}>
+            overflatevann
+          </L>
+          <L x="210" y="108" fill={C.bg} size={13} anchor="middle" weight={600}>
             varmt · mindre salt
           </L>
-          <L x="210" y="168" fill={C.sand} size={14} anchor="middle">
-            lav tetthet  ·  flyter
+          <L x="210" y="126" fill={C.bg} size={13} anchor="middle">
+            lav tetthet · flyter
+          </L>
+          <L x="210" y="188" fill={C.sand} size={14} anchor="middle">
+            dypvann
           </L>
           <rect x="480" y="60" width="260" height="180" rx="8" fill="#1a2c38" />
-          <rect x="480" y="150" width="260" height="90" fill={C.cold} opacity="0.45" />
-          <L x="610" y="120" fill={C.cold} size={15} anchor="middle" weight={600}>
+          <rect x="480" y="60" width="260" height="78" fill={C.cold} opacity="0.45" />
+          <L x="610" y="88" fill={C.fg} size={14} anchor="middle" weight={700}>
+            overflatevann
+          </L>
+          <L x="610" y="108" fill={C.cold} size={13} anchor="middle" weight={600}>
             kaldt · saltere
           </L>
+          <L x="610" y="126" fill={C.fg} size={13} anchor="middle">
+            høy tetthet · synker
+          </L>
+          <Arrow d="M 610 142 L 610 168" marker={m.cold} color={C.cold} width={2.6} />
           <L x="610" y="200" fill={C.fg} size={14} anchor="middle">
-            høy tetthet  ·  synker
+            dypvann
           </L>
           <L x="210" y="270" fill={C.muted} size={13} anchor="middle">
             tropisk overflate
@@ -264,12 +277,12 @@ export function DensityDiagram() {
   );
 }
 
-export function AmocDiagram({ geografi = false }: { geografi?: boolean } = {}) {
+export function AmocDiagram({ geografi = false, heading }: { geografi?: boolean; heading?: string } = {}) {
   return (
     <Diagram
       title="AMOC: omveltningen i Atlanterhavet"
-      heading={geografi ? "Figur 4.8 – Omveltning i Atlanterhavet" : "Varmt nordover i toppen, kaldt sørover i dypet"}
-      caption={geografi ? "Den atlantiske omveltningen (AMOC) knytter overflatestrømmer til returstrømmer i dypet. Avkjøling og saltholdighet påvirker vannets tetthet og dermed hvor vann synker. Skissen viser et prinsipp, ikke et kart eller en beregnet framtid. Golfstrømmen er en overflatestrøm og er ikke et annet navn på hele AMOC (Barthel, u.å.; NOAA, u.å.)." : "Den atlantiske meridionale omveltningen (AMOC) fører varmt, saltere vann nordover i overflaten. I Grønlandshavet, Irmingerhavet og Labradorhavet synker det som nordatlantisk dypvann og returnerer sørover på dypt vann. En svekket AMOC betyr mindre nordovertransport av varme. IPCC (2021): svært sannsynlig svekket i dette hundreåret, ikke brå kollaps før 2100 (middels sikkerhet)."}
+      heading={heading ?? (geografi ? "Figur 4.8 – Omveltning i Atlanterhavet" : "Varmt nordover i toppen, kaldt sørover i dypet")}
+      caption={geografi ? "Den atlantiske omveltningen (AMOC) knytter overflatestrømmer til returstrømmer i dypet. Avkjøling og saltholdighet påvirker vannets tetthet og dermed hvor vann synker. Skissen viser et prinsipp, ikke et kart eller en beregnet framtid. Golfstrømmen er en overflatestrøm og er ikke et annet navn på hele AMOC (Barthel, u.å.; NOAA, u.å.)." : "Den atlantiske omveltningssirkulasjonen (AMOC) fører varmt, saltere vann nordover i overflaten. I Grønlandshavet, Irmingerhavet og Labradorhavet synker det som nordatlantisk dypvann og strømmer sørover i dypet. En svekket AMOC betyr mindre nordovertransport av varme (IPCC, 2021)."}
       scroll={geografi}
       viewBox="0 0 840 360"
     >
@@ -290,11 +303,12 @@ export function AmocDiagram({ geografi = false }: { geografi?: boolean } = {}) {
             varm overflatestrøm nordover
           </L>
           <circle cx="730" cy="110" r="10" fill={C.cold} />
+          <Arrow d="M 730 122 L 730 218" marker={m.cold} color={C.cold} width={3.2} />
           <L x="748" y="100" fill={C.cold} size={14}>
             synker
           </L>
           <L x="748" y="118" fill={C.muted} size={12}>
-            {geografi ? "avkjøles" : "NADW"}
+            {geografi ? "avkjøles" : "nordatlantisk dypvann"}
           </L>
           <line x1="50" y1="210" x2="790" y2="210" stroke={C.dim} strokeDasharray="4 4" />
           <L x="60" y="204" fill={C.muted} size={12}>
@@ -380,10 +394,10 @@ export function UpwellingDiagram() {
   );
 }
 
-export function ClimateContrastDiagram() {
+export function ClimateContrastDiagram({ heading }: { heading?: string } = {}) {
   return (
     <FigureFrame
-      heading="Hvorfor Norge ikke er Labrador"
+      heading={heading ?? "Hvorfor Norge ikke er Labrador"}
       caption="Bergen og kysten av Labrador ligger nær 60°N. Den norske atlanterhavsstrømmen og de sørvestlige vindene gir Norge milde vintre og isfrie fjorder. På vestsiden av Atlanteren treffer samme bredde kald luft og kaldt kystvann. Havet er en del av forklaringen, men ikke hele."
     >
       <div className="grid gap-3 sm:grid-cols-2">

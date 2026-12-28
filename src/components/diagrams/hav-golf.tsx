@@ -58,17 +58,17 @@ const PATH_NA =
 const PATH_NO =
   "M 1232 92 L 1095 92 L 1072 108 L 1055 128 L 1042 155 L 1030 185 L 1022 218 L 1014 252 L 1008 288 L 1012 318 L 1022 348 L 1035 378 L 1048 405 L 1065 430 L 1088 452 L 1115 470 L 1145 488 L 1178 505 L 1208 525 L 1232 540 Z";
 
-const SEG_GOLF = "M 218 570 C 252 512, 272 452, 294 400 C 314 356, 350 340, 398 328";
-const SEG_BEND = "M 398 328 C 435 320, 470 318, 510 318";
-const SEG_NAC = "M 515 318 C 595 304, 675 286, 755 262 C 785 252, 808 244, 828 238";
+const SEG_GOLF = "M 218 570 C 252 512, 272 452, 294 400 C 308 388, 328 384, 360 382";
+const SEG_BEND = "M 360 382 C 400 380, 440 378, 490 376";
+const SEG_NAC = "M 495 376 C 575 350, 655 318, 735 286 C 775 270, 808 250, 828 238";
 const SEG_NOR = "M 830 236 C 870 210, 900 172, 918 145 C 930 128, 940 118, 950 112";
 const SEG_DIM = "M 830 242 C 872 268, 902 310, 925 358";
 
 const RIBBON = [
-  "M 215 568 C 250 510, 270 450, 292 398 C 312 355, 348 338, 400 328",
-  "M 215 568 C 250 510, 270 450, 292 398 C 312 355, 348 338, 400 328 C 435 320, 470 318, 515 318",
-  "M 215 568 C 250 510, 270 450, 292 398 C 312 355, 348 338, 400 328 C 595 304, 675 286, 755 262 C 785 252, 820 240",
-  "M 215 568 C 250 510, 270 450, 292 398 C 312 355, 348 338, 400 328 C 595 304, 675 286, 755 262 C 830 236, 900 172, 918 145 C 935 125, 945 116, 950 112",
+  "M 215 568 C 250 510, 270 450, 292 398 C 308 388, 328 384, 362 382",
+  "M 215 568 C 250 510, 270 450, 292 398 C 308 388, 328 384, 362 382 C 400 380, 440 378, 495 376",
+  "M 215 568 C 250 510, 270 450, 292 398 C 308 388, 328 384, 362 382 C 575 350, 655 318, 735 286 C 775 270, 820 246",
+  "M 215 568 C 250 510, 270 450, 292 398 C 308 388, 328 384, 362 382 C 575 350, 655 318, 735 286 C 830 236, 900 172, 918 145 C 935 125, 945 116, 950 112",
 ];
 
 const COL = {
@@ -140,8 +140,8 @@ export function GolfFigur({ heading, caption }: { heading?: string; caption?: Re
   /* Norge klar av kompass-N (covered «N»). */
   lab("Norge", 1100, 260, COL.sted, { size: 15, weight: 800, badge: [1060, 240] });
   lab("Atlanteren", 640, 530, COL.atl, { size: 16, weight: 600, badge: [640, 500] });
-  /* Norskehavet under tip/ribbon, inne i viewBox. */
-  lab("Norskehavet", 700, 130, COL.dempet, { size: 13, weight: 600, badge: [660, 115] });
+  /* Norskehavet nær pilspissen, inne i viewBox. */
+  lab("Norskehavet", 800, 150, COL.dempet, { size: 13, weight: 600, badge: [770, 138] });
 
   /* Inline-tekst kun ved høy synlighet (TreCeller HOLD ~0,92) — unngår midt-fade stroke. */
   const hold = (v: number) => clamp((v - 0.35) / 0.4);
@@ -152,7 +152,7 @@ export function GolfFigur({ heading, caption }: { heading?: string; caption?: Re
         size: 12,
         weight: 800,
         opacity: op,
-        at: [300, 540],
+        at: [230, 562],
         badge: [450, 575],
       });
     }
@@ -160,12 +160,12 @@ export function GolfFigur({ heading, caption }: { heading?: string; caption?: Re
   if (s.bend > 0.35) {
     const op = hold(s.bend);
     if (op >= 0.92) {
-      lab("bøyer av · 35–40° N", 520, 270, "#fde68a", {
+      lab("bøyer av · 35–40° N", 560, 430, "#fde68a", {
         size: 12,
         weight: 800,
         opacity: op,
-        at: [455, 305],
-        badge: [500, 245],
+        at: [420, 380],
+        badge: [540, 448],
       });
     }
   }
@@ -176,7 +176,7 @@ export function GolfFigur({ heading, caption }: { heading?: string; caption?: Re
         size: 12,
         weight: 800,
         opacity: op,
-        at: [700, 255],
+        at: [700, 300],
         badge: [640, 185],
       });
     }
@@ -185,12 +185,12 @@ export function GolfFigur({ heading, caption }: { heading?: string; caption?: Re
     const op = hold(s.nor);
     if (op >= 0.92) {
       /* Sør for NAC/nor-korridor — unngår stroke mot #a3e635/#020617. */
-      lab("Den norske atlanterhavsstrømmen", 620, 350, "#fecaca", {
+      lab("Den norske atlanterhavsstrømmen", 1040, 188, "#fecaca", {
         size: 12,
         weight: 800,
         opacity: op,
-        at: [860, 200],
-        badge: [600, 360],
+        at: [930, 148],
+        badge: [1020, 210],
       });
       /* «ender i havet» via notes+tip (Lab traff NAC-glow #a3e635 @1280). */
     }
@@ -204,9 +204,9 @@ export function GolfFigur({ heading, caption }: { heading?: string; caption?: Re
   }
 
   const hinder: Hinder[] = [
-    { p: [[tx(218), ty(570)], [tx(294), ty(400)], [tx(398), ty(328)]], b: 8, pil: true },
-    { p: [[tx(398), ty(328)], [tx(510), ty(318)]], b: 7, pil: true },
-    { p: [[tx(515), ty(318)], [tx(755), ty(262)], [tx(828), ty(238)]], b: 7, pil: true },
+    { p: [[tx(218), ty(570)], [tx(294), ty(400)], [tx(360), ty(382)]], b: 8, pil: true },
+    { p: [[tx(360), ty(382)], [tx(490), ty(376)]], b: 7, pil: true },
+    { p: [[tx(495), ty(376)], [tx(735), ty(286)], [tx(828), ty(238)]], b: 7, pil: true },
     { p: [[tx(830), ty(236)], [tx(918), ty(138)], [tx(958), ty(78)]], b: 7, pil: true },
     { punkt: [tx(218), ty(570)], r: 10 },
     { punkt: [tx(950), ty(112)], r: 10 },
@@ -469,7 +469,7 @@ export function GolfFigur({ heading, caption }: { heading?: string; caption?: Re
                 markerEnd={`url(#${id("m-golf")})`}
                 filter={`url(#${id("glow")})`}
               />
-              <circle cx={455} cy={320} r={6} fill="#fbbf24" stroke="#fff7ed" strokeWidth={1.3} />
+              <circle cx={420} cy={380} r={6} fill="#fbbf24" stroke="#fff7ed" strokeWidth={1.3} />
             </g>
 
             <g opacity={s.nac}>

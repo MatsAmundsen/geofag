@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
-import { GF2_DELER, GF2_KAP1, gf2Tema } from "@/lib/nav";
+import { GF2_DELER, gf2Tema } from "@/lib/nav";
 import { topicHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -142,35 +142,6 @@ function Geofag2() {
                   </h3>
                   <p className="mt-2 text-sm text-muted-foreground sm:text-base">{del.ingress}</p>
                 </div>
-
-                {del.id === "del-1" ? (
-                  <Link
-                    to={GF2_KAP1.to}
-                    className="mt-6 flex flex-col gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/40 sm:flex-row sm:items-center"
-                  >
-                    <img
-                      src={GF2_KAP1.image}
-                      alt={GF2_KAP1.alt}
-                      loading="lazy"
-                      decoding="async"
-                      fetchPriority="low"
-                      className="aspect-photo w-full rounded-xl object-cover sm:h-28 sm:w-40 sm:shrink-0"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <Kapittelmerke bok={GF2_KAP1.bok} />
-                      <h4 className="mt-2 font-display text-xl font-medium tracking-tight">
-                        {GF2_KAP1.title}
-                      </h4>
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                        {GF2_KAP1.blurb}
-                      </p>
-                      <span className="mt-3 inline-flex items-center gap-2 text-sm text-primary">
-                        Åpne oversikten
-                        <ArrowRight className="size-4" />
-                      </span>
-                    </div>
-                  </Link>
-                ) : null}
 
                 <ul className="mt-6 grid gap-5 sm:grid-cols-2">
                   {del.temaer.map((to) => {

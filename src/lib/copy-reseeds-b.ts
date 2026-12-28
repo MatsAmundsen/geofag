@@ -263,4 +263,8 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g2-lokale-vaersystemer-steg3-tekst-2026-12-27", slug: "lokale-vaersystemer", stale: ["[Lokale og regionale værsystemer](/tema/lokale-vaersystemer)", "Store norske leksikon, u.å.-e"] },
   // Geofag 2 kap. 7: tolags tekstmal med dybdeforklaring, «Prøv i modellen» og APA 7-kilder.
   { flag: "g2-jetstrommer-steg3-tekst-2026-12-27", slug: "jetstrommer", stale: ["[Jetstrømmer og stormbaner](/tema/jetstrommer)", "442 kilometer i timen"] },
+  // Geofag 2 kap. 8: ekte bilder og kart, figurrettelser og figurnummer.
+  { flag: "g2-havstrommer-steg1-figurer-2026-12-28", slug: "havstrommer", stale: ["fornye det oksygenfattige dypvannet der (Barthel, 2021b).\n\n```widget\nSjekkHavstrommer3"] },
+  // Geofag 2 kap. 9: ekte bilder og grafer, figurrettelser, fjernet dobbel framskrivningstabell og figurnummer.
+  { flag: "g2-oversikt-steg1-figurer-2026-12-28", slug: "oversikt", stale: ["Vi trenger mønsteret.\n\n### Fem deler, ett system", "| Størrelse | Observert |"] },
 ];
