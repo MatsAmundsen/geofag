@@ -267,4 +267,8 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g2-havstrommer-steg1-figurer-2026-12-28", slug: "havstrommer", stale: ["fornye det oksygenfattige dypvannet der (Barthel, 2021b).\n\n```widget\nSjekkHavstrommer3"] },
   // Geofag 2 kap. 9: ekte bilder og grafer, figurrettelser, fjernet dobbel framskrivningstabell og figurnummer.
   { flag: "g2-oversikt-steg1-figurer-2026-12-28", slug: "oversikt", stale: ["Vi trenger mønsteret.\n\n### Fem deler, ett system", "| Størrelse | Observert |"] },
+  // Geofag 2 kap. 8: godkjent modell for dypvannsdannelse i Nord-Atlanteren.
+  { flag: "g2-havstrommer-steg2-modell-2026-12-28", slug: "havstrommer", stale: ["\nOceanCurrentModel\n"] },
+  // Geofag 2 kap. 9: godkjent modell for jordas energibalanse, og forskjøvet figurnummer 9.6–9.10.
+  { flag: "g2-oversikt-steg2-modell-2026-12-28", slug: "oversikt", stale: ["Figur 9.7 viser hvordan CO₂ i lufta og den globale temperaturen har steget."] },
 ];

@@ -303,7 +303,7 @@ TetthetDiagram
 ```
 
 ```widget
-OceanCurrentModel
+DypvannModel
 ```
 
 Det tunge vannet sprer seg langsomt langs bunnen og kommer opp igjen andre steder. Sammen med overflatestrømmene gir det et sammenhengende kretsløp som ofte kalles det globale *transportbåndet*. Dyphavsstrømmene går mye saktere enn overflatestrømmene, bare noen få centimeter per sekund. Det kan ta omtrent 1000 år før en vannmengde har gått hele runden. Likevel er volumet stort, mer enn 100 ganger vannføringen i Amazonas (NOAA, u.å.-c).

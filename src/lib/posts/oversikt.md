@@ -125,6 +125,12 @@ Arktis har blitt varmet opp nesten fire ganger så raskt som jorda i gjennomsnit
 SjekkOversikt3
 ```
 
+I figur 9.6 kan du selv prøve hvordan ulike klimapådriv og tilbakekoblinger påvirker jordas energibalanse og temperatur.
+
+```widget
+EnergibalanseModel
+```
+
 ### Svalbard og polarområdene
 
 *Polar forsterkning* betyr at overflatetemperaturen på høye breddegrader endrer seg mer enn den globale gjennomsnittstemperaturen. Skjer det i Arktis, kalles det arktisk forsterkning (Matthews mfl., 2021). Norsk klimaservicesenter oppgir at temperaturen i Arktis har økt tre til fire ganger raskere enn globalt de siste 40–50 årene. På Svalbard økte den med 3 til 5 °C fra 1971 til 2017. Forsterkningen henger i stor grad sammen med redusert haviskonsentrasjon, som mest skyldes økt innstrømning av varmt atlanterhavsvann (Norsk klimaservicesenter, 2025).
@@ -204,7 +210,7 @@ CO₂ i lufta var i snitt 425,6 ppm (parts per million, milliondeler) globalt i 
 
 Grønlandsisen inneholder nok is til å heve havnivået globalt med ca. 7,4 meter, og den antarktiske innlandsisen ca. 58 meter (IPCC, 2021, kap. 9). Det er ikke en prognose. IPCC venter 0,28–1,01 m stigning innen 2100, sammenlignet med 1995–2014, avhengig av utslipp (IPCC, 2021).
 
-Figur 9.7 viser hvordan CO₂ i lufta og den globale temperaturen har steget.
+Figur 9.8 viser hvordan CO₂ i lufta og den globale temperaturen har steget.
 
 ```widget
 Co2OgTemperaturFoto

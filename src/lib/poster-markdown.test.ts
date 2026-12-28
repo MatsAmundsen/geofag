@@ -677,6 +677,7 @@ describe("chapter posters from this pull request", () => {
       "OppvellingDiagram",
       "GolfDiagram",
       "TetthetDiagram",
+      "DypvannModel",
       "QuizHavstrommer",
     ]) {
       assert.equal(ids.has(id), true, `havstrommer missing ${id}`);
@@ -708,6 +709,7 @@ describe("chapter posters from this pull request", () => {
       "StralingFotoPar",
       "PaadrivForklaring",
       "AlbedoFoto",
+      "EnergibalanseModel",
       "HavMinneFoto",
       "NorgeKlimaFoto",
       "SjekkOversikt1",
