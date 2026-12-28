@@ -35,6 +35,7 @@ function HavstrommerPage() {
       prev={{ to: "/tema/jetstrommer", label: "Forrige: Jetstrømmer" }}
       next={{ to: "/tema/klima", label: "Neste: Klima" }}
       kilder={HAVSTROMMER_KILDER}
+      kilderSorter={false}
       lead={CHAPTER_INGRESS["havstrommer"]}
       posterSlug="havstrommer"
       post={post}

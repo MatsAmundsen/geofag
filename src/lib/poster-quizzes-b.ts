@@ -459,12 +459,12 @@ export const QUIZ_SJEKK_HAVSTROMMER_7: QuizQuestion[] = [
   {
     prompt: "Hvor stor del av jordoverflaten er dyphavsslettene, og på hvilket dyp ligger de?",
     options: [
-      "Nesten 30 %, på 4 000–6 000 meters dyp",
-      "Omtrent 2 %, på 100–200 meters dyp",
-      "Omtrent 70 %, på 10 000 meters dyp",
+      "Nesten 30 prosent, på 4 000–6 000 meters dyp",
+      "Omtrent 2 prosent, på 100–200 meters dyp",
+      "Omtrent 70 prosent, på 10 000 meters dyp",
     ],
     answer: 0,
-    explain: "Dyphavsslettene ligger på 4 000–6 000 meters dyp og dekker nesten 30 % av jordoverflaten. Havet som helhet dekker 70,8 %.",
+    explain: "Dyphavsslettene ligger på 4 000–6 000 meters dyp og dekker nesten 30 prosent av jordoverflaten. Havet som helhet dekker 70,8 prosent.",
   },
   {
     prompt: "Hvor kommer klor og svovel i havet fra?",
@@ -484,7 +484,7 @@ export const QUIZ_SJEKK_HAVSTROMMER_7: QuizQuestion[] = [
       "35 liter salt i en kubikkmeter vann",
     ],
     answer: 0,
-    explain: "Saltholdighet er antall gram oppløst salt per kilo vann. Gjennomsnittet i havet er omtrent 35 g/kg.",
+    explain: "Saltholdighet er antall gram oppløst salt per kilo sjøvann. Gjennomsnittet i havet er omtrent 35 g/kg.",
   },
 ];
 
@@ -497,10 +497,10 @@ export const QUIZ_SJEKK_HAVSTROMMER_8: QuizQuestion[] = [
       "En havstrøm som går langs bunnen",
     ],
     answer: 1,
-    explain: "En termoklin er overgangslaget mellom varmt, blandet overflatevann og kaldere dypvann. Et sjikt med stor endring i saltholdighet kalles en halokline.",
+    explain: "En termoklin er overgangslaget mellom varmt, blandet overflatevann og kaldere dypvann. Et sjikt med stor endring i saltholdighet kalles en haloklin.",
   },
   {
-    prompt: "Hva kan gi en sesonghalokline i subpolare strøk?",
+    prompt: "Hva kan gi en sesonghaloklin i subpolare strøk?",
     options: [
       "Ferskvann fra regn, elver og issmelting",
       "Sterk oppvelling av salt dypvann",
@@ -510,7 +510,7 @@ export const QUIZ_SJEKK_HAVSTROMMER_8: QuizQuestion[] = [
     explain: "Ferskvann i overflaten gjør vannet lettere og gir et sjikt med stor saltforskjell. Sesonglagene forsvinner hver vinter.",
   },
   {
-    prompt: "Hvor tykt er det varme laget over en termoklin viktig for?",
+    prompt: "Hva er tykkelsen på det varme laget over en termoklin viktig for?",
     options: ["Orkanvarsler", "Jordskjelvvarsler", "Måling av tidevann"],
     answer: 0,
     explain: "NOAA oppgir at tykkelsen på det varme laget over en termoklin har betydning for orkanvarsler.",
@@ -536,7 +536,7 @@ export const QUIZ_SJEKK_HAVSTROMMER_9: QuizQuestion[] = [
       "En temperatur på 13 °C og 38,45 psu",
     ],
     answer: 1,
-    explain: "Antarktisk mellomvann har et saltholdighetsminimum. Saltholdighetsmaksimum på 1 500–3 000 meter er Nord-Atlantisk dypvann, og 13 °C og 38,45 psu er middelhavsvann ved Gibraltar.",
+    explain: "Antarktisk mellomvann har et saltholdighetsminimum. Saltholdighetsmaksimum på 1 500–3 000 meter er nordatlantisk dypvann, og 13 °C og 38,45 psu er middelhavsvann ved Gibraltar.",
   },
   {
     prompt: "Hva er forskjellen på AMV og AMOC?",
@@ -570,12 +570,12 @@ export const QUIZ_SJEKK_HAVSTROMMER_10: QuizQuestion[] = [
   {
     prompt: "Lebreton mfl. (2018): Hvor stor del av antall biter i flekken er mikroplast, og hvor stor del av massen?",
     options: [
-      "94 % av antall biter, men 8 % av massen",
-      "8 % av antall biter, men 94 % av massen",
+      "94 prosent av antall biter, men 8 prosent av massen",
+      "8 prosent av antall biter, men 94 prosent av massen",
       "Like mye av begge",
     ],
     answer: 0,
-    explain: "Mikroplast utgjorde 8 % av massen, men 94 % av antall biter. Over tre fjerdedeler av massen var gjenstander større enn 5 cm.",
+    explain: "Mikroplast utgjorde 8 prosent av massen, men 94 prosent av antall biter. Over tre fjerdedeler av massen var gjenstander større enn 5 cm.",
   },
 ];
 
@@ -750,7 +750,7 @@ export const QUIZ_SJEKK_OVERSIKT_8: QuizQuestion[] = [
     prompt: "Hvor mye økte temperaturen på Svalbard fra 1971 til 2017, ifølge Klima i Norge 2025?",
     options: ["0,3 til 0,5 °C", "3 til 5 °C", "13 til 15 °C"],
     answer: 1,
-    explain: "Svalbard varmet seg 3 til 5 °C fra 1971 til 2017. Det er omtrent 0,7 til 1,1 °C per tiår.",
+    explain: "Temperaturen på Svalbard økte 3 til 5 °C fra 1971 til 2017. Det er omtrent 0,7 til 1,1 °C per tiår.",
   },
   {
     prompt: "Hva henger den forsterkede oppvarmingen i Svalbardområdet i stor grad sammen med?",
@@ -773,7 +773,7 @@ export const QUIZ_SJEKK_OVERSIKT_9: QuizQuestion[] = [
   },
   {
     prompt: "Hvorfor er den relative havnivåendringen negativ rundt Oslofjorden?",
-    options: ["Havet er blitt kaldere der", "Det har kommet mindre nedbør der", "Landhevning virker mot havnivåstigningen"],
+    options: ["Havet er blitt kaldere der", "Det har kommet mindre nedbør der", "Landheving virker mot havnivåstigningen"],
     answer: 2,
     explain: "Relativt havnivå er havnivået i forhold til land. Der landet hever seg raskt, kan relativt havnivå synke.",
   },

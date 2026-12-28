@@ -462,7 +462,7 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
   ],
   Havstrommer: [
     "Havstrømmer drives av vind, trykkforskjeller, tetthetsforskjeller og tidevann. Jordrotasjonen bøyer strømmene mot høyre på den nordlige halvkulen. Vanntransport måles i sverdrup (1 Sv = 1 million m³ per sekund).",
-    "Vinden setter i gang ekmanlaget. Det er typisk noen titalls meter tykt, opptil 100–200 m ved sterk vind. Ekmantransporten går 90 grader til høyre for vinden på den nordlige halvkulen. Der strømmen er i geostrofisk balanse, går vannet langs hellingen på havoverflaten.",
+    "Vinden setter i gang ekmanlaget. Det er typisk 10–50 m tykt, og vindpåvirkningen dør ut ved om lag 100 m. Ekmantransporten går 90 grader til høyre for vinden på den nordlige halvkulen. Der strømmen er i geostrofisk balanse, går vannet langs hellingen på havoverflaten.",
     "De store havvirvlene går med klokka på den nordlige halvkulen. Strømmen på vestsiden, som Golfstrømmen, er smal og rask (vestlig intensivering).",
     "Oppvelling henter kaldt og næringsrikt vann opp når ekmantransporten fører overflatevannet bort fra kysten. Oppvellingsområdene dekker under 1 prosent av havoverflaten, men gir opptil 20 prosent av fiskefangsten i verden.",
     "Den norske atlanterhavsstrømmen, ikke Golfstrømmen, frakter varmt atlanterhavsvann langs Norge. Nærmere land går den ferskere Den norske kyststrømmen. Det milde klimaet kommer av samspillet mellom havet og vindsystemene.",
@@ -503,7 +503,7 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
     "Klimasystemet består av atmosfæren, havet, isen, landoverflaten og livet, som bytter varme, vann og karbon. Endres én del, svarer de andre.",
     "Av 340 W/m² som treffer jorda, kastes 29 prosent tilbake. Resten tas opp, og jorda sender energien ut igjen som langbølget stråling. Drivhusgassene bremser varmen på vei ut.",
     "Et pådriv, som mer karbondioksid, setter i gang en endring. En tilbakekobling, som vanndamp eller is-albedo, forsterker eller demper den. Arktis blir varmet opp mye raskere enn jorda i gjennomsnitt.",
-    "Havet har tatt opp det meste av overskuddsvarmen. ENSO, IOD, NAO og AMOC er svingninger i klimasystemet, ikke det samme som global oppvarming.",
+    "Havet har tatt opp det meste av overskuddsvarmen. ENSO, IOD og NAO er indre svingninger i klimasystemet, mens AMOC er en havsirkulasjon. Ingen av dem er det samme som global oppvarming.",
     "Jorda var 1,09 °C varmere i 2011–2020 enn i 1850–1900, og menneskelig påvirkning er årsaken. CO₂ har steget fra ca. 280 til ca. 426 ppm, og havnivået steg ca. 0,20 m fra 1901 til 2018.",
   ],
   Amoc: [

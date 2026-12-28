@@ -20,15 +20,15 @@ const FASER = [
 const STATUS = [
   medKilde(
     "På den nordlige halvkulen går overflatestrømmene i en stor sirkel med klokken.",
-    "NOAA, u.å.-b",
+    "NOAA, u.å.-a",
   ),
   medKilde(
     "Vestsiden er smal og rask: Golfstrømmen er den vestlige randstrømmen.",
-    "NOAA, u.å.-b",
+    "NOAA, u.å.-a",
   ),
   medKilde(
     "Østsiden er bred og langsom: Kanaristrømmen er den østlige randstrømmen.",
-    "NOAA, u.å.-b",
+    "NOAA, u.å.-a",
   ),
   medKilde(
     "Høyere havspeil midt i virvelen — vannet strømmer langs hellingen rundt det høye havspeilet.",

@@ -1118,7 +1118,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       src="/images/kap8-plankton-barentshavet.jpg"
       alt="Satellittbilde av planktonoppblomstring i Barentshavet, der det turkise vannet danner virvler og bånd nord for kysten"
       heading="Figur 8.6 – Virvler i Barentshavet"
-      caption="Satellittbilde i ekte farger av en planktonoppblomstring i Barentshavet 3. august 2023. Det turkise vannet viser virvler og bånd. Havstrømmer er ikke smale, glatte elver, men består av mange virvler. Beskåret. Kilde: European Union, Copernicus Sentinel-3 imagery, fri bruk med kreditering."
+      caption="Satellittbilde i ekte farger av en planktonoppblomstring i Barentshavet 3. august 2023. Det turkise vannet viser virvler og bånd. Havstrømmer er ikke smale, glatte elver, men består av mange virvler. Beskåret. Kilde: European Union (2023), Copernicus Sentinel-3 imagery, fri bruk med kreditering."
       fit="contain"
       frameAspect="2000 / 1658"
     />
@@ -1138,7 +1138,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       src="/images/kap8-havet-lagdelt.png"
       alt="Temperatur, saltholdighet og tetthet mot dypet i Nord-Atlanteren ved 30° N og i Polhavet ved 84° N, med blandingslag, termoklin, haloklin og pyknoklin merket"
       heading="Figur 8.11 – Lagdeling i havet"
-      caption="Lagdelingen i havet i to havområder. I Nord-Atlanteren ved 30° N (A) er blandingslaget om lag 20 m om sommeren, mens vind og avkjøling blander vannet ned til om lag 100 m om vinteren. Den permanente termoklinen ligger mellom om lag 400 og 1000 m, med kaldt dypvann under. Grafen til venstre viser 0–200 m, og grafen til høyre viser 200–2000 m. I Polhavet ved 84° N (B) er overflatevannet kaldt og ferskt, og en haloklin skiller det fra varmere og saltere atlanterhavsvann på om lag 200–700 m dyp. Kilde: Geofag.com, CC BY 4.0, basert på data fra World Ocean Atlas 2023 (Reagan mfl., 2024)."
+      caption="Lagdelingen i havet i to havområder. I Nord-Atlanteren ved 30° N (A) er blandingslaget om lag 20 m om sommeren, mens vind og avkjøling blander vannet ned til om lag 100 m om vinteren. Den permanente termoklinen ligger mellom om lag 400 og 1000 m, med kaldt dypvann under. Grafen til venstre viser 0–200 m, og grafen til høyre viser 200–2000 m. I Polhavet ved 84° N (B) er overflatevannet kaldt og ferskt, og en haloklin skiller det fra varmere og saltere atlanterhavsvann på om lag 200–700 m dyp. Kilde: Geofag.com, CC BY 4.0, basert på data fra World Ocean Atlas 2023 (Reagan, Boyer mfl., 2024)."
       fit="contain"
       frameAspect="1622 / 2000"
     />
@@ -1148,7 +1148,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       src="/images/kap8-termohalin-sirkulasjon.png"
       alt="Verdenskart over den termohaline sirkulasjonen, med røde varme overflatestrømmer, blå kalde dypstrømmer og områder for dypvannsdannelse, på bakgrunn av saltholdigheten i overflaten"
       heading="Figur 8.15 – Den termohaline sirkulasjonen"
-      caption="Den globale termohaline sirkulasjonen. Varme overflatestrømmer (røde piler) går nordover i Atlanterhavet, vannet synker i områdene for dypvannsdannelse, og kalde dypstrømmer (blå stiplede piler) fører vannet tilbake. Bakgrunnen viser saltholdigheten i overflatevannet. Forenklet. Kilde: Geofag.com, CC BY 4.0, basert på Simmon og Rohde (2008), offentlig eiendom, med saltholdighet fra World Ocean Atlas 2023 (Reagan mfl., 2024) og kystlinjer fra Natural Earth, offentlig eiendom."
+      caption="Den globale termohaline sirkulasjonen. Varme overflatestrømmer (røde piler) går nordover i Atlanterhavet, vannet synker i områdene for dypvannsdannelse, og kalde dypstrømmer (blå stiplede piler) fører vannet tilbake. Bakgrunnen viser saltholdigheten i overflatevannet. Forenklet. Kilde: Geofag.com, CC BY 4.0, basert på Simmon og Rohde (2008), offentlig eiendom, med saltholdighet fra World Ocean Atlas 2023 (Reagan, Seidov mfl., 2024) og kystlinjer fra Natural Earth, offentlig eiendom."
       fit="contain"
       frameAspect="1994 / 2000"
     />
@@ -1218,7 +1218,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       src="/images/kap9-co2-og-temperatur.png"
       alt="To grafer. Øverst CO₂ i lufta fra luftbobler i iskjerner og målinger på Mauna Loa, med 427,4 ppm i 2025. Nederst globalt temperaturavvik fra 1850–1900, med 1,60 °C i 2024"
       heading="Figur 9.8 – CO₂ og temperatur"
-      caption="Øverst har innholdet av CO₂ i lufta steget fra rundt 280 ppm før industrialiseringen til 427,4 ppm på Mauna Loa i 2025. Nederst lå den globale temperaturen i 2024 1,60 °C over gjennomsnittet for 1850–1900. Kilde: Geofag.com, CC BY 4.0, basert på NOAA GML (2026), MacFarling Meure mfl. (2006) og Copernicus Climate Change Service (2026)."
+      caption="Øverst har innholdet av CO₂ i lufta steget fra rundt 280 ppm før industrialiseringen til 427,4 ppm på Mauna Loa i 2025. Nederst lå den globale temperaturen i 2024 1,60 °C over gjennomsnittet for 1850–1900. Kilde: Geofag.com, CC BY 4.0, basert på NOAA GML (2026), MacFarling Meure mfl. (2006) og C3S (2026b)."
       fit="contain"
       frameAspect="1687 / 2000"
     />
@@ -1228,7 +1228,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       <p>
         Drivhuseffekten er at gasser holder igjen varme nær jordoverflaten, omtrent som et teppe.
         Vanndamp, karbondioksid og metan er slike gasser. Vanndamp er i hovedsak en tilbakekobling:
-        den forsterker en oppvarming som noe annet har startet (NASA, u.å.-a).
+        den forsterker en oppvarming som noe annet har startet (NASA, u.å.-b).
       </p>
     </Callout>
   ),
@@ -1237,7 +1237,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       <p>
         Et pådriv er en endring som påvirker hvor mye energi som kommer inn eller går ut. Da kan
         temperaturen stige eller falle. En tilbakekobling er systemets svar, som kan forsterke eller
-        svekke endringen (NASA, 2009).
+        svekke endringen (Lindsey, 2009).
       </p>
     </Callout>
   ),
@@ -1266,7 +1266,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       src="/images/fig-norge-labrador.jpg"
       alt="Norsk kyst mot isete Labrador-landskap som kontrast"
       heading="Figur 9.9 – Samme bredde, ulikt klima"
-      caption="Norge er ikke mildt fordi vi ligger lenger sør. Vi er milde fordi luft og hav flytter varme hit (SNL, u.å.). Endres det samspillet, endres det norske klimaet."
+      caption="Norge er ikke mildt fordi vi ligger lenger sør. Vi er milde fordi luft og hav flytter varme hit (Dannevig og Harstveit, 2026). Endres det samspillet, endres det norske klimaet."
       marks={[
         { x: 6, y: 16, n: "1", text: "Norsk kyst", tone: "teal" },
         { x: 58, y: 16, n: "2", text: "Labrador, samme bredde", tone: "cold" },

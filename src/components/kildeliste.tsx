@@ -20,14 +20,17 @@ function sammenlignKilder(a: Kilde, b: Kilde): number {
 export function Kildeliste({
   kilder,
   bilde,
+  sorter = true,
 }: {
   kilder: readonly Kilde[];
   /** Kreditt for sidens bannerbilde, under lista. */
   bilde?: { tekst: string; href?: string };
+  /** Når false, vises lista i den rekkefølgen kildene er gitt. */
+  sorter?: boolean;
 }) {
   if (kilder.length === 0) return null;
 
-  const sorted = [...kilder].sort(sammenlignKilder);
+  const sorted = sorter ? [...kilder].sort(sammenlignKilder) : [...kilder];
 
   return (
     <section className="mt-14 border-t border-border pt-8" aria-labelledby="kildeliste-heading">

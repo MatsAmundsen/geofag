@@ -74,6 +74,7 @@ export function TopicLayout({
   videoTopic: _videoTopic,
   children,
   kilder,
+  kilderSorter = true,
   prev,
   next,
   posterSlug,
@@ -88,6 +89,8 @@ export function TopicLayout({
   videoTopic?: string;
   children: ReactNode;
   kilder?: readonly Kilde[];
+  /** Når false, vises kildelista i den rekkefølgen kildene er gitt. */
+  kilderSorter?: boolean;
   prev?: TopicLink;
   next?: TopicLink;
   /** When set, shows a Poster button that opens the editable CMS post. */
@@ -333,7 +336,7 @@ export function TopicLayout({
             </section>
           ) : null}
 
-          {kilder ? <Kildeliste kilder={kilder} /> : null}
+          {kilder ? <Kildeliste kilder={kilder} sorter={kilderSorter} /> : null}
 
           <nav className="mt-14 flex flex-col gap-3 border-t border-border pt-8 sm:flex-row sm:justify-between">
             {prevLink ? (

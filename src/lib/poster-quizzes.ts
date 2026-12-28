@@ -1045,7 +1045,7 @@ export const QUIZ_OVERSIKT: QuizQuestion[] = [
     explain: "El Niño og La Niña er ytterpunkter i samme svingning. De er ikke det samme som global oppvarming.",
   },
   {
-    prompt: "Omtrent hvor mye energi tar hele jordas system opp fra sola, i globalt middel?",
+    prompt: "Hvor mye solenergi tar jordas system opp, i globalt middel?",
     options: [
       "15 W/m²",
       "100 W/m²",
@@ -1085,11 +1085,11 @@ export const QUIZ_HAVSTROMMER: QuizQuestion[] = [
     options: [
       "En virvel som dannes rundt et lavtrykk på havet",
       "Spiralen som tidevannet beveger seg i rundt et amfidromisk punkt",
-      "Mønsteret som strømretningen danner nedover i ekmanlaget, der hvert lag går litt saktere og litt mer til høyre",
+      "Mønsteret som strømretningen danner nedover i ekmanlaget, der hvert lag går litt saktere og litt mer til høyre på den nordlige halvkulen",
       "Bevegelsen til dypvannet rundt Antarktis",
     ],
     answer: 2,
-    explain: "Hvert lag drar i laget under, og corioliseffekten bøyer det mot høyre (Ekman, 1905; Barthel, 2021a).",
+    explain: "Hvert lag drar i laget under, og corioliseffekten bøyer det mot høyre på den nordlige halvkulen (Ekman, 1905; Barthel, 2021a).",
   },
   {
     prompt: "Hvorfor er strømmen på vestsiden av en havvirvel smal og rask?",
@@ -1100,7 +1100,7 @@ export const QUIZ_HAVSTROMMER: QuizQuestion[] = [
       "Fordi tidevannet er størst i vest",
     ],
     answer: 0,
-    explain: "Stommel (1948) forklarte det. Grunnen er at jorda er rund (Barthel, 2025).",
+    explain: "Stommel (1948) forklarte det. Grunnen er at corioliseffekten blir sterkere mot polene (Barthel, 2025).",
   },
   {
     prompt: "Hvor kommer det meste av atlanterhavsvannet inn i Norskehavet?",

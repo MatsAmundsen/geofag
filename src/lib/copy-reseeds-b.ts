@@ -271,4 +271,8 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g2-havstrommer-steg2-modell-2026-12-28", slug: "havstrommer", stale: ["\nOceanCurrentModel\n"] },
   // Geofag 2 kap. 9: godkjent modell for jordas energibalanse, og forskjøvet figurnummer 9.6–9.10.
   { flag: "g2-oversikt-steg2-modell-2026-12-28", slug: "oversikt", stale: ["Figur 9.7 viser hvordan CO₂ i lufta og den globale temperaturen har steget."] },
+  // Geofag 2 kap. 8: tolags tekstmal med dybdeforklaring, «Prøv i modellen» og APA 7-kilder.
+  { flag: "g2-havstrommer-steg3-tekst-2026-12-28", slug: "havstrommer", stale: ["[Havstrømmer](/tema/havstrommer)", "Stewart, 2008"] },
+  // Geofag 2 kap. 9: tolags tekstmal med dybdeforklaring, «Prøv i modellen» og APA 7-kilder.
+  { flag: "g2-oversikt-steg3-tekst-2026-12-28", slug: "oversikt", stale: ["[Klimasystemet (oversikt)](/tema/klima/oversikt)", "Lacis mfl., 2010"] },
 ];
