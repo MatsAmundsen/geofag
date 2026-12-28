@@ -501,7 +501,7 @@ export const GF2_THEMES = [
     image: "/images/tema-strommer.jpg",
     alt: "Nord-Atlanteren med fargekontrast som minner om en vestlig randstrøm",
     blurb:
-      "Vind, jordrotasjon og tetthet driver havstrømmene. Den norske atlanterhavsstrømmen og vinden gir Norge et mildt klima.",
+      "Vind, trykkforskjeller og tetthetsforskjeller driver havstrømmene. Den norske atlanterhavsstrømmen og vinden gir Norge et mildt klima.",
     status: "klar" as const,
   },
   {
@@ -899,7 +899,7 @@ export const KLIMA_SUBTHEMES = [
   {
     to: "/tema/klima/oversikt",
     title: "Klimasystemet (oversikt)",
-    kicker: "Jordsystemet & Drivhuseffekt",
+    kicker: "Jordsystemet og Drivhuseffekt",
     image: "/images/fig-klimasystem.jpg",
     alt: "Jorda fra verdensrommet med tynn atmosfære, hav og is",
     blurb:

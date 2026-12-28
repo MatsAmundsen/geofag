@@ -686,10 +686,11 @@ describe("chapter posters from this pull request", () => {
     assert.equal(md.includes("!"), false);
     assert.equal(md.includes("<"), false);
     assert.equal(md.includes("Her kan du redigere"), false);
-    assert.equal(md.includes("termoklinen"), false);
+    assert.equal(md.includes("32 Sv"), true);
+    assert.equal(md.includes("middels sikkerhet"), true);
     assert.equal(md.includes("Kompetansemål i Geofag 2"), true);
     assert.equal(md.includes("## Viktige begreper"), true);
-    assert.equal(md.includes("/tema/havstrommer"), true);
+    assert.equal(md.includes("/tema/havstrommer"), false);
   });
 });
 
@@ -738,7 +739,7 @@ describe("chapter posters from this pull request", () => {
     assert.equal(md.includes("ikke den første endringen"), true);
     assert.equal(md.includes("Kompetansemål i Geofag 2"), true);
     assert.equal(md.includes("## Viktige begreper"), true);
-    assert.equal(md.includes("/tema/klima/oversikt"), true);
+    assert.equal(md.includes("/tema/klima/oversikt"), false);
   });
 });
 

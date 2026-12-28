@@ -36,6 +36,7 @@ function KlimaOversiktPage() {
       prev={{ to: "/tema/klima", label: "Tilbake: Klima og klimasystemer" }}
       next={{ to: "/tema/klima/enso", label: "Neste: ENSO" }}
       kilder={OVERSIKT_KILDER}
+      kilderSorter={false}
       posterSlug="oversikt"
       post={post}
       bodyMode="poster"

@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { injectPosterWidgets, listedWidgetIds } from "./poster-markdown.ts";
 import { SAMMENDRAG_B, SJEKK_DEG_SELV_B } from "./kapittel-mal-b.ts";
+import { KILDER } from "./kilder.ts";
 import { KILDER_B, KILDER_B_TILLEGG, medKilder } from "./kilder-b.ts";
 
 const lib = dirname(fileURLToPath(import.meta.url));
@@ -157,14 +158,14 @@ describe("Pakke B: nye kapitler", () => {
       assert.ok(md.includes(`SjekkHavstrommer${n}`), `SjekkHavstrommer${n}`);
       assert.ok(SJEKK_DEG_SELV_B[`Havstrommer${n}`], `Havstrommer${n}`);
     }
-    assert.equal(md.includes("termoklinen"), false);
-    for (const kilde of KILDER_B_TILLEGG.havstrommer ?? []) {
-      const m = kilde.prefix.match(/\((u\.å\.-[a-z]|\d{4}[a-z]?)/) ?? kilde.prefix.match(/\((\d{4})\)/);
-      assert.ok(m, kilde.prefix);
-      const forfatter = kilde.prefix.split(/[,.(]/)[0]!.split(" ")[0]!;
-      assert.ok(md.includes(m[1]!), kilde.prefix);
-      if (/^\d/.test(m[1]!)) assert.ok(md.includes(`${forfatter}`), forfatter);
-    }
+    assert.equal((KILDER_B_TILLEGG.havstrommer ?? []).length, 0);
+    assert.equal(KILDER.havstrommer.length, 49);
+    assert.equal(KILDER.havstrommer.some((k) => k.prefix.startsWith("Atlanterhavet. (2024, 27. juni).")), true);
+    assert.equal(KILDER.havstrommer.some((k) => k.prefix.startsWith("Havbunnen. (2024, 21. november).")), true);
+    assert.equal(
+      KILDER.havstrommer.some((k) => k.prefix.startsWith("American Meteorological Society. (u.å.). Sensible heat. I ")),
+      true,
+    );
   });
 
   it("tilleggene til værkatastrofer er sitert i teksten", () => {
@@ -204,9 +205,9 @@ describe("Pakke B: nye kapitler", () => {
       assert.ok(SJEKK_DEG_SELV_B[`Oversikt${n}`], `Oversikt${n}`);
     }
     for (const fig of ["FigNorgeFramskrivninger"]) assert.ok(md.includes(fig), fig);
-    const forventet = ["Matthews mfl., 2021", "Norsk klimaservicesenter, 2025"];
-    assert.equal(forventet.length, (KILDER_B_TILLEGG.oversikt ?? []).length);
-    for (const t of forventet) assert.ok(md.includes(t), t);
+    assert.equal((KILDER_B_TILLEGG.oversikt ?? []).length, 0);
+    assert.equal(KILDER.oversikt.length, 33);
+    for (const t of ["Matthews mfl., 2021", "Norsk klimaservicesenter, 2025"]) assert.ok(md.includes(t), t);
     assert.ok(md.includes("(IPCC, 2021"));
   });
 

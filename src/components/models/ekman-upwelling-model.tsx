@@ -409,7 +409,7 @@ function VirvelFane() {
     <>Corioliseffekten bøyer det samme vannet mot høyre. <span className={KILDE}>(Barthel, 2025)</span></>,
     <>
       Etter en stund er kreftene i balanse, og vannet strømmer langs hellingen i stedet for nedover den: med klokken rundt havvirvelen. Strømmen på vestsiden er smal og rask, og
-      strømmen på østsiden er bred og langsom. <span className={KILDE}>(Barthel, 2025; NOAA, u.å.-b)</span>
+      strømmen på østsiden er bred og langsom. <span className={KILDE}>(Barthel, 2025; NOAA, u.å.-a)</span>
     </>,
   ][tl.fase - 1];
 

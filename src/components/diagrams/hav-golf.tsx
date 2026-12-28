@@ -21,17 +21,17 @@ const FASER = [
 const STATUS = [
   medKilde(
     "Golfstrømmen starter i Floridastredet og går nordover langs Nord-Amerika.",
-    "Barthel, 2026",
+    "Barthel, 2026a",
   ),
   medKilde(
     "Mellom 35 og 40° N bøyer strømmen ut fra kysten og inn i Atlanteren.",
-    "Barthel, 2026",
+    "Barthel, 2026a",
   ),
   medKilde(
     "Videre øst–nordøst over Atlanteren heter den Den nordatlantiske strømmen.",
     "Weber og Bjørndalen, 2024",
   ),
-  medKilde("Golfstrømmen går ikke helt til Norge.", "Barthel, 2026"),
+  medKilde("Golfstrømmen går ikke helt til Norge.", "Barthel, 2026a"),
 ];
 
 /** Tilstand ved slutten av hver fase (indeks = p). */
