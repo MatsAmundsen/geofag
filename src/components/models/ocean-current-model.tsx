@@ -104,7 +104,7 @@ export function OceanCurrentModel({ heading }: { heading?: string } = {}) {
                 className="model-ocean-wind"
                 style={{ animationDelay: "-0.5s" }}
               />
-              <text x="250" y="92" fill="#94a3b8" fontSize="18" fontStyle="italic">
+              <text x="250" y="92" fill="#94a3b8" fontSize="20" fontStyle="italic">
                 Vind skyver vannet
               </text>
             </g>
@@ -129,7 +129,7 @@ export function OceanCurrentModel({ heading }: { heading?: string } = {}) {
                 style={{ animationDelay: "-0.2s" }}
                 markerEnd="url(#mdl-polar)"
               />
-              <text x="548" y="28" fill="#38bdf8" fontSize="18" fontStyle="italic">
+              <text x="548" y="28" fill="#38bdf8" fontSize="20" fontStyle="italic">
                 Iskald polarvind
               </text>
             </g>
@@ -137,14 +137,14 @@ export function OceanCurrentModel({ heading }: { heading?: string } = {}) {
             <rect x="0" y="125" width="800" height="150" fill="#0ea5e9" opacity="0.3" />
             <rect x="0" y="275" width="800" height="225" fill="#1e3a8a" opacity="0.8" />
             <path d="M 0,275 Q 100,285 200,275 T 400,275 T 600,275 T 800,275" fill="none" stroke="#38bdf8" strokeWidth="3" strokeDasharray="10 5" />
-            <text x="20" y="298" fill="#7dd3fc" fontSize="18" fontStyle="italic">
+            <text x="20" y="298" fill="#7dd3fc" fontSize="20" fontStyle="italic">
               Lagdelingen (sperre for lett vann)
             </text>
 
             <g style={{ transform: `translate(650px, 105px) scale(${iceScale})` }}>
               <path d="M 0,20 L 20,0 L 120,5 L 140,25 L 0,20 Z" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" />
               <path d="M 0,20 L 140,25 L 130,45 L 10,40 Z" fill="#94a3b8" />
-              <text x="30" y="-10" fill="#e8eef2" fontSize="18" fontWeight="700">
+              <text x="30" y="-10" fill="#e8eef2" fontSize="20" fontWeight="700">
                 Havis
               </text>
             </g>
@@ -154,10 +154,12 @@ export function OceanCurrentModel({ heading }: { heading?: string } = {}) {
               <circle cx="30" cy="0" r="3" fill="#ffffff" className="model-salt" style={{ animationDelay: "0.5s" }} />
               <circle cx="50" cy="0" r="3" fill="#ffffff" className="model-salt" style={{ animationDelay: "1.0s" }} />
               <circle cx="70" cy="0" r="3" fill="#ffffff" className="model-salt" style={{ animationDelay: "1.5s" }} />
-              <text x="-150" y="36" fill="#ffffff" fontSize="16" fontStyle="italic" opacity="0.95">
+            </g>
+            <g style={{ display: isFreezing ? "block" : "none" }}>
+              <text x="24" y="338" fill="#ffffff" fontSize="18" fontStyle="italic" opacity="0.95">
                 Vinteravkjøling betyr mest her
               </text>
-              <text x="-150" y="56" fill="#ffffff" fontSize="15" fontStyle="italic" opacity="0.9">
+              <text x="24" y="360" fill="#ffffff" fontSize="17" fontStyle="italic" opacity="0.9">
                 Salt fra havis betyr mest ved Antarktis
               </text>
             </g>
@@ -171,7 +173,7 @@ export function OceanCurrentModel({ heading }: { heading?: string } = {}) {
               x="550"
               y="145"
               fill="#083344"
-              fontSize="18"
+              fontSize="20"
               fontWeight="700"
               style={{ opacity: meltLensOpacity, transition: "opacity 0.5s" }}
             >

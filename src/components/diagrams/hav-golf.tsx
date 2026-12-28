@@ -141,7 +141,7 @@ export function GolfFigur({ heading, caption }: { heading?: string; caption?: Re
   lab("Norge", 1100, 260, COL.sted, { size: 15, weight: 800, badge: [1060, 240] });
   lab("Atlanteren", 640, 530, COL.atl, { size: 16, weight: 600, badge: [640, 500] });
   /* Norskehavet nær pilspissen, inne i viewBox. */
-  lab("Norskehavet", 900, 96, COL.dempet, { size: 13, weight: 600, badge: [868, 88] });
+  lab("Norskehavet", 800, 150, COL.dempet, { size: 13, weight: 600, badge: [770, 138] });
 
   /* Inline-tekst kun ved høy synlighet (TreCeller HOLD ~0,92) — unngår midt-fade stroke. */
   const hold = (v: number) => clamp((v - 0.35) / 0.4);

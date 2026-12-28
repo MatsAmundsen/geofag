@@ -1136,7 +1136,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       src="/images/kap8-havet-lagdelt.png"
       alt="Temperatur, saltholdighet og tetthet mot dypet i Nord-Atlanteren ved 30° N og i Polhavet ved 84° N, med blandingslag, termoklin, haloklin og pyknoklin merket"
       heading="Figur 8.11 – Lagdeling i havet"
-      caption="Lagdelingen i havet i to havområder. I Nord-Atlanteren ved 30° N (A) er blandingslaget om lag 20 m om sommeren, mens vind og avkjøling blander vannet ned til om lag 100 m om vinteren. Det permanente sprangsjiktet ligger mellom om lag 400 og 1000 m, med kaldt dypvann under. Grafen til venstre viser 0–200 m, og grafen til høyre viser 200–2000 m. I Polhavet ved 84° N (B) er overflatevannet kaldt og ferskt, og en haloklin skiller det fra varmere og saltere atlanterhavsvann på om lag 200–700 m dyp. Kilde: Geofag.com, CC BY 4.0, basert på data fra World Ocean Atlas 2023 (Reagan mfl., 2024)."
+      caption="Lagdelingen i havet i to havområder. I Nord-Atlanteren ved 30° N (A) er blandingslaget om lag 20 m om sommeren, mens vind og avkjøling blander vannet ned til om lag 100 m om vinteren. Den permanente termoklinen ligger mellom om lag 400 og 1000 m, med kaldt dypvann under. Grafen til venstre viser 0–200 m, og grafen til høyre viser 200–2000 m. I Polhavet ved 84° N (B) er overflatevannet kaldt og ferskt, og en haloklin skiller det fra varmere og saltere atlanterhavsvann på om lag 200–700 m dyp. Kilde: Geofag.com, CC BY 4.0, basert på data fra World Ocean Atlas 2023 (Reagan mfl., 2024)."
       fit="contain"
       frameAspect="1622 / 2000"
     />
@@ -1171,7 +1171,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       heading="Figur 9.2 – Ett system, flere etasjer"
       caption="Det du ser her, er klimasystemet: luft, hav, is og land i samme bilde. Ingenting av dette virker alene."
       marks={[
-        { x: 31, y: 28, n: "1", text: "Atmosfære", tone: "teal" },
+        { x: 36.4, y: 41, n: "1", text: "Atmosfære", tone: "teal", align: "right" },
         { x: 52, y: 50, n: "2", text: "Hav", tone: "cold" },
         { x: 47, y: 20, n: "3", text: "Is", tone: "fg" },
       ]}
