@@ -21,6 +21,6 @@ export const G2_PAKKE_B_FERDIGE: Record<string, () => JSX.Element> = {
   FigSaffirSimpsonSkala: () => <FigSaffirSimpsonSkala />,
   FigBlokkering: () => <FigBlokkering />,
   FigEkstremerOppvarming: () => <FigEkstremerOppvarming />,
-  FigNorgeFramskrivninger: () => <FigNorgeFramskrivninger heading="Figur 9.9 – Norge mot 2100" />,
+  FigNorgeFramskrivninger: () => <FigNorgeFramskrivninger heading="Figur 9.10 – Norge mot 2100" />,
   FigTilpasningsgrenser: () => <FigTilpasningsgrenser />,
 };

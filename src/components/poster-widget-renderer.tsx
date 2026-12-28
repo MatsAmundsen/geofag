@@ -217,6 +217,8 @@ import { FoehnModel } from "@/components/models/foehn-model";
 import { GlacierMassBalanceModel } from "@/components/models/glacier-mass-balance-model";
 import { HurricaneSpinModel } from "@/components/models/hurricane-spin-model";
 import { OceanCurrentModel } from "@/components/models/ocean-current-model";
+import { DypvannModel } from "@/components/models/dypvann-model";
+import { EnergibalanseModel } from "@/components/models/energibalanse-model";
 import { POSTER_WIDGETS_FA } from "@/components/poster-widgets-fa";
 import { SnowProfileModel } from "@/components/models/snow-profile-model";
 import { WindPowerModel } from "@/components/models/wind-power-model";
@@ -1215,7 +1217,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     <PhotoFigure
       src="/images/kap9-co2-og-temperatur.png"
       alt="To grafer. Øverst CO₂ i lufta fra luftbobler i iskjerner og målinger på Mauna Loa, med 427,4 ppm i 2025. Nederst globalt temperaturavvik fra 1850–1900, med 1,60 °C i 2024"
-      heading="Figur 9.7 – CO₂ og temperatur"
+      heading="Figur 9.8 – CO₂ og temperatur"
       caption="Øverst har innholdet av CO₂ i lufta steget fra rundt 280 ppm før industrialiseringen til 427,4 ppm på Mauna Loa i 2025. Nederst lå den globale temperaturen i 2024 1,60 °C over gjennomsnittet for 1850–1900. Kilde: Geofag.com, CC BY 4.0, basert på NOAA GML (2026), MacFarling Meure mfl. (2006) og Copernicus Climate Change Service (2026)."
       fit="contain"
       frameAspect="1687 / 2000"
@@ -1253,7 +1255,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     <PhotoFigure
       src="/images/kap9-varme-i-havet.png"
       alt="Graf over varmeinnholdet i havet fra slutten av 1950-tallet til 2020-tallet for 0–2000 m og 0–700 m, og en søyle som viser at om lag 89 prosent av den ekstra varmen gikk til havet"
-      heading="Figur 9.6 – Varmeinnholdet i havet"
+      heading="Figur 9.7 – Varmeinnholdet i havet"
       caption="Varmeinnholdet i havet har økt kraftig siden 1950-tallet, og særlig raskt etter 1990, både i de øverste 700 meterne og ned til 2000 m. Den blå kurven gjelder 0–2000 m, og den stiplede oransje kurven gjelder 0–700 m. Verdiene er femårsmidler i zettajoule (ZJ), vist som avvik fra snittet for 1955–2006. Om lag 89 prosent av den ekstra varmen fra 1971 til 2020 havnet i havet. Kilde: Geofag.com, CC BY 4.0, basert på data fra NOAA NCEI (2026), offentlig eiendom, og fordelingen i von Schuckmann mfl. (2023), CC BY 4.0."
       fit="contain"
       frameAspect="1747 / 2000"
@@ -1263,7 +1265,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     <PhotoFigure
       src="/images/fig-norge-labrador.jpg"
       alt="Norsk kyst mot isete Labrador-landskap som kontrast"
-      heading="Figur 9.8 – Samme bredde, ulikt klima"
+      heading="Figur 9.9 – Samme bredde, ulikt klima"
       caption="Norge er ikke mildt fordi vi ligger lenger sør. Vi er milde fordi luft og hav flytter varme hit (SNL, u.å.). Endres det samspillet, endres det norske klimaet."
       marks={[
         { x: 6, y: 16, n: "1", text: "Norsk kyst", tone: "teal" },
@@ -1563,6 +1565,8 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   Oppvelling: () => <CoriolisOppvellingFigurLat heading="Figur 4.13 – Oppvelling langs en vestkyst" />,
   CoriolisModel: () => <CoriolisModel />,
   OceanCurrentModel: () => <OceanCurrentModel heading="Figur 8.13 – Dypvannsdannelse i Nord-Atlanteren" />,
+  DypvannModel: () => <DypvannModel heading="Figur 8.13 – Dypvannsdannelse i Nord-Atlanteren" />,
+  EnergibalanseModel: () => <EnergibalanseModel heading="Figur 9.6 – Jordas energibalanse" />,
   Ekman: () => <EkmanSpiralFigurLat heading="Figur 8.2 – Ekmanspiralen, hvert lag litt mer til høyre" />,
   EkmanUpwellingModel: () => <EkmanUpwellingModel heading="Figur 8.5 – Ekmanspiral, oppvelling og havvirvel" />,
   ClimateContrast: () => <ClimateContrastDiagram heading="Figur 8.8 – Hvorfor Norge ikke er Labrador" />,
