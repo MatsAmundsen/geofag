@@ -5,10 +5,11 @@ import { v2024 } from "./sets/v2024";
 import { h2024 } from "./sets/h2024";
 import { v2025 } from "./sets/v2025";
 import { h2025 } from "./sets/h2025";
+import { h2026 } from "./sets/h2026";
 import { v2026 } from "./sets/v2026";
 import { baklengs } from "./sets/baklengs";
 
-export const EXAM_SETS: ExamSet[] = [v2026, baklengs, h2025, v2025, h2024, v2024, h2023, eksempel];
+export const EXAM_SETS: ExamSet[] = [h2026, v2026, baklengs, h2025, v2025, h2024, v2024, h2023, eksempel];
 
 export function examSet(slug: string): ExamSet | undefined {
   return EXAM_SETS.find((s) => s.slug === slug);

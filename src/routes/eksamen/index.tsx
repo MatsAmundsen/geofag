@@ -60,9 +60,9 @@ function EksamenIndex() {
             </h2>
             <p className="mt-4 text-foreground/90">
               Geofag 2 er trekkfag for elever og obligatorisk for privatister. Eksamen er skriftlig,
-              utarbeidet og sensurert sentralt, og varer fem timer. Neste høsttermin er 18. november
-              2026 kl. 09.00–14.00 norsk tid. Det er ingen forberedelsesdag (Utdanningsdirektoratet,
-              u.å.-a, u.å.-b).
+              utarbeidet og sensurert sentralt, og varer fem timer. Neste eksamen er i vårterminen,
+              14. mai 2027. Klokkeslett og eventuell forberedelsesdag står i Udirs eksamensplan
+              (Utdanningsdirektoratet, u.å.-a, u.å.-b).
             </p>
             <p className="mt-3 text-foreground/90">
               Du tar med egen maskin du kjenner, med oppdatert nettleser. Det er ikke mulig å levere
