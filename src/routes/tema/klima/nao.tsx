@@ -33,6 +33,7 @@ function NaoPage() {
       prev={{ to: "/tema/klima/enso", label: "Forrige: ENSO" }}
       next={{ to: "/tema/klima/iod", label: "Neste: IOD" }}
       kilder={KILDER.nao}
+      kilderSorter={false}
       posterSlug="nao"
       post={post}
       bodyMode="poster"

@@ -18,200 +18,163 @@ NaoForklaring
 >
 > Når trykkforskjellen mellom Islandslavtrykket og Asorhøytrykket er stor (positiv NAO), blir vinteren i Nord-Europa vanligvis mildere eller kaldere enn normalt? Svar før du leser videre. Vi kommer tilbake til det under positiv fase.
 
-[Den nordatlantiske oscillasjonen](/tema/klima/nao) (North Atlantic Oscillation, NAO) er et viktig klima- og værfenomen på den nordlige halvkule. Den påvirker været over Nord-Atlanteren, Europa og deler av Nord-Amerika (USAs hav- og atmosfæremyndighet [NOAA], u.å.-a). NAO beskriver svingninger i styrken på to trykksystemer: det subtropiske høytrykket ved Asorene, Asorhøytrykket, og lavtrykket nær Island, Islandslavtrykket. Svingningene påvirker vind, stormbaner, temperatur og nedbør i regionen (NOAA, u.å.-a).
+*Den nordatlantiske oscillasjonen* (engelsk *North Atlantic Oscillation*, NAO) er en naturlig svingning i forskjellen i lufttrykk mellom Island og Asorene. Lufttrykket ved havnivå over Island svinger ofte i motfase med lufttrykket over Asorene. Det betyr at trykket ofte er høyt det ene stedet når det er lavt det andre («Den nord-atlantiske oscillasjonen», 2025). Når trykkforskjellen endrer seg, påvirker det jetstrømmen, stormbanene, temperaturen og nedbøren over Nord-Atlanteren, Europa og deler av Nord-Amerika (NOAA, u.å.-a).
 
-NAO beskrives som positiv eller negativ, etter hvor stor trykkforskjellen mellom Asorene og Island er (NOAA, u.å.-a). Vi skiller mellom positiv og negativ fase. Se figur 10.11.
+Vi beskriver NAO som positiv eller negativ ut fra hvor stor trykkforskjellen er. Mønsteret kommer tydeligst fram sent på høsten, om vinteren og tidlig på våren («Den nord-atlantiske oscillasjonen», 2025). For norsk vintervær er NAO den svingningen som betyr mest direkte.
+
+Figur 10.11 sammenligner de to fasene. Bokstavene L og H står for lavtrykk og høytrykk, og store bokstaver betyr sterkere trykksystemer. Ved positiv NAO, til venstre, er både Islandslavtrykket og Asorhøytrykket sterke, og stormbanen går lenger nord mot Nord-Europa. Ved negativ NAO, til høyre, er begge svakere, og stormbanen går lenger sør.
 
 ```widget
 NaoFigurFaser
 ```
 
-## Hvorfor endrer trykket seg mellom Asorene og Island?
+## Hvor ligger trykksystemene?
 
-Asorhøytrykket og Islandslavtrykket er to halvpermanente trykksystemer i Nord-Atlanteren (de er der det meste av året, men styrken varierer) (NOAA, u.å.-a). De er et resultat av den globale sirkulasjonen i atmosfæren og forholdene i regionen. For å forstå dem må vi kjenne [det globale vindsystemet](/tema/vindsystemet).
+Asorhøytrykket og Islandslavtrykket er to *halvpermanente trykksystemer*. De ligger omtrent på samme sted store deler av året, men styrken varierer (NOAA, u.å.-a).
+
+Figur 10.12 viser Nord-Atlanteren mellom Nord-Amerika, Europa og Nord-Afrika. Islandslavtrykket ligger nær Island, og Asorhøytrykket nær Asorene. Den stiplede linjen forbinder de to stedene der trykkforskjellen som beskriver NAO, måles.
 
 ```widget
 NaoFigurOmrade
 ```
 
-### Asorhøytrykket
+Asorhøytrykket hører til det subtropiske høytrykksbeltet. Lufta som stiger ved ekvator, strømmer mot polene i høyden og synker ned igjen rundt 30° bredde. Der danner den et belte med høyt lufttrykk og ofte tørt vær («Hadleycellen», 2018; NOAA, u.å.-b). Høytrykksbeltet henger ikke sammen som ett jevnt belte. Land og hav reagerer ulikt på oppvarming og avkjøling gjennom året, og derfor er høytrykket sterkest i noen områder. Over Nord-Atlanteren samler det seg rundt Asorene (NOAA, u.å.-b).
 
-Høytrykket er en del av det subtropiske høytrykksbeltet, som dannes av synkende luft i Hadley-cellen (den tropiske cellen med stigning ved ekvator og synking rundt 30°). Lufta som stiger ved ekvator, strømmer mot polene i høyden og synker igjen rundt 30° bredde. Der dannes et belte med høytrykk og ofte tørt, fint vær (NOAA, u.å.-d). Lufta er tørr fordi den mistet mye av fuktigheten som regn da den steg over tropene. Høytrykket finnes hele året, men styrken varierer.
+Islandslavtrykket ligger ved *polarfronten*, grensen der kald polarluft møter mildere luft fra sør. En *luftmasse* er en stor mengde luft med omtrent samme temperatur og fuktighet. Mellom disse luftmassene går *polarjetstrømmen*, et smalt belte med sterk vestavind høyt oppe. Om vinteren er temperaturkontrasten mellom nord og sør størst, og da blir også jetstrømmen sterkest (NOAA, u.å.-c). Det forklarer hvorfor NAO slår tydeligst ut i vinterhalvåret.
 
-### Islandslavtrykket
-
-Lavtrykket ligger ved polarfronten, der kald polarluft møter varmere luft fra sør. Temperaturkontrasten driver sterke vinder og gir mange lavtrykk (sykloner) som passerer. Lavtrykket og NAO er tydeligst om vinteren, når temperaturkontrasten mellom Arktis og subtropene er størst (Store norske leksikon, u.å.; NOAA, u.å.-c).
-
-Figur 10.13 viser det gjennomsnittlige lufttrykket over Nord-Atlanteren om vinteren.
+Figur 10.13 viser middeltrykket ved havnivå over Nord-Atlanteren i desember–februar 1991–2020. Linjene er *isobarer*, linjer gjennom steder med samme lufttrykk, og det er 4 hPa mellom hver linje. L merker Islandslavtrykket sør for Grønland og vest for Island, og H merker Asorhøytrykket lenger sør. Mellom dem blåser vestavinden inn mot Europa.
 
 ```widget
 Kap10NaoVintertrykkKart
 ```
 
-## Hva endrer trykkforskjellen mellom Asorene og Island?
+> **Se på figuren**
+>
+> Følg isobarene i figur 10.13 fra L ved Island mot H ved Asorene. Hvor ligger isobarene tettest, og hva sier det om hvor vinden er sterkest?
 
-### Temperaturforskjellen mellom Arktis og subtropene
+```dybdeforklaring Hvorfor NAO varierer, og hva ENSO har med saken å gjøre
+NAO lar seg vanskelig varsle langt fram i tid. ENSO kan varsles måneder i forveien fordi havet endrer temperatur langsomt. NAO styres i større grad av raske endringer i atmosfæren, og kan bare varsles én til to uker fram i tid (NOAA, u.å.-a). En norsk vinter kan derfor skifte brått mellom milde vestavindsperioder og kalde østavindsperioder uten at noe har forandret seg i Stillehavet.
 
-Forskjellen i temperatur mellom polområdene og subtropene kalles temperaturgradienten. Jo større forskjellen er, desto sterkere blir vinden i høyden (NOAA, u.å.-c).
+ENSO kan likevel sette svake spor i Europa, men utslaget varierer kraftig fra gang til gang og mellom årstidene (Brönnimann, 2007). Sent på vinteren gir El Niño noe oftere et mønster som ligner negativ NAO, med høyt lufttrykk fra Island til Skandinavia og mindre nedbør i Norge. Under La Niña peker avvikene oftere i motsatt retning, men koblingen er svak og slår ikke inn hvert år (Brönnimann, 2007).
 
-- Når temperaturforskjellen øker, blir polarfronten kraftigere, og lavtrykket ved Island blir dypere.
-- Når temperaturforskjellen minker, svekkes polarfronten og lavtrykket.
+Noen forskere har diskutert om den raske oppvarmingen av Arktis kan svekke jetstrømmen og gjøre den mer bølgete. FNs klimapanel har likevel lav tillit til at oppvarmingen i Arktis og tapet av havis styrer variasjonene i atmosfæren på midlere breddegrader (Doblas-Reyes mfl., 2021).
+```
 
-Noen forskere mener at oppvarmingen av Arktis kan svekke jetstrømmen på denne måten, men FNs klimapanel har lav tillit til denne sammenhengen så langt (IPCC, 2021).
-
-### Havtemperaturen
-
-- Havtemperaturen i Nord-Atlanteren påvirker hvor mye varme og fuktighet som går over i atmosfæren. Varmt hav kan gi lavtrykkene mer energi.
-- Endringer i havstrømmer som Golfstrømmen og Den nordatlantiske strømmen kan endre temperaturen i havet og dermed påvirke trykksystemene.
-
-NAO er likevel i hovedsak drevet av atmosfæren selv. Se «Hvorfor varierer NAO?».
-
-### Polarvirvelen
-
-Polarvirvelen er et belte av sterk vestavind i stratosfæren (laget over troposfæren, ca. 10–50 km) over Arktis, omtrent 16–48 km over bakken. Den dannes hver vinter og holder på et stort område med svært kald luft. Den må ikke forveksles med polarjetstrømmen, som ligger lavere, i troposfæren – værlaget nærmest bakken (NOAA Climate.gov, en tjeneste fra NOAA, 2021).
-
-Når virvelen er sterk og stabil, holder den den kalde lufta i Arktis, og polarjetstrømmen ligger lenger nord med en jevn strøm fra vest mot øst. Av og til blir virvelen forstyrret av kraftige bølger i atmosfæren som bryter opp fra troposfæren. Da kan den svekkes, flytte seg eller dele seg, og polarjetstrømmen blir ofte svært bølgete (NOAA Climate.gov, 2021). Se figur 10.14.
-
-Forstyrrelser i polarvirvelen kan forplante seg nedover i atmosfæren og styrke eller svekke Islandslavtrykket. Ikke alle forstyrrelser gir slike utslag ved bakken (NOAA Climate.gov, 2021).
+Figur 10.14 viser *polarvirvelen* sett ovenfra. Den er et belte av sterk vestavind i stratosfæren over Arktis om vinteren og holder på kald luft. Til venstre holder en sterk polarvirvel den kalde lufta i Arktis, og polarjetstrømmen går lenger nord. Til høyre er virvelen delt, kald luft går sørover, varm luft nordover, og jetstrømmen blir bølgete. Polarvirvelen er forklart i dybdeforklaringen «Polarvirvelen og brå stratosfærisk oppvarming» lenger ned.
 
 ```widget
 NaoFigurPolarvirvel
 ```
 
-En svak eller forstyrret polarvirvel kan gi varm luft inn i deler av Arktis. Den arktiske oscillasjonen (AO) er et bredere trykkmønster over hele Arktis. AO går da ofte over i negativ fase (NOAA Climate.gov, 2021). Det henger sammen med et svakere lavtrykk ved Island og negativ NAO, fordi NAO og AO ofte følger hverandre (NOAA, u.å.-a).
+## Hva er positiv og negativ NAO?
 
-### Klimasvingninger andre steder
+*Stormbanen* er hovedveien lavtrykkene følger. *NAO-indeksen* er et tall for hvor stor trykkforskjellen er sammenlignet med normalen.
 
-ENSO kan påvirke været over store deler av jorda, også NAO. Virkningen på Europa varierer mye fra gang til gang og fra årstid til årstid (Brönnimann, 2007). Se [ENSO](/tema/klima/enso).
+### Positiv NAO
 
-Under La Niña er havet i det tropiske Stillehavet kjøligere enn normalt. Det endrer den globale sirkulasjonen og forskyver jetstrømmene over Stillehavet. Endringene kan forplante seg til Nord-Atlanteren gjennom store bølger i atmosfæren, Rossby-bølger (Brönnimann, 2007).
+I positiv fase er både Islandslavtrykket og Asorhøytrykket sterkere enn gjennomsnittet, slik at trykkforskjellen mellom dem blir uvanlig stor (NOAA, u.å.-a).
 
-Under La Niña-vintre kan det være litt større sjanse for positiv NAO, med en sterk og rett polarjetstrøm. El Niño gir oftere et mønster som ligner negativ NAO sent på vinteren. Sammenhengen er ikke sikker hvert år (Brönnimann, 2007).
-
-### Oppsummert: påvirkning fra ENSO
-
-**El Niño**
-
-- Når det tropiske Stillehavet er varmere enn normalt, går mer energi over i atmosfæren. Det kan forsterke Rossby-bølgene og forstyrre polarvirvelen (Brönnimann, 2007).
-
-**La Niña**
-
-- Når det tropiske Stillehavet er kaldere enn normalt, kan det gi færre forstyrrelser i atmosfæren og en mer stabil polarvirvel (Brönnimann, 2007).
-
-## Rossby-bølger
-
-Rossby-bølger, også kalt planetære bølger, er store bølger i atmosfæren og havet som oppstår fordi jorda roterer (NOAA Ocean Service, en tjeneste fra NOAA, u.å.). I atmosfæren settes de også i gang av ujevn oppvarming av land og hav, og av fjellkjeder som lufta må over eller rundt (NOAA, u.å.-b). De er særlig viktige på midlere breddegrader.
-
-Disse bølgene
-
-- beveger seg vanligvis sakte fra vest mot øst, men kan også stå stille eller gå bakover (NOAA, u.å.-b)
-- har en bølgete form, der rygger og daler hører sammen med høytrykk og lavtrykk
-- er de langsomme svingene i jetstrømmen og bestemmer hvor lavtrykkene går (NOAA, u.å.-b).
-
-Når Rossby-bølgene er sterke, ser vi det på formen til jetstrømmen. Jo sterkere bølgene er, desto mer svinger jetstrømmen. Svake bølger gir en mer rett jetstrøm.
-
-### Hvordan påvirker de polarvirvelen?
-
-**Stabil polarvirvel:** Når Rossby-bølgene i troposfæren er svake, blir polarvirvelen ikke forstyrret. Den forblir stabil og sterk.
-
-**Ustabil polarvirvel:** Når Rossby-bølgene blir sterkere, kan de sende energi oppover i atmosfæren og forstyrre polarvirvelen. Virvelen kan bli deformert eller dele seg (NOAA Climate.gov, 2021).
-
-## Positiv og negativ NAO-fase
-
-### Positiv NAO: sterkere jetstrøm og nordlig bane
-
-I positiv fase er trykkforskjellen mellom Asorhøytrykket og Islandslavtrykket stor. Både høytrykket og lavtrykket er sterkere enn gjennomsnittet (NOAA, u.å.-a).
+Figur 10.15 viser et sterkt lavtrykk ved Island og et sterkt høytrykk ved Asorene. Jetstrømmen går mot Nord-Europa, som ofte får mildere og våtere vær enn normalt. Sør-Europa blir ofte tørrere og kjøligere enn normalt.
 
 ```widget
 NaoFigurPositiv
 ```
 
-Virkninger:
+Den store trykkforskjellen gir en sterkere atlantisk jetstrøm og skyver stormbanen nordover. Nord-Europa får da flere stormer, mer nedbør og høyere temperaturer, fordi vestavinden fører inn milde og fuktige luftmasser fra lavere breddegrader. Sør-Europa får derimot færre stormer, mindre nedbør og ofte kaldere forhold enn normalt (NOAA, u.å.-a).
 
-- Den store trykkforskjellen gir kraftig vind over Nord-Atlanteren.
-- Nord-Europa får ofte mildere og våtere vintre enn normalt.
-- Sør-Europa og Middelhavsområdet får ofte tørrere og kaldere vintre enn normalt.
-- Stormbanen flytter seg lenger nord, og Nord-Europa får ofte mer storm enn normalt (NOAA, u.å.-a).
+Svaret på «Hva tror du?» er at vinteren i Nord-Europa vanligvis blir mildere enn normalt når trykkforskjellen er stor.
 
-Svaret på «Hva tror du?» er at vinteren i Nord-Europa vanligvis blir mildere enn normalt når trykkforskjellen er stor. Da ligger jetstrømmen og stormbanen lenger nord, og mild atlanterluft treffer oftere (NOAA, u.å.-a).
+I Norge merker vi høy NAO-indeks som typisk vestavær. Sterk vestavind sender mild og fuktig havluft inn over Sør-Norge. Resultatet er milde vintre og mer nedbør enn normalt i det sørlige Skandinavia («Den nord-atlantiske oscillasjonen», 2025). Særlig Vestlandet kan få store nedbørsmengder når lavtrykkene følger den nordlige banen inn mot kystfjellene. Der tvinges den fuktige lufta opp, avkjøles og gir nedbør.
 
-**Varm luft i Nord-Europa.** Figur 10.15 viser mild og fuktig luft over det sørøstlige USA og det varme havet utenfor. Jetstrømmen fører lavtrykk med varm og fuktig luft fra Atlanterhavet mot Nord-Europa. Det gir ofte mildere og våtere vintre enn normalt der (NOAA, u.å.-a).
+### Negativ NAO
 
-**Ofte kaldere og tørrere i Sør-Europa.** Sør for jetstrømmen er havet kjøligere enn normalt, nær Sør-Europa og Middelhavet (figur 10.15). Det sterke Asorhøytrykket holder lavtrykkene unna. Sør-Europa får mindre storm og nedbør, og ofte kaldere vær enn normalt (NOAA, u.å.-a).
+I negativ fase svekkes både Islandslavtrykket og Asorhøytrykket, og trykkforskjellen mellom dem minker. Da blir jetstrømmen svakere, og jetstrømmen og stormbanen legger seg i en mer rett vest–østlig bane lenger sør (NOAA, u.å.-a).
 
-**Virkning på jetstrømmen.** Under positiv fase er temperaturforskjellen mellom den kalde arktiske lufta og den varme subtropiske lufta stor. Jo større forskjellen er, desto sterkere blir vinden i høyden (NOAA, u.å.-c). Jetstrømmen blir sterk og ligger lenger nord, sammen med stormbanen (NOAA, u.å.-a). Den fører lavtrykk raskt over Atlanterhavet mot Nord-Europa, mens Sør-Europa ligger under høytrykk.
-
-### Negativ NAO: svakere jetstrøm og sørlig bane
-
-I negativ fase er både Asorhøytrykket og Islandslavtrykket svakere enn gjennomsnittet, og trykkforskjellen er mindre (NOAA, u.å.-a).
+Figur 10.16 viser et svakt lavtrykk og et svakt høytrykk. Jetstrømmen er svakere og går lenger sør, i en mer rett vest–østlig bane. Nord-Europa får ofte kaldere og tørrere vintre enn normalt, og Sør-Europa mildere og våtere.
 
 ```widget
 NaoFigurNegativ
 ```
 
-**Endring i hvor varm og kald luft havner.** Figur 10.16 viser at havtemperaturen har endret seg. Havet er varmere enn normalt i et belte fra subtropene og nordover mot Island. Lenger vest er havet kjøligere. Temperaturforskjellen mellom subtropisk og arktisk luft er mindre. Da blir jetstrømmen svakere, fordi styrken til jetstrømmen drives av kontrasten mellom varm og kald luft (NOAA, u.å.-c).
+> **Se på figuren**
+>
+> Sammenlign jetstrømmen i figur 10.15 og figur 10.16. I hvilken figur ligger den lenger sør, og hvilken retning har den der?
 
-**Bølget jetstrøm.** En bølgete jetstrøm oppstår lettere når temperaturforskjellen mellom polområdene og subtropene er liten. Det henger sammen med
+Nord-Europa får færre lavtrykk, mindre nedbør og lavere temperaturer enn normalt. Samtidig får Sør-Europa flere stormer, mer nedbør og mildere vær, mens det østlige Nord-Amerika oftere rammes av kraftige kaldluftsutbrudd og vinterstormer (NOAA, u.å.-a).
 
-- mindre trykkforskjell mellom Asorhøytrykket og Islandslavtrykket
-- svakere vestavind, som gjør jetstrømmen mer ustabil
-- større Rossby-bølger, som gir store svinger i jetstrømmen.
+I Norge gir lav NAO-indeks ofte østavær med kaldere luftmasser fra øst («Den nord-atlantiske oscillasjonen», 2025). Et høytrykk over Skandinavia kan blokkere den milde havlufta og lede kald, tørr luft fra innlandet i øst inn over landet (Sivle, 2026).
 
-Under negativ NAO ligger jetstrømmen og stormbanen mer i retning vest–øst og lenger sør (NOAA, u.å.-a).
+NAO er i hovedsak en svingning i atmosfæren. Forklaringen på fasene ligger i styrken på trykksystemene og i hvor jetstrømmen og stormbanen går, ikke i havtemperaturen.
 
-**Hvorfor blir temperaturforskjellen mindre?** En svakere polarfront og mindre kontrast mellom polare og subtropiske luftmasser gjør jetstrømmen svakere. Det er en del av den naturlige variasjonen. Om oppvarmingen av Arktis gjør negativ NAO vanligere, er usikkert. FNs klimapanel har lav tillit til at oppvarmingen i Arktis påvirker jetstrømmen på denne måten (IPCC, 2021).
+## Hva skjedde vinteren 2009/2010?
 
-**Hvordan Rossby-bølgene vokser.** Når jetstrømmen svekkes, blir den lettere forstyrret, og strømmen begynner å slynge seg som en langsom elv. Når lufta møter fjellkjeder eller store temperaturkontraster, kan bølgene vokse seg større (NOAA, u.å.-b).
+Vinteren 2009/2010 gir et tydelig norsk eksempel på negativ NAO. NAO-indeksen var sterkt negativ gjennom alle tre vintermånedene. Månedsverdien var −1,9 i desember 2009, −1,1 i januar 2010 og −2,0 i februar 2010 (CPC, u.å.). Sett under ett var vinterens NAO-indeks rekordlav (Osborn, 2011).
 
-### Været under negativ NAO
+I Norge lå middeltemperaturen fra desember til februar 2,5 °C under normalen. Det gjorde vinteren til den 11. kaldeste som er registrert for landet samlet. Nedbøren endte på bare 52 prosent av normalen, den nest tørreste vinteren som er målt i Norge, og for Vestlandet ble vinteren rekordtørr (Iden mfl., 2011). Kald og tørr luft fra øst tok plassen til den milde vestavinden, slik at selv Vestlandet fikk uvanlig lite nedbør.
 
-**Kald luft i Nord-Europa.** Når jetstrømmen bøyer seg sørover, kan kald polarluft strømme inn over Nord-Europa og det østlige Nord-Amerika. Nord-Europa får ofte kaldere og tørrere vintre enn normalt, med færre og svakere stormer. Det østlige Nord-Amerika får ofte sterkere kaldluftsutbrudd og mer storm enn normalt (NOAA, u.å.-a).
+```dybdeforklaring Polarvirvelen og brå stratosfærisk oppvarming
+Når mediene skriver om vinterkulde, blandes ofte to ulike luftstrømmer sammen. Over troposfæren, værlaget nærmest bakken, ligger *stratosfæren*, omtrent fra 10–15 km til 50 km høyde. *Polarvirvelen* er et belte av sterk vestavind i stratosfæren over Arktis, omtrent 16–48 km over bakken. Den dannes hver vinter og holder på et stort område med svært kald luft. Den er ikke det samme som polarjetstrømmen, som ligger langt lavere, i troposfæren (Lindsey, 2021).
 
-**Ofte mildere og våtere i Sør-Europa.** Jetstrømmen ligger lenger sør og fører lavtrykk inn over Sør-Europa. Det gir mer storm, mer nedbør og ofte høyere temperaturer enn normalt der (NOAA, u.å.-a).
+De to tilstandene er vist i figur 10.14 lenger opp på siden.
 
-**Norsk vinter.** Høy NAO-indeks gir mer vestavind, med mild og fuktig luft over Sør-Norge og ofte mildere vintre enn normalt i sør. Lav indeks gir ofte kaldere vintervær enn normalt, med luftmasser fra øst (Store norske leksikon, u.å.).
+Av og til bryter kraftige atmosfæriske bølger opp fra troposfæren og forstyrrer virvelen, slik at den svekkes, forskyver seg eller deler seg i to (Lindsey, 2021). Disse store bølgene i vestavinden kaller vi *rossbybølger*. De oppstår fordi jorda roterer, og de settes også i gang av ujevn oppvarming og av fjellkjeder (NOAA, u.å.-d; NOAA Ocean Service, u.å.).
 
-## Hvorfor varierer NAO?
+En slik forstyrrelse kan utløse en *brå stratosfærisk oppvarming*. Da kan temperaturen i stratosfæren over polområdet stige med flere titalls grader i løpet av få dager (Sivle, 2026). I ukene etter blir polarjetstrømmen ofte kraftig bølgete, og kald polarluft kan trenge langt sørover (Lindsey, 2021). Over Skandinavia legger det seg da ofte et høytrykk som sender kald, tørr luft inn fra øst. Vinteren 2009/2010 hadde en slik brå stratosfærisk oppvarming i februar 2010 (Sivle, 2026). En forstyrret polarvirvel øker sjansen for kulde i Nord-Europa, men den gir ingen garanti.
 
-NAO er i stor grad drevet av naturlig variasjon inne i klimasystemet. Den er kaotisk og vanskelig å varsle mer enn en uke eller to fram i tid (NOAA, u.å.-a). Selv små forstyrrelser i atmosfæren eller havet kan forplante seg og gi store endringer i NAO-mønsteret.
+Den *arktiske oscillasjonen* (AO) er et bredere trykkmønster over hele Arktis. Når polarvirvelen er svak, går AO ofte over i negativ fase, og det henger sammen med negativ NAO, fordi NAO og AO ofte følger hverandre (Lindsey, 2021; NOAA, u.å.-a).
+```
 
-NAO er sterkest om vinteren, når kontrasten mellom varm tropeluft og kald polarluft er størst (Store norske leksikon, u.å.).
+## Hva er AMO?
 
-NAO kan også påvirkes av tilbakekoblinger. Endringer i havtemperaturen kan for eksempel endre atmosfæren, som igjen påvirker havet. Slik kan svingningene forsterkes eller svekkes. Her kan også ENSO spille en rolle (Brönnimann, 2007).
+ENSO, NAO og IOD skifter fase i løpet av måneder eller noen få år. Nord-Atlanteren har i tillegg en langt tregere svingning, *AMO*, eller *den atlantiske flertiårssvingningen* (engelsk *Atlantic Multidecadal Oscillation*). AMO beskriver svingninger i havoverflatetemperaturen i hele Nord-Atlanteren med en periode på omtrent 60–80 år (Climate Data Guide, u.å.). Den sjette hovedrapporten fra FNs klimapanel bruker heller navnet *atlantisk multidekadisk variabilitet* (AMV), fordi ordet oscillasjon antyder en bestemt tidsskala (Matthews mfl., 2021). Du kan lese mer om AMV i kapitlet [naturlige klimapådriv](/tema/naturlige-klimapadriv).
 
-Havtemperaturen i Nord-Atlanteren har også langsommere svingninger, og figur 10.17 viser AMO fra 1870 til 2025.
+AMO-indeksen bygger på avviket i havoverflatetemperaturen i Nord-Atlanteren. Forskerne trekker først fra temperaturavviket for hele verdenshavet, for å fjerne mye av den globale oppvarmingen. Deretter glatter de resten med et løpende tiårsmiddel, altså gjennomsnittet over ti år. Positiv AMO betyr dermed at Nord-Atlanteren er varmere enn vi ville ventet ut fra den globale trenden alene. Varme faser opptrådte midt på 1900-tallet og fra 1995, mens kalde faser opptrådte tidlig på 1900-tallet og fra 1964 til 1995 (Climate Data Guide, u.å.).
+
+Figur 10.17 viser AMO fra 1870 til 2025. I panel A viser søylene årsverdier, røde for positiv indeks og blå for negativ indeks, og den svarte kurven viser tiårsmiddelet. I panel B betyr rødt at havet er varmere enn normalt når indeksen er høy, og den stiplede boksen markerer måleområdet.
 
 ```widget
 Kap10AmoGraf
+```
+
+> **Se på figuren**
+>
+> Følg den svarte kurven i panel A i figur 10.17. I hvilke perioder ligger den over null, og i hvilke perioder ligger den under?
+
+AMO må ikke forveksles med NAO, som skifter fra uke til uke og fra vinter til vinter. AMO må heller ikke blandes med [AMOC](/tema/klima/amoc), som er omveltningssirkulasjonen i Atlanterhavet.
+
+```dybdeforklaring Hva AMO betyr, og hva som driver den
+AMO henger sammen med langsiktige variasjoner i antallet orkaner i Atlanterhavet og i sommerregnet i Sahel og India. Svingningen påvirker også sommerklimaet i Europa og Nord-Amerika og havisen i Arktis (Climate Data Guide, u.å.). Forskere ved blant annet Bjerknessenteret i Bergen har funnet spor etter AMO i historiske kilder og naturlige arkiver om havisen i de nordiske havene. Sporene går flere hundre år bakover i tid (Miles mfl., 2014).
+
+Om drivkraften bak AMO er forskerne uenige. Mange knytter svingningen til variasjoner i AMOC. Når omveltningen går sterkt, frakter havet mer varme nordover og varmer opp Nord-Atlanteren. Andre har argumentert for at *aerosoler*, små partikler som svever i lufta, kan ha styrt en stor del av variasjonen. Nyere studier har likevel funnet store avvik mellom aerosolforklaringen og observasjonene (Climate Data Guide, u.å.).
+
+Instrumentmålingene av havtemperatur starter rundt 1870. Når en svingning bruker 60–80 år på én runde, rommer måleserien bare omtrent to hele svingninger. En varm AMO-fase kan forsterke oppvarmingen i Nord-Atlanteren i noen tiår, men den kan ikke forklare at hele kloden blir varmere (Climate Data Guide, u.å.).
 ```
 
 > **Vanlige misforståelser**
 >
 > Positiv NAO er ikke oppvarmingstrenden. Det er en sterk trykkforskjell mellom Island og Asorene (NOAA, u.å.-a).
 >
-> Polarvirvelen og polarjetstrømmen er ikke det samme. Virvelen ligger i stratosfæren, jetstrømmen lenger nede i troposfæren (NOAA Climate.gov, 2021).
+> Polarvirvelen og polarjetstrømmen er ikke det samme. Virvelen ligger i stratosfæren, jetstrømmen lenger nede i troposfæren (Lindsey, 2021).
 >
-> Ikke hver forstyrrelse av polarvirvelen gir negativ NAO og kulde. Den øker sjansen (NOAA Climate.gov, 2021).
+> Ikke hver forstyrrelse av polarvirvelen gir negativ NAO og kulde. Den øker sjansen (Lindsey, 2021).
 
 ## Viktige begreper
 
-**NAO:** Den nordatlantiske oscillasjonen. Svingninger i trykkforskjellen mellom Islandslavtrykket og Asorhøytrykket.
+**NAO.** Den nordatlantiske oscillasjonen. Svingninger i trykkforskjellen mellom Islandslavtrykket og Asorhøytrykket.
 
-**Positiv fase:** Sterkere lavtrykk og høytrykk, sterkere jetstrøm, stormbanen lenger nord. Ofte mildere og våtere vintre enn normalt i Nord-Europa.
+**Positiv fase.** Sterkere lavtrykk og høytrykk, sterkere jetstrøm og stormbanen lenger nord. Ofte mildere og våtere vintre enn normalt i Nord-Europa.
 
-**Negativ fase:** Svakere trykkforskjell, svakere og mer bølgete jetstrøm, stormbanen lenger sør. Ofte kaldere og tørrere vintre enn normalt i Nord-Europa.
+**Negativ fase.** Svakere trykkforskjell, svakere jetstrøm og stormbane i en mer rett vest–østlig bane lenger sør. Ofte kaldere og tørrere vintre enn normalt i Nord-Europa.
 
-**Islandslavtrykket:** Det subpolare lavtrykket nær Grønland og Island.
+**Islandslavtrykket.** Lavtrykket nær Grønland og Island.
 
-**Asorhøytrykket:** Det subtropiske høytrykket over det sentrale Nord-Atlanteren.
+**Asorhøytrykket.** Det subtropiske høytrykket nær Asorene.
 
-**Polarvirvelen:** Belte av sterk vestavind i stratosfæren over Arktis om vinteren, som holder på kald luft.
+**Stormbanen.** Hovedveien lavtrykkene følger.
 
-**Rossby-bølger:** Store, langsomme bølger i vestavinden som gir jetstrømmen bølgeformen.
+**Polarvirvelen.** Belte av sterk vestavind i stratosfæren over Arktis om vinteren, som holder på kald luft.
 
-**Høy NAO-indeks:** Trykket over Island er lavere enn normalt. Mer vestavind, mild og fuktig luft over Sør-Norge, og ofte mildere vintre enn normalt i sør (Store norske leksikon, u.å.).
-
-**Lav NAO-indeks:** Ofte kaldere vintervær enn normalt, med luftmasser fra øst (Store norske leksikon, u.å.).
+**AMO.** Den atlantiske flertiårssvingningen, også kalt AMV. Langsom svingning i havtemperaturen i Nord-Atlanteren, med en periode på omtrent 60–80 år.
 
 ## Sammendrag
 

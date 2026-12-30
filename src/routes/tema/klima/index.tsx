@@ -31,6 +31,7 @@ function KlimaHubPage() {
       prev={{ to: "/tema/havstrommer", label: "Forrige: Havstrømmer" }}
       next={{ to: "/tema/klima/oversikt", label: "Neste: Klimasystemet (oversikt)" }}
       kilder={KILDER.klimaHub}
+      kilderSorter={false}
       posterSlug="klima"
       post={post}
       bodyMode="poster"

@@ -947,7 +947,7 @@ export const KLIMA_SUBTHEMES = [
     image: "/images/fig-amoc.jpg",
     alt: "Nord-Atlanteren med varm overflatestrøm nordover og kald dypstrøm sørover",
     blurb:
-      "Havets store transportbånd: veien rundt jorda, hvorfor ferskvann kan bremse det, og hva IPCC sier om svekkelse.",
+      "Omveltningen i Atlanterhavet, hvorfor ferskvann kan svekke den, og hva IPCC sier om svekkelse.",
     status: "klar" as const,
   },
 ] as const;

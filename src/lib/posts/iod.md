@@ -18,99 +18,101 @@
 IodForklaring
 ```
 
-[Indian Ocean Dipole (IOD)](/tema/klima/iod), på norsk den indiske hav-dipolen, er en naturlig klimasvingning i Det indiske hav. Ordet dipol forteller hva det handler om (di = to, pol = ende). Mønsteret har to ender, én i hver side av havet. Når den ene enden er varmere enn normalt, er den andre ofte kjøligere enn normalt.
+*Den indiske hav-dipolen* (engelsk *Indian Ocean Dipole*, IOD) er en naturlig klimasvingning i Det indiske hav. Ordet *dipol* betyr to poler, fordi mønsteret har to motsatte ender på hver sin side av havet. Når havet i den ene enden er varmere enn normalt, er det i den andre enden ofte kjøligere enn normalt.
 
-Australias meteorologiske institutt, Bureau of Meteorology (BOM), beskriver dipolen som forskjellen i havtemperatur mellom to områder. Det ene er den tropiske delen av havet i vest, nær Afrika. Det andre ligger i øst, nær Indonesia (BOM, u.å.). Svingningene i havet henger sammen med endringer i vind, skyer og nedbør. Derfor påvirker dipolen været i landene rundt Det indiske hav, blant annet Øst-Afrika, Indonesia og Australia (Saji mfl., 1999; BOM, u.å.). Den kan også påvirke monsunregnet i India (Ashok mfl., 2001). Se figur 10.18.
+Australias meteorologiske institutt (engelsk *Bureau of Meteorology*, BOM) definerer dipolen som forskjellen i havoverflatetemperatur mellom to tropiske områder, ett i vest nær Afrika og ett i øst nær Indonesia (BOM, u.å.). Temperaturforskjellen kobler seg til vind, skyer og nedbør og påvirker været i Øst-Afrika, Indonesia og Australia (BOM, u.å.; Saji mfl., 1999). IOD påvirker også monsunregnet i India. *Monsun* er et vindsystem som skifter retning med årstidene og gir tydelige regntider og tørketider (Ashok mfl., 2001).
 
-En IOD-hendelse starter vanligvis rundt mai eller juni og er sterkest mellom august og oktober. Den dør raskt ut når monsunen kommer til den sørlige halvkulen. Monsunen er vinden som skifter retning med årstidene. Den kommer i november–desember, rundt slutten av våren på den sørlige halvkulen. Da endrer vindene seg over hele området, og havtemperaturen går tilbake mot det normale (BOM, u.å.; BOM, 2019).
+En IOD-hendelse starter vanligvis i mai eller juni og når toppen mellom august og oktober. Den dør raskt ut rundt november–desember, når monsunvindene skifter retning (BOM, u.å.).
 
-IOD kan opptre samtidig med El Niño eller La Niña. El Niño er en periode med uvanlig varmt hav i det østlige tropiske Stillehavet, og La Niña er det motsatte. Positiv IOD faller ofte, men ikke alltid, sammen med El Niño, og sammen kan de forsterke tørken i Australia. Når La Niña og negativ IOD opptrer samtidig, er det oftere mye regn i Australia om vinteren og våren (BOM, u.å.). Stillehavets svingning står i [ENSO](/tema/klima/enso).
+IOD er ikke det samme som [ENSO](/tema/klima/enso), men et selvstendig mønster i Det indiske hav (Saji mfl., 1999). Positiv IOD opptrer likevel ofte, men ikke alltid, samtidig med El Niño, og sammen kan de forsterke tørken i Australia. Når La Niña og negativ IOD sammenfaller, øker sjansen for kraftig regn i Australia (BOM, u.å.).
+
+## Fasene
+
+IOD har tre faser, positiv, nøytral og negativ. I den nøytrale fasen ligger havtemperaturen nær normalen i hele den tropiske delen av Det indiske hav, og dipolen gir lite utslag på været (BOM, u.å.).
+
+Forskerne måler styrken på dipolen med *dipolindeksen* (engelsk *Dipole Mode Index*, DMI). De regner ut DMI ved å ta temperaturavviket i vest minus temperaturavviket i øst. Et *temperaturavvik* er forskjellen mellom den målte temperaturen og normalen. Det vestlige området ligger mellom 10° N og 10° S og mellom 50° Ø og 70° Ø, mens det østlige ligger mellom ekvator og 10° S og mellom 90° Ø og 110° Ø (BOM, u.å.).
+
+Et forenklet regneeksempel viser metoden. Havet i vest er 0,3 °C varmere enn normalt, og havet i øst er 0,2 °C kjøligere enn normalt. Da er DMI = 0,3 − (−0,2) = +0,5 °C.
+
+Når indeksen holder seg over +0,4 °C over tid, regner BOM det som typisk for positiv IOD, mens verdier under −0,4 °C over tid kjennetegner negativ IOD (BOM, u.å.). For å erklære en positiv IOD-hendelse krever BOM at DMI ligger over +0,4 °C i minst åtte sammenhengende uker (BOM, 2019).
+
+Figur 10.18 er modellen av de tre fasene. Øverst kan du velge fase eller stille avviket i de to boksene. DMI-tallinjen viser om indeksen er positiv, nøytral eller negativ. Under viser kartet de to måleboksene, og tverrsnittet går fra Øst-Afrika i vest til Indonesia i øst.
 
 ```widget
 IodModeExplorer
 ```
 
-## To hovedfaser
-
-IOD har tre faser: positiv, nøytral og negativ. I den nøytrale fasen er havtemperaturen nær det normale, og dipolen påvirker været lite (BOM, u.å.). De to fasene som gir tydelige utslag i været, er positiv og negativ IOD. Fasene styres av havtemperaturen i den tropiske delen av Det indiske hav, mellom Øst-Afrika og området nær Indonesia (BOM, u.å.).
-
-Hvor stor må forskjellen være før vi kaller det positiv eller negativ IOD? Forskerne bruker en indeks, det vil si ett tall som oppsummerer mønsteret. Indeksen kalles Dipole Mode Index (DMI). Den er avviket fra normal havtemperatur i vest minus avviket i øst (Saji mfl., 1999). Tenk deg at havet i vest er 0,3 °C varmere enn normalt, og at havet i øst er 0,2 °C kjøligere enn normalt. Da er indeksen 0,3 − (−0,2) = 0,5 °C.
-
-Dersom indeksen holder seg over +0,4 °C i minst åtte uker, regner BOM det som en positiv IOD-hendelse (BOM, 2019). Verdier under −0,4 °C over lang tid er typisk for negativ IOD. Mellom disse grensene er dipolen nøytral (BOM, u.å.; BOM, 2019).
+> **Prøv i modellen**
+>
+> 1. Velg **Positiv** i figur 10.18. Hvilken farge har boksen i vest, og hvilken farge har boksen i øst? Hvor viser pilene at kaldt vann stiger opp?
+> 2. Still **Avvik i vestlig boks** til +0,3 °C og **Avvik i østlig boks** til −0,2 °C. Hvilken verdi viser DMI-tallinjen, og hvilken fase er det?
+> 3. Velg **Negativ**. Hvordan har vinden langs ekvator og regnet over Øst-Afrika endret seg sammenlignet med positiv fase?
 
 ### Positiv fase
 
-Vannet er varmere enn normalt utenfor Øst-Afrika og kjøligere enn normalt nær Indonesia. Kaldt vann fra dypet stiger opp (oppvelling) sør for Indonesia, utenfor Sumatra og Java (BOM, u.å.; Saji mfl., 1999).
+Under positiv IOD er havet varmere enn normalt utenfor Øst-Afrika og kjøligere enn normalt nær Indonesia. Vestavinden langs ekvator svekkes, og til tider slår vinden over til østavind, slik at varmt overflatevann skyves mot Afrika. Sør for Indonesia, langs kysten av Java og Sumatra, fører sørøstlig vind overflatevann bort fra kysten. Kaldt vann fra dypet stiger da opp. Denne prosessen kaller vi *oppvelling* (BOM, u.å.; Johnson, 2020). Oppvellingen skjer ved Java og Sumatra, ikke langs vestkysten av Australia.
 
-Temperaturen i havoverflaten påvirker lufta over. Over varmt hav stiger varm og fuktig luft, og lufttrykket ved bakken blir lavere. Over kaldt hav synker lufta, og trykket blir høyere. Når havtemperaturen endrer seg, endrer derfor også vinden seg. I positiv fase svekkes vestavinden langs ekvator, og noen ganger blåser det østavind, fra Indonesia mot Afrika. Det varme overflatevannet skyves da mot Afrika (BOM, u.å.). Se figur 10.18.
+Over det varme havet utenfor Øst-Afrika stiger fuktig luft og gir kraftige regnbyger og flomfare. Over det kjølige havet i øst synker lufta, slik at Indonesia ofte får tørrere vær enn normalt (Johnson, 2020; Saji mfl., 1999). Store deler av Australia får ofte mindre regn og høyere temperaturer i den sørlige vinteren og våren (BOM, u.å.).
 
-Hvorfor varer mønsteret i flere måneder? Forklaringen er at vind og hav forsterker hverandre. Kjeden ser slik ut:
-
-1. Vinden langs kysten av Sumatra og Java fører overflatevannet bort fra land.
-2. Kaldere vann fra dypet stiger opp og erstatter det. Havet i øst blir kjøligere.
-3. Over det kjøligere havet synker lufta, og trykket ved bakken stiger.
-4. Trykket blir høyere i øst enn i vest. Da blir vinden fra øst mot vest sterkere.
-5. Den sterkere vinden gir enda mer oppvelling, og havet i øst blir enda kjøligere.
-
-En endring som forsterker seg selv på denne måten, kaller vi en positiv tilbakekobling. Positiv betyr her ikke «bra», men at endringen blir større. Forskerne mener at denne koblingen mellom vind og havtemperatur holder dipolen i gang gjennom sommeren og høsten (Saji mfl., 1999). Den samme typen tilbakekobling driver El Niño i Stillehavet, og den er vist i kapitlet [ENSO](/tema/klima/enso). Hvordan vind langs en kyst gir oppvelling, står i kapitlet [Havstrømmer](/tema/havstrommer).
-
-Trykket og vinden fører til dette:
-
-- Over det varme havet utenfor Øst-Afrika stiger fuktig luft og danner skyer og regnbyger (konveksjon). Vinden fører fuktigheten inn over land, og Øst-Afrika kan få perioder med kraftig regn (Saji mfl., 1999). Der den fuktige lufta presses opp over høylandet, kan det i tillegg bli orografisk nedbør. Det er regn som dannes når lufta tvinges opp over fjell og høyland.
-- Når kraftig regn varer i flere uker, blir jorda mettet med vann. Da renner mer av regnet av på overflaten og ut i elvene, og det kan gi flom.
-- Over det kalde havet i øst synker lufta, og det dannes færre skyer (BOM, u.å.). Det gir ofte tørrere vær enn normalt i Indonesia (Saji mfl., 1999). Deler av Australia får ofte mindre regn og høyere temperatur enn normalt om vinteren og våren (BOM, u.å.).
-
-Det er svaret på «Hva tror du?»: I positiv fase får Øst-Afrika ofte mer regn, mens Indonesia og deler av Australia ofte blir tørrere.
-
-### Eksempel: positiv IOD i 2019
-
-I 2019 kom en av de sterkeste positive IOD-hendelsene som er målt. Fra mai lignet havtemperaturen på en positiv IOD. Indeksen nådde +2,15 °C i uka fram til 13. oktober. Den forrige rekorden i BOMs ukeserie, som starter i 2001, var +1,48 °C fra 2006 (BOM, 2020).
-
-- **Øst-Afrika:** Den korte regntiden varer fra oktober til desember. I 2019 fikk store deler av regionen to–fire ganger så mye regn som normalt. Mange steder var det den våteste eller nest våteste korte regntiden siden 1981 (Verdens meteorologiorganisasjon [WMO], 2020). Det ga flom i Somalia, Etiopia, Kenya og Sør-Sudan. Mennesker omkom, mange måtte flykte, og avlinger og husdyr gikk tapt (WMO, 2020).
-- **Hvorfor ble det flom?** Regnet kom uke etter uke over de samme områdene. Mye av det falt der det hadde vært tørke tidligere samme år (WMO, 2020). Jorda ble raskt mettet, og vannet rant av i stedet for å trenge ned. Regnet hadde likevel også gode følger: Mange steder ble det mer beite og bedre avlinger (WMO, 2020).
-- **Australia:** 2019 ble det tørreste året som er målt i Australia. I snitt for hele landet falt det 277,6 mm regn, 40 prosent mindre enn normalt (BOM, 2020). BOM mener at den positive IOD-en var en av hovedårsakene. El Niño var ikke til stede det året (BOM, 2020).
-- **Skogbranner 2019–2020:** Den tørre vegetasjonen ga en lang og alvorlig brannsesong. Tørken var ikke den eneste årsaken, for sterk vind og ekstrem hete bidro også. Ved begynnelsen av 2020 hadde 33 mennesker omkommet, og over 2000 hus og eiendommer var ødelagt. Rundt sju millioner hektar hadde brent i New South Wales og Victoria (WMO, 2020). Det er ca. 70 000 km², eller omtrent en femdel av arealet til fastlands-Norge.
+Det er svaret på «Hva tror du?». I positiv fase får Øst-Afrika ofte mer regn, mens Indonesia og deler av Australia ofte blir tørrere.
 
 ### Negativ fase
 
-I negativ fase snur mønsteret. Vannet er kjøligere enn normalt i vest og varmere enn normalt i øst (se figur 10.18). Vestavinden langs ekvator blir sterkere og samler det varme vannet nær Indonesia og Australia. Da blir det vanskeligere for kaldt vann å stige opp nær Indonesia (BOM, u.å.). Lufta stiger over det varme havet i øst og synker over det kjøligere havet i vest. Vindene blir dermed motsatt av i positiv fase.
+I negativ IOD snur bildet. Havet er kjøligere enn normalt i vest og varmere enn normalt i øst. Vestavinden langs ekvator forsterkes og samler varmt overflatevann i øst, mot Indonesia. Samtidig svekkes oppvellingen av kaldt vann nær Indonesia (BOM, u.å.).
 
-Negativ IOD gir:
+Negativ IOD gir ofte mer nedbør enn normalt over deler av Sør-Australia om vinteren og våren på den sørlige halvkulen. Når negativ IOD og La Niña er sterke samtidig, kan Australia rammes av omfattende flom (BOM, u.å.). I Øst-Afrika øker derimot faren for tørke, særlig i den korte regntiden når La Niña og negativ IOD opptrer sammen (Johnson, 2020; WMO, 2022).
 
-- Ofte mer skyer og regn enn normalt over Indonesia og havet nordvest for Australia, fordi skyene følger det varme vannet østover. Deler av Sør-Australia får ofte mer regn enn normalt om vinteren og våren. Når negativ IOD og La Niña er sterke samtidig, kan Australia få omfattende flom (BOM, u.å.).
-- Ofte tørrere vær enn normalt i Øst-Afrika. Sjansen for at den korte regntiden blir tørrere enn normalt, øker særlig når negativ IOD og La Niña opptrer samtidig (WMO, 2022).
+```dybdeforklaring Hvorfor positiv IOD holder seg i flere måneder
+Svaret ligger i den samme typen selvforsterkende samspill mellom vind og hav som i ENSO (Johnson, 2020; Saji mfl., 1999). Kjeden går i fem ledd.
 
-## Påvirkning på jetstrømmer
+1. Vinden skyver varmt overflatevann bort fra kysten av Java og Sumatra.
+2. Kaldere vann fra dypet stiger opp og erstatter det, slik at havet i øst blir kjøligere.
+3. Over det kjøligere havet synker lufta, og det dannes færre skyer.
+4. Lufttrykket stiger i øst sammenlignet med i vest, og vinden fra øst mot vest øker i styrke.
+5. Den sterkere vinden driver enda mer oppvelling, og havet i øst avkjøles ytterligere.
 
-Jetstrømmer er smale belter med sterk vind høyt oppe i atmosfæren. De ligger der temperaturforskjellene i lufta er store, og de er sterkest om vinteren, når forskjellene er størst (USAs nasjonale havs- og atmosfæremyndighet [NOAA], u.å.). Det er altså sirkulasjonen i atmosfæren som først og fremst styrer jetstrømmene. Havet kan likevel forsterke dem. Havtemperaturen påvirker temperaturen i lufta over. Der havet har en skarp temperaturgrense, blir derfor også temperaturforskjellen i lufta nær bakken stor. Det kan gjøre en jetstrøm sterkere og holde den på plass (Nakamura mfl., 2004). Hvordan jetstrømmene oppstår, står i kapitlet [Jetstrømmer](/tema/jetstrommer). For å se sammenhengen over Det indiske hav må vi se på havtemperaturen i figur 10.19.
+En prosess som forsterker sin egen startendring, kaller vi en *positiv tilbakekobling*. Positiv betyr her forsterkende, ikke bra. Dette er en positiv tilbakekobling av samme type som *Bjerknes-tilbakekoblingen* under El Niño i Stillehavet. Det er det selvforsterkende samspillet mellom havtemperatur og vind, som er beskrevet på [ENSO-siden](/tema/klima/enso) (Johnson, 2020).
+```
+
+```dybdeforklaring Positiv IOD i 2019
+Året 2019 ga en av de sterkeste positive IOD-hendelsene som er registrert. DMI nådde +2,15 °C i uken fram til 13. oktober, langt over den tidligere rekorden på +1,48 °C fra 2006 i BOMs ukeserie som starter i 2001. Samtidig forble ENSO nøytral gjennom hele året (BOM, 2020).
+
+I Øst-Afrika førte hendelsen til ekstreme regnmengder i den korte regntiden fra oktober til desember. Regionen fikk mellom to og fire ganger så mye regn som normalt, den våteste eller nest våteste korte regntiden siden 1981, med omfattende flom særlig i Somalia, Etiopia, Kenya og Sør-Sudan (WMO, 2020).
+
+På motsatt side av havet opplevde Australia sitt tørreste år som er målt. Landssnittet endte på 277,6 mm nedbør, 40 prosent mindre enn normalt, og BOM peker på den kraftige positive IOD-en som en hovedårsak (BOM, 2020). Den tørre vegetasjonen gjorde at skogbranner spredte seg lett. Ved inngangen til 2020 hadde 33 mennesker mistet livet, og over 2000 eiendommer var ødelagt. Rundt sju millioner hektar brant i New South Wales og Victoria (WMO, 2020). Det tilsvarer om lag 70 000 km², altså omtrent en femdel av fastlands-Norge.
+
+IOD påvirker norsk vær svært lite direkte. Hendelsen i 2019 viser likevel hvordan en naturlig klimasvingning kan bidra til ekstremvær på to kontinenter samtidig.
+```
+
+## Hvordan henger havtemperaturen sammen med jetstrømmene?
+
+*Jetstrømmer* er smale belter med sterk vind høyt oppe i atmosfæren. De ligger der temperaturforskjellene i lufta er store (NOAA, u.å.). Sirkulasjonen i atmosfæren styrer jetstrømmene i hovedsak, men havet kan forsterke dem. Der havet har en skarp temperaturgrense, blir også temperaturforskjellen i lufta nær havoverflaten stor. En slik grense mellom varme og kalde havområder kaller vi en *havfront*. Havfronten kan gjøre en jetstrøm sterkere og holde den på plass (Nakamura mfl., 2004).
+
+Figur 10.19 viser havtemperaturen én dag i Det indiske hav. De svarte linjene viser grensen der det varme vannet møter det kalde havet lenger sør.
 
 ```widget
 IodFigurHavtemperatur
 ```
 
-Den skarpeste grensen ligger sør i bildet, mellom ca. 40° og 48° sør. Der møter det varme vannet det kalde havet lenger sør. Figur 10.20 viser at et jetstrømbelte ligger over denne grensen, sør for Afrika og Australia. Det er polarjeten, også kalt polarfrontjetstrømmen. Forskerne har dokumentert at polarjeten og banen til lavtrykkene i det sørlige Indiahavet følger denne havfronten tett (Nakamura mfl., 2004). Beltet rundt 30° nord er den subtropiske jetstrømmen. Vanligvis ligger den subtropiske jetstrømmen rundt 30° bredde og polarjeten mellom 50° og 60° bredde (NOAA, u.å.). I figur 10.20 ligger polarjeten litt nærmere ekvator, over havfronten.
+Figur 10.20 viser vinden høyt oppe i atmosfæren. Ett belte går rundt 30° nord. Det andre går sør for Afrika og Australia, over havfronten i figur 10.19.
 
 ```widget
 IodFigurJetstrommer
 ```
 
-Vi har sett at jetstrømmene følger temperaturgrensene i lufta. En skarp grense i havet kan forsterke en jetstrøm, men havet bestemmer ikke alene hvor den går.
+> **Se på figuren**
+>
+> Sammenlign de svarte linjene sør i figur 10.19 med det sørlige vindbeltet i figur 10.20. Ligger vindbeltet over havfronten?
 
-### Positiv fase og jetstrømmer
+```dybdeforklaring IOD og jetstrømmen over Sør-Australia
+*Konveksjon* betyr at varm luft stiger. Endret konveksjon over Det indiske hav setter i gang store bølger i atmosfæren, såkalte *rossbybølger*, som brer seg mot høyere breddegrader. Disse bølgene endrer vestavinden og nedbøren over Sør-Australia (Cai mfl., 2011).
 
-- Kjøligere hav nær Indonesia gir mindre konveksjon der (BOM, u.å.).
-- Varmere hav ved Øst-Afrika gir mer konveksjon der (Saji mfl., 1999).
-- Den øst–vest-gående sirkulasjonen over Det indiske hav (Walker-sirkulasjonen) forskyves mot vest. Lufta synker over det østlige Indiahavet og kystene rundt (BOM, u.å.).
+Under positiv IOD gir kjøligere hav nær Indonesia mindre konveksjon der, mens varmere hav ved Øst-Afrika gir mer konveksjon. Den øst–vest-gående luftsirkulasjonen over Det indiske hav forskyves mot vest. Værsystemene som kommer inn mot Australia fra vest, får en annen bane, og det blir ofte mindre regn i sentrale og sørøstlige deler av landet (BOM, u.å.; Cai mfl., 2011).
 
-Når konveksjonen i tropene endrer seg, setter det i gang store bølger i atmosfæren (Rossby-bølger) som brer seg mot høyere breddegrader. Bølgene endrer vestavinden og jetstrømmen over Sør-Australia (Cai mfl., 2011). Værsystemene som kommer inn mot Australia fra vest, får en annen bane, og det blir ofte mindre regn i sentrale og sørøstlige deler av landet (BOM, u.å.).
+Under negativ IOD virker bølgene motsatt vei. Værsystemene som krysser Sør-Australia, får mer fuktighet, og det blir ofte mer regn der om vinteren og våren på den sørlige halvkulen (BOM, u.å.; Cai mfl., 2011).
 
-### Negativ fase og jetstrømmer
-
-- Varmere hav i det østlige Indiahavet gir mer konveksjon over Indonesia og havet nordvest for Australia (BOM, u.å.).
-- Kjøligere hav i det vestlige Indiahavet gir mindre konveksjon nær Afrika.
-- Walker-sirkulasjonen forskyves mot øst, og skyene følger det varme vannet (BOM, u.å.).
-
-Bølgene i atmosfæren virker nå motsatt vei. Værsystemene som krysser Sør-Australia, får mer fuktighet, og det blir ofte mer regn der om vinteren og våren (BOM, u.å.; Cai mfl., 2011).
+Havtemperaturen styrer likevel ikke jetstrømmene alene. Koblingen mellom havfronter og jetstrømmer svekkes når den subtropiske jetstrømmen, jetstrømmen rundt 30° bredde, er sterk (Nakamura mfl., 2004).
+```
 
 > **Vanlige misforståelser**
 >
@@ -124,23 +126,21 @@ Bølgene i atmosfæren virker nå motsatt vei. Værsystemene som krysser Sør-Au
 
 ## Viktige begreper
 
-**Den indiske hav-dipolen (IOD):** Forskjellen i havtemperatur mellom vest og øst i den tropiske delen av Det indiske hav. Dipol betyr «to ender».
+**Den indiske hav-dipolen (IOD).** Forskjellen i havtemperatur mellom vest og øst i den tropiske delen av Det indiske hav. Dipol betyr to ender.
 
-**Dipole Mode Index (DMI):** Tallet som viser hvor stor forskjellen er. Over +0,4 °C i minst åtte uker regnes som positiv IOD.
+**Dipole Mode Index (DMI).** Temperaturavviket i vest minus temperaturavviket i øst. Over +0,4 °C i minst åtte uker regnes som en positiv IOD-hendelse.
 
-**Positiv fase:** Varmere enn normalt i vest, kjøligere i øst. Ofte mer regn enn normalt i Øst-Afrika, tørrere enn normalt i Indonesia og mindre regn enn normalt i deler av Australia.
+**Positiv fase.** Varmere enn normalt i vest, kjøligere i øst. Ofte mer regn enn normalt i Øst-Afrika og tørrere enn normalt i Indonesia og deler av Australia.
 
-**Negativ fase:** Varmere enn normalt i øst, kjøligere i vest. Ofte mer regn enn normalt mot Indonesia og Sør-Australia, og tørrere enn normalt i Øst-Afrika.
+**Negativ fase.** Varmere enn normalt i øst, kjøligere i vest. Ofte mer regn enn normalt mot Indonesia og Sør-Australia, og tørrere enn normalt i Øst-Afrika.
 
-**Oppvelling:** Kaldt vann fra dypet stiger opp til overflaten.
+**Oppvelling.** Kaldt vann fra dypet stiger opp til overflaten.
 
-**Positiv tilbakekobling:** En endring som forsterker seg selv. I IOD gir sterkere vind mer oppvelling og kjøligere hav, og det gir igjen sterkere vind.
+**Positiv tilbakekobling.** En endring som forsterker seg selv.
 
-**Konveksjon:** Varm og fuktig luft stiger og danner skyer og regnbyger.
+**Havfront.** Skarp grense mellom varme og kalde havområder.
 
-**Walker-sirkulasjon:** Øst–vest-gående luftsirkulasjon langs ekvator, med stigende luft over varmt hav og synkende luft over kaldt hav.
-
-**Jetstrøm:** Smalt belte med sterk vind høyt oppe, langs grensen mellom varm og kald luft.
+**Jetstrøm.** Smalt belte med sterk vind høyt oppe, langs grensen mellom varm og kald luft.
 
 ## Sammendrag
 

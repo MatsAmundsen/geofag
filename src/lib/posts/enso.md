@@ -16,127 +16,142 @@ EnsoForklaring
 
 > **Hva tror du?**
 >
-> Når passatvindene langs ekvator i Stillehavet svekkes, hva skjer da med havoverflaten i det østlige tropiske Stillehavet – blir den varmere eller kaldere enn vanlig? Svar før du leser videre. Vi kommer tilbake til det når vi går gjennom El Niño.
+> Når passatvindene langs ekvator i Stillehavet svekkes, hva skjer da med havoverflaten i det østlige tropiske Stillehavet? Blir den varmere eller kaldere enn vanlig? Svar før du leser videre.
 
-[ENSO](/tema/klima/enso) er El Niño–sørlig oscillasjon (El Niño–Southern Oscillation). El Niño og La Niña er den varme og den kalde fasen av et naturlig klimamønster i det tropiske Stillehavet. Mønsteret skifter uregelmessig, omtrent hvert andre til sjuende år, og forstyrrer vanlig vind og regn i tropene. Virkningene merkes langt utenfor Stillehavet (USAs hav- og atmosfæremyndighet [NOAA], u.å.-a).
+*ENSO* står for El Niño–sørlig oscillasjon (engelsk *El Niño–Southern Oscillation*). En oscillasjon er en svingning fram og tilbake mellom ulike tilstander. El Niño og La Niña er den varme og den kalde fasen av ENSO i det tropiske Stillehavet. Mønsteret skifter uregelmessig, omtrent hvert andre til sjuende år, og forstyrrer vanlig vind og regn i tropene. Virkningene merkes langt utenfor Stillehavet (Medhaug og Benestad, 2026; NOAA, u.å.-a).
 
-Figur 10.3 viser skyer over det varme havet i det vestlige Stillehavet.
+Figur 10.3 viser skyer over det varme havet i Filippinhavet, der varm og fuktig luft stiger.
 
 ```widget
 Kap10IssSkyerFoto
 ```
 
-ENSO er ikke det samme som den langsiktige oppvarmingstrenden. Det er en naturlig svingning i samspillet mellom hav og luft. Oppvarmingstrenden endrer bakgrunnen ENSO spiller på, men fasene selv er fortsatt det naturlige mønsteret (NOAA, u.å.-a).
+Den langsiktige oppvarmingen endrer bakgrunnen som ENSO virker på, men selve vekslingen mellom fasene er fortsatt naturlig.
 
-Stråling og pådriv ligger i [oversikten](/tema/klima/oversikt). Kartet ligger på [klima og klimasystemer](/tema/klima).
-
-Vi skiller mellom tre faser: nøytral, El Niño og La Niña. Havet og lufta må begge være med. Dersom bare overflaten ligner på El Niño eller La Niña, uten at vind og trykk følger med, er fasen ikke full (L'Heureux, 2014).
+Vi skiller mellom tre faser, som tabellen oppsummerer. Havet og lufta må begge være med. Dersom bare havoverflaten ligner på El Niño eller La Niña, uten at vind og lufttrykk følger med, regner forskerne ikke fasen som full (L'Heureux, 2014).
 
 | Fase | Havet | Vinden | Regnet |
 | --- | --- | --- | --- |
-| Nøytral | Overflatetemperaturen i tropene nær gjennomsnittet | Østlige vinder langs ekvator | Stigning over det varme vannet i vest |
-| El Niño | Varmere enn gjennomsnittet i sentrum og øst | De østlige vindene svekkes eller snur | Mindre over Indonesia, mer over det tropiske Stillehavet |
+| Nøytral | Havtemperaturen i det sentrale og østlige tropiske Stillehavet er nær gjennomsnittet | Østlige vinder (passat) langs ekvator | Lufta stiger over det varme vannet i vest |
+| El Niño | Varmere enn gjennomsnittet i sentrum og øst | De østlige vindene svekkes eller snur | Mindre over Indonesia, mer over det sentrale og østlige tropiske Stillehavet |
 | La Niña | Kaldere enn gjennomsnittet i sentrum og øst | De østlige vindene blir sterkere | Mer over Indonesia, mindre over det sentrale tropiske Stillehavet |
 
-## Niño 3.4 og ONI
+## Hvordan måler forskerne fasen?
 
-For å følge ENSO trenger vi et mål som kan sammenlignes fra år til år. Den oseaniske Niño-indeksen, på engelsk Oceanic Niño Index (ONI), er ett slikt mål. Den er et tremåneders løpende middel av avviket i havoverflatetemperaturen i Niño 3.4-området. Området ligger mellom 5° nord og 5° sør, og mellom 120° og 170° vest. Avviket regnes mot sentrerte 30-års normalperioder som oppdateres hvert femte år. Tallgrunnlaget er ERSST (Extended Reconstructed Sea Surface Temperature, en havtemperaturrekonstruksjon) versjon 6 (Climate Prediction Center [CPC] ved NOAA, u.å.-a).
+For å følge ENSO fra år til år trenger forskerne et fast tallmål. Et *temperaturavvik* er forskjellen mellom den målte temperaturen og gjennomsnittet for en valgt normalperiode. *Den oseaniske Niño-indeksen* (engelsk *Oceanic Niño Index*, ONI) er et løpende tremåneders middel av temperaturavviket i havoverflaten i *Niño 3.4-området*. Dette området ligger mellom 5° N og 5° S og mellom 170° V og 120° V (CPC, u.å.-a).
 
-Figur 10.4 viser hvor Niño 3.4 ligger i forhold til de andre Niño-regionene.
+I figur 10.4 har Niño 3.4 en tykk oransje ramme, og kartet viser også naboområdene Niño 4, Niño 3 og Niño 1+2.
 
 ```widget
 Kap10NinoRegionerKart
 ```
 
-CPC definerer en varm periode når avviket har ligget minst 0,5 grader over normalen i fem overlappende sesonger på rad. En kald periode markeres på samme måte når avviket har ligget minst 0,5 grader under normalen (CPC, u.å.-a). Jo lengre avviket holder seg over eller under terskelen, desto tydeligere blir fasen i overvåkingen.
+En varm periode, altså El Niño, markeres når avviket har ligget minst 0,5 °C over normalen i minst fem overlappende tremånedersperioder på rad. Overlappende perioder betyr for eksempel januar–mars, februar–april og mars–mai. En kald periode, altså La Niña, markeres når avviket har ligget på −0,5 °C eller lavere like lenge (CPC, u.å.-a).
 
-ONI er ett av flere mål. Andre indekser kan bekrefte om hav og luft har fulgt med. Til offisiell overvåking og varsling bruker US National Weather Service (NWS) nå den relative oseaniske Niño-indeksen, RONI (National Weather Service [NWS], 2026; CPC, u.å.-b). De nyeste ONI-verdiene er et estimat. De kan endre seg inntil to måneder etter at de først er lagt ut (CPC, u.å.-a).
-
-Når du leser at «vi er i El Niño», er det altså ikke bare ett enkelt månedstall. Det er en serie av avvik som har holdt seg, og som henger sammen med endringer i vind og trykk. Niño 3.4 er valgt fordi området ligger midt i det tropiske Stillehavet, der temperaturendringene er tydelige for begge fasene (CPC, u.å.-a).
-
-Figur 10.5 viser en av målebøyene som brukes til å følge forholdene i det tropiske Stillehavet.
+Figur 10.5 viser en målebøye i TAO/TRITON-nettet nær ekvator.
 
 ```widget
 Kap10TaoBoyeFoto
 ```
 
-Tenk deg at du følger tre overlappende sesonger på rad, for eksempel august–oktober, september–november og oktober–desember. Først når flere slike midler ligger over eller under terskelen, markerer CPC en varm eller kald periode (CPC, u.å.-a).
+```dybdeforklaring RONI og tall fra 2026
+ONI er ett av flere mål. Fra 1. februar 2026 bruker NOAA *den relative oseaniske Niño-indeksen* (engelsk *Relative Oceanic Niño Index*, RONI) til offisiell overvåking og varsling (NWS, 2026). RONI trekker fra det gjennomsnittlige temperaturavviket i hele tropebeltet, fra 20° N til 20° S. Deretter skalerer NOAA differansen slik at RONI varierer omtrent like mye som ONI. Dermed blir indeksen mindre følsom for bakgrunnsoppvarmingen (NWS, 2026).
 
-## Walker-sirkulasjonen
+Høsten 2026 gir et eksempel. RONI var 0,49 °C i april–juni 2026 og steg til 2,0 °C for august–oktober, mens ONI var 2,5 °C i samme periode (CPC, u.å.-a; CPC, u.å.-b). De ferskeste verdiene er foreløpige og kan justeres i inntil to måneder (CPC, u.å.-a). Når du hører at «vi er i El Niño», bygger det altså på en vedvarende serie temperaturavvik kombinert med endringer i vind og trykk, ikke på én enkelt måned.
+```
+
+## Hvordan henger hav og luft sammen langs ekvator?
+
+*Passatvindene* er de jevne østlige vindene som blåser mot ekvator i tropene. I Stillehavet skyver passaten det varme overflatevannet vestover og samler det mot Indonesia. For å erstatte vannet som skyves bort, stiger kaldt vann fra dypet opp i øst, utenfor Ecuador og Peru og langs ekvator. Denne prosessen kaller vi *oppvelling*. Derfor er havoverflaten varmere i vest og kjøligere i øst (Medhaug og Benestad, 2026).
+
+Langs ekvator driver forskjellene i havtemperatur en lukket luftkrets som vi kaller *Walker-sirkulasjonen*. Over det varme vannet i vest stiger lufta og gir regn. Høyt oppe strømmer lufta østover, og over det kjøligere vannet i øst synker den. Nær havoverflaten går lufta tilbake vestover med passaten (Di Liberto, 2014).
+
+*Termoklinen* er overgangslaget der temperaturen faller raskt ned mot det kaldere dypvannet. I nøytral fase ligger den dypt i vest og nær overflaten i øst.
+
+I figur 10.6 kan du velge fase eller stille passatens styrke. Tverrsnittet går fra Indonesia i vest til Sør-Amerika i øst, og den stiplede linjen er termoklinen.
 
 ```widget
 FaseDiagram
 ```
 
-Walker-sirkulasjonen er en krets langs ekvator i tropene. Den nedre delen går fra øst mot vest nær overflaten. Den øvre går fra vest mot øst. Luft stiger i vest og synker i øst (Di Liberto, 2014).
+> **Prøv i modellen**
+>
+> 1. Start i **Nøytral** i figur 10.6. Velg så **El Niño**. Hva skjer med helningen på den stiplede termoklinen, og med oppvellingen i øst? Hvor ligger regnet nå?
+> 2. Velg **La Niña** og sammenlign med nøytral fase. Hvorfor blir havet i øst kjøligere når passaten er sterkere?
+> 3. Dra skyveren **Passatens styrke** helt til venstre. Hva skjer med vindpilen i vest?
 
-Passatvindene er de østlige vindene langs ekvator. De blåser fra øst mot vest og skyver sjøvann vestover. Jo lenger vest passatvinden skyver vannet, desto varmere blir overflaten i vest. Derfor er overflaten varmere i vest og kjøligere i øst. Over det varme vannet stiger luft. Over det kjøligere vannet i øst tørker lufta og synker (Di Liberto, 2014).
+Under El Niño svekkes passaten eller snur. Da skyver vinden mindre varmt vann vestover, og oppvellingen i øst blir svakere. Havet i det sentrale og østlige Stillehavet blir varmere, og termoklinen blir flatere. Lufta stiger og gir mer regn over det sentrale og østlige Stillehavet, mens den synker over Indonesia, som får mindre regn.
 
-Mekanismen kan leses som en kjede:
+Svaret på «Hva tror du?» er at overflaten i det østlige tropiske Stillehavet blir varmere enn vanlig når passaten svekkes.
 
-1. Passaten skyver overflatevann vestover.
-2. Det varme vannet samler seg i vest, mens overflaten i øst blir kjøligere.
-3. Luft stiger der det er varmest, og gir skyer og regn.
-4. I høyden strømmer lufta østover.
-5. I øst synker lufta, og nær overflaten forsterkes passaten.
+Under La Niña er passaten sterkere enn normalt. Mer varmt vann samles i vest, oppvellingen i øst blir sterkere, og det østlige Stillehavet blir kaldere enn gjennomsnittet. Walker-sirkulasjonen blir sterkere, og Indonesia får mer regn (L'Heureux, 2014; Medhaug og Benestad, 2026).
 
-Dermed lukkes kretsen. Dersom ett ledd endres – for eksempel at passaten svekkes – forskyves hele mønsteret.
-
-Den sørlige oscillasjonen som Gilbert Walker beskrev, er trykkdelen av det samme mønsteret. Når trykket er lavere over Indonesia og høyere over det østlige tropiske Stillehavet, er passaten sterk og Walker-sirkulasjonen tydelig. Når trykkforskjellen snur eller svekkes, følger vind og regn etter (L'Heureux, 2014; Di Liberto, 2014). Havet og lufta er altså to sider av samme sak.
-
-I nøytral tilstand, i desember til februar, stiger luft sterkt over det maritime kontinentet (Indonesia, Malaysia og nærliggende øyer), og svakere over det østlige Afrika og det nordlige Sør-Amerika. Luft synker sterkt over det østlige Stillehavet (Di Liberto, 2014). Det er denne «normale» kretsen El Niño og La Niña forskyver.
-
-## El Niño og La Niña
+En prosess som forsterker sin egen startendring, kaller vi en *positiv tilbakekobling*. Her betyr positiv forsterkende, ikke bra. Det selvforsterkende samspillet mellom havtemperatur og vind kaller vi *Bjerknes-tilbakekoblingen* (Johnson, 2020). Figur 10.7 viser sløyfen for El Niño og La Niña. De fire boksene er nummerert i den rekkefølgen endringene følger hverandre, og pilene viser at det siste leddet forsterker det første. Figur 10.6 og 10.7 har felles innstilling. Velger du El Niño eller La Niña i figur 10.6, viser figur 10.7 den samme fasen.
 
 ```widget
 BjerknesLoop
 ```
 
-Søramerikanske fiskere la merke til at kystvannet ble varmt av og til rundt jul. De kalte det El Niño. Gilbert Walker fant den sørlige oscillasjonen, store endringer i lufttrykk mellom Indonesia og det tropiske Stillehavet, men koblet den ikke til havet. På slutten av 1960-tallet viste Jacob Bjerknes og andre at hav og luft henger sammen. Dette samspillet – varmt hav svekker passaten, som igjen sprer det varme vannet – kalles Bjerknes-tilbakekoblingen. Navnet ENSO kommer derfra. La Niña og nøytral ble vanlige navn fra 1980-tallet (L'Heureux, 2014).
-
-Svaret på «Hva tror du?» er at overflaten i det østlige tropiske Stillehavet blir varmere enn vanlig når passaten svekkes. Mindre østlig vind skyver mindre varmt overflatevann vestover. Da sprer det varme vannet seg østover, eller det blir liggende lenger øst. Det er starten på El Niño-fasen (L'Heureux, 2014; Di Liberto, 2014).
-
-Figur 10.8 viser hvor mye varmere havet langs ekvator var under El Niño i desember 2015.
+> **Prøv i modellen**
+>
+> 1. Velg **El Niño** i figur 10.7 og følg boks 1 til 4. Hvorfor blir passaten enda svakere til slutt?
+> 2. Velg **La Niña**. Hvilke ledd i sløyfen har snudd retning?
 
 ```widget
 Kap10Havtemperatur2015Kart
 ```
 
-Når El Niño gjør det sentrale og østlige tropiske Stillehavet varmere, blir det mer tordenvær der. Varme fra havet frigis når vanndamp blir til skyer og regn. Den stigende lufta kan gå mot høyere breddegrader og forsterke Hadley-sirkulasjonen (den tropiske cellen med stigning ved ekvator og synking rundt 30°). Jetstrømmen over det nordlige Stillehavet om vinteren kan da strekke seg mot Nord-Amerika og gi flere stormer i det sørlige USA (Barnston, 2014).
-
-Samtidig svekkes stigningen over det maritime kontinentet. Mindre stigende luft der betyr ofte mindre regn over Indonesia og nabostrøkene. Det er derfor El Niño-fasen i tabellen har «mindre over Indonesia, mer over det tropiske Stillehavet» (NOAA, u.å.-a; Barnston, 2014).
-
-Under La Niña er mønsteret omtrent motsatt. Passaten blir sterkere. Mer varmt overflatevann presses vestover. Det østlige tropiske Stillehavet blir kaldere enn gjennomsnittet. Regnet forsterkes over Indonesia, mens det sentrale tropiske Stillehavet får mindre (NOAA, u.å.-a; L'Heureux, 2014). Jo sterkere passaten er, desto mer forskyves regnet mot vest.
-
-Utenfor det nordvestlige Peru blir det varme vannet under El Niño ugunstig for ansjos. Fisken trekker mot kjøligere vann, og fangsten blir dårlig (Barnston, 2014). Det er et lokalt eksempel på hvordan en endring i havtemperaturen får konsekvenser for næring og samfunn.
-
-Figur 10.9 viser en korall som ble bleket under El Niño i 2015.
-
 ```widget
 Kap10BleketKorallFoto
 ```
 
-## Virkninger langt unna
+```dybdeforklaring El Niño i 2015, korallbleking og ansjosen ved Peru
+Figur 10.8 viser avviket i havoverflatetemperaturen i desember 2015, under en sterk El Niño. Det mørkerøde båndet langs ekvator er hav som er mye varmere enn normalt i det sentrale og østlige Stillehavet.
 
-Slike fjernvirkninger kalles *teleconnections*. Med teleconnection mener vi endret sirkulasjon som merkes langt fra det tropiske Stillehavet. De er sannsynlige under El Niño, men ikke sikre, og de avhenger av årstiden (Barnston, 2014).
+Når sjøvannet blir for varmt, kan koraller miste algene som lever i dem, og bli hvite. Det kaller vi *korallbleking*. Figur 10.9 viser en korall som ble bleket ved Maui under El Niño i 2015.
 
-Kjeden er kort sagt slik: Endret havtemperatur endrer hvor lufta stiger og synker i tropene. Det endrer trykk og vind. Endringene forplanter seg via jetstrømmer og store bølger i atmosfæren. Resultatet kan merkes tusenvis av kilometer unna. Likevel er det snakk om økt sannsynlighet, ikke om et værvarsel for hvert sted hvert år (Barnston, 2014).
+Utenfor nordvestkysten av Peru svekkes oppvellingen av kaldt, næringsrikt vann under El Niño. Det varme, næringsfattige vannet er ugunstig for ansjosen, slik at fisken trekker mot kjøligere vann og fangstene svikter (Barnston, 2014).
+```
 
-Figur 10.10 viser typiske avvik i nedbør og temperatur rundt om i verden under El Niño og La Niña.
+```dybdeforklaring Walker, den sørlige oscillasjonen og navnene på fasene
+Den *sørlige oscillasjonen* er trykkdelen av det samme mønsteret. Normalt er lufttrykket lavt over Indonesia, der varm luft stiger, og høyere over det kjøligere østlige Stillehavet. Meteorologen Gilbert Walker beskrev denne trykkvippen i 1924 (Benestad, 2026). Når trykkforskjellen mellom Indonesia og det østlige tropiske Stillehavet svekkes eller snur, følger vind og regn etter (Di Liberto, 2014; L'Heureux, 2014). Havet og lufta er altså to sider av samme system.
+
+Fiskere i Sør-Amerika la merke til at kystvannet av og til ble uvanlig varmt rundt jul. De kalte fenomenet *El Niño*, som betyr guttebarnet på spansk (L'Heureux, 2014). I 1969 viste den norskfødte meteorologen Jacob Bjerknes at havtemperaturen og atmosfæren henger direkte sammen (Benestad, 2026). Samspillet fikk senere navnet ENSO, og betegnelsene La Niña og nøytral ble vanlige fra 1980-tallet (L'Heureux, 2014).
+```
+
+## Hvilke virkninger har ENSO langt unna?
+
+Når endret sirkulasjon i det tropiske Stillehavet merkes langt unna, kaller vi det *fjernvirkninger* (engelsk *teleconnections*). Slike utslag er sannsynlige under El Niño og La Niña, men aldri sikre, og de avhenger av årstiden (Barnston, 2014).
+
+Endret havtemperatur flytter områdene der varm luft stiger og tørr luft synker i tropene. Det flytter jetstrømmene, de smale beltene med sterk vind høyt oppe i atmosfæren. Ujevn oppvarming kan dessuten sette i gang store bølger i vestavinden, såkalte *rossbybølger* (Schyberg, 2026). Fjernvirkninger handler derfor om endret sannsynlighet, ikke om et sikkert værvarsel for hvert enkelt år.
+
+Figur 10.10 viser typiske avvik om vinteren på den nordlige halvkulen. I panel A betyr grønt mer nedbør og brunt mindre, og i panel B betyr rødt varmere vær. Panel C og D viser at La Niña gir omtrent motsatte farger.
 
 ```widget
 Kap10FjernvirkningerKart
 ```
 
-ENSO endrer jetstrømmene på midlere breddegrader. I USA er påvirkningen sterkest om vinteren, fra januar til mars. Under El Niño er det sørlige Alaska og Stillehavs-nordvesten ofte varmere enn gjennomsnittet, mens det sørlige beltet fra California til Carolina ofte er kjøligere og våtere. Under La Niña er avvikene omtrent motsatt, men ikke nøyaktig speilvendt (NOAA, u.å.-b).
+> **Se på figuren**
+>
+> Se på Skandinavia i panel A–D i figur 10.10. Er feltene der sterkt farget eller nesten hvite, og hva sier det om hvor direkte ENSO påvirker norsk vær?
 
-Innenfor et tiår er det varmeste året vanligvis et El Niño-år, og det kaldeste vanligvis et La Niña-år. Stillehavet er stort nok til at oppvarming eller avkjøling der setter spor i den globale middeltemperaturen (NOAA, u.å.-b). Jo større området med varmere eller kaldere overflate er, desto mer merkes det i det globale snittet.
+Innenfor et tiår er det varmeste året som regel et El Niño-år. Fordi Stillehavet er så stort, setter endringer i overflatetemperaturen spor i den globale middeltemperaturen (NOAA, u.å.-b). El Niño i 2015–2016 løftet den globale middeltemperaturen med rundt 0,2 °C (Medhaug og Benestad, 2026).
 
-ENSO preger dermed den globale middeltemperaturen mer enn norsk vær direkte. Norsk vinter styres mer av [NAO](/tema/klima/nao). ENSO kan likevel påvirke NAO via store bølger i atmosfæren, men virkningen på Europa varierer fra gang til gang og fra årstid til årstid. Du kan lese mer om det i [NAO](/tema/klima/nao).
+Været i Norge påvirkes derimot ikke direkte av El Niño (Medhaug og Benestad, 2026). Norsk vintervær styres i hovedsak av trykkforskjellen over Nord-Atlanteren, altså [NAO](/tema/klima/nao).
 
-Når du hører at et år er «det varmeste som er målt», er det derfor lurt å spørre om det også var et El Niño-år. Fasen forklarer ikke hele trenden, men den kan løfte eller dempe det årlige snittet (NOAA, u.å.-b).
+```dybdeforklaring ENSO og været i Nord-Amerika
+I Nord-Amerika er påvirkningen sterkest om vinteren, fra januar til mars. Under El Niño blir det sørlige Alaska og nordvestkysten av USA ofte varmere enn gjennomsnittet, mens beltet fra California til Carolina ofte blir kjøligere og våtere. Under La Niña peker avvikene vanligvis motsatt vei, men mønsteret er ikke et nøyaktig speilbilde (NOAA, u.å.-b).
+```
 
-For norsk geofag er poenget dobbelt. For det første må du kunne forklare mekanismen: Walker, fasene, ONI og hvorfor fjernvirkninger er sannsynlige, men ikke sikre. For det andre må du skille skalaene: ENSO preger tropene og det globale snittet sterkt, mens norsk vintervær i større grad følger trykkforskjellen over Nord-Atlanteren ([NAO](/tema/klima/nao)).
+```dybdeforklaring ENSO og tropiske sykloner
+ENSO endrer også vekstvilkårene for *tropiske sykloner*, kraftige lavtrykk som dannes over varmt hav i tropene. Slike uvær krever varmt hav, fuktig luft og lite *vertikalt vindskjær*. Vertikalt vindskjær er endring i vindstyrke eller vindretning med høyden. Dersom vindskjæret blir for sterkt, river det stormen skjev, slik at den ikke får bygd seg opp (Bell, 2014).
+
+Under El Niño flytter den stigende lufta seg østover i Stillehavet. Over det tropiske Atlanterhavet gir dette sterkere vestlig vind i høyden og sterkere passat nede. Det vertikale vindskjæret øker, og Nord-Atlanteren får typisk færre orkaner (Bell, 2014).
+
+I det sentrale og østlige Stillehavet virker El Niño motsatt. Havoverflaten er varmere enn vanlig, og vindskjæret svekkes, slik at det ofte dannes flere og kraftigere tropiske sykloner der (Bell, 2014).
+
+I det nordvestlige Stillehavet kalles slike stormer tyfoner. Der flytter El Niño i hovedsak dannelsesområdet østover. Tyfoner som oppstår lenger øst, kan bevege seg lenger over varmt hav før de når land, og enkelte rekker derfor å bli sterkere (Camargo og Sobel, 2005). Også her handler det om økt sannsynlighet, og enkeltår kan avvike fra mønsteret.
+```
 
 > **Vanlige misforståelser**
 >
@@ -148,21 +163,25 @@ For norsk geofag er poenget dobbelt. For det første må du kunne forklare mekan
 
 ## Viktige begreper
 
-**ENSO:** El Niño–sørlig oscillasjon. Naturlig samspill mellom hav og luft i det tropiske Stillehavet.
+**ENSO.** El Niño–sørlig oscillasjon. Naturlig samspill mellom hav og luft i det tropiske Stillehavet.
 
-**El Niño:** Varm fase. Varmere sentrum og øst, svakere eller snudd østlig vind, mindre regn over Indonesia.
+**El Niño.** Varm fase. Varmere sentrum og øst, svakere eller snudd østlig vind, mindre regn over Indonesia.
 
-**La Niña:** Kald fase. Kaldere sentrum og øst, sterkere østlig vind, mer regn over Indonesia.
+**La Niña.** Kald fase. Kaldere sentrum og øst, sterkere østlig vind, mer regn over Indonesia.
 
-**Walker-sirkulasjonen:** Kretsen langs ekvator, med stigning i vest og synking i øst.
+**Walker-sirkulasjonen.** Kretsen langs ekvator, med stigende luft i vest og synkende luft i øst.
 
-**Bjerknes-tilbakekoblingen:** Samspillet der varmt hav svekker passaten, som igjen sprer det varme vannet.
+**Termoklinen.** Overgangslaget der temperaturen faller raskt ned mot det kaldere dypvannet.
 
-**Fjernvirkning:** Teleconnection. Endret sirkulasjon som merkes langt fra det tropiske Stillehavet.
+**Bjerknes-tilbakekoblingen.** Samspillet der svakere passat gir varmere hav i øst, som igjen svekker passaten.
 
-**Niño 3.4:** Havområdet mellom 5° nord og 5° sør og mellom 120° og 170° vest, der ONI måles (CPC, u.å.-a).
+**Fjernvirkning.** Endret sirkulasjon som merkes langt fra det tropiske Stillehavet.
 
-**ONI:** Den oseaniske Niño-indeksen. Tremåneders middel av temperaturavviket i Niño 3.4. Ett mål på ENSO. Offisiell overvåking bruker nå RONI (NWS, 2026; CPC, u.å.-b).
+**Niño 3.4.** Havområdet mellom 5° N og 5° S og mellom 170° V og 120° V, der ONI måles.
+
+**ONI.** Den oseaniske Niño-indeksen. Tremåneders middel av temperaturavviket i Niño 3.4.
+
+**RONI.** Den relative oseaniske Niño-indeksen. ONI der det gjennomsnittlige avviket i tropebeltet er trukket fra.
 
 ## Sammendrag
 

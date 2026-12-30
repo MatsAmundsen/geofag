@@ -4,7 +4,7 @@ import { KILDER } from "@/lib/kilder";
 import { topicHead } from "@/lib/seo";
 
 const LEAD =
-  "IOD er den vedvarende forskjellen i havtemperatur mellom vest og øst i det tropiske Indiahavet. I positiv fase er vest varmere og øst kjøligere.";
+  "IOD er den vedvarende forskjellen i havtemperatur mellom vest og øst i den tropiske delen av Det indiske hav. I positiv fase er vest varmere og øst kjøligere.";
 
 export const Route = createFileRoute("/tema/klima/iod")({
   loader: async () => {
@@ -33,6 +33,7 @@ function IodPage() {
       prev={{ to: "/tema/klima/nao", label: "Forrige: NAO" }}
       next={{ to: "/tema/klima/amoc", label: "Neste: AMOC" }}
       kilder={KILDER.iod}
+      kilderSorter={false}
       posterSlug="iod"
       post={post}
       bodyMode="poster"

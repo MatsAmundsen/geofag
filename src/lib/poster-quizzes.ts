@@ -836,7 +836,7 @@ export const QUIZ_NAO: QuizQuestion[] = [
     prompt: "Hva sammenligner NAO?",
     options: [
       "Lavtrykket nær Island og høytrykket nær Asorene.",
-      "Havtemperaturen vest og øst i Indiahavet.",
+      "Havtemperaturen vest og øst i Det indiske hav.",
       "Passatvinden i Stillehavet.",
     ],
     answer: 0,
@@ -872,7 +872,7 @@ export const QUIZ_NAO: QuizQuestion[] = [
     ],
     answer: 0,
     explain:
-      "Se «Været under negativ NAO». Jetstrømmen ligger lenger sør og gir mer storm, mer nedbør og ofte høyere temperaturer enn normalt i Sør-Europa (NOAA, u.å.-a).",
+      "Se «Negativ NAO». Jetstrømmen ligger lenger sør og gir mer storm, mer nedbør og ofte høyere temperaturer enn normalt i Sør-Europa (NOAA, u.å.-a).",
   },
   {
     prompt: "Er positiv NAO det samme som oppvarmingstrenden?",
@@ -893,7 +893,7 @@ export const QUIZ_NAO: QuizQuestion[] = [
       "Ved havoverflaten nær Island.",
     ],
     answer: 0,
-    explain: "Se «Polarvirvelen». Den ligger høyere enn polarjetstrømmen (NOAA Climate.gov, 2021).",
+    explain: "Se dybdeforklaringen «Polarvirvelen og brå stratosfærisk oppvarming». Den ligger høyere enn polarjetstrømmen (Lindsey, 2021).",
   },
 ];
 
@@ -995,7 +995,7 @@ export const QUIZ_ENSO: QuizQuestion[] = [
     ],
     answer: 0,
     explain:
-      "Se «Virkninger langt unna». Innenfor et tiår er det varmeste året vanligvis et El Niño-år.",
+      "Se «Hvilke virkninger har ENSO langt unna?». Innenfor et tiår er det varmeste året vanligvis et El Niño-år.",
   },
   {
     prompt: "Hva skjer med ansjosfisket utenfor det nordvestlige Peru under El Niño?",
@@ -1006,7 +1006,7 @@ export const QUIZ_ENSO: QuizQuestion[] = [
     ],
     answer: 0,
     explain:
-      "Se «El Niño og La Niña». Varmere vann gjør at ansjosen trekker mot kjøligere vann, og fangsten blir dårlig.",
+      "Se dybdeforklaringen «El Niño i 2015, korallbleking og ansjosen ved Peru». Varmere vann gjør at ansjosen trekker mot kjøligere vann, og fangsten blir dårlig.",
   },
 ];
 
@@ -5789,7 +5789,7 @@ export const QUIZ_SJEKK_AMOC_1: QuizQuestion[] = [
     prompt: "Omtrent hvor mye vann frakter AMOC, sammenlignet med alle verdens elver?",
     options: [
       "Like mye",
-      "Ca. 15 ganger så mye",
+      "Ca. 14 ganger så mye",
       "Ca. 1000 ganger så mye",
     ],
     answer: 1,

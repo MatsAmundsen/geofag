@@ -660,7 +660,7 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
           ONI er gjennomsnittet over tre måneder av avviket i havoverflatetemperaturen i Niño 3.4
           (5° N–5° S, 170° V–120° V). El Niño regnes når avviket er +0,5 °C eller høyere. La Niña
           regnes når avviket er −0,5 °C eller lavere. Begge må vare i minst fem overlappende
-          tremånedersperioder (CPC, u.å.). Modellen beregner ikke ONI fra skyveren.
+          tremånedersperioder (CPC, u.å.-a). Modellen beregner ikke ONI fra skyveren.
         </p>
       </details>
 
