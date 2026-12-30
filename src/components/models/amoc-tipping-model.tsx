@@ -118,18 +118,18 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
   const W = Math.max(320, Math.round(bredde));
   const smal = W < 520;
   const fs = smal ? 16 : 14;
-  const H = smal ? 420 : 340;
-  const havY = smal ? 96 : 86;
-  const bunn = H - 42;
+  const H = smal ? 470 : 340;
+  const havY = smal ? 108 : 86;
+  const bunn = H - (smal ? 58 : 42);
   const nordX = W - 70;
   const styrke = skjematiskStyrke(fersk, tilstand);
   const pilBredde = tilstand === "svak" ? 2 : styrke > 0.75 ? 8 : 4;
   const pilFarge = tilstand === "svak" ? "#94a3b8" : VARM;
 
-  const hx0 = 48;
-  const hx1 = 500;
-  const hy0 = 28;
-  const hy1 = 210;
+  const hx0 = 64;
+  const hx1 = 690;
+  const hy0 = 36;
+  const hy1 = 230;
   const sterkPunkter = Array.from({ length: 21 }, (_, i) => {
     const f = (i / 20) * AMOC_VIPPEPUNKT;
     return `${xAv(f, hx0, hx1)},${yAv(skjematiskStyrke(f, "sterk"), hy0, hy1)}`;
@@ -267,12 +267,25 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
               </desc>
               <rect width={W} height={H} fill="#0b1c2c" />
               <rect x={24} y={havY} width={W - 48} height={bunn - havY} fill="#0a3a5c" />
-              <text x={28} y={28} fill="#f8fafc" fontSize={fs}>
-                Tropene / sør
-              </text>
-              <text x={W - 28} y={28} textAnchor="end" fill="#f8fafc" fontSize={fs}>
-                Nord-Atlanteren og Norskehavet
-              </text>
+              {smal ? (
+                <>
+                  <text x={28} y={24} fill="#f8fafc" fontSize={fs}>
+                    Tropene / sør
+                  </text>
+                  <text x={28} y={46} fill="#f8fafc" fontSize={fs}>
+                    Nord-Atlanteren og Norskehavet
+                  </text>
+                </>
+              ) : (
+                <>
+                  <text x={28} y={28} fill="#f8fafc" fontSize={fs}>
+                    Tropene / sør
+                  </text>
+                  <text x={W - 28} y={28} textAnchor="end" fill="#f8fafc" fontSize={fs}>
+                    Nord-Atlanteren og Norskehavet
+                  </text>
+                </>
+              )}
               <line
                 x1={40}
                 y1={havY + 28}
@@ -288,14 +301,25 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
                 fill={pilFarge}
               />
               <text
-                x={W / 2}
-                y={havY + 14}
-                textAnchor="middle"
+                x={36}
+                y={smal ? havY - 28 : havY + 14}
+                textAnchor="start"
                 fill="#f8fafc"
                 fontSize={fs}
                 fontWeight={700}
               >
-                varmt overflatevann nordover
+                {smal ? (
+                  <>
+                    <tspan x={36} dy="0">
+                      varmt overflatevann
+                    </tspan>
+                    <tspan x={36} dy="1.15em">
+                      nordover
+                    </tspan>
+                  </>
+                ) : (
+                  "varmt overflatevann nordover"
+                )}
               </text>
 
               {dypSor ? (
@@ -321,8 +345,25 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
                     strokeWidth={pilBredde}
                   />
                   <polygon points={`48,${bunn - 22} 62,${bunn - 30} 62,${bunn - 14}`} fill={KALD} />
-                  <text x={W / 2} y={bunn - 48} textAnchor="middle" fill="#f8fafc" fontSize={fs}>
-                    Kaldt nordatlantisk dypvann (NADW) sørover i dypet
+                  <text
+                    x={W / 2}
+                    y={bunn - (smal ? 62 : 48)}
+                    textAnchor="middle"
+                    fill="#f8fafc"
+                    fontSize={fs}
+                  >
+                    {smal ? (
+                      <>
+                        <tspan x={W / 2} dy="0">
+                          Kaldt nordatlantisk dypvann
+                        </tspan>
+                        <tspan x={W / 2} dy="1.2em">
+                          (NADW) sørover i dypet
+                        </tspan>
+                      </>
+                    ) : (
+                      "Kaldt nordatlantisk dypvann (NADW) sørover i dypet"
+                    )}
                   </text>
                 </>
               ) : (
@@ -377,7 +418,7 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
             Hysterese. Skjematisk modellstyrke, uten måltall.
           </figcaption>
           <svg
-            viewBox="0 0 540 300"
+            viewBox="0 0 720 380"
             className="block h-auto w-full"
             role="img"
             aria-labelledby={`${id}-hyst-tittel ${id}-hyst-desc`}
@@ -386,7 +427,7 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
             <desc id={`${id}-hyst-desc`}>
               {`Nåværende tilstand er ${tilstand === "sterk" ? "sterk tilstand (på)" : "svak tilstand (av)"} ved ${formaterSv(fersk)} Sv.`}
             </desc>
-            <rect width="540" height="300" fill="#0b1c2c" />
+            <rect width="720" height="380" fill="#0b1c2c" />
             <defs>
               <pattern id={`${id}-skravur`} width="8" height="8" patternUnits="userSpaceOnUse">
                 <path d="M0 8 L8 0" stroke="#E69F00" strokeWidth="1.2" />
@@ -428,43 +469,60 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
               fill="#56B4E9"
             />
             <circle cx={markX} cy={markY} r="7" fill="#F0E442" stroke="#0f172a" strokeWidth="2" />
-            <text x={hx0 + 8} y={hy0 - 8} fill={VARM} fontSize="20">
+            <text x={hx0 + 8} y={hy0 - 10} fill={VARM} fontSize="26">
               sterk tilstand (på)
             </text>
-            <text x={hx1 - 8} y={hy1 - 16} textAnchor="end" fill={KALD} fontSize="20">
+            <text x={hx1} y={hy1 + 58} textAnchor="end" fill={KALD} fontSize="26">
               svak tilstand (av)
             </text>
             <text
               x={xAv(AMOC_GJENOPPSTART, hx0, hx1)}
-              y={hy1 + 24}
+              y={hy1 + 28}
               textAnchor="middle"
               fill="#f8fafc"
-              fontSize="20"
+              fontSize="26"
             >
               0,08
             </text>
             <text
               x={xAv(AMOC_VIPPEPUNKT, hx0, hx1)}
-              y={hy1 + 24}
+              y={hy1 + 28}
               textAnchor="middle"
               fill="#f8fafc"
-              fontSize="20"
+              fontSize="26"
             >
               0,20
             </text>
+            <rect
+              x={xAv(AMOC_GJENOPPSTART, hx0, hx1) + 10}
+              y={112}
+              width={xAv(AMOC_VIPPEPUNKT, hx0, hx1) - xAv(AMOC_GJENOPPSTART, hx0, hx1) - 20}
+              height="50"
+              rx="4"
+              fill="#0b1c2c"
+            />
             <text
               x={(xAv(AMOC_GJENOPPSTART, hx0, hx1) + xAv(AMOC_VIPPEPUNKT, hx0, hx1)) / 2}
-              y={(hy0 + hy1) / 2}
+              y={132}
               textAnchor="middle"
               fill="#f8fafc"
-              fontSize="18"
+              fontSize="26"
             >
-              begge tilstander mulige
+              begge tilstander
             </text>
-            <text x="270" y="286" textAnchor="middle" fill="#f8fafc" fontSize="18">
+            <text
+              x={(xAv(AMOC_GJENOPPSTART, hx0, hx1) + xAv(AMOC_VIPPEPUNKT, hx0, hx1)) / 2}
+              y={154}
+              textAnchor="middle"
+              fill="#f8fafc"
+              fontSize="26"
+            >
+              mulige
+            </text>
+            <text x="360" y="358" textAnchor="middle" fill="#f8fafc" fontSize="24">
               Ekstra ferskvann, skjematisk modellskala
             </text>
-            <text x="18" y="150" fill="#f8fafc" fontSize="18" transform="rotate(-90 18 150)">
+            <text x="24" y="180" fill="#f8fafc" fontSize="24" transform="rotate(-90 24 180)">
               skjematisk styrke
             </text>
           </svg>

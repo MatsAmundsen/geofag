@@ -52,7 +52,7 @@ const FARGE = {
   kald: "#0072B2",
   vind: "#56B4E9",
   walker: "#F0E442",
-  oppvell: "#F0E442",
+  oppvell: "#f8fafc",
   termoklin: "#0f172a",
 };
 
@@ -178,10 +178,11 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
 
   const W = Math.max(320, Math.round(bredde));
   const smal = W < 520;
-  const H = smal ? 500 : 440;
+  const H = smal ? 530 : 440;
   const fs = smal ? 15 : 14;
+  const etikettFs = smal ? 12 : fs;
   const havY = smal ? 210 : 188;
-  const bunn = H - 78;
+  const bunn = H - (smal ? 98 : 78);
   const vest = smal ? 72 : 92;
   const ost = W - (smal ? 78 : 108);
   const midt = (vest + ost) / 2;
@@ -197,6 +198,11 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
   const regnAntall = fase === "la-nina" ? 5 : fase === "el-nino" ? 4 : 3;
   const oppAntall = oppvellingAntall(styrke);
   const oppLengde = oppvellingLengde(styrke);
+  const passatSpissX = Math.max(vest + 14, ost - 16 - passatLengde);
+  const snuddSluttX = Math.max(vest + 36, synkX - 8);
+  const oppVenstre = ost - 22 - (oppAntall - 1) * 16;
+  const oppEtikettX = oppVenstre - (smal ? 10 : 16);
+  const oppEtikettY = havY + (smal ? 16 : 20);
   const andel = ((styrke - ENSO_MIN) / (ENSO_MAX - ENSO_MIN)) * 100;
 
   const forklaring = [
@@ -309,14 +315,14 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
             />
             <rect x={0} y={havY} width={vest} height={bunn - havY + 8} fill="#c4b59a" />
             <rect x={ost} y={havY} width={W - ost} height={bunn - havY + 8} fill="#c4b59a" />
-            <text x={8} y={havY - 10} fill={FARGE.tekst} fontSize={fs} fontWeight={700}>
+            <text x={8} y={havY + 22} fill="#0f172a" fontSize={fs} fontWeight={700}>
               Indonesia
             </text>
             <text
               x={W - 8}
-              y={havY - 10}
+              y={havY + 22}
               textAnchor="end"
-              fill={FARGE.tekst}
+              fill="#0f172a"
               fontSize={fs}
               fontWeight={700}
             >
@@ -356,7 +362,13 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
             >
               termoklin
             </text>
-            <text x={vest + 16} y={havY + 22} fill="#1e293b" fontSize={fs} fontWeight={700}>
+            <text
+              x={vest + 12}
+              y={havY + (smal ? 40 : 22)}
+              fill="#1e293b"
+              fontSize={fs}
+              fontWeight={700}
+            >
               varmt vann
             </text>
             <text
@@ -391,30 +403,47 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
               strokeWidth={2.5}
             />
             <Pil x={synkX} y={havY - 28} dx={0} dy={1} farge={FARGE.walker} />
-            {!smal && (
-              <text x={midt} y={22} textAnchor="middle" fill={FARGE.walker} fontSize={fs}>
-                Walker-sirkulasjon
-              </text>
-            )}
+            <text
+              x={midt}
+              y={smal ? 16 : 22}
+              textAnchor="middle"
+              fill={FARGE.walker}
+              fontSize={etikettFs}
+            >
+              Walker-sirkulasjon
+            </text>
 
             <Sky
               x={stigX + (smal ? 36 : 48)}
-              y={62}
+              y={smal ? 88 : 62}
               skala={fase === "la-nina" ? 1.05 : 0.9}
               regn={regnAntall}
             />
-            {!smal && (
-              <text x={stigX + 52} y={118} textAnchor="middle" fill={FARGE.tekst} fontSize={fs}>
-                {fase === "el-nino" || fase === "la-nina" ? "mer regn" : "regn"}
+            <text
+              x={stigX + (smal ? 28 : 52)}
+              y={smal ? 138 : 118}
+              textAnchor="middle"
+              fill={FARGE.tekst}
+              fontSize={etikettFs}
+            >
+              {fase === "el-nino" || fase === "la-nina" ? "mer regn" : "regn"}
+            </text>
+            {smal && synkX <= midt ? (
+              <text x={8} y={58} fill={FARGE.dempet} fontSize={etikettFs}>
+                <tspan x={8} dy="0">
+                  synker,
+                </tspan>
+                <tspan x={8} dy="1.15em">
+                  tørr luft
+                </tspan>
               </text>
-            )}
-            {!smal && (
+            ) : (
               <text
-                x={synkX + (synkX > midt ? -92 : 92)}
-                y={54}
-                textAnchor="middle"
+                x={synkX > midt ? synkX - 10 : synkX + 10}
+                y={smal ? 64 : 54}
+                textAnchor={synkX > midt ? "end" : "start"}
                 fill={FARGE.dempet}
-                fontSize={fs}
+                fontSize={etikettFs}
               >
                 synker, tørr luft
               </text>
@@ -426,63 +455,54 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
                 <line
                   x1={vest + 16}
                   y1={havY - 48}
-                  x2={vest + (smal ? 70 : 108)}
+                  x2={snuddSluttX}
                   y2={havY - 48}
                   stroke={FARGE.vind}
                   strokeWidth={2}
                   strokeDasharray="6 5"
                 />
-                <Pil
-                  x={vest + (smal ? 70 : 108)}
-                  y={havY - 48}
-                  dx={1}
-                  dy={0}
-                  farge={FARGE.vind}
-                  skala={0.8}
-                />
-                <text x={vest + 16} y={havY - 64} fill={FARGE.vind} fontSize={fs}>
+                <Pil x={snuddSluttX} y={havY - 48} dx={1} dy={0} farge={FARGE.vind} skala={0.8} />
+                <text x={vest + 16} y={havY - 64} fill={FARGE.vind} fontSize={etikettFs}>
                   Svak vind mot øst
                 </text>
                 <line
                   x1={ost - 16}
                   y1={havY - 22}
-                  x2={ost - 16 - passatLengde}
+                  x2={passatSpissX}
                   y2={havY - 22}
                   stroke={FARGE.vind}
                   strokeWidth={tykk}
                 />
-                <Pil x={ost - 16 - passatLengde} y={havY - 22} dx={-1} dy={0} farge={FARGE.vind} />
+                <Pil x={passatSpissX} y={havY - 22} dx={-1} dy={0} farge={FARGE.vind} />
               </>
             ) : (
               <>
                 <line
                   x1={ost - 16}
                   y1={havY - 22}
-                  x2={ost - 16 - passatLengde}
+                  x2={passatSpissX}
                   y2={havY - 22}
                   stroke={FARGE.vind}
                   strokeWidth={tykk}
                 />
                 <Pil
-                  x={ost - 16 - passatLengde}
+                  x={passatSpissX}
                   y={havY - 22}
                   dx={-1}
                   dy={0}
                   farge={FARGE.vind}
                   skala={0.7 + tykk / 8}
                 />
-                {!smal && (
-                  <text
-                    x={midt}
-                    y={havY - 34}
-                    textAnchor="middle"
-                    fill={FARGE.vind}
-                    fontSize={fs}
-                    fontWeight={700}
-                  >
-                    passat
-                  </text>
-                )}
+                <text
+                  x={midt}
+                  y={havY - 36}
+                  textAnchor="middle"
+                  fill={FARGE.vind}
+                  fontSize={etikettFs}
+                  fontWeight={700}
+                >
+                  passat
+                </text>
               </>
             )}
 
@@ -510,7 +530,16 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
                 </g>
               );
             })}
-            <text x={vest + 12} y={havY + 36} textAnchor="end" fill="#0f172a" fontSize={fs}>
+            <text
+              x={oppEtikettX}
+              y={oppEtikettY}
+              textAnchor="end"
+              fill="#f8fafc"
+              stroke="#0f172a"
+              strokeWidth={3}
+              paintOrder="stroke"
+              fontSize={etikettFs}
+            >
               oppvelling
             </text>
 
@@ -533,9 +562,20 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
               fill={`url(#${id}-sst)`}
               stroke="#94a3b8"
             />
-            <text x={vest} y={bunn + 58} fill={FARGE.dempet} fontSize={fs}>
-              Relativ temperatur, ikke avvik fra normalen
-            </text>
+            {smal ? (
+              <text fill={FARGE.dempet} fontSize={fs}>
+                <tspan x={vest} y={bunn + 56}>
+                  Relativ temperatur,
+                </tspan>
+                <tspan x={vest} y={bunn + 76}>
+                  ikke avvik fra normalen
+                </tspan>
+              </text>
+            ) : (
+              <text x={vest} y={bunn + 58} fill={FARGE.dempet} fontSize={fs}>
+                Relativ temperatur, ikke avvik fra normalen
+              </text>
+            )}
           </svg>
         </div>
         {smal ? (
@@ -583,7 +623,7 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
           </li>
           <li className="flex items-center gap-2">
             <span
-              className="inline-block h-4 w-1"
+              className="inline-block h-4 w-1.5 border border-slate-900"
               style={{ background: FARGE.oppvell }}
               aria-hidden="true"
             />

@@ -37,6 +37,7 @@ const TITTELSKRIFT = "Fraunces, ui-serif, Georgia, serif";
 const VARM = "#E69F00";
 const KALD = "#0072B2";
 const NOYTRAL = "#94a3b8";
+const OPPVELL = "#f8fafc";
 
 const lys = (valg: string) =>
   `.iodm-rot[data-modus="light"]${valg}, html:not([data-tema="mork"]) .kapittel-lys .iodm-rot[data-modus="auto"]${valg}`;
@@ -271,7 +272,7 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
               strokeDasharray="7 7"
               strokeWidth={1.2}
             />
-            <text x={KART.x0 + 18} y={ekvY - 10} fill="#f8fafc" fontSize={fs}>
+            <text x={ioXY(76, 0)[0]} y={ekvY - 14} fill="#f8fafc" fontSize={fs}>
               Ekvator
             </text>
 
@@ -326,8 +327,8 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
               Vestlig boks
             </text>
             <text
-              x={ostBoks.x + ostBoks.w / 2}
-              y={ioXY(100, 8)[1]}
+              x={ioXY(80, -7)[0]}
+              y={ioXY(80, -7)[1]}
               textAnchor="middle"
               fill="#f8fafc"
               fontSize={fs}
@@ -380,12 +381,12 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
                     y1={y + 22}
                     x2={x}
                     y2={y}
-                    stroke="#F0E442"
+                    stroke={OPPVELL}
                     strokeWidth={opp === "sterk" ? 3 : 2}
                   />
                   <polygon
                     points={`${x},${y - 8} ${x - 6},${y + 2} ${x + 6},${y + 2}`}
-                    fill="#F0E442"
+                    fill={OPPVELL}
                     stroke="#0f172a"
                   />
                 </g>
@@ -402,13 +403,25 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
               <line x1="4" y1="10" x2="0" y2="22" stroke="#38bdf8" strokeWidth="2" />
             </g>
 
-            <text x={ioXY(40, -4)[0]} y={ioXY(40, -18)[1]} fill="#f8fafc" fontSize={fs}>
+            <text x={ioXY(54, -20)[0]} y={ioXY(54, -20)[1]} fill="#f8fafc" fontSize={fs}>
               Øst-Afrika
             </text>
-            <text x={ioXY(112, -2)[0]} y={ioXY(112, 8)[1]} fill="#f8fafc" fontSize={fs}>
+            <text
+              x={ioXY(104, -16)[0]}
+              y={ioXY(104, -16)[1]}
+              textAnchor="middle"
+              fill="#f8fafc"
+              fontSize={fs}
+            >
               Indonesia
             </text>
-            <text x={ioXY(118, -26)[0]} y={ioXY(118, -26)[1]} fill="#f8fafc" fontSize={fs}>
+            <text
+              x={ioXY(100, -28)[0]}
+              y={ioXY(100, -28)[1]}
+              textAnchor="middle"
+              fill="#f8fafc"
+              fontSize={fs}
+            >
               Australia
             </text>
           </svg>
@@ -457,6 +470,14 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
             />
             Vind langs ekvator
           </li>
+          <li className="flex items-center gap-2">
+            <span
+              className="inline-block h-4 w-1.5 border border-slate-900"
+              style={{ background: OPPVELL }}
+              aria-hidden="true"
+            />
+            Oppvelling ved Java
+          </li>
         </ul>
       </figure>
 
@@ -466,20 +487,20 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
           Tverrsnitt vest–øst. Skjematisk.
         </figcaption>
         <svg
-          viewBox="0 0 640 180"
+          viewBox="0 0 640 200"
           className="block h-auto w-full"
           role="img"
           aria-labelledby={`${id}-snitt`}
         >
           <title id={`${id}-snitt`}>Tverrsnitt fra Øst-Afrika til Indonesia</title>
-          <rect width="640" height="180" fill="#0b1c2c" />
+          <rect width="640" height="200" fill="#0b1c2c" />
           <rect x="40" y="88" width="560" height="56" fill="#0a3a5c" />
           <rect x="40" y="88" width="280" height="18" fill={fargeFor(vest)} />
           <rect x="320" y="88" width="280" height="18" fill={fargeFor(ost)} />
-          <text x="50" y="28" fill="#f8fafc" fontSize="22">
+          <text x="50" y="28" fill="#f8fafc" fontSize="28">
             Vest
           </text>
-          <text x="590" y="28" textAnchor="end" fill="#f8fafc" fontSize="22">
+          <text x="590" y="28" textAnchor="end" fill="#f8fafc" fontSize="28">
             Øst
           </text>
           {(() => {
@@ -520,10 +541,10 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
               </g>
             );
           })()}
-          <text x="180" y="168" textAnchor="middle" fill="#f8fafc" fontSize="22">
+          <text x="180" y="176" textAnchor="middle" fill="#f8fafc" fontSize="30">
             {formaterAvvik(vest)} °C
           </text>
-          <text x="460" y="168" textAnchor="middle" fill="#f8fafc" fontSize="22">
+          <text x="460" y="176" textAnchor="middle" fill="#f8fafc" fontSize="30">
             {formaterAvvik(ost)} °C
           </text>
         </svg>
@@ -553,7 +574,7 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
       <div className={`${PANEL} mt-3 p-3`}>
         <p className="text-sm font-semibold">DMI-tallinje</p>
         <svg
-          viewBox="0 0 640 88"
+          viewBox="0 0 640 108"
           className="mt-1 block h-auto w-full"
           role="img"
           aria-label={`DMI ${formaterAvvik(indeks)} °C`}
@@ -581,30 +602,30 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
             stroke="#f8fafc"
           />
           <circle cx={20 + linje * 600} cy="26" r="8" fill="#E69F00" stroke="#0f172a" />
-          <text x="20" y="58" className="iodm-akse" fill="#f8fafc" fontSize="22">
+          <text x="20" y="64" className="iodm-akse" fill="#f8fafc" fontSize="30">
             −3,0
           </text>
           <text
             x={20 + dmiLinjeAndel(-0.4) * 600}
-            y="80"
+            y="96"
             textAnchor="middle"
             className="iodm-akse"
             fill="#f8fafc"
-            fontSize="22"
+            fontSize="30"
           >
             −0,4
           </text>
           <text
             x={20 + dmiLinjeAndel(0.4) * 600}
-            y="80"
+            y="96"
             textAnchor="middle"
             className="iodm-akse"
             fill="#f8fafc"
-            fontSize="22"
+            fontSize="30"
           >
             +0,4
           </text>
-          <text x="620" y="58" textAnchor="end" className="iodm-akse" fill="#f8fafc" fontSize="22">
+          <text x="620" y="64" textAnchor="end" className="iodm-akse" fill="#f8fafc" fontSize="30">
             +3,0
           </text>
         </svg>
