@@ -1561,8 +1561,8 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     NaoFigurNegativ: () => (
     <NaoKartFigur
       initialFase="negativ"
-      heading="Figur 10.16 – Negativ NAO"
-      title="Kart over Nord-Atlanteren med svake trykksystemer og en svakere jetstrøm i en mer rett vest–østlig bane lenger sør"
+      heading="Figur 10.16 – Positiv og negativ NAO"
+      title="Kart over Nord-Atlanteren med trykksystemer og jetstrøm ved positiv og negativ NAO"
       caption="Svakt lavtrykk og svakt høytrykk. Jetstrømmen er svakere og går lenger sør, i en mer rett vest–østlig bane. Nord-Europa får ofte kaldere og tørrere vintre enn normalt, og Sør-Europa mildere og våtere. Illustrasjon: geofag.com. Kilde: NOAA (u.å.-a)."
     />
   ),

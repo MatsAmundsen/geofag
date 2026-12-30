@@ -537,21 +537,27 @@ const JET_KART = {
     [20, 67],
   ]),
   negativ: curveThrough(naXY, [
-    [-95, 40],
-    [-78, 39.5],
-    [-56, 39],
-    [-35, 38.5],
-    [-15, 38.5],
-    [5, 39],
-    [20, 39.5],
-    [28, 40],
+    [-95, 35.5],
+    [-78, 35],
+    [-56, 34.5],
+    [-35, 34],
+    [-15, 34],
+    [5, 34.5],
+    [20, 35],
+    [28, 35.5],
   ]),
 };
+
+const KART_TEKST = {
+  positiv:
+    "Sterkt lavtrykk ved Island og sterkt høytrykk ved Asorene. Jetstrømmen går mot Nord-Europa, som ofte får mildere og våtere vær enn normalt. Sør-Europa blir ofte tørrere og kjøligere enn normalt. Illustrasjon: geofag.com. Kilde: NOAA (u.å.-a).",
+  negativ:
+    "Svakt lavtrykk og svakt høytrykk. Jetstrømmen er svakere og går lenger sør, i en mer rett vest–østlig bane. Nord-Europa får ofte kaldere og tørrere vintre enn normalt, og Sør-Europa mildere og våtere. Illustrasjon: geofag.com. Kilde: NOAA (u.å.-a).",
+} as const;
 
 export function NaoKartFigur({
   initialFase,
   heading,
-  caption,
   title,
 }: {
   initialFase: NaoFase;
@@ -562,6 +568,7 @@ export function NaoKartFigur({
   const motion = useAnimationPlaying();
   const announce = useChoiceAnnouncement(motion.playing);
   const [fase, setFase] = useState<NaoFase>(initialFase);
+  const pilId = useId().replace(/:/g, "");
   const pos = fase === "positiv";
   const nEu = na(12, 61);
   const sEu = na(8, 41);
@@ -569,21 +576,22 @@ export function NaoKartFigur({
   const eUs = na(-79, 33.5);
   const warmSea = pos ? na(-62, 33) : na(-28, 47);
   const coolSea = pos ? na(-30, 27) : na(-55, 37);
-  const jetLab = pos ? na(-56, 45) : na(-40, 38.5);
+  const jetLab = pos ? na(-56, 45) : na(-90, 35.2);
+  const jetTekst = pos ? na(-62, 50) : na(-86, 46);
   const labels: Lab[] = [
-    { text: pos ? "Mildere og våtere i Nord-Europa" : "Kaldere og tørrere", x: pos ? nEu[0] + 8 : nEu[0], y: pos ? nEu[1] - 18 : nEu[1] + 6, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [nEu[0], nEu[1]] },
-    { text: pos ? "Kaldere og tørrere" : "Mildere og våtere", x: sEu[0], y: pos ? sEu[1] + 6 : sEu[1] - 22, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [sEu[0], sEu[1]] },
-    { text: pos ? "Kaldere" : "Mildere", x: ca[0], y: ca[1] + 6, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [ca[0], ca[1]] },
-    { text: pos ? "Mild, fuktig luft i Sørøst-USA" : "Kaldere", x: pos ? eUs[0] + 78 : eUs[0] + 26, y: pos ? eUs[1] + 28 : eUs[1] + 6, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [eUs[0] + 26, eUs[1]] },
-    { text: "Varmere hav", x: warmSea[0], y: warmSea[1] + 6, color: "#ffd2ae", anchor: "middle", badge: [warmSea[0], warmSea[1]] },
-    { text: "Kjøligere hav", x: coolSea[0], y: coolSea[1] + 6, color: "#bfe6ff", anchor: "middle", badge: [coolSea[0], coolSea[1]] },
+    { text: pos ? "Mildere og våtere" : "Kaldere og tørrere", x: pos ? nEu[0] + 8 : nEu[0], y: pos ? nEu[1] - 18 : nEu[1] + 6, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: pos ? [nEu[0] + 42, nEu[1] - 34] : [nEu[0] + 46, nEu[1] - 18] },
+    { text: pos ? "Kaldere og tørrere" : "Mildere og våtere", x: sEu[0], y: pos ? sEu[1] + 6 : sEu[1] - 22, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: pos ? [sEu[0] + 58, sEu[1] - 36] : [sEu[0] + 8, sEu[1] - 42] },
+    { text: pos ? "Kaldere" : "Mildere", x: ca[0], y: ca[1] + 6, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [ca[0] - 42, ca[1] - 18] },
+    { text: pos ? "Mild, fuktig luft i Sørøst-USA" : "Kaldere", x: pos ? eUs[0] + 78 : eUs[0] + 26, y: pos ? eUs[1] + 28 : eUs[1] + 6, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: pos ? [eUs[0] - 8, eUs[1] + 42] : [eUs[0] - 36, eUs[1] - 132] },
+    { text: "Varmere hav", x: warmSea[0], y: warmSea[1] + 6, color: "#ffd2ae", anchor: "middle", badge: pos ? [warmSea[0] - 70, warmSea[1] + 8] : [warmSea[0], warmSea[1] - 28] },
+    { text: "Kjøligere hav", x: coolSea[0], y: pos ? coolSea[1] + 6 : coolSea[1] - 28, color: "#bfe6ff", anchor: "middle", badge: pos ? [coolSea[0] - 36, coolSea[1] - 8] : [coolSea[0] + 8, coolSea[1] - 42] },
     pos
-      ? { text: "Jetstrøm", x: jetLab[0] - 30, y: jetLab[1] - 30, at: [jetLab[0], jetLab[1] - 6], color: JET, anchor: "end", weight: 700, badge: [jetLab[0] - 20, jetLab[1] - 26] }
-      : { text: "Jetstrøm", x: jetLab[0] - 70, y: jetLab[1] - 30, at: [jetLab[0] - 6, jetLab[1] - 7], color: JET, anchor: "end", weight: 700, halo: "#0b1318", badge: [jetLab[0] + 20, jetLab[1] - 28] },
+      ? { text: "Jetstrøm", x: jetTekst[0], y: jetTekst[1], at: [jetLab[0], jetLab[1] - 6], color: JET, anchor: "end", weight: 700, halo: "#0b1318", narrowHide: true }
+      : { text: "Jetstrøm", x: jetTekst[0], y: jetTekst[1], at: [jetLab[0], jetLab[1] - 10], color: JET, anchor: "start", weight: 700, halo: "#0b1318", narrowHide: true },
     pos
-      ? { text: "Sterkt lavtrykk", x: ISL[0] - 50, y: ISL[1] + 8, color: L_COL, anchor: "end", weight: 700, halo: "#0b1318", badge: [ISL[0] - 44, ISL[1] - 20] }
-      : { text: "Svakt lavtrykk", x: ISL[0] + 40, y: ISL[1] + 8, color: L_COL, anchor: "start", weight: 700, halo: "#0b1318", badge: [ISL[0] + 36, ISL[1] - 20] },
-    { text: pos ? "Sterkt høytrykk" : "Svakt høytrykk", x: AZ[0] + 46, y: AZ[1] + 10, color: H_COL, anchor: "start", weight: 700, badge: [AZ[0] + 44, AZ[1] - 6] },
+      ? { text: "Sterkt lavtrykk", x: ISL[0] - 50, y: ISL[1] + 8, color: L_COL, anchor: "end", weight: 700, halo: "#0b1318", badge: [ISL[0] - 70, ISL[1] - 48] }
+      : { text: "Svakt lavtrykk", x: ISL[0] + 40, y: ISL[1] + 8, color: L_COL, anchor: "start", weight: 700, halo: "#0b1318", badge: [ISL[0] + 78, ISL[1] - 18] },
+    { text: pos ? "Sterkt høytrykk" : "Svakt høytrykk", x: AZ[0] + 46, y: AZ[1] + 10, color: H_COL, anchor: "start", weight: 700, badge: [AZ[0] + 88, AZ[1] - 28] },
   ];
   const keys: Key[] = [
     { text: "Varmere enn normalt", color: WARM, kind: "fill" },
@@ -594,7 +602,7 @@ export function NaoKartFigur({
     <IsbreFigur
       title={title}
       heading={heading}
-      caption={caption}
+      caption={KART_TEKST[fase]}
       playing={announce.livePlaying}
       action={<PlayPauseToggle isPlaying={motion.playing} onToggle={() => announce.toggle(motion.toggle)} />}
       toolbar={
@@ -602,12 +610,12 @@ export function NaoKartFigur({
       }
       status={
         pos
-          ? "Positiv NAO: sterkt lavtrykk og høytrykk, jetstrømmen går mot Nord-Europa."
-          : "Negativ NAO: svake trykksystemer, svakere jetstrøm i en mer rett vest–østlig bane lenger sør."
+          ? "Ved positiv NAO er både lavtrykket og høytrykket sterkt, og jetstrømmen går mot Nord-Europa."
+          : "Ved negativ NAO er både lavtrykket og høytrykket svakt, og jetstrømmen er svakere og går lenger sør i en mer rett vest–østlig bane."
       }
       labels={labels}
       keys={keys}
-      notes={["Sammenlignet med en normal vinter.", "Skjematisk, vinter. Ingen trykktall", "Kyster: Natural Earth"]}
+      notes={["Sammenlignet med en normal vinter. Skjematisk, uten trykktall. Kyster fra Natural Earth."]}
       viewBox={`0 40 960 ${NA_H - 40}`}
     >
       {({ m, scale }) => (
@@ -623,14 +631,38 @@ export function NaoKartFigur({
           <Flekk x={eUs[0] + 26} y={eUs[1]} rx={66} ry={36} color={pos ? WARM : COOL} rot={-30} />
           <Isobarer x={ISL[0]} y={ISL[1]} n={pos ? 3 : 1} rx={30} ry={20} color={L_COL} />
           <Isobarer x={AZ[0]} y={AZ[1]} n={pos ? 3 : 1} rx={38} ry={22} color={H_COL} />
-          <path d={JET_KART[fase]} fill="none" stroke="#0b1318" strokeOpacity={0.55} strokeWidth={11} strokeLinecap="round" data-nocheck="" />
+          <path
+            d={JET_KART[pos ? "negativ" : "positiv"]}
+            fill="none"
+            stroke={JET}
+            strokeOpacity={0.38}
+            strokeWidth={scale > 0 ? 1.6 / scale : 1.8}
+            strokeDasharray="8 9"
+            strokeLinecap="round"
+            data-nocheck=""
+          />
+          <path
+            d={JET_KART[fase]}
+            fill="none"
+            stroke="#0b1318"
+            strokeOpacity={pos ? 0.55 : 0.4}
+            strokeWidth={scale > 0 ? (pos ? 8.5 : 6.2) / scale : pos ? 10 : 7}
+            strokeLinecap="round"
+            data-nocheck=""
+          />
+          <defs>
+            <marker id={`${pilId}-neg`} viewBox="0 0 12 12" refX="10" refY="6" markerWidth="5.5" markerHeight="5.5" orient="auto">
+              <path d="M0 1.5 L11 6 L0 10.5 z" fill={JET} />
+            </marker>
+          </defs>
           <path
             d={JET_KART[fase]}
             fill="none"
             stroke={JET}
-            strokeWidth={4.5}
+            strokeOpacity={pos ? 1 : 0.72}
+            strokeWidth={scale > 0 ? (pos ? 5.5 : 3.3) / scale : pos ? 6.2 : 3.7}
             strokeLinecap="round"
-            markerEnd={`url(#${m.fg})`}
+            markerEnd={pos ? `url(#${m.fg})` : `url(#${pilId}-neg)`}
             strokeDasharray={motion.playing ? "26 10" : undefined}
             style={motion.playing ? { animation: "model-wind-flow 1.3s linear infinite" } : undefined}
           />
