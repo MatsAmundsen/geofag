@@ -1560,6 +1560,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   ),
     NaoFigurNegativ: () => (
     <NaoKartFigur
+      sammenlign
       initialFase="negativ"
       heading="Figur 10.16 – Positiv og negativ NAO"
       title="Kart over Nord-Atlanteren med trykksystemer og jetstrøm ved positiv og negativ NAO"
