@@ -586,7 +586,7 @@ export function NaoKartFigur({
     { text: pos ? "Mildere og våtere" : "Kaldere og tørrere", x: pos ? nEu[0] + 52 : nEu[0] + 8, y: pos ? nEu[1] + 10 : nEu[1] + 22, color: "#ffffff", anchor: "middle", halo: "#0b1318", linjer: pos ? undefined : ["Kaldere og", "tørrere"], badge: pos ? [nEu[0] + 108, nEu[1] + 28] : [nEu[0] + 52, nEu[1] - 28] },
     { text: pos ? "Kaldere og tørrere" : "Mildere og våtere", x: sEu[0], y: pos ? sEu[1] + 6 : sEu[1] - 22, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: pos ? [sEu[0] + 58, sEu[1] - 36] : [sEu[0] + 8, sEu[1] - 42] },
     { text: pos ? "Kaldere" : "Mildere", x: ca[0], y: ca[1] + 6, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [ca[0] - 42, ca[1] - 18] },
-    { text: pos ? "Mild, fuktig luft i Sørøst-USA" : "Kaldere", x: pos ? 188 : eUs[0] + 26, y: pos ? 392 : eUs[1] + 36, color: "#ffffff", anchor: pos ? "start" : "middle", halo: "#0b1318", linjer: pos ? ["Mild, fuktig luft", "i Sørøst-USA"] : undefined, badge: pos ? [eUs[0] - 8, eUs[1] + 96] : [40, 452] },
+    { text: pos ? "Mild, fuktig luft i Sørøst-USA" : "Kaldere", x: pos ? 152 : eUs[0] + 26, y: pos ? 400 : eUs[1] + 36, color: "#ffffff", anchor: pos ? "start" : "middle", halo: "#0b1318", linjer: pos ? ["Mild, fuktig luft", "i Sørøst-USA"] : undefined, badge: pos ? [eUs[0] - 8, eUs[1] + 96] : [40, 452] },
     { text: "Varmere hav", x: warmSea[0], y: pos ? warmSea[1] + 36 : warmSea[1] + 6, color: "#ffd2ae", anchor: "middle", badge: pos ? [160, 542] : [warmSea[0] + 52, warmSea[1] - 8] },
     { text: "Kjøligere hav", x: coolSea[0], y: pos ? coolSea[1] + 6 : coolSea[1] - 28, color: "#bfe6ff", anchor: "middle", badge: pos ? [400, 468] : [coolSea[0] + 48, coolSea[1] - 40] },
     pos
@@ -595,7 +595,7 @@ export function NaoKartFigur({
     pos
       ? { text: "Sterkt lavtrykk", x: ISL[0] - 50, y: ISL[1] + 8, color: L_COL, anchor: "end", weight: 700, halo: "#0b1318", badge: [ISL[0] - 70, ISL[1] - 48] }
       : { text: "Svakt lavtrykk", x: ISL[0] - 58, y: ISL[1] + 6, color: L_COL, anchor: "end", weight: 700, halo: "#0b1318", badge: [ISL[0] - 78, ISL[1] + 8] },
-    { text: pos ? "Sterkt høytrykk" : "Svakt høytrykk", x: pos ? AZ[0] + 46 : AZ[0] + 72, y: pos ? AZ[1] + 10 : AZ[1] - 16, color: H_COL, anchor: "start", weight: 700, badge: pos ? [AZ[0] + 128, AZ[1] - 36] : [AZ[0] + 78, AZ[1] - 42] },
+    { text: pos ? "Sterkt høytrykk" : "Svakt høytrykk", x: pos ? AZ[0] + 46 : AZ[0] + 72, y: pos ? AZ[1] + 10 : AZ[1] + 5, color: H_COL, anchor: "start", weight: 700, badge: pos ? [AZ[0] + 128, AZ[1] - 36] : [AZ[0] + 78, AZ[1] - 42] },
   ];
   const keys: Key[] = [
     { text: "Varmere enn normalt", color: WARM, kind: "fill" },
