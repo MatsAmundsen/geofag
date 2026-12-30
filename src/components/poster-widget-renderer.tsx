@@ -1340,7 +1340,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       src="/images/kap10-havtemperaturavvik-2015.png"
       alt="Kart over Stillehavet i desember 2015 med et mørkerødt bånd av mye varmere hav enn normalt langs ekvator"
       heading="Figur 10.8 – Havtemperaturen under El Niño i desember 2015"
-      caption="Avvik i havoverflatetemperaturen i desember 2015, under en sterk El Niño. Rødt betyr varmere og blått kaldere enn normalt. Fargeskalaen går fra −3,2 °C til +3,2 °C. Det mørkerøde båndet langs ekvator viser det varme vannet i det sentrale og østlige Stillehavet. Kilde: Geofag.com, basert på NOAA NCEI, ERSSTv5, offentlig eiendom. Kystlinjer fra Natural Earth, offentlig eiendom."
+      caption="Avvik i havoverflatetemperaturen i desember 2015, under en sterk El Niño. Rødt viser hav som er varmere enn normalt, og blått hav som er kaldere enn normalt. Det mørkerøde båndet langs ekvator viser det varme vannet i det sentrale og østlige Stillehavet. Kilde: Geofag.com, basert på NOAA NCEI, ERSSTv5, offentlig eiendom. Kystlinjer fra Natural Earth, offentlig eiendom."
       fit="contain"
       frameAspect="2000 / 1752"
     />
