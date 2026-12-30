@@ -466,7 +466,7 @@ export function IodHavtemperaturFigur({ heading, caption }: { heading: string; c
   const jetA = FRONT[Math.round(FRONT.length * 0.3)];
   const labels: Lab[] = [
     { text: "Grense", x: gr[0], y: gr[1] - 34, at: [gr[0], gr[1] - 3 * (960 / 130)], color: "#ffffff", anchor: "middle", weight: 700, size: 18, halo: "#0b1318", badge: [gr[0], gr[1] - 46] },
-    { text: "Jetstrøm (figur 10.21)", x: jetA[0], y: jetA[1] + 58, at: [jetA[0], jetA[1] + 4], color: JET, anchor: "middle", weight: 700, badge: [jetA[0] + 30, jetA[1] + 50] },
+    { text: "Jetstrøm (figur 10.20)", x: jetA[0], y: jetA[1] + 58, at: [jetA[0], jetA[1] + 4], color: JET, anchor: "middle", weight: 700, badge: [jetA[0] + 30, jetA[1] + 50] },
     { text: "Varmt vann i nord", x: xy(75, -12)[0], y: xy(75, -12)[1], color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [xy(75, -12)[0], xy(75, -12)[1]] },
     { text: "Kaldt vann lenger sør", x: xy(85, -54)[0], y: xy(85, -54)[1], color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [xy(85, -54)[0], xy(85, -54)[1]] },
   ];
@@ -565,7 +565,7 @@ export function IodJetstrommerFigur({ heading, caption }: { heading: string; cap
   const arrowTip = xy(24, -50.5);
   const labels: Lab[] = [
     { text: "Jetstrømbelte rundt 30° N", x: n[0], y: n[1] + 62, at: [n[0], n[1] + 16], color: "#ffe2a8", anchor: "middle", weight: 700, badge: [n[0], n[1] + 40] },
-    { text: "Jetstrømbelte sør for Afrika og Australia, over grensen i figur 10.20", x: s[0] + 30, y: RING_TOP - 22, at: [s[0] + 30, s[1] - 4.5 * (960 / 130)], color: "#ffe2a8", anchor: "middle", weight: 700, badge: [s[0] + 30, RING_TOP - 20] },
+    { text: "Jetstrømbelte sør for Afrika og Australia, over grensen i figur 10.19", x: s[0] + 30, y: RING_TOP - 22, at: [s[0] + 30, s[1] - 4.5 * (960 / 130)], color: "#ffe2a8", anchor: "middle", weight: 700, badge: [s[0] + 30, RING_TOP - 20] },
     { text: "Beltet IOD kan påvirke", x: arrowTip[0] + 30, y: arrowTip[1] + 34, at: [arrowTip[0] + 6, arrowTip[1] + 8], color: MATS_RED, anchor: "start", badge: [arrowTip[0] + 26, arrowTip[1] + 34] },
   ];
   const keys: Key[] = [

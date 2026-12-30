@@ -1,579 +1,605 @@
-import { useState } from "react";
-import { ModelFrame, ModelMarkers, ModelNote, ModelPanel, ModelTab } from "./model-chrome";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { IO_LAND, ioXY } from "@/components/diagrams/klima-kart";
+import {
+  DMI_LINJE_MAKS,
+  DMI_LINJE_MIN,
+  IOD_BOKS_OST,
+  IOD_BOKS_VEST,
+  IOD_FORVALG,
+  IOD_MAKS,
+  IOD_MIN,
+  IOD_STEG,
+  boksFarge,
+  boksTegn,
+  dmi,
+  dmiLinjeAndel,
+  erBokasPositiveEksempel,
+  erNegativtRegneeksempel,
+  formaterAvvik,
+  formaterDmiRegnestykke,
+  iodFaseNavn,
+  klassifiserDmi,
+  klemAvvik,
+  nedborTekst,
+  oppvellingVedIndonesia,
+  sammeFortegn,
+  stigendeLuft,
+  vindTekst,
+  type IodFase,
+} from "@/lib/iod-modell";
 
-export function IodModeExplorer() {
-  const [tab, setTab] = useState<"phases" | "teleconnections">("phases");
+type Modus = "dark" | "light";
 
-  // DMI (Dipole Mode Index) verdi i °C
-  const [dmi, setDmi] = useState<number>(1.2); // -1.5 til +2.2
-  const [ensoPhase, setEnsoPhase] = useState<"neutral" | "el_nino" | "la_nina">("neutral");
+const FOKUS =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-400";
+const PANEL = "iodm-panel rounded-xl border border-slate-700 bg-slate-950";
+const SKRIFT = '"Source Sans 3", "Source Sans Fallback", ui-sans-serif, system-ui, sans-serif';
+const TITTELSKRIFT = "Fraunces, ui-serif, Georgia, serif";
+const VARM = "#E69F00";
+const KALD = "#0072B2";
+const NOYTRAL = "#94a3b8";
 
-  // Presets
-  const applyPreset = (preset: "positive_2019" | "neutral" | "negative_2016" | "super_el_nino_iod") => {
-    switch (preset) {
-      case "positive_2019":
-        setDmi(1.8);
-        setEnsoPhase("neutral");
-        break;
-      case "neutral":
-        setDmi(0.0);
-        setEnsoPhase("neutral");
-        break;
-      case "negative_2016":
-        setDmi(-1.1);
-        setEnsoPhase("neutral");
-        break;
-      case "super_el_nino_iod":
-        setDmi(1.9);
-        setEnsoPhase("el_nino");
-        break;
-    }
+const lys = (valg: string) =>
+  `.iodm-rot[data-modus="light"]${valg}, html:not([data-tema="mork"]) .kapittel-lys .iodm-rot[data-modus="auto"]${valg}`;
+
+const CSS = `
+.iodm-glider { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer; --iodm-fyll: #38bdf8; --iodm-kant: #94a3b8; --iodm-tom: #1e293b; }
+.iodm-glider::-webkit-slider-runnable-track { height: 8px; box-sizing: border-box; border-radius: 999px; border: 1px solid var(--iodm-kant); background: linear-gradient(to right, var(--iodm-fyll) var(--iodm-andel), var(--iodm-tom) var(--iodm-andel)); }
+.iodm-glider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; border: 2px solid var(--iodm-fyll); background: var(--iodm-fyll); }
+.iodm-glider::-moz-range-track { height: 8px; box-sizing: border-box; border-radius: 999px; border: 1px solid var(--iodm-kant); background: var(--iodm-tom); }
+.iodm-glider::-moz-range-progress { height: 8px; border-radius: 999px; background: var(--iodm-fyll); }
+.iodm-glider::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--iodm-fyll); background: var(--iodm-fyll); }
+${lys("")} { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+${lys(" .iodm-panel")} { background: #f8fafc; color: #0f172a; border-color: #64748b; }
+${lys(" .iodm-knapp")} { background: #f1f5f9; color: #0f172a; border-color: #64748b; }
+${lys(" .iodm-knapp:hover")} { background: #e2e8f0; }
+${lys(" .iodm-valgt")} { border-color: #075985; box-shadow: inset 0 0 0 1px #075985; }
+${lys(" .iodm-glider")} { --iodm-fyll: #0284c7; --iodm-kant: #475569; --iodm-tom: #e2e8f0; }
+${lys(" button:focus-visible")} { outline-color: #0369a1; }
+${lys(" input:focus-visible")} { outline-color: #0369a1; }
+`;
+
+function knapp(valgt: boolean): string {
+  const farger = valgt
+    ? "iodm-valgt border-sky-400 bg-sky-400 text-slate-950"
+    : "iodm-knapp border-[#94a3b8] bg-slate-800 text-slate-100 hover:bg-slate-700";
+  return `rounded-lg border px-3 py-2 text-sm font-medium ${FOKUS} ${farger}`;
+}
+
+function fargeFor(avvik: number): string {
+  const f = boksFarge(avvik);
+  if (f === "varm") return VARM;
+  if (f === "kald") return KALD;
+  return NOYTRAL;
+}
+
+const KART = (() => {
+  const [x0, y0] = ioXY(32, 22);
+  const [x1, y1] = ioXY(128, -34);
+  return { x0, y0, w: x1 - x0, h: y1 - y0 };
+})();
+
+function boksRekt(lonV: number, lonO: number, latN: number, latS: number) {
+  const [x, y] = ioXY(lonV, latN);
+  const [x2, y2] = ioXY(lonO, latS);
+  return { x, y, w: x2 - x, h: y2 - y };
+}
+
+const FASER: { id: IodFase; navn: string }[] = [
+  { id: "positiv", navn: "Positiv" },
+  { id: "noytral", navn: "Nøytral" },
+  { id: "negativ", navn: "Negativ" },
+];
+
+export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: Modus } = {}) {
+  const id = useId().replace(/:/g, "");
+  const [vest, setVest] = useState<number>(IOD_FORVALG.noytral.vest);
+  const [ost, setOst] = useState<number>(IOD_FORVALG.noytral.ost);
+  const [funnet, setFunnet] = useState<Modus | null>(null);
+  const figurRef = useRef<HTMLDivElement>(null);
+  const [bredde, setBredde] = useState(720);
+
+  useEffect(() => {
+    const rot = document.documentElement;
+    const les = () => {
+      const tema = rot.getAttribute("data-tema");
+      if (tema === "mork" || rot.classList.contains("dark")) setFunnet("dark");
+      else if (tema === "lys" || rot.classList.contains("light")) setFunnet("light");
+      else setFunnet(null);
+    };
+    les();
+    const observator = new MutationObserver(les);
+    observator.observe(rot, { attributes: true, attributeFilter: ["class", "data-tema"] });
+    return () => observator.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const element = figurRef.current;
+    if (!element) return;
+    const observator = new ResizeObserver(([maling]) => setBredde(maling.contentRect.width));
+    observator.observe(element);
+    return () => observator.disconnect();
+  }, []);
+
+  const indeks = dmi(vest, ost);
+  const fase = klassifiserDmi(indeks);
+  const nedbor = nedborTekst(fase, vest, ost);
+  const vestBoks = boksRekt(
+    IOD_BOKS_VEST.lonVest,
+    IOD_BOKS_VEST.lonOst,
+    IOD_BOKS_VEST.latNord,
+    IOD_BOKS_VEST.latSor,
+  );
+  const ostBoks = boksRekt(
+    IOD_BOKS_OST.lonVest,
+    IOD_BOKS_OST.lonOst,
+    IOD_BOKS_OST.latNord,
+    IOD_BOKS_OST.latSor,
+  );
+  const ekvY = ioXY(80, 0)[1];
+  const java = ioXY(108, -8);
+  const stig = stigendeLuft(fase);
+  const stigPos = stig === "vest" ? ioXY(58, 4) : ioXY(100, 2);
+  const opp = oppvellingVedIndonesia(fase);
+  const smal = bredde < 520;
+  const fs = smal ? 22 : 16;
+  const linje = dmiLinjeAndel(indeks);
+
+  const settFase = (neste: IodFase) => {
+    const f = IOD_FORVALG[neste];
+    setVest(f.vest);
+    setOst(f.ost);
   };
 
-  const isPositive = dmi >= 0.4;
-  const isNegative = dmi <= -0.4;
-  const isNeutral = !isPositive && !isNegative;
-
-  // Beregninger for termoklin og havtemperaturer
-  // Normal dybde på termoklin: ca 90m i vest, ca 120m i øst
-  // Positiv IOD: Øst løftes (grunnes, oppvelling), Vest presses dypere
-  const westThermoclineDepth = Math.round(90 + dmi * 30);
-  const eastThermoclineDepth = Math.round(120 - dmi * 45);
-
-  // SST-avvik
-  const westSstAnomaly = (dmi * 0.55).toFixed(2);
-  const eastSstAnomaly = (-dmi * 0.45).toFixed(2);
-
-  // Regional påvirkning
-  const eastAfricaRainAnomaly = Math.round(dmi * 45); // %
-  const australiaRainAnomaly = Math.round(-dmi * 40 + (ensoPhase === "el_nino" ? -25 : ensoPhase === "la_nina" ? 25 : 0));
-
-  const bushfireRisk =
-    australiaRainAnomaly < -40
-      ? "EKSTREM FARE («Black Summer»-nivå)"
-      : australiaRainAnomaly < -15
-        ? "BETYDELIG FORHØYET"
-        : "MODERAT / NORMAL";
-
-  const eastAfricaFloodRisk =
-    eastAfricaRainAnomaly > 40
-      ? "KATASTROFAL FLOMFARE (Masseevakuering)"
-      : eastAfricaRainAnomaly > 15
-        ? "FORHØYET FLOMRISIKO"
-        : "LITEN FLOMFARE / TØRKE";
-
   return (
-    <ModelFrame
-      kicker="Interaktiv koblet hav-atmosfære-modell"
-      title="Indian Ocean Dipole (IOD) og Walker-sirkulasjonen"
-      lead="Juster Dipole Mode Index (DMI) for å se hvordan havoverflatetemperatur, termoklinhelning, Walker-sirkulasjonen og jetstrømmene endrer værregimer fra Øst-Afrika til Australia."
-      toolbar={
-        <div className="flex flex-wrap gap-2">
-          <ModelTab active={tab === "phases"} onClick={() => setTab("phases")}>
-            1. IOD-faser & Walker-sirkulasjon
-          </ModelTab>
-          <ModelTab active={tab === "teleconnections"} onClick={() => setTab("teleconnections")}>
-            2. Telekoblinger & jetstrømmer
-          </ModelTab>
-        </div>
-      }
+    <section
+      className="iodm-rot w-full rounded-2xl border border-slate-700 bg-slate-900 p-4 text-slate-100 sm:p-6"
+      style={{ fontFamily: SKRIFT }}
+      data-modus={theme ?? funnet ?? "auto"}
+      aria-labelledby={`${id}-overskrift`}
     >
-      <ModelMarkers />
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <h2
+        id={`${id}-overskrift`}
+        className="text-2xl font-medium"
+        style={{ fontFamily: TITTELSKRIFT }}
+      >
+        {heading ?? "Positiv, nøytral og negativ indisk hav-dipol"}
+      </h2>
+      <p className="mt-1">
+        Et avvik er forskjellen fra normal havtemperatur. Dipole Mode Index (DMI) er avviket i vest
+        minus avviket i øst (Saji mfl., 1999). Velg fase eller flytt skyverne for de to boksene.
+      </p>
 
-      {/* ── FANE 1: IOD-FASER ───────────────────────────────────────── */}
-      {tab === "phases" && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-5">
-              <ModelPanel className="space-y-4">
-                {/* Hurtigvalg for faser */}
-                <div>
-                  <label className="text-xs font-medium text-muted-foreground">Klassiske faser & hendelser:</label>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => applyPreset("positive_2019")}
-                      className={`rounded border px-2 py-1 text-[11px] font-medium transition ${
-                        dmi === 1.8 && ensoPhase === "neutral"
-                          ? "border-amber-500 bg-amber-500/15 text-amber-300"
-                          : "border-border bg-card text-muted-foreground hover:bg-muted"
-                      }`}
-                    >
-                      Positiv IOD (2019 «Black Summer»)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => applyPreset("neutral")}
-                      className={`rounded border px-2 py-1 text-[11px] font-medium transition ${
-                        dmi === 0.0 && ensoPhase === "neutral"
-                          ? "border-teal-500 bg-teal-500/15 text-teal-300"
-                          : "border-border bg-card text-muted-foreground hover:bg-muted"
-                      }`}
-                    >
-                      Nøytral tilstand
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => applyPreset("negative_2016")}
-                      className={`rounded border px-2 py-1 text-[11px] font-medium transition ${
-                        dmi === -1.1 && ensoPhase === "neutral"
-                          ? "border-sky-500 bg-sky-500/15 text-sky-300"
-                          : "border-border bg-card text-muted-foreground hover:bg-muted"
-                      }`}
-                    >
-                      Negativ IOD (2016 / 2022 flom)
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => applyPreset("super_el_nino_iod")}
-                      className={`rounded border px-2 py-1 text-[11px] font-medium transition ${
-                        ensoPhase === "el_nino"
-                          ? "border-primary bg-primary/15 text-primary"
-                          : "border-border bg-card text-muted-foreground hover:bg-muted"
-                      }`}
-                    >
-                      Positiv IOD + El Niño (Dobbel sjokk)
-                    </button>
-                  </div>
-                </div>
+      <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="IOD-fase">
+        {FASER.map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            aria-pressed={fase === f.id}
+            className={knapp(fase === f.id)}
+            onClick={() => settFase(f.id)}
+          >
+            {f.navn}
+          </button>
+        ))}
+        <button
+          type="button"
+          className={knapp(false)}
+          onClick={() => {
+            setVest(0);
+            setOst(0);
+          }}
+        >
+          Tilbakestill
+        </button>
+      </div>
 
-                {/* DMI-slider */}
-                <div>
-                  <div className="flex justify-between text-xs font-medium">
-                    <label htmlFor="dmi-slider" className="text-muted-foreground">
-                      Dipole Mode Index (DMI = SST_vest - SST_øst):
-                    </label>
-                    <span
-                      className={`font-mono font-bold ${
-                        dmi >= 0.4 ? "text-amber-400" : dmi <= -0.4 ? "text-sky-400" : "text-teal-400"
-                      }`}
-                    >
-                      {dmi >= 0 ? `+${dmi.toFixed(2)}` : dmi.toFixed(2)} °C
-                    </span>
-                  </div>
-                  <input
-                    id="dmi-slider"
-                    type="range"
-                    min="-1.5"
-                    max="2.2"
-                    step="0.1"
-                    value={dmi}
-                    onChange={(e) => setDmi(Number(e.target.value))}
-                    className="mt-2 w-full accent-primary"
-                  />
-                  <div className="flex justify-between text-[10px] text-muted-foreground">
-                    <span>Negativ (kald vest, varm øst)</span>
-                    <span>Nøytral (-0,4 til +0,4)</span>
-                    <span>Positiv (varm vest, kald øst)</span>
-                  </div>
-                </div>
-
-                {/* Samspill med ENSO */}
-                <div>
-                  <label className="text-xs font-medium text-muted-foreground">Stillehavskobling (ENSO):</label>
-                  <div className="mt-2 grid grid-cols-3 gap-1.5">
-                    <button
-                      type="button"
-                      onClick={() => setEnsoPhase("neutral")}
-                      className={`rounded border px-2 py-1 text-[11px] font-medium transition ${
-                        ensoPhase === "neutral"
-                          ? "border-primary bg-primary/15 text-primary"
-                          : "border-border bg-card text-muted-foreground hover:bg-muted"
-                      }`}
-                    >
-                      Nøytral
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setEnsoPhase("el_nino")}
-                      className={`rounded border px-2 py-1 text-[11px] font-medium transition ${
-                        ensoPhase === "el_nino"
-                          ? "border-amber-500 bg-amber-500/15 text-amber-300"
-                          : "border-border bg-card text-muted-foreground hover:bg-muted"
-                      }`}
-                    >
-                      El Niño
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setEnsoPhase("la_nina")}
-                      className={`rounded border px-2 py-1 text-[11px] font-medium transition ${
-                        ensoPhase === "la_nina"
-                          ? "border-sky-500 bg-sky-500/15 text-sky-300"
-                          : "border-border bg-card text-muted-foreground hover:bg-muted"
-                      }`}
-                    >
-                      La Niña
-                    </button>
-                  </div>
-                </div>
-
-                {/* Sanntidsindikatorer */}
-                <div className="rounded-xl border border-border/70 bg-card/60 p-3 space-y-2 text-xs">
-                  <div className="flex justify-between border-b border-border/50 pb-1.5">
-                    <span className="text-muted-foreground">SST-anomali Vest-pol (Afrika):</span>
-                    <span
-                      className={`font-mono font-semibold ${
-                        Number(westSstAnomaly) >= 0 ? "text-amber-400" : "text-sky-400"
-                      }`}
-                    >
-                      {Number(westSstAnomaly) >= 0 ? `+${westSstAnomaly}` : westSstAnomaly} °C
-                    </span>
-                  </div>
-                  <div className="flex justify-between border-b border-border/50 pb-1.5">
-                    <span className="text-muted-foreground">SST-anomali Øst-pol (Indonesia):</span>
-                    <span
-                      className={`font-mono font-semibold ${
-                        Number(eastSstAnomaly) >= 0 ? "text-amber-400" : "text-sky-400"
-                      }`}
-                    >
-                      {Number(eastSstAnomaly) >= 0 ? `+${eastSstAnomaly}` : eastSstAnomaly} °C
-                    </span>
-                  </div>
-                  <div className="flex justify-between border-b border-border/50 pb-1.5">
-                    <span className="text-muted-foreground">Nedbørsavvik Øst-Afrika:</span>
-                    <span
-                      className={`font-mono font-bold ${
-                        eastAfricaRainAnomaly >= 0 ? "text-emerald-400" : "text-rose-400"
-                      }`}
-                    >
-                      {eastAfricaRainAnomaly >= 0 ? `+${eastAfricaRainAnomaly}%` : `${eastAfricaRainAnomaly}%`}
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">Nedbørsavvik Australia:</span>
-                    <span
-                      className={`font-mono font-bold ${
-                        australiaRainAnomaly >= 0 ? "text-emerald-400" : "text-rose-400"
-                      }`}
-                    >
-                      {australiaRainAnomaly >= 0 ? `+${australiaRainAnomaly}%` : `${australiaRainAnomaly}%`}
-                    </span>
-                  </div>
-                </div>
-              </ModelPanel>
-
-              <ModelNote
-                title={
-                  isPositive
-                    ? "Positiv IOD: Varm vest / Kald øst"
-                    : isNegative
-                      ? "Negativ IOD: Kald vest / Varm øst"
-                      : "Nøytral likevekt"
-                }
-                tone={isPositive ? "warm" : isNegative ? "teal" : "teal"}
-              >
-                {isPositive ? (
-                  <p>
-                    Passatvindene over Det indiske hav reverseres til unormale østlige vinder. Dette
-                    driver overflatevann mot vest og trigger kraftig kystoppvelling utenfor Sumatra/Java.
-                    Termoklinen heves i øst (kaldt vann til overflaten), mens det varme vannet samles
-                    utenfor Somalia og Kenya. Walker-sirkulasjonen forskyves vestover: voldsom konveksjon
-                    og flom over Øst-Afrika, og tørr subsidens (synkende luft) med tørke over Indonesia
-                    og Australia.
-                  </p>
-                ) : isNegative ? (
-                  <p>
-                    De vestlige ekvatorialvindene forsterkes. Ekstra mye varmt vann samles rundt
-                    Indonesia og Nordvest-Australia. Termoklinen presses dypere i øst og heves i vest.
-                    Kraftig konveksjon og ekstreme nedbørsmengder rammer Australia, mens Øst-Afrika
-                    opplever tørke.
-                  </p>
-                ) : (
-                  <p>
-                    Vannet i øst er normalt noe varmere enn i vest. Svake vestavinder langs ekvator
-                    (Wyrtki-jetter) opprettholder en svak østoverrettet gradient i termoklinen.
-                  </p>
-                )}
-              </ModelNote>
-            </div>
-
-            {/* Vertikalsnitt av Det indiske hav */}
-            <div className="space-y-4 lg:col-span-7">
-              <div className="relative overflow-hidden rounded-xl border border-border bg-slate-950 p-4">
-                <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
-                  <span className="font-semibold text-slate-300">
-                    Ekvatorialt vertikalsnitt: Afrika (40°E) til Indonesia (105°E)
-                  </span>
-                  <span
-                    className={`rounded px-2 py-0.5 font-mono text-[11px] font-bold ${
-                      isPositive
-                        ? "bg-amber-950 text-amber-300 border border-amber-500/40"
-                        : isNegative
-                          ? "bg-sky-950 text-sky-300 border border-sky-500/40"
-                          : "bg-teal-950 text-teal-300 border border-teal-500/40"
-                    }`}
-                  >
-                    {isPositive ? "POSITIV FASE" : isNegative ? "NEGATIV FASE" : "NØYTRAL FASE"}
-                  </span>
-                </div>
-
-                <svg viewBox="0 0 540 330" className="w-full">
-                  <defs>
-                    <linearGradient id="iod-ocean-grad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#0284c7" stopOpacity="0.4" />
-                      <stop offset="100%" stopColor="#082f49" stopOpacity="0.95" />
-                    </linearGradient>
-                  </defs>
-
-                  {/* Atmosfærisk bakgrunn */}
-                  <rect x="0" y="0" width="540" height="150" fill="#020617" />
-
-                  {/* Landprofiler: Afrika i vest (venstre), Indonesia i øst (høyre) */}
-                  <rect x="0" y="100" width="60" height="230" fill="#1e293b" />
-                  <text x="30" y="90" textAnchor="middle" fill="#f8fafc" fontSize="11" fontWeight="bold">
-                    AFRIKA (Vest)
-                  </text>
-
-                  <rect x="480" y="100" width="60" height="230" fill="#1e293b" />
-                  <text x="510" y="90" textAnchor="middle" fill="#f8fafc" fontSize="11" fontWeight="bold">
-                    INDONESIA (Øst)
-                  </text>
-
-                  {/* Havoverflate og havbasseng */}
-                  <rect x="60" y="150" width="420" height="180" fill="url(#iod-ocean-grad)" />
-
-                  {/* Havoverflatetemperatur (SST fargebånd) */}
-                  {(() => {
-                    const westColor = isPositive ? "#ef4444" : isNegative ? "#0ea5e9" : "#f59e0b";
-                    const eastColor = isPositive ? "#0ea5e9" : isNegative ? "#ef4444" : "#f59e0b";
-                    return (
-                      <g>
-                        <rect x="60" y="150" width="210" height="18" fill={westColor} opacity="0.65" />
-                        <rect x="270" y="150" width="210" height="18" fill={eastColor} opacity="0.65" />
-                        <text x="165" y="163" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="bold">
-                          Vest: {Number(westSstAnomaly) >= 0 ? `+${westSstAnomaly}` : westSstAnomaly} °C
-                        </text>
-                        <text x="375" y="163" textAnchor="middle" fill="#ffffff" fontSize="10" fontWeight="bold">
-                          Øst: {Number(eastSstAnomaly) >= 0 ? `+${eastSstAnomaly}` : eastSstAnomaly} °C
-                        </text>
-                      </g>
-                    );
-                  })()}
-
-                  {/* Termoklinlinje */}
-                  {(() => {
-                    // Dybde i piksler: 180 til 280
-                    const yWest = 180 + (westThermoclineDepth - 70) * 0.8;
-                    const yEast = 180 + (eastThermoclineDepth - 70) * 0.8;
-
-                    return (
-                      <g>
-                        <path
-                          d={`M 60 ${yWest} Q 270 ${(yWest + yEast) / 2} 480 ${yEast}`}
-                          fill="none"
-                          stroke="#38bdf8"
-                          strokeWidth="3.5"
-                          strokeDasharray="6 4"
-                        />
-                        <text x="270" y={(yWest + yEast) / 2 - 8} textAnchor="middle" fill="#38bdf8" fontSize="10">
-                          Termoklin
-                        </text>
-
-                        {/* Oppvelling-pil hvis øst er hevet */}
-                        {isPositive && (
-                          <g>
-                            <path
-                              d="M 440 260 L 440 175"
-                              fill="none"
-                              stroke="#34d399"
-                              strokeWidth="3"
-                              markerEnd="url(#mdl-green)"
-                            />
-                            <text x="430" y="225" textAnchor="end" fill="#34d399" fontSize="10" fontWeight="bold">
-                              Kystoppvelling
-                            </text>
-                          </g>
-                        )}
-                        {/* Oppvelling i vest ved negativ */}
-                        {isNegative && (
-                          <g>
-                            <path
-                              d="M 100 260 L 100 175"
-                              fill="none"
-                              stroke="#34d399"
-                              strokeWidth="3"
-                              markerEnd="url(#mdl-green)"
-                            />
-                            <text x="110" y="225" fill="#34d399" fontSize="10" fontWeight="bold">
-                              Oppvelling
-                            </text>
-                          </g>
-                        )}
-                      </g>
-                    );
-                  })()}
-
-                  {/* Walker-sirkulasjon i atmosfæren (høyde 20 til 140) */}
-                  {isPositive ? (
-                    // Positiv Walker-celle: Stigende luft i vest, synkende luft i øst
-                    <g>
-                      {/* Konveksjonsskyer og regn i vest */}
-                      <g transform="translate(140, 60)">
-                        <ellipse cx="0" cy="0" rx="35" ry="18" fill="#475569" opacity="0.8" />
-                        <ellipse cx="-15" cy="-8" rx="25" ry="16" fill="#64748b" opacity="0.9" />
-                        <ellipse cx="15" cy="-6" rx="22" ry="14" fill="#64748b" opacity="0.9" />
-                        <line x1="-15" y1="18" x2="-20" y2="45" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 3" />
-                        <line x1="0" y1="18" x2="-5" y2="45" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 3" />
-                        <line x1="15" y1="18" x2="10" y2="45" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 3" />
-                        <text x="0" y="-30" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="bold">
-                          Kraftig konveksjon & regn
-                        </text>
-                      </g>
-
-                      {/* Oppadgående pil i vest */}
-                      <line x1="140" y1="130" x2="140" y2="85" stroke="#ef4444" strokeWidth="3" markerEnd="url(#mdl-red)" />
-
-                      {/* Øvre vind mot øst */}
-                      <line x1="180" y1="35" x2="380" y2="35" stroke="#94a3b8" strokeWidth="2.5" markerEnd="url(#mdl-wind)" />
-
-                      {/* Nedadgående pil i øst (subsidens) */}
-                      <line x1="400" y1="45" x2="400" y2="125" stroke="#38bdf8" strokeWidth="3" markerEnd="url(#mdl-blue)" />
-                      <text x="400" y="80" textAnchor="start" fill="#facc15" fontSize="11" fontWeight="bold">
-                        Synkende tørr luft (Høytrykk)
-                      </text>
-
-                      {/* Ekvatorial anomalivind langs overflaten mot vest */}
-                      <line x1="360" y1="135" x2="180" y2="135" stroke="#f59e0b" strokeWidth="3.5" markerEnd="url(#mdl-amber)" />
-                      <text x="270" y="125" textAnchor="middle" fill="#fbbf24" fontSize="10" fontWeight="bold">
-                        Anomale østlige vinder (mot vest)
-                      </text>
-                    </g>
-                  ) : isNegative ? (
-                    // Negativ Walker-celle: Stigende i øst, synkende i vest
-                    <g>
-                      <g transform="translate(400, 60)">
-                        <ellipse cx="0" cy="0" rx="35" ry="18" fill="#475569" opacity="0.8" />
-                        <ellipse cx="-15" cy="-8" rx="25" ry="16" fill="#64748b" opacity="0.9" />
-                        <ellipse cx="15" cy="-6" rx="22" ry="14" fill="#64748b" opacity="0.9" />
-                        <line x1="-15" y1="18" x2="-20" y2="45" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 3" />
-                        <line x1="0" y1="18" x2="-5" y2="45" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 3" />
-                        <line x1="15" y1="18" x2="10" y2="45" stroke="#38bdf8" strokeWidth="2" strokeDasharray="3 3" />
-                        <text x="0" y="-30" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="bold">
-                          Ekstrem nedbør & flom
-                        </text>
-                      </g>
-                      <line x1="400" y1="130" x2="400" y2="85" stroke="#ef4444" strokeWidth="3" markerEnd="url(#mdl-red)" />
-                      <line x1="360" y1="35" x2="160" y2="35" stroke="#94a3b8" strokeWidth="2.5" markerEnd="url(#mdl-wind)" />
-                      <line x1="140" y1="45" x2="140" y2="125" stroke="#38bdf8" strokeWidth="3" markerEnd="url(#mdl-blue)" />
-                      <line x1="180" y1="135" x2="360" y2="135" stroke="#f59e0b" strokeWidth="3.5" markerEnd="url(#mdl-amber)" />
-                      <text x="270" y="125" textAnchor="middle" fill="#fbbf24" fontSize="10" fontWeight="bold">
-                        Forsterkede vestavinder (mot øst)
-                      </text>
-                    </g>
-                  ) : (
-                    // Nøytral
-                    <g>
-                      <g transform="translate(380, 70)">
-                        <ellipse cx="0" cy="0" rx="30" ry="15" fill="#475569" opacity="0.6" />
-                        <text x="0" y="-20" textAnchor="middle" fill="#cbd5e1" fontSize="10">
-                          Normal konveksjon
-                        </text>
-                      </g>
-                      <line x1="200" y1="135" x2="340" y2="135" stroke="#94a3b8" strokeWidth="2" markerEnd="url(#mdl-wind)" />
-                      <text x="270" y="125" textAnchor="middle" fill="#94a3b8" fontSize="10">
-                        Svake vestlige Wyrtki-jetter
-                      </text>
-                    </g>
-                  )}
-                </svg>
-
-                {/* Katastrofe- og risikovarsel */}
-                <div className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3 border-t border-slate-800 pt-3 text-xs">
-                  <div
-                    className={`rounded-lg border p-2.5 ${
-                      eastAfricaRainAnomaly > 20
-                        ? "border-rose-500/40 bg-rose-950/20 text-rose-300"
-                        : "border-border bg-slate-900 text-muted-foreground"
-                    }`}
-                  >
-                    <span className="font-semibold block">🇰🇪 🇸🇴 Øst-Afrika (Somalia/Kenya):</span>
-                    <span className="text-[11px] mt-0.5 block">{eastAfricaFloodRisk}</span>
-                  </div>
-                  <div
-                    className={`rounded-lg border p-2.5 ${
-                      australiaRainAnomaly < -20
-                        ? "border-amber-500/40 bg-amber-950/20 text-amber-300"
-                        : "border-border bg-slate-900 text-muted-foreground"
-                    }`}
-                  >
-                    <span className="font-semibold block">🇦🇺 🇮🇩 Australia & Indonesia:</span>
-                    <span className="text-[11px] mt-0.5 block">{bushfireRisk}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+      <div className={`${PANEL} mt-3 grid gap-3 p-3 sm:grid-cols-2`}>
+        <div>
+          <label htmlFor={`${id}-vest`} className="flex flex-wrap justify-between gap-x-2 text-sm">
+            <span>Avvik i vestlig boks</span>
+            <span className="font-semibold tabular-nums">{formaterAvvik(vest)} °C</span>
+          </label>
+          <input
+            id={`${id}-vest`}
+            type="range"
+            min={IOD_MIN}
+            max={IOD_MAKS}
+            step={IOD_STEG}
+            value={vest}
+            aria-valuetext={`Vestlig boks: ${formaterAvvik(vest)} °C`}
+            onChange={(e) => setVest(klemAvvik(Number(e.target.value)))}
+            className={`iodm-glider rounded-full ${FOKUS}`}
+            style={
+              {
+                "--iodm-andel": `${((vest - IOD_MIN) / (IOD_MAKS - IOD_MIN)) * 100}%`,
+              } as CSSProperties
+            }
+          />
+          <p className="text-xs">
+            Kontrollområde −1,5 °C til +1,5 °C. Dette er elevens innstilling, ikke måledata.
+          </p>
         </div>
-      )}
-
-      {/* ── FANE 2: TELEKOBLINGER & JETSTRØMMER ──────────────────────── */}
-      {tab === "teleconnections" && (
-        <div className="space-y-6">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-6">
-              <ModelPanel className="space-y-3 text-xs leading-relaxed text-muted-foreground">
-                <h4 className="font-display font-semibold text-sm text-foreground">
-                  Hvordan påvirker IOD de globale jetstrømmene?
-                </h4>
-                <p>
-                  Når IOD forskyver den tropiske konveksjonen (oppadgående skyer og latent
-                  varmefrigjøring) tusenvis av kilometer vestover eller østover, genereres det
-                  storskala <strong>atmosfæriske Rossby-bølger</strong> som forplanter seg mot polene:
-                </p>
-                <div className="rounded-xl border border-sky-500/30 bg-sky-950/20 p-3">
-                  <strong className="text-sky-300">Den subtropiske jetstrømmen:</strong>
-                  <p className="mt-1">
-                    Under positiv IOD fører manglende konveksjon over østlige Indiahav til at den
-                    subtropiske jetstrømmen på den sørlige halvkule svekkes eller meandrerer
-                    (bukter seg) sørover. Dette blokkerer fuktige vestavindsfronter fra Sørishavet, slik
-                    at de ikke når inn over jordbruksområdene i Sørøst-Australia.
-                  </p>
-                </div>
-                <div className="rounded-xl border border-amber-500/30 bg-amber-950/20 p-3">
-                  <strong className="text-amber-300">Kobling til polarjeten:</strong>
-                  <p className="mt-1">
-                    En mer buktet subtropisk jet øker sjansen for at den «kobler seg sammen» med den
-                    sørlige polarjeten. Når de møtes, kan jeten trekke iskald, tørr luft fra
-                    Antarktis inn over Sør-Afrika og Australia, noe som gir uvanlige kuldeutbrudd i
-                    tørkeperioder.
-                  </p>
-                </div>
-              </ModelPanel>
-            </div>
-
-            <div className="space-y-4 lg:col-span-6">
-              <ModelPanel className="space-y-3 text-xs leading-relaxed text-muted-foreground">
-                <h4 className="font-display font-semibold text-sm text-foreground">
-                  Samspill mellom IOD og ENSO: Den doble katastrofen
-                </h4>
-                <p>
-                  Selv om IOD og ENSO (El Niño / La Niña) er uavhengige svingninger i hvert sitt havbasseng,
-                  er de forbundet via atmosfæren gjennom <strong>Indonesian Throughflow</strong> og den
-                  sammenkoblede Walker-sirkulasjonen:
-                </p>
-                <ul className="list-disc pl-5 space-y-1.5 pt-1">
-                  <li>
-                    <strong>Positiv IOD + El Niño (Super-tørke):</strong> Både El Niño og Positiv IOD
-                    kjøler ned havet rundt Indonesia/Australia og skaper synkende luft. Når de inntreffer
-                    samtidig (som i 1997 og 2019), forsterkes tørken til et katastrofalt nivå.
-                    Dette var den direkte årsaken til <strong>«Black Summer»</strong>-brannene i
-                    Australia i 2019/20 der over 18 millioner hektar skog brant ned!
-                  </li>
-                  <li>
-                    <strong>Negativ IOD + La Niña (Super-flom):</strong> Begge moduser pumper varmt vann
-                    og intens konveksjon mot Indonesia og Australia, noe som utløser historiske
-                    flomkatastrofer i Queensland og New South Wales (som i 2010/11 og 2022).
-                  </li>
-                </ul>
-                <div className="rounded-lg border border-primary/30 bg-primary/5 p-3 font-mono text-[11px] text-primary">
-                  Formel: DMI = SST_vest (50°–70°E, 10°S–10°N) - SST_øst (90°–110°E, 10°S–0°)
-                </div>
-              </ModelPanel>
-            </div>
-          </div>
+        <div>
+          <label htmlFor={`${id}-ost`} className="flex flex-wrap justify-between gap-x-2 text-sm">
+            <span>Avvik i østlig boks</span>
+            <span className="font-semibold tabular-nums">{formaterAvvik(ost)} °C</span>
+          </label>
+          <input
+            id={`${id}-ost`}
+            type="range"
+            min={IOD_MIN}
+            max={IOD_MAKS}
+            step={IOD_STEG}
+            value={ost}
+            aria-valuetext={`Østlig boks: ${formaterAvvik(ost)} °C`}
+            onChange={(e) => setOst(klemAvvik(Number(e.target.value)))}
+            className={`iodm-glider rounded-full ${FOKUS}`}
+            style={
+              {
+                "--iodm-andel": `${((ost - IOD_MIN) / (IOD_MAKS - IOD_MIN)) * 100}%`,
+              } as CSSProperties
+            }
+          />
         </div>
-      )}
-    </ModelFrame>
+      </div>
+
+      <figure className={`${PANEL} mt-3 min-w-0 overflow-hidden`}>
+        <figcaption className="px-3 py-2 font-semibold">
+          Kart over Det indiske hav, sett ovenfra med nord opp. Skjematisk.
+        </figcaption>
+        <div ref={figurRef}>
+          <svg
+            viewBox={`${KART.x0} ${KART.y0} ${KART.w} ${KART.h}`}
+            className="block h-auto w-full"
+            role="img"
+            aria-labelledby={`${id}-tittel ${id}-desc`}
+          >
+            <title id={`${id}-tittel`}>{`IOD-fase ${iodFaseNavn(fase)}`}</title>
+            <desc id={`${id}-desc`}>
+              {`Vestlig boks ${formaterAvvik(vest)} °C, østlig boks ${formaterAvvik(ost)} °C. ${formaterDmiRegnestykke(vest, ost)}. ${vindTekst(fase)}.`}
+            </desc>
+            <rect x={KART.x0} y={KART.y0} width={KART.w} height={KART.h} fill="#173a4f" />
+            <path d={IO_LAND} fill="#c4b59a" stroke="#8e9784" strokeWidth={0.8} />
+            <line
+              x1={KART.x0}
+              x2={KART.x0 + KART.w}
+              y1={ekvY}
+              y2={ekvY}
+              stroke="#cfe3ee"
+              strokeDasharray="7 7"
+              strokeWidth={1.2}
+            />
+            <text x={KART.x0 + 8} y={ekvY - 6} fill="#f8fafc" fontSize={fs}>
+              Ekvator
+            </text>
+
+            <rect
+              x={vestBoks.x}
+              y={vestBoks.y}
+              width={vestBoks.w}
+              height={vestBoks.h}
+              fill={fargeFor(vest)}
+              fillOpacity={0.72}
+              stroke="#f8fafc"
+              strokeWidth={1.6}
+            />
+            <rect
+              x={ostBoks.x}
+              y={ostBoks.y}
+              width={ostBoks.w}
+              height={ostBoks.h}
+              fill={fargeFor(ost)}
+              fillOpacity={0.72}
+              stroke="#f8fafc"
+              strokeWidth={1.6}
+              strokeDasharray="5 3"
+            />
+            <text
+              x={vestBoks.x + vestBoks.w / 2}
+              y={vestBoks.y + vestBoks.h / 2}
+              textAnchor="middle"
+              fill="#0f172a"
+              fontSize={fs + 2}
+              fontWeight={800}
+            >
+              {boksTegn(vest)} {formaterAvvik(vest)}
+            </text>
+            <text
+              x={ostBoks.x + ostBoks.w / 2}
+              y={ostBoks.y + ostBoks.h / 2}
+              textAnchor="middle"
+              fill="#0f172a"
+              fontSize={fs + 2}
+              fontWeight={800}
+            >
+              {boksTegn(ost)} {formaterAvvik(ost)}
+            </text>
+            <text
+              x={vestBoks.x + vestBoks.w / 2}
+              y={vestBoks.y - 14}
+              textAnchor="middle"
+              fill="#f8fafc"
+              fontSize={fs}
+            >
+              Vestlig boks
+            </text>
+            <text
+              x={ostBoks.x + ostBoks.w / 2}
+              y={ostBoks.y - 14}
+              textAnchor="middle"
+              fill="#f8fafc"
+              fontSize={fs}
+            >
+              Østlig boks
+            </text>
+
+            {/* Vind langs ekvator */}
+            {fase === "positiv" ? (
+              <>
+                <line
+                  x1={ioXY(96, -1)[0]}
+                  y1={ekvY + 10}
+                  x2={ioXY(72, -1)[0]}
+                  y2={ekvY + 10}
+                  stroke="#F0E442"
+                  strokeWidth={3}
+                />
+                <polygon
+                  points={`${ioXY(72, -1)[0]},${ekvY + 10} ${ioXY(72, -1)[0] + 10},${ekvY + 4} ${ioXY(72, -1)[0] + 10},${ekvY + 16}`}
+                  fill="#F0E442"
+                />
+              </>
+            ) : (
+              <>
+                <line
+                  x1={ioXY(68, -1)[0]}
+                  y1={ekvY + 10}
+                  x2={ioXY(96, -1)[0]}
+                  y2={ekvY + 10}
+                  stroke="#F0E442"
+                  strokeWidth={fase === "negativ" ? 5 : 3}
+                />
+                <polygon
+                  points={`${ioXY(96, -1)[0]},${ekvY + 10} ${ioXY(96, -1)[0] - 10},${ekvY + 4} ${ioXY(96, -1)[0] - 10},${ekvY + 16}`}
+                  fill="#F0E442"
+                />
+              </>
+            )}
+
+            {/* Oppvelling ved Java og Sumatra */}
+            {[0, 1].map((i) => (
+              <g key={i} opacity={opp === "svak" ? 0.35 : opp === "sterk" ? 1 : 0.7}>
+                <line
+                  x1={java[0] + i * 10}
+                  y1={java[1] + 18}
+                  x2={java[0] + i * 10}
+                  y2={java[1] - 4}
+                  stroke="#D55E00"
+                  strokeWidth={opp === "sterk" ? 3 : 2}
+                />
+                <polygon
+                  points={`${java[0] + i * 10},${java[1] - 8} ${java[0] + i * 10 - 5},${java[1]} ${java[0] + i * 10 + 5},${java[1]}`}
+                  fill="#D55E00"
+                />
+              </g>
+            ))}
+
+            {/* Sky der lufta stiger */}
+            <g
+              transform={`translate(${stigPos[0]} ${stig === "vest" ? stigPos[1] - 52 : stigPos[1] - 36})`}
+              aria-hidden="true"
+            >
+              <ellipse cx="0" cy="0" rx="22" ry="10" fill="#e2e8f0" />
+              <line x1="-8" y1="10" x2="-12" y2="22" stroke="#38bdf8" strokeWidth="2" />
+              <line x1="4" y1="10" x2="0" y2="22" stroke="#38bdf8" strokeWidth="2" />
+            </g>
+
+            <text x={ioXY(40, -4)[0]} y={ioXY(40, -18)[1]} fill="#f8fafc" fontSize={fs}>
+              Øst-Afrika
+            </text>
+            <text x={ioXY(112, -2)[0]} y={ioXY(112, 8)[1]} fill="#f8fafc" fontSize={fs}>
+              Indonesia
+            </text>
+            <text x={ioXY(118, -26)[0]} y={ioXY(118, -26)[1]} fill="#f8fafc" fontSize={fs}>
+              Australia
+            </text>
+          </svg>
+        </div>
+        <ul className="space-y-1 px-3 py-2 text-sm">
+          <li>
+            Vestlig boks: {IOD_BOKS_VEST.koordinater}. Avvik {formaterAvvik(vest)} °C (
+            {boksTegn(vest)}).
+          </li>
+          <li>
+            Østlig boks: {IOD_BOKS_OST.koordinater}. Avvik {formaterAvvik(ost)} °C ({boksTegn(ost)}
+            ).
+          </li>
+          <li>
+            {vindTekst(fase)}. Oppvelling ved Java og Sumatra: {opp}.
+          </li>
+        </ul>
+        <ul className="grid grid-cols-2 gap-2 px-3 pb-3 text-sm sm:grid-cols-3">
+          <li className="flex items-center gap-2">
+            <span
+              className="inline-block h-3 w-6"
+              style={{ background: VARM }}
+              aria-hidden="true"
+            />
+            + varmere enn normalt
+          </li>
+          <li className="flex items-center gap-2">
+            <span
+              className="inline-block h-3 w-6"
+              style={{ background: KALD }}
+              aria-hidden="true"
+            />
+            − kjøligere enn normalt
+          </li>
+          <li className="flex items-center gap-2">
+            <span
+              className="inline-block h-3 w-6"
+              style={{ background: NOYTRAL }}
+              aria-hidden="true"
+            />
+            0 nær normalen
+          </li>
+        </ul>
+      </figure>
+
+      {/* Smalt tverrsnitt */}
+      <figure className={`${PANEL} mt-3 overflow-hidden`}>
+        <figcaption className="px-3 py-2 text-sm font-semibold">
+          Tverrsnitt vest–øst. Skjematisk.
+        </figcaption>
+        <svg
+          viewBox="0 0 640 120"
+          className="block h-auto w-full"
+          role="img"
+          aria-labelledby={`${id}-snitt`}
+        >
+          <title id={`${id}-snitt`}>Tverrsnitt fra Øst-Afrika til Indonesia</title>
+          <rect width="640" height="120" fill="#0b1c2c" />
+          <rect x="40" y="50" width="560" height="50" fill="#0a3a5c" />
+          <rect x="40" y="50" width="280" height="16" fill={fargeFor(vest)} />
+          <rect x="320" y="50" width="280" height="16" fill={fargeFor(ost)} />
+          <text x="50" y="28" fill="#f8fafc" fontSize="13">
+            Vest
+          </text>
+          <text x="590" y="28" textAnchor="end" fill="#f8fafc" fontSize="13">
+            Øst
+          </text>
+          <text x="180" y="112" textAnchor="middle" fill="#f8fafc" fontSize="13">
+            {formaterAvvik(vest)} °C
+          </text>
+          <text x="460" y="112" textAnchor="middle" fill="#f8fafc" fontSize="13">
+            {formaterAvvik(ost)} °C
+          </text>
+        </svg>
+      </figure>
+
+      <div className={`${PANEL} mt-3 space-y-2 p-3 text-sm`} aria-live="polite">
+        <p className="font-semibold">{formaterDmiRegnestykke(vest, ost)}</p>
+        <p>Fase: {iodFaseNavn(fase)}</p>
+        {erBokasPositiveEksempel(vest, ost) ? (
+          <p>Verdiene kommer fra regneeksemplet i boka: +0,3 − (−0,2) = +0,5 °C.</p>
+        ) : null}
+        {erNegativtRegneeksempel(vest, ost) ? (
+          <p>Dette er et regneeksempel i modellen: −0,3 − (+0,3) = −0,6 °C.</p>
+        ) : null}
+        {sammeFortegn(vest, ost) ? (
+          <p>
+            DMI viser bare forskjellen mellom områdene. Det typiske mønsteret har motsatte avvik i
+            vest og øst.
+          </p>
+        ) : null}
+        <p>
+          Modellen viser et øyeblikksbilde. En hendelse regnes bare som etablert hvis avviket varer
+          over tid.
+        </p>
+      </div>
+
+      <div className={`${PANEL} mt-3 p-3`}>
+        <p className="text-sm font-semibold">DMI-tallinje</p>
+        <svg
+          viewBox="0 0 640 72"
+          className="mt-1 block h-auto w-full"
+          role="img"
+          aria-label={`DMI ${formaterAvvik(indeks)} °C`}
+        >
+          <rect x="20" y="22" width="600" height="8" rx="4" fill="#334155" />
+          <rect
+            x={20 + ((-0.4 - DMI_LINJE_MIN) / (DMI_LINJE_MAKS - DMI_LINJE_MIN)) * 600}
+            y="22"
+            width={(0.8 / 6) * 600}
+            height="8"
+            fill="#64748b"
+          />
+          <line
+            x1={20 + dmiLinjeAndel(-0.4) * 600}
+            x2={20 + dmiLinjeAndel(-0.4) * 600}
+            y1="14"
+            y2="38"
+            stroke="#f8fafc"
+          />
+          <line
+            x1={20 + dmiLinjeAndel(0.4) * 600}
+            x2={20 + dmiLinjeAndel(0.4) * 600}
+            y1="14"
+            y2="38"
+            stroke="#f8fafc"
+          />
+          <circle cx={20 + linje * 600} cy="26" r="8" fill="#E69F00" stroke="#0f172a" />
+          <text x="20" y="52" fill="#cbd5e1" fontSize="12">
+            −3,0
+          </text>
+          <text
+            x={20 + dmiLinjeAndel(-0.4) * 600}
+            y="64"
+            textAnchor="middle"
+            fill="#cbd5e1"
+            fontSize="12"
+          >
+            −0,4
+          </text>
+          <text
+            x={20 + dmiLinjeAndel(0.4) * 600}
+            y="64"
+            textAnchor="middle"
+            fill="#cbd5e1"
+            fontSize="12"
+          >
+            +0,4
+          </text>
+          <text x="620" y="52" textAnchor="end" fill="#cbd5e1" fontSize="12">
+            +3,0
+          </text>
+        </svg>
+        <p className="text-sm">
+          Positiv IOD: DMI over +0,4 °C. Negativ IOD: DMI under −0,4 °C. Mellom grensene er IOD
+          nøytral (BOM, u.å.).
+        </p>
+      </div>
+
+      <div className="mt-3 grid gap-2 sm:grid-cols-3">
+        {[
+          ["Øst-Afrika", nedbor.ostAfrika],
+          ["Indonesia", nedbor.indonesia],
+          ["Australia", nedbor.australia],
+        ].map(([navn, tekst]) => (
+          <div key={navn} className={`${PANEL} p-3 text-sm`}>
+            <p className="font-semibold">{navn}</p>
+            <p className="mt-1">{tekst}</p>
+          </div>
+        ))}
+      </div>
+
+      <p className="mt-3 text-sm">
+        IOD begynner vanligvis i mai eller juni og slutter i november–desember.
+      </p>
+      <p className="mt-1 text-sm">
+        Positiv IOD: DMI over +0,4 °C. BOM regner det som en positiv hendelse når DMI er over +0,4
+        °C i minst åtte uker på rad (BOM, 2019).
+      </p>
+
+      <details className={`${PANEL} mt-3 p-3 text-sm`}>
+        <summary className={`cursor-pointer font-semibold ${FOKUS}`}>
+          2019: en sterk positiv IOD
+        </summary>
+        <p className="mt-2">
+          DMI nådde +2,15 °C i uken fram til 13. oktober 2019, mens ENSO var nøytral (BOM, 2020).
+          Øst-Afrika fikk to til fire ganger så mye nedbør som normalt (WMO, 2020). Australia fikk
+          277,6 mm nedbør i 2019, 40 prosent mindre enn normalt (BOM, 2020). Boka oppgir ikke de to
+          separate boksavvikene for 2019, så året er ikke et forvalg i modellen.
+        </p>
+      </details>
+
+      <p className="mt-3 text-sm">
+        Skjematisk. Modellen er forenklet og viser ikke målte vindstyrker eller nedbørsprosenter.
+      </p>
+    </section>
   );
 }
+
+export default IodModeExplorer;

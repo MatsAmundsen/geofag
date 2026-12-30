@@ -768,10 +768,17 @@ describe("chapter posters from this pull request", () => {
   it("keeps the IOD poster on the template", () => {
     const md = readFileSync(join(dirname(fileURLToPath(import.meta.url)), "posts/iod.md"), "utf8");
     const ids = listedWidgetIds(injectPosterWidgets(md));
-    for (const id of ["IodForklaring", "SammendragIod", "QuizIod"]) {
+    for (const id of ["IodForklaring", "IodModeExplorer", "IodFigurHavtemperatur", "IodFigurJetstrommer", "SammendragIod", "QuizIod"]) {
       assert.equal(ids.has(id), true, `iod missing ${id}`);
       assert.equal((md.match(new RegExp(id, "g")) ?? []).length, 1, id);
     }
+    assert.equal(md.includes("IodFigurPositiv"), false);
+    assert.equal(md.includes("IodFigurNegativ"), false);
+    assert.equal(md.includes("figur 10.21"), false);
+    assert.equal(md.includes("Figur 10.21"), false);
+    assert.equal(md.includes("figur 10.18"), true);
+    assert.equal(md.includes("figur 10.19"), true);
+    assert.equal(md.includes("Figur 10.20"), true);
     assert.equal(md.includes("**Hva tror du?**"), true);
     assert.equal(md.includes("## Sammendrag"), true);
     assert.equal(md.includes("!"), false);
