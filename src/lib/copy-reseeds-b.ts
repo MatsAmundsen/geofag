@@ -287,4 +287,10 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g2-amoc-steg1-figurer-2026-12-30", slug: "amoc", stale: [" langs Norge er altså ikke Golfstrømmen.\n\n### AMOC i tall"] },
   // Geofag 2 kap. 9: NAO-lenken står foran IOD-lenken i oversikten.
   { flag: "g2-oversikt-steg1-figurer-2026-12-30", slug: "oversikt", stale: ["- [Dipolen i Det indiske hav (IOD)](/tema/klima/iod) er forskjeller i havtemperatur mellom vest og øst i dette havet.\n- [Den nordatlantiske oscillasjonen (NAO)](/tema/klima/nao) er svingninger i trykkforskjellen mellom Island og Asorene og påvirker norske vintre."] },
+  // Geofag 2 kap. 10: interaktiv ENSO-modell i figur 10.6 og koblet Bjerknes-figur 10.7.
+  { flag: "g2-enso-steg2-modell-2026-12-30", slug: "enso", stale: ["\nFaseDiagram\n"] },
+  // Geofag 2 kap. 10: én IOD-modell i figur 10.18, og forskjøvet figurnummer 10.19–10.20.
+  { flag: "g2-iod-steg2-modell-2026-12-30", slug: "iod", stale: ["IodFigurNegativ", "se figur 10.19"] },
+  // Geofag 2 kap. 11: rettet AMOC-modell med felles terskel og ekte hysterese i figur 11.7.
+  { flag: "g2-amoc-steg2-modell-2026-12-30", slug: "amoc", stale: ["\nAmocTipping\n"] },
 ];

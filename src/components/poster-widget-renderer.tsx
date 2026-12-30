@@ -68,8 +68,6 @@ import {
   WeatherProgression24hDiagram,
   ValleyWindDiagram,
   EarthRadiationBudgetDiagram,
-  BjerknesLoopDiagram,
-  EnsoComparisonDiagram,
   AbruptClimateChangeDiagram,
   DeglaciationFeedbackDiagram,
   IceCoreAnatomyDiagram,
@@ -205,6 +203,8 @@ import { FieldworkInquiryChainDiagram, MeteorologicalStationDiagram, RadiosondeA
 import { DataAssimilationCycleDiagram, LorenzChaosEnsembleDiagram, ModelGrid3DDiagram, ModelHierarchyNorwayDiagram, PrimitiveEquationsDiagram, SubgridParametrizationDiagram } from "@/components/diagrams/models";
 import { AmocDiagram, ClimateContrastDiagram } from "@/components/diagrams/ocean";
 import { AmocTippingModel } from "@/components/models/amoc-tipping-model";
+import { EnsoModel, BjerknesModel } from "@/components/models/enso-model";
+import { IodModeExplorer } from "@/components/models/iod-mode-explorer";
 import { KatabaticWindDiagram } from "@/components/diagrams/pressure";
 import { FoehnAdiabaticDiagram, TemperatureInversionDiagram } from "@/components/diagrams/weather";
 import { CoriolisModel } from "@/components/models/coriolis-model";
@@ -1475,10 +1475,10 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     </Callout>
   ),
     FaseDiagram: () => (
-      <EnsoComparisonDiagram heading="Figur 10.6 – Walker-sirkulasjonen i de tre ENSO-fasene" />
+      <EnsoModel heading="Figur 10.6 – Passatvind, oppvelling og Walker-sirkulasjon i ENSO" />
     ),
     BjerknesLoop: () => (
-      <BjerknesLoopDiagram heading="Figur 10.7 – Bjerknes-tilbakekoblingen under El Niño" />
+      <BjerknesModel heading="Figur 10.7 – Bjerknes-tilbakekoblingen under El Niño og La Niña" />
     ),
     QuizEnso: () => (
     <Quiz questions={QUIZ_ENSO} heading={null} intro="Velg ett svar per spørsmål." />
@@ -1495,6 +1495,9 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     </Callout>
   ),
     QuizIod: () => <Quiz questions={QUIZ_IOD} heading={null} intro="Velg ett svar per spørsmål." />,
+    IodModeExplorer: () => (
+      <IodModeExplorer heading="Figur 10.18 – Positiv, nøytral og negativ indisk hav-dipol" />
+    ),
     IodFigurPositiv: () => (
     <IodFaseFigur
       initialFase="positiv"
@@ -1513,14 +1516,14 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   ),
     IodFigurHavtemperatur: () => (
     <IodHavtemperaturFigur
-      heading="Figur 10.20 – Havtemperaturen i Det indiske hav"
+      heading="Figur 10.19 – Havtemperaturen i Det indiske hav"
       caption="Havtemperaturen én dag i Det indiske hav. De svarte linjene viser grensen der det varme vannet møter det kalde havet lenger sør. Data: NOAA NCEI, OISST v2.1. Påtegning: Mats Amundsen."
     />
   ),
     IodFigurJetstrommer: () => (
     <IodJetstrommerFigur
-      heading="Figur 10.21 – Jetstrømmer over Det indiske hav"
-      caption="Vind høyt oppe i atmosfæren. Ett belte går rundt 30° nord, og ett går sør for Afrika og Australia, over grensen i figur 10.20. Illustrasjon: geofag.com etter skisse av Mats Amundsen. Kilde: NOAA (u.å.)."
+      heading="Figur 10.20 – Jetstrømmer over Det indiske hav"
+      caption="Vind høyt oppe i atmosfæren. Ett belte går rundt 30° nord, og ett går sør for Afrika og Australia, over grensen i figur 10.19. Illustrasjon: geofag.com etter skisse av Mats Amundsen. Kilde: NOAA (u.å.)."
     />
   ),
 
@@ -1567,7 +1570,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
 
 
     AmocTipping: () => (
-      <BarePaAmoc heading="Figur 11.7 – AMOC-strømningsanimasjon, ferskvannspulser og Stommel-vippepunkt">
+      <BarePaAmoc heading="Figur 11.7 – Slik kan ferskvann svekke AMOC og føre den over et vippepunkt">
         {(heading) => <AmocTippingModel heading={heading} />}
       </BarePaAmoc>
     ),

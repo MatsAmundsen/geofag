@@ -27,7 +27,7 @@ En IOD-hendelse starter vanligvis rundt mai eller juni og er sterkest mellom aug
 IOD kan opptre samtidig med El Niño eller La Niña. El Niño er en periode med uvanlig varmt hav i det østlige tropiske Stillehavet, og La Niña er det motsatte. Positiv IOD faller ofte, men ikke alltid, sammen med El Niño, og sammen kan de forsterke tørken i Australia. Når La Niña og negativ IOD opptrer samtidig, er det oftere mye regn i Australia om vinteren og våren (BOM, u.å.). Stillehavets svingning står i [ENSO](/tema/klima/enso).
 
 ```widget
-IodFigurPositiv
+IodModeExplorer
 ```
 
 ## To hovedfaser
@@ -73,11 +73,7 @@ I 2019 kom en av de sterkeste positive IOD-hendelsene som er målt. Fra mai lign
 
 ### Negativ fase
 
-I negativ fase snur mønsteret. Vannet er kjøligere enn normalt i vest og varmere enn normalt i øst (se figur 10.19). Vestavinden langs ekvator blir sterkere og samler det varme vannet nær Indonesia og Australia. Da blir det vanskeligere for kaldt vann å stige opp nær Indonesia (BOM, u.å.). Lufta stiger over det varme havet i øst og synker over det kjøligere havet i vest. Vindene blir dermed motsatt av i positiv fase.
-
-```widget
-IodFigurNegativ
-```
+I negativ fase snur mønsteret. Vannet er kjøligere enn normalt i vest og varmere enn normalt i øst (se figur 10.18). Vestavinden langs ekvator blir sterkere og samler det varme vannet nær Indonesia og Australia. Da blir det vanskeligere for kaldt vann å stige opp nær Indonesia (BOM, u.å.). Lufta stiger over det varme havet i øst og synker over det kjøligere havet i vest. Vindene blir dermed motsatt av i positiv fase.
 
 Negativ IOD gir:
 
@@ -86,13 +82,13 @@ Negativ IOD gir:
 
 ## Påvirkning på jetstrømmer
 
-Jetstrømmer er smale belter med sterk vind høyt oppe i atmosfæren. De ligger der temperaturforskjellene i lufta er store, og de er sterkest om vinteren, når forskjellene er størst (USAs nasjonale havs- og atmosfæremyndighet [NOAA], u.å.). Det er altså sirkulasjonen i atmosfæren som først og fremst styrer jetstrømmene. Havet kan likevel forsterke dem. Havtemperaturen påvirker temperaturen i lufta over. Der havet har en skarp temperaturgrense, blir derfor også temperaturforskjellen i lufta nær bakken stor. Det kan gjøre en jetstrøm sterkere og holde den på plass (Nakamura mfl., 2004). Hvordan jetstrømmene oppstår, står i kapitlet [Jetstrømmer](/tema/jetstrommer). For å se sammenhengen over Det indiske hav må vi se på havtemperaturen i figur 10.20.
+Jetstrømmer er smale belter med sterk vind høyt oppe i atmosfæren. De ligger der temperaturforskjellene i lufta er store, og de er sterkest om vinteren, når forskjellene er størst (USAs nasjonale havs- og atmosfæremyndighet [NOAA], u.å.). Det er altså sirkulasjonen i atmosfæren som først og fremst styrer jetstrømmene. Havet kan likevel forsterke dem. Havtemperaturen påvirker temperaturen i lufta over. Der havet har en skarp temperaturgrense, blir derfor også temperaturforskjellen i lufta nær bakken stor. Det kan gjøre en jetstrøm sterkere og holde den på plass (Nakamura mfl., 2004). Hvordan jetstrømmene oppstår, står i kapitlet [Jetstrømmer](/tema/jetstrommer). For å se sammenhengen over Det indiske hav må vi se på havtemperaturen i figur 10.19.
 
 ```widget
 IodFigurHavtemperatur
 ```
 
-Den skarpeste grensen ligger sør i bildet, mellom ca. 40° og 48° sør. Der møter det varme vannet det kalde havet lenger sør. Figur 10.21 viser at et jetstrømbelte ligger over denne grensen, sør for Afrika og Australia. Det er polarjeten, også kalt polarfrontjetstrømmen. Forskerne har dokumentert at polarjeten og banen til lavtrykkene i det sørlige Indiahavet følger denne havfronten tett (Nakamura mfl., 2004). Beltet rundt 30° nord er den subtropiske jetstrømmen. Vanligvis ligger den subtropiske jetstrømmen rundt 30° bredde og polarjeten mellom 50° og 60° bredde (NOAA, u.å.). I figur 10.21 ligger polarjeten litt nærmere ekvator, over havfronten.
+Den skarpeste grensen ligger sør i bildet, mellom ca. 40° og 48° sør. Der møter det varme vannet det kalde havet lenger sør. Figur 10.20 viser at et jetstrømbelte ligger over denne grensen, sør for Afrika og Australia. Det er polarjeten, også kalt polarfrontjetstrømmen. Forskerne har dokumentert at polarjeten og banen til lavtrykkene i det sørlige Indiahavet følger denne havfronten tett (Nakamura mfl., 2004). Beltet rundt 30° nord er den subtropiske jetstrømmen. Vanligvis ligger den subtropiske jetstrømmen rundt 30° bredde og polarjeten mellom 50° og 60° bredde (NOAA, u.å.). I figur 10.20 ligger polarjeten litt nærmere ekvator, over havfronten.
 
 ```widget
 IodFigurJetstrommer
