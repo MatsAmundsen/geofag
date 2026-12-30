@@ -346,18 +346,18 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
                   />
                   <polygon points={`48,${bunn - 22} 62,${bunn - 30} 62,${bunn - 14}`} fill={KALD} />
                   <text
-                    x={W / 2}
+                    x={smal ? nordX - 12 : W / 2}
                     y={bunn - (smal ? 62 : 48)}
-                    textAnchor="middle"
+                    textAnchor={smal ? "end" : "middle"}
                     fill="#f8fafc"
                     fontSize={fs}
                   >
                     {smal ? (
                       <>
-                        <tspan x={W / 2} dy="0">
+                        <tspan x={nordX - 12} dy="0">
                           Kaldt nordatlantisk dypvann
                         </tspan>
-                        <tspan x={W / 2} dy="1.2em">
+                        <tspan x={nordX - 12} dy="1.2em">
                           (NADW) sørover i dypet
                         </tspan>
                       </>
@@ -375,7 +375,7 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
                   />
                   <text
                     x={nordX - 20}
-                    y={havY + 24}
+                    y={havY + 16}
                     textAnchor="middle"
                     fill="#0f172a"
                     fontSize={fs}
@@ -477,7 +477,7 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
             </text>
             <text
               x={xAv(AMOC_GJENOPPSTART, hx0, hx1)}
-              y={hy1 + 28}
+              y={hy1 + 36}
               textAnchor="middle"
               fill="#f8fafc"
               fontSize="26"
@@ -486,7 +486,7 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
             </text>
             <text
               x={xAv(AMOC_VIPPEPUNKT, hx0, hx1)}
-              y={hy1 + 28}
+              y={hy1 + 36}
               textAnchor="middle"
               fill="#f8fafc"
               fontSize="26"
@@ -522,7 +522,7 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
             <text x="360" y="358" textAnchor="middle" fill="#f8fafc" fontSize="24">
               Ekstra ferskvann, skjematisk modellskala
             </text>
-            <text x="24" y="180" fill="#f8fafc" fontSize="24" transform="rotate(-90 24 180)">
+            <text x="16" y="180" fill="#f8fafc" fontSize="24" transform="rotate(-90 16 180)">
               skjematisk styrke
             </text>
           </svg>
