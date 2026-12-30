@@ -12,16 +12,20 @@ import {
   ENSO_MIN,
   ENSO_NOYTRAL_MAX,
   ENSO_NOYTRAL_MIN,
-  bjerknesKjede,
+  bjerknesTekst,
   ensoFase,
   ensoFaseNavn,
   nedborSted,
+  oppvellingAntall,
+  oppvellingLengde,
   oppvellingStyrke,
+  passatBreddePx,
   passatEtikett,
-  passatTykkelse,
+  passatLengdeAndel,
   stigendeLuft,
   termoklinDypOst,
   termoklinDypVest,
+  termoklinTekst,
   vindSnuddIVest,
   type EnsoFase,
 } from "@/lib/enso-modell";
@@ -48,7 +52,8 @@ const FARGE = {
   kald: "#0072B2",
   vind: "#56B4E9",
   walker: "#F0E442",
-  oppvell: "#D55E00",
+  oppvell: "#F0E442",
+  termoklin: "#0f172a",
 };
 
 const lys = (valg: string) =>
@@ -69,6 +74,8 @@ ${lys(" .enm-valgt")} { border-color: #075985; box-shadow: inset 0 0 0 1px #0759
 ${lys(" .enm-glider")} { --enm-fyll: #0284c7; --enm-kant: #475569; --enm-tom: #e2e8f0; }
 ${lys(" button:focus-visible")} { outline-color: #0369a1; }
 ${lys(" input:focus-visible")} { outline-color: #0369a1; }
+.enm-termo { border-top: 2px dashed #f8fafc; }
+${lys(" .enm-termo")} { border-top-color: #0f172a; }
 `;
 
 function knapp(valgt: boolean): string {
@@ -171,9 +178,9 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
 
   const W = Math.max(320, Math.round(bredde));
   const smal = W < 520;
-  const H = smal ? 430 : 400;
-  const fs = smal ? 13 : 14;
-  const havY = smal ? 168 : 156;
+  const H = smal ? 500 : 440;
+  const fs = smal ? 15 : 14;
+  const havY = smal ? 210 : 188;
   const bunn = H - 78;
   const vest = smal ? 72 : 92;
   const ost = W - (smal ? 78 : 108);
@@ -183,18 +190,22 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
   const opp = oppvellingStyrke(styrke);
   const snudd = vindSnuddIVest(styrke);
   const luft = stigendeLuft(styrke);
-  const tykk = 2 + 6 * passatTykkelse(styrke);
-  const stigX = luft === "sentrum-ost" ? midt + (ost - vest) * 0.12 : vest + (ost - vest) * 0.22;
-  const synkX = luft === "sentrum-ost" ? vest + (ost - vest) * 0.18 : ost - (ost - vest) * 0.18;
+  const tykk = passatBreddePx(styrke);
+  const passatLengde = (ost - vest) * passatLengdeAndel(styrke);
+  const stigX = luft === "sentrum-ost" ? midt + (ost - vest) * 0.08 : vest + (ost - vest) * 0.2;
+  const synkX = luft === "sentrum-ost" ? vest + (ost - vest) * 0.16 : ost - (ost - vest) * 0.16;
   const regnAntall = fase === "la-nina" ? 5 : fase === "el-nino" ? 4 : 3;
-  const kjede = bjerknesKjede(fase);
+  const oppAntall = oppvellingAntall(styrke);
+  const oppLengde = oppvellingLengde(styrke);
   const andel = ((styrke - ENSO_MIN) / (ENSO_MAX - ENSO_MIN)) * 100;
 
   const forklaring = [
-    `Passatvind: ${passatEtikett(styrke)}. ${snudd ? "I vest er vinden svak og tegnet som stiplet pil mot øst." : "Pilen merket passat går fra øst mot vest."}`,
-    `Termoklin: den stiplede linjen ligger ${termoklinDypVest(styrke) > 0.6 ? "dypt" : "grunnere"} i vest og ${termoklinDypOst(styrke) < 0.25 ? "nær overflaten" : "dypere"} i øst.`,
-    `Oppvelling: de oppoverrettede pilene i øst er ${opp > 0.7 ? "sterke" : opp < 0.4 ? "svake" : "nær normalen"}.`,
-    `Walker-sirkulasjon og nedbør: lufta stiger og gir regn over ${nedborSted(styrke)}.`,
+    snudd
+      ? "Passaten er svak eller snudd. I vest er vinden tegnet som en stiplet pil mot øst."
+      : `Passaten er ${passatEtikett(styrke)}. Pilen merket passat går fra øst mot vest.`,
+    termoklinTekst(styrke),
+    `Oppvellingen i øst er ${opp > 0.7 ? "sterk" : opp < 0.4 ? "svak" : "nær normalen"}.`,
+    `Lufta stiger og gir regn over ${nedborSted(styrke)}.`,
   ];
 
   return (
@@ -255,7 +266,7 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
             max={ENSO_MAX}
             step={1}
             value={styrke}
-            aria-valuetext={`Passatens styrke: ${passatEtikett(styrke)}. Fase: ${ensoFaseNavn(fase)}.`}
+            aria-valuetext={`Passatens styrke er ${passatEtikett(styrke)}. Fasen er ${ensoFaseNavn(fase)}.`}
             onChange={(e) => settEnsoStyrke(Number(e.target.value))}
             className={`enm-glider relative rounded-full ${FOKUS}`}
             style={{ "--enm-andel": `${andel}%` } as CSSProperties}
@@ -323,13 +334,22 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
               y1={dypV}
               x2={ost}
               y2={dypO}
+              stroke="#0f172a"
+              strokeWidth={5}
+              strokeDasharray="8 6"
+            />
+            <line
+              x1={vest}
+              y1={dypV}
+              x2={ost}
+              y2={dypO}
               stroke="#f8fafc"
-              strokeWidth={2.4}
+              strokeWidth={2.2}
               strokeDasharray="8 6"
             />
             <text
               x={midt}
-              y={(dypV + dypO) / 2 + 16}
+              y={(dypV + dypO) / 2 + 22}
               textAnchor="middle"
               fill="#f8fafc"
               fontSize={fs}
@@ -371,114 +391,126 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
               strokeWidth={2.5}
             />
             <Pil x={synkX} y={havY - 28} dx={0} dy={1} farge={FARGE.walker} />
-            <text x={midt} y={32} textAnchor="middle" fill={FARGE.walker} fontSize={fs}>
-              Walker-sirkulasjon
-            </text>
+            {!smal && (
+              <text x={midt} y={22} textAnchor="middle" fill={FARGE.walker} fontSize={fs}>
+                Walker-sirkulasjon
+              </text>
+            )}
 
-            <Sky x={stigX} y={58} skala={fase === "la-nina" ? 1.05 : 0.9} regn={regnAntall} />
-            <text x={stigX} y={108} textAnchor="middle" fill={FARGE.tekst} fontSize={fs}>
-              {fase === "el-nino" ? "mer regn" : fase === "la-nina" ? "mer regn" : "regn"}
-            </text>
-            <text x={synkX} y={78} textAnchor="middle" fill={FARGE.dempet} fontSize={fs}>
-              synker, tørr luft
-            </text>
+            <Sky
+              x={stigX + (smal ? 36 : 48)}
+              y={62}
+              skala={fase === "la-nina" ? 1.05 : 0.9}
+              regn={regnAntall}
+            />
+            {!smal && (
+              <text x={stigX + 52} y={118} textAnchor="middle" fill={FARGE.tekst} fontSize={fs}>
+                {fase === "el-nino" || fase === "la-nina" ? "mer regn" : "regn"}
+              </text>
+            )}
+            {!smal && (
+              <text
+                x={synkX + (synkX > midt ? -92 : 92)}
+                y={54}
+                textAnchor="middle"
+                fill={FARGE.dempet}
+                fontSize={fs}
+              >
+                synker, tørr luft
+              </text>
+            )}
 
             {/* Passat */}
             {snudd ? (
               <>
                 <line
                   x1={vest + 16}
-                  y1={havY - 40}
-                  x2={vest + (smal ? 78 : 120)}
-                  y2={havY - 40}
+                  y1={havY - 48}
+                  x2={vest + (smal ? 70 : 108)}
+                  y2={havY - 48}
                   stroke={FARGE.vind}
                   strokeWidth={2}
                   strokeDasharray="6 5"
                 />
                 <Pil
-                  x={vest + (smal ? 78 : 120)}
-                  y={havY - 40}
+                  x={vest + (smal ? 70 : 108)}
+                  y={havY - 48}
                   dx={1}
                   dy={0}
                   farge={FARGE.vind}
                   skala={0.8}
                 />
-                <text x={vest + 16} y={havY - 46} fill={FARGE.vind} fontSize={fs}>
+                <text x={vest + 16} y={havY - 64} fill={FARGE.vind} fontSize={fs}>
                   Svak vind mot øst
                 </text>
                 <line
-                  x1={ost - 20}
-                  y1={havY - 18}
-                  x2={midt + 36}
-                  y2={havY - 18}
+                  x1={ost - 16}
+                  y1={havY - 22}
+                  x2={ost - 16 - passatLengde}
+                  y2={havY - 22}
                   stroke={FARGE.vind}
                   strokeWidth={tykk}
                 />
-                <Pil x={midt + 20} y={havY - 18} dx={-1} dy={0} farge={FARGE.vind} />
+                <Pil x={ost - 16 - passatLengde} y={havY - 22} dx={-1} dy={0} farge={FARGE.vind} />
               </>
             ) : (
               <>
                 <line
                   x1={ost - 16}
-                  y1={havY - 18}
-                  x2={vest + 28}
-                  y2={havY - 18}
+                  y1={havY - 22}
+                  x2={ost - 16 - passatLengde}
+                  y2={havY - 22}
                   stroke={FARGE.vind}
                   strokeWidth={tykk}
                 />
                 <Pil
-                  x={vest + 28}
-                  y={havY - 18}
+                  x={ost - 16 - passatLengde}
+                  y={havY - 22}
                   dx={-1}
                   dy={0}
                   farge={FARGE.vind}
-                  skala={0.8 + passatTykkelse(styrke)}
+                  skala={0.7 + tykk / 8}
                 />
-                <text
-                  x={midt}
-                  y={havY - 26}
-                  textAnchor="middle"
-                  fill={FARGE.vind}
-                  fontSize={fs}
-                  fontWeight={700}
-                >
-                  passat
-                </text>
+                {!smal && (
+                  <text
+                    x={midt}
+                    y={havY - 34}
+                    textAnchor="middle"
+                    fill={FARGE.vind}
+                    fontSize={fs}
+                    fontWeight={700}
+                  >
+                    passat
+                  </text>
+                )}
               </>
             )}
 
-            {/* Oppvelling */}
-            {[0, 1, 2].map((i) => {
-              const x = ost - 28 - i * 16;
-              const h = 18 + 36 * opp;
+            {Array.from({ length: oppAntall }, (_, i) => {
+              const x = ost - 22 - i * 16;
               return (
                 <g key={i}>
                   <line
                     x1={x}
-                    y1={havY + h}
+                    y1={havY + oppLengde}
                     x2={x}
-                    y2={havY + 8}
+                    y2={havY + 10}
+                    stroke="#0f172a"
+                    strokeWidth={5}
+                  />
+                  <line
+                    x1={x}
+                    y1={havY + oppLengde}
+                    x2={x}
+                    y2={havY + 10}
                     stroke={FARGE.oppvell}
-                    strokeWidth={2 + 2 * opp}
+                    strokeWidth={2.5}
                   />
-                  <Pil
-                    x={x}
-                    y={havY + 8}
-                    dx={0}
-                    dy={-1}
-                    farge={FARGE.oppvell}
-                    skala={0.7 + 0.5 * opp}
-                  />
+                  <Pil x={x} y={havY + 10} dx={0} dy={-1} farge={FARGE.oppvell} skala={0.85} />
                 </g>
               );
             })}
-            <text
-              x={ost - 20}
-              y={havY + 28 + 36 * opp}
-              textAnchor="end"
-              fill={FARGE.oppvell}
-              fontSize={fs}
-            >
+            <text x={vest + 12} y={havY + 36} textAnchor="end" fill="#0f172a" fontSize={fs}>
               oppvelling
             </text>
 
@@ -506,6 +538,12 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
             </text>
           </svg>
         </div>
+        {smal ? (
+          <p className="px-3 pt-2 text-sm">
+            Walker-sirkulasjonen går i høyden. Passaten går nær havoverflaten. Regnet ligger der
+            lufta stiger, og lufta synker der det er tørt.
+          </p>
+        ) : null}
         <ul className="grid grid-cols-2 gap-2 px-3 py-3 text-sm sm:grid-cols-3">
           <li className="flex items-center gap-2">
             <span
@@ -524,11 +562,8 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
             Kaldt vann
           </li>
           <li className="flex items-center gap-2">
-            <span
-              className="inline-block w-6 border-t-2 border-dashed border-slate-100"
-              aria-hidden="true"
-            />
-            Termoklin (stiplet)
+            <span className="enm-termo inline-block w-6" aria-hidden="true" />
+            Termoklin, stiplet
           </li>
           <li className="flex items-center gap-2">
             <span
@@ -558,7 +593,7 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
       </figure>
 
       <div className={`${PANEL} mt-3 space-y-1 p-3 text-sm`} aria-live="polite">
-        <p className="font-semibold">Fase: {ensoFaseNavn(fase)}</p>
+        <p className="font-semibold">Fasen er {ensoFaseNavn(fase)}.</p>
         {forklaring.map((linje) => (
           <p key={linje}>{linje}</p>
         ))}
@@ -567,11 +602,7 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
       <div className={`${PANEL} mt-3 p-3 text-sm`}>
         <p className="font-semibold">Tilbakekobling</p>
         <p className="mt-1">En positiv tilbakekobling forsterker en endring.</p>
-        {fase === "noytral" ? (
-          <p className="mt-1">{kjede[0]}</p>
-        ) : (
-          <p className="mt-1">{kjede.join(" → ")}.</p>
-        )}
+        <p className="mt-1">{bjerknesTekst(fase)}</p>
       </div>
 
       <details className={`${PANEL} mt-3 p-3 text-sm`}>
@@ -580,9 +611,9 @@ export function EnsoModel({ heading, theme }: { heading?: string; theme?: Modus 
         </summary>
         <p className="mt-2">
           ONI er gjennomsnittet over tre måneder av avviket i havoverflatetemperaturen i Niño 3.4
-          (5° N–5° S, 170° V–120° V). El Niño: +0,5 °C eller høyere. La Niña: −0,5 °C eller lavere.
-          Begge må vare i minst fem overlappende tremånedersperioder (CPC, u.å.). Modellen beregner
-          ikke ONI fra skyveren.
+          (5° N–5° S, 170° V–120° V). El Niño regnes når avviket er +0,5 °C eller høyere. La Niña
+          regnes når avviket er −0,5 °C eller lavere. Begge må vare i minst fem overlappende
+          tremånedersperioder (CPC, u.å.). Modellen beregner ikke ONI fra skyveren.
         </p>
       </details>
 
@@ -601,7 +632,7 @@ export function BjerknesModel({ heading, theme }: { heading?: string; theme?: Mo
   const funnet = useModellTema();
   const [valgt, setValgt] = useState<"el-nino" | "la-nina" | null>(null);
   const visFase: "el-nino" | "la-nina" | null = fase === "noytral" ? valgt : fase;
-  const kjede = visFase ? bjerknesKjede(visFase) : [];
+  const kjede = visFase ? bjerknesTekst(visFase) : "";
 
   useEffect(() => {
     if (fase !== "noytral") setValgt(null);
@@ -688,7 +719,7 @@ export function BjerknesModel({ heading, theme }: { heading?: string; theme?: Mo
             <title
               id={`${id}-tittel`}
             >{`Bjerknes-tilbakekoblingen under ${visFase === "la-nina" ? "La Niña" : "El Niño"}`}</title>
-            <desc id={`${id}-desc`}>{kjede.join(", ")}</desc>
+            <desc id={`${id}-desc`}>{kjede}</desc>
             <rect width="640" height="360" fill="#0b1c2c" />
             <ellipse
               cx="320"
@@ -701,6 +732,18 @@ export function BjerknesModel({ heading, theme }: { heading?: string; theme?: Mo
               strokeDasharray="10 8"
             />
             {[
+              [500, 118, 18, 10],
+              [430, 268, -16, 12],
+              [140, 242, -18, -10],
+              [210, 92, 16, -12],
+            ].map(([x, y, dx, dy]) => (
+              <polygon
+                key={`${x}-${y}`}
+                points={`${x + dx},${y + dy} ${x - dy * 0.6},${y + dx * 0.6} ${x + dy * 0.6},${y - dx * 0.6}`}
+                fill={FARGE.varm}
+              />
+            ))}
+            {[
               [320, 62],
               [508, 180],
               [320, 298],
@@ -708,10 +751,10 @@ export function BjerknesModel({ heading, theme }: { heading?: string; theme?: Mo
             ].map(([x, y], i) => (
               <g key={noder[i]}>
                 <rect
-                  x={x - 78}
-                  y={y - 36}
-                  width="156"
-                  height="72"
+                  x={x - 84}
+                  y={y - 42}
+                  width="168"
+                  height="88"
                   rx="12"
                   fill="#12263a"
                   stroke={FARGE.varm}
@@ -719,21 +762,21 @@ export function BjerknesModel({ heading, theme }: { heading?: string; theme?: Mo
                 />
                 <text
                   x={x}
-                  y={y - 10}
+                  y={y - 8}
                   textAnchor="middle"
                   fill={FARGE.tekst}
-                  fontSize="16"
+                  fontSize="22"
                   fontWeight="700"
                 >
                   {i + 1}
                 </text>
-                <text x={x} y={y + 8} textAnchor="middle" fill={FARGE.tekst} fontSize="13">
+                <text x={x} y={y + 16} textAnchor="middle" fill={FARGE.tekst} fontSize="20">
                   {noder[i]
                     .split(" ")
                     .slice(0, Math.ceil(noder[i].split(" ").length / 2))
                     .join(" ")}
                 </text>
-                <text x={x} y={y + 24} textAnchor="middle" fill={FARGE.tekst} fontSize="13">
+                <text x={x} y={y + 38} textAnchor="middle" fill={FARGE.tekst} fontSize="20">
                   {noder[i]
                     .split(" ")
                     .slice(Math.ceil(noder[i].split(" ").length / 2))
@@ -752,12 +795,7 @@ export function BjerknesModel({ heading, theme }: { heading?: string; theme?: Mo
               {visFase === "la-nina" ? "La Niña" : "El Niño"}
             </text>
           </svg>
-          <ol className="list-decimal space-y-1 px-6 py-2 text-sm">
-            {noder.map((node) => (
-              <li key={node}>{node}</li>
-            ))}
-          </ol>
-          <figcaption className="px-3 py-2 text-sm">{kjede.join(" → ")}.</figcaption>
+          <figcaption className="px-3 py-2 text-sm">{kjede}</figcaption>
         </figure>
       )}
       <p className="mt-3 text-sm">

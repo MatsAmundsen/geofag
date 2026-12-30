@@ -9,6 +9,7 @@ import {
   passatEtikett,
   stigendeLuft,
   termoklinHelling,
+  termoklinTekst,
   vindSnuddIVest,
 } from "./enso-modell.ts";
 import {
@@ -72,5 +73,12 @@ describe("enso-modell", () => {
     assert.match(bjerknesKjede("el-nino").join(" "), /svakere passatvinder/);
     assert.match(bjerknesKjede("la-nina").join(" "), /sterkere passatvinder/);
     assert.match(bjerknesKjede("noytral")[0], /nær normalen/);
+  });
+
+  it("termoklinteksten følger tegningen i hver fase", () => {
+    assert.match(termoklinTekst(ENSO_START), /dypt i vest og grunt i øst/);
+    assert.match(termoklinTekst(ENSO_FORVALG["la-nina"]), /enda brattere/);
+    assert.match(termoklinTekst(ENSO_FORVALG["el-nino"]), /flatere/);
+    assert.equal(termoklinTekst(ENSO_START).includes("grunnere i vest"), false);
   });
 });

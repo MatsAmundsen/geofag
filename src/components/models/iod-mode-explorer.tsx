@@ -10,7 +10,6 @@ import {
   IOD_MIN,
   IOD_STEG,
   boksFarge,
-  boksTegn,
   dmi,
   dmiLinjeAndel,
   erBokasPositiveEksempel,
@@ -57,6 +56,7 @@ ${lys(" .iodm-valgt")} { border-color: #075985; box-shadow: inset 0 0 0 1px #075
 ${lys(" .iodm-glider")} { --iodm-fyll: #0284c7; --iodm-kant: #475569; --iodm-tom: #e2e8f0; }
 ${lys(" button:focus-visible")} { outline-color: #0369a1; }
 ${lys(" input:focus-visible")} { outline-color: #0369a1; }
+${lys(" .iodm-akse")} { fill: #0f172a; }
 `;
 
 function knapp(valgt: boolean): string {
@@ -139,10 +139,10 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
   const ekvY = ioXY(80, 0)[1];
   const java = ioXY(108, -8);
   const stig = stigendeLuft(fase);
-  const stigPos = stig === "vest" ? ioXY(58, 4) : ioXY(100, 2);
   const opp = oppvellingVedIndonesia(fase);
   const smal = bredde < 520;
-  const fs = smal ? 22 : 16;
+  const fs = smal ? 28 : 16;
+  const boksTekst = (avvik: number) => (boksFarge(avvik) === "kald" ? "#f8fafc" : "#0f172a");
   const linje = dmiLinjeAndel(indeks);
 
   const settFase = (neste: IodFase) => {
@@ -208,7 +208,7 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
             max={IOD_MAKS}
             step={IOD_STEG}
             value={vest}
-            aria-valuetext={`Vestlig boks: ${formaterAvvik(vest)} °C`}
+            aria-valuetext={`Vestlig boks ${formaterAvvik(vest)} °C`}
             onChange={(e) => setVest(klemAvvik(Number(e.target.value)))}
             className={`iodm-glider rounded-full ${FOKUS}`}
             style={
@@ -233,7 +233,7 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
             max={IOD_MAKS}
             step={IOD_STEG}
             value={ost}
-            aria-valuetext={`Østlig boks: ${formaterAvvik(ost)} °C`}
+            aria-valuetext={`Østlig boks ${formaterAvvik(ost)} °C`}
             onChange={(e) => setOst(klemAvvik(Number(e.target.value)))}
             className={`iodm-glider rounded-full ${FOKUS}`}
             style={
@@ -271,7 +271,7 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
               strokeDasharray="7 7"
               strokeWidth={1.2}
             />
-            <text x={KART.x0 + 8} y={ekvY - 6} fill="#f8fafc" fontSize={fs}>
+            <text x={KART.x0 + 18} y={ekvY - 10} fill="#f8fafc" fontSize={fs}>
               Ekvator
             </text>
 
@@ -300,25 +300,25 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
               x={vestBoks.x + vestBoks.w / 2}
               y={vestBoks.y + vestBoks.h / 2}
               textAnchor="middle"
-              fill="#0f172a"
+              fill={boksTekst(vest)}
               fontSize={fs + 2}
               fontWeight={800}
             >
-              {boksTegn(vest)} {formaterAvvik(vest)}
+              {formaterAvvik(vest)}
             </text>
             <text
               x={ostBoks.x + ostBoks.w / 2}
               y={ostBoks.y + ostBoks.h / 2}
               textAnchor="middle"
-              fill="#0f172a"
+              fill={boksTekst(ost)}
               fontSize={fs + 2}
               fontWeight={800}
             >
-              {boksTegn(ost)} {formaterAvvik(ost)}
+              {formaterAvvik(ost)}
             </text>
             <text
               x={vestBoks.x + vestBoks.w / 2}
-              y={vestBoks.y - 14}
+              y={vestBoks.y - 22}
               textAnchor="middle"
               fill="#f8fafc"
               fontSize={fs}
@@ -327,7 +327,7 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
             </text>
             <text
               x={ostBoks.x + ostBoks.w / 2}
-              y={ostBoks.y - 14}
+              y={ioXY(100, 8)[1]}
               textAnchor="middle"
               fill="#f8fafc"
               fontSize={fs}
@@ -369,26 +369,32 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
             )}
 
             {/* Oppvelling ved Java og Sumatra */}
-            {[0, 1].map((i) => (
-              <g key={i} opacity={opp === "svak" ? 0.35 : opp === "sterk" ? 1 : 0.7}>
-                <line
-                  x1={java[0] + i * 10}
-                  y1={java[1] + 18}
-                  x2={java[0] + i * 10}
-                  y2={java[1] - 4}
-                  stroke="#D55E00"
-                  strokeWidth={opp === "sterk" ? 3 : 2}
-                />
-                <polygon
-                  points={`${java[0] + i * 10},${java[1] - 8} ${java[0] + i * 10 - 5},${java[1]} ${java[0] + i * 10 + 5},${java[1]}`}
-                  fill="#D55E00"
-                />
-              </g>
-            ))}
+            {[0, 1].map((i) => {
+              const x = java[0] + 18 + i * 12;
+              const y = java[1] + 28;
+              return (
+                <g key={i} opacity={opp === "svak" ? 0.45 : opp === "sterk" ? 1 : 0.75}>
+                  <line x1={x} y1={y + 22} x2={x} y2={y} stroke="#0f172a" strokeWidth={5} />
+                  <line
+                    x1={x}
+                    y1={y + 22}
+                    x2={x}
+                    y2={y}
+                    stroke="#F0E442"
+                    strokeWidth={opp === "sterk" ? 3 : 2}
+                  />
+                  <polygon
+                    points={`${x},${y - 8} ${x - 6},${y + 2} ${x + 6},${y + 2}`}
+                    fill="#F0E442"
+                    stroke="#0f172a"
+                  />
+                </g>
+              );
+            })}
 
             {/* Sky der lufta stiger */}
             <g
-              transform={`translate(${stigPos[0]} ${stig === "vest" ? stigPos[1] - 52 : stigPos[1] - 36})`}
+              transform={`translate(${stig === "vest" ? vestBoks.x - 36 : ostBoks.x + ostBoks.w + 28} ${stig === "vest" ? vestBoks.y - 8 : ostBoks.y + 8})`}
               aria-hidden="true"
             >
               <ellipse cx="0" cy="0" rx="22" ry="10" fill="#e2e8f0" />
@@ -409,15 +415,13 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
         </div>
         <ul className="space-y-1 px-3 py-2 text-sm">
           <li>
-            Vestlig boks: {IOD_BOKS_VEST.koordinater}. Avvik {formaterAvvik(vest)} °C (
-            {boksTegn(vest)}).
+            Vestlig boks, {IOD_BOKS_VEST.koordinater}. Avviket er {formaterAvvik(vest)} °C.
           </li>
           <li>
-            Østlig boks: {IOD_BOKS_OST.koordinater}. Avvik {formaterAvvik(ost)} °C ({boksTegn(ost)}
-            ).
+            Østlig boks, {IOD_BOKS_OST.koordinater}. Avviket er {formaterAvvik(ost)} °C.
           </li>
           <li>
-            {vindTekst(fase)}. Oppvelling ved Java og Sumatra: {opp}.
+            {vindTekst(fase)}. Oppvellingen ved Java og Sumatra er {opp}.
           </li>
         </ul>
         <ul className="grid grid-cols-2 gap-2 px-3 pb-3 text-sm sm:grid-cols-3">
@@ -445,6 +449,14 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
             />
             0 nær normalen
           </li>
+          <li className="flex items-center gap-2">
+            <span
+              className="inline-block h-1 w-6"
+              style={{ background: "#F0E442" }}
+              aria-hidden="true"
+            />
+            Vind langs ekvator
+          </li>
         </ul>
       </figure>
 
@@ -454,26 +466,64 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
           Tverrsnitt vest–øst. Skjematisk.
         </figcaption>
         <svg
-          viewBox="0 0 640 120"
+          viewBox="0 0 640 180"
           className="block h-auto w-full"
           role="img"
           aria-labelledby={`${id}-snitt`}
         >
           <title id={`${id}-snitt`}>Tverrsnitt fra Øst-Afrika til Indonesia</title>
-          <rect width="640" height="120" fill="#0b1c2c" />
-          <rect x="40" y="50" width="560" height="50" fill="#0a3a5c" />
-          <rect x="40" y="50" width="280" height="16" fill={fargeFor(vest)} />
-          <rect x="320" y="50" width="280" height="16" fill={fargeFor(ost)} />
-          <text x="50" y="28" fill="#f8fafc" fontSize="13">
+          <rect width="640" height="180" fill="#0b1c2c" />
+          <rect x="40" y="88" width="560" height="56" fill="#0a3a5c" />
+          <rect x="40" y="88" width="280" height="18" fill={fargeFor(vest)} />
+          <rect x="320" y="88" width="280" height="18" fill={fargeFor(ost)} />
+          <text x="50" y="28" fill="#f8fafc" fontSize="22">
             Vest
           </text>
-          <text x="590" y="28" textAnchor="end" fill="#f8fafc" fontSize="13">
+          <text x="590" y="28" textAnchor="end" fill="#f8fafc" fontSize="22">
             Øst
           </text>
-          <text x="180" y="112" textAnchor="middle" fill="#f8fafc" fontSize="13">
+          {(() => {
+            const varmVest = vest >= ost;
+            const skyX = varmVest ? 180 : 460;
+            const vindMotOst = fase !== "positiv";
+            return (
+              <g>
+                <ellipse cx={skyX} cy="52" rx="28" ry="12" fill="#e2e8f0" />
+                <line
+                  x1={skyX - 10}
+                  y1="64"
+                  x2={skyX - 14}
+                  y2="78"
+                  stroke="#38bdf8"
+                  strokeWidth="2"
+                />
+                <line
+                  x1={skyX + 8}
+                  y1="64"
+                  x2={skyX + 4}
+                  y2="78"
+                  stroke="#38bdf8"
+                  strokeWidth="2"
+                />
+                <line
+                  x1={vindMotOst ? 220 : 420}
+                  y1="78"
+                  x2={vindMotOst ? 400 : 240}
+                  y2="78"
+                  stroke="#F0E442"
+                  strokeWidth={fase === "noytral" ? 3 : 5}
+                />
+                <polygon
+                  points={vindMotOst ? "408,78 394,72 394,84" : "232,78 246,72 246,84"}
+                  fill="#F0E442"
+                />
+              </g>
+            );
+          })()}
+          <text x="180" y="168" textAnchor="middle" fill="#f8fafc" fontSize="22">
             {formaterAvvik(vest)} °C
           </text>
-          <text x="460" y="112" textAnchor="middle" fill="#f8fafc" fontSize="13">
+          <text x="460" y="168" textAnchor="middle" fill="#f8fafc" fontSize="22">
             {formaterAvvik(ost)} °C
           </text>
         </svg>
@@ -481,12 +531,12 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
 
       <div className={`${PANEL} mt-3 space-y-2 p-3 text-sm`} aria-live="polite">
         <p className="font-semibold">{formaterDmiRegnestykke(vest, ost)}</p>
-        <p>Fase: {iodFaseNavn(fase)}</p>
+        <p>Fasen er {iodFaseNavn(fase).toLowerCase()}.</p>
         {erBokasPositiveEksempel(vest, ost) ? (
-          <p>Verdiene kommer fra regneeksemplet i boka: +0,3 − (−0,2) = +0,5 °C.</p>
+          <p>Verdiene kommer fra regneeksemplet i boka, +0,3 − (−0,2) = +0,5 °C.</p>
         ) : null}
         {erNegativtRegneeksempel(vest, ost) ? (
-          <p>Dette er et regneeksempel i modellen: −0,3 − (+0,3) = −0,6 °C.</p>
+          <p>Dette er et regneeksempel i modellen, −0,3 − (+0,3) = −0,6 °C.</p>
         ) : null}
         {sammeFortegn(vest, ost) ? (
           <p>
@@ -503,12 +553,12 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
       <div className={`${PANEL} mt-3 p-3`}>
         <p className="text-sm font-semibold">DMI-tallinje</p>
         <svg
-          viewBox="0 0 640 72"
+          viewBox="0 0 640 88"
           className="mt-1 block h-auto w-full"
           role="img"
           aria-label={`DMI ${formaterAvvik(indeks)} °C`}
         >
-          <rect x="20" y="22" width="600" height="8" rx="4" fill="#334155" />
+          <rect x="20" y="22" width="600" height="10" rx="4" fill="#94a3b8" stroke="#e2e8f0" />
           <rect
             x={20 + ((-0.4 - DMI_LINJE_MIN) / (DMI_LINJE_MAKS - DMI_LINJE_MIN)) * 600}
             y="22"
@@ -531,34 +581,36 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
             stroke="#f8fafc"
           />
           <circle cx={20 + linje * 600} cy="26" r="8" fill="#E69F00" stroke="#0f172a" />
-          <text x="20" y="52" fill="#cbd5e1" fontSize="12">
+          <text x="20" y="58" className="iodm-akse" fill="#f8fafc" fontSize="22">
             −3,0
           </text>
           <text
             x={20 + dmiLinjeAndel(-0.4) * 600}
-            y="64"
+            y="80"
             textAnchor="middle"
-            fill="#cbd5e1"
-            fontSize="12"
+            className="iodm-akse"
+            fill="#f8fafc"
+            fontSize="22"
           >
             −0,4
           </text>
           <text
             x={20 + dmiLinjeAndel(0.4) * 600}
-            y="64"
+            y="80"
             textAnchor="middle"
-            fill="#cbd5e1"
-            fontSize="12"
+            className="iodm-akse"
+            fill="#f8fafc"
+            fontSize="22"
           >
             +0,4
           </text>
-          <text x="620" y="52" textAnchor="end" fill="#cbd5e1" fontSize="12">
+          <text x="620" y="58" textAnchor="end" className="iodm-akse" fill="#f8fafc" fontSize="22">
             +3,0
           </text>
         </svg>
         <p className="text-sm">
-          Positiv IOD: DMI over +0,4 °C. Negativ IOD: DMI under −0,4 °C. Mellom grensene er IOD
-          nøytral (BOM, u.å.).
+          Positiv IOD betyr at DMI er over +0,4 °C. Negativ IOD betyr at DMI er under −0,4 °C.
+          Mellom grensene er IOD nøytral (BOM, u.å.).
         </p>
       </div>
 
@@ -579,13 +631,13 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
         IOD begynner vanligvis i mai eller juni og slutter i november–desember.
       </p>
       <p className="mt-1 text-sm">
-        Positiv IOD: DMI over +0,4 °C. BOM regner det som en positiv hendelse når DMI er over +0,4
-        °C i minst åtte uker på rad (BOM, 2019).
+        Positiv IOD betyr at DMI er over +0,4 °C. BOM regner det som en positiv hendelse når DMI er
+        over +0,4 °C i minst åtte uker på rad (BOM, 2019).
       </p>
 
       <details className={`${PANEL} mt-3 p-3 text-sm`}>
         <summary className={`cursor-pointer font-semibold ${FOKUS}`}>
-          2019: en sterk positiv IOD
+          2019, en sterk positiv IOD
         </summary>
         <p className="mt-2">
           DMI nådde +2,15 °C i uken fram til 13. oktober 2019, mens ENSO var nøytral (BOM, 2020).

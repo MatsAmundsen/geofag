@@ -117,3 +117,56 @@ export function bjerknesKjede(fase: EnsoFase): string[] {
   }
   return ["Passatvind, oppvelling og temperaturforskjeller er nær normalen."];
 }
+
+export function bjerknesTekst(fase: EnsoFase): string {
+  if (fase === "el-nino") {
+    return "Passatvindene blir svakere. Da blir oppvellingen mindre, og havet i øst blir varmere. Temperaturforskjellen mellom vest og øst blir mindre, og passatvindene blir enda svakere.";
+  }
+  if (fase === "la-nina") {
+    return "Passatvindene blir sterkere. Da blir oppvellingen større, og havet i øst blir kaldere. Temperaturforskjellen mellom vest og øst blir større, og passatvindene blir enda sterkere.";
+  }
+  return "Passatvind, oppvelling og temperaturforskjeller er nær normalen.";
+}
+
+export function termoklinTekst(styrke: number): string {
+  const fase = ensoFase(styrke);
+  if (fase === "la-nina") {
+    return "Termoklinen heller enda brattere. Den ligger enda dypere i vest og enda grunnere i øst.";
+  }
+  if (fase === "el-nino") {
+    return "Termoklinen er flatere enn normalt. Den er grunnere i vest og dypere i øst enn i nøytral fase.";
+  }
+  return "Termoklinen ligger dypt i vest og grunt i øst.";
+}
+
+/** Synlig tykkelse på passatpilen i piksler. */
+export function passatBreddePx(styrke: number): number {
+  if (vindSnuddIVest(styrke)) return 2;
+  const fase = ensoFase(styrke);
+  if (fase === "el-nino") return 2;
+  if (fase === "la-nina") return 7;
+  return 4;
+}
+
+/** Andel av havbredden som passatpilen dekker. */
+export function passatLengdeAndel(styrke: number): number {
+  if (vindSnuddIVest(styrke)) return 0.28;
+  const fase = ensoFase(styrke);
+  if (fase === "el-nino") return 0.42;
+  if (fase === "la-nina") return 0.92;
+  return 0.7;
+}
+
+export function oppvellingAntall(styrke: number): number {
+  const fase = ensoFase(styrke);
+  if (fase === "el-nino") return 1;
+  if (fase === "la-nina") return 3;
+  return 2;
+}
+
+export function oppvellingLengde(styrke: number): number {
+  const fase = ensoFase(styrke);
+  if (fase === "el-nino") return 22;
+  if (fase === "la-nina") return 62;
+  return 40;
+}

@@ -27,7 +27,7 @@ const PANEL = "amocm-panel rounded-xl border border-slate-700 bg-slate-950";
 const SKRIFT = '"Source Sans 3", "Source Sans Fallback", ui-sans-serif, system-ui, sans-serif';
 const TITTELSKRIFT = "Fraunces, ui-serif, Georgia, serif";
 const VARM = "#E69F00";
-const KALD = "#0072B2";
+const KALD = "#7DD3FC";
 const LOKK = "#56B4E9";
 
 const lys = (valg: string) =>
@@ -117,11 +117,14 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
   const valgt = forvalgTreff(fersk, tilstand);
   const W = Math.max(320, Math.round(bredde));
   const smal = W < 520;
-  const fs = smal ? 13 : 14;
-  const H = smal ? 340 : 320;
-  const havY = 78;
-  const bunn = H - 36;
+  const fs = smal ? 16 : 14;
+  const H = smal ? 420 : 340;
+  const havY = smal ? 96 : 86;
+  const bunn = H - 42;
   const nordX = W - 70;
+  const styrke = skjematiskStyrke(fersk, tilstand);
+  const pilBredde = tilstand === "svak" ? 2 : styrke > 0.75 ? 8 : 4;
+  const pilFarge = tilstand === "svak" ? "#94a3b8" : VARM;
 
   const hx0 = 48;
   const hx1 = 500;
@@ -200,7 +203,7 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
           max={AMOC_MAKS}
           step={AMOC_STEG}
           value={fersk}
-          aria-valuetext={`Ekstra ferskvann: ${formaterSv(fersk)} Sv. Tilstand: ${ord}.`}
+          aria-valuetext={`Ekstra ferskvann ${formaterSv(fersk)} Sv. Styrken er ${ord}.`}
           onChange={(e) => settFersk(Number(e.target.value))}
           className={`amocm-glider rounded-full ${FOKUS}`}
           style={
@@ -272,21 +275,23 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
               </text>
               <line
                 x1={40}
-                y1={havY + 18}
+                y1={havY + 28}
                 x2={nordX - 20}
-                y2={havY + 18}
-                stroke={VARM}
-                strokeWidth={tilstand === "sterk" ? 8 : 4}
+                y2={havY + 28}
+                stroke={pilFarge}
+                strokeWidth={pilBredde}
+                strokeDasharray={tilstand === "svak" ? "8 6" : undefined}
+                opacity={tilstand === "svak" ? 0.7 : 1}
               />
               <polygon
-                points={`${nordX - 20},${havY + 18} ${nordX - 34},${havY + 10} ${nordX - 34},${havY + 26}`}
-                fill={VARM}
+                points={`${nordX - 20},${havY + 28} ${nordX - 34},${havY + 20} ${nordX - 34},${havY + 36}`}
+                fill={pilFarge}
               />
               <text
                 x={W / 2}
-                y={havY + 12}
+                y={havY + 14}
                 textAnchor="middle"
-                fill="#0f172a"
+                fill="#f8fafc"
                 fontSize={fs}
                 fontWeight={700}
               >
@@ -301,7 +306,7 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
                     x2={nordX}
                     y2={bunn - 28}
                     stroke={KALD}
-                    strokeWidth={5}
+                    strokeWidth={pilBredde}
                   />
                   <polygon
                     points={`${nordX},${bunn - 20} ${nordX - 8},${bunn - 36} ${nordX + 8},${bunn - 36}`}
@@ -313,10 +318,10 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
                     x2={48}
                     y2={bunn - 22}
                     stroke={KALD}
-                    strokeWidth={6}
+                    strokeWidth={pilBredde}
                   />
                   <polygon points={`48,${bunn - 22} 62,${bunn - 30} 62,${bunn - 14}`} fill={KALD} />
-                  <text x={W / 2} y={bunn - 30} textAnchor="middle" fill="#f8fafc" fontSize={fs}>
+                  <text x={W / 2} y={bunn - 48} textAnchor="middle" fill="#f8fafc" fontSize={fs}>
                     Kaldt nordatlantisk dypvann (NADW) sørover i dypet
                   </text>
                 </>
@@ -343,7 +348,7 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
                     x2={nordX}
                     y2={havY + 68}
                     stroke={KALD}
-                    strokeWidth={4}
+                    strokeWidth={3}
                   />
                   <polygon
                     points={`${nordX},${havY + 76} ${nordX - 8},${havY + 62} ${nordX + 8},${havY + 62}`}
@@ -372,7 +377,7 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
             Hysterese. Skjematisk modellstyrke, uten måltall.
           </figcaption>
           <svg
-            viewBox="0 0 540 260"
+            viewBox="0 0 540 300"
             className="block h-auto w-full"
             role="img"
             aria-labelledby={`${id}-hyst-tittel ${id}-hyst-desc`}
@@ -381,14 +386,18 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
             <desc id={`${id}-hyst-desc`}>
               {`Nåværende tilstand er ${tilstand === "sterk" ? "sterk tilstand (på)" : "svak tilstand (av)"} ved ${formaterSv(fersk)} Sv.`}
             </desc>
-            <rect width="540" height="260" fill="#0b1c2c" />
+            <rect width="540" height="300" fill="#0b1c2c" />
+            <defs>
+              <pattern id={`${id}-skravur`} width="8" height="8" patternUnits="userSpaceOnUse">
+                <path d="M0 8 L8 0" stroke="#E69F00" strokeWidth="1.2" />
+              </pattern>
+            </defs>
             <rect
               x={xAv(AMOC_GJENOPPSTART, hx0, hx1)}
               y={hy0}
               width={xAv(AMOC_VIPPEPUNKT, hx0, hx1) - xAv(AMOC_GJENOPPSTART, hx0, hx1)}
               height={hy1 - hy0}
-              fill="#E69F00"
-              fillOpacity={0.18}
+              fill={`url(#${id}-skravur)`}
             />
             <line x1={hx0} y1={hy1} x2={hx1} y2={hy1} stroke="#94a3b8" />
             <line x1={hx0} y1={hy0} x2={hx0} y2={hy1} stroke="#94a3b8" />
@@ -419,80 +428,135 @@ export function AmocTippingModel({ heading, theme }: { heading?: string; theme?:
               fill="#56B4E9"
             />
             <circle cx={markX} cy={markY} r="7" fill="#F0E442" stroke="#0f172a" strokeWidth="2" />
-            <text x={hx0 + 8} y={hy0 + 14} fill={VARM} fontSize="13">
+            <text x={hx0 + 8} y={hy0 - 8} fill={VARM} fontSize="20">
               sterk tilstand (på)
             </text>
-            <text x={hx1 - 8} y={hy1 - 10} textAnchor="end" fill={KALD} fontSize="13">
+            <text x={hx1 - 8} y={hy1 - 16} textAnchor="end" fill={KALD} fontSize="20">
               svak tilstand (av)
+            </text>
+            <text
+              x={xAv(AMOC_GJENOPPSTART, hx0, hx1)}
+              y={hy1 + 24}
+              textAnchor="middle"
+              fill="#f8fafc"
+              fontSize="20"
+            >
+              0,08
+            </text>
+            <text
+              x={xAv(AMOC_VIPPEPUNKT, hx0, hx1)}
+              y={hy1 + 24}
+              textAnchor="middle"
+              fill="#f8fafc"
+              fontSize="20"
+            >
+              0,20
             </text>
             <text
               x={(xAv(AMOC_GJENOPPSTART, hx0, hx1) + xAv(AMOC_VIPPEPUNKT, hx0, hx1)) / 2}
               y={(hy0 + hy1) / 2}
               textAnchor="middle"
               fill="#f8fafc"
-              fontSize="12"
+              fontSize="18"
             >
               begge tilstander mulige
             </text>
-            <text x="270" y="248" textAnchor="middle" fill="#cbd5e1" fontSize="13">
+            <text x="270" y="286" textAnchor="middle" fill="#f8fafc" fontSize="18">
               Ekstra ferskvann, skjematisk modellskala
             </text>
-            <text x="16" y="130" fill="#cbd5e1" fontSize="12" transform="rotate(-90 16 130)">
+            <text x="18" y="150" fill="#f8fafc" fontSize="18" transform="rotate(-90 18 150)">
               skjematisk styrke
             </text>
           </svg>
-          <ul className="grid gap-1 px-3 py-2 text-sm sm:grid-cols-2">
-            <li>Oransje kurve: sterk tilstand (på)</li>
-            <li>Blå kurve: svak tilstand (av)</li>
-            <li>Skravert felt: begge tilstander er mulige</li>
-            <li>Gul markør: nåværende tilstand</li>
+          <ul className="grid gap-2 px-3 py-2 text-sm sm:grid-cols-2">
+            <li className="flex items-center gap-2">
+              <span
+                className="inline-block h-1 w-6"
+                style={{ background: VARM }}
+                aria-hidden="true"
+              />
+              Den oransje kurven viser sterk tilstand (på).
+            </li>
+            <li className="flex items-center gap-2">
+              <span
+                className="inline-block h-1 w-6"
+                style={{ background: KALD }}
+                aria-hidden="true"
+              />
+              Den blå kurven viser svak tilstand (av).
+            </li>
+            <li className="flex items-center gap-2">
+              <span
+                className="inline-block h-3 w-6 border border-[#E69F00] bg-[repeating-linear-gradient(135deg,#E69F00_0_1px,transparent_1px_5px)]"
+                aria-hidden="true"
+              />
+              Det skraverte feltet viser hvor begge tilstander er mulige.
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="inline-block h-3 w-3 rounded-full bg-[#F0E442]" aria-hidden="true" />
+              Den gule markøren viser nåværende tilstand.
+            </li>
           </ul>
         </figure>
       )}
 
       <div className={`${PANEL} mt-3 space-y-2 p-3 text-sm`} aria-live="polite">
         <p className="font-semibold">
-          Tilstand: {tilstand === "sterk" ? "sterk tilstand (på)" : "svak tilstand (av)"}. Styrke:{" "}
-          {ord}.
+          {tilstand === "svak"
+            ? "AMOC er i den svake tilstanden (av)."
+            : ord === "svekket"
+              ? "AMOC er i den sterke tilstanden, men svekket."
+              : "AMOC er i den sterke tilstanden (på)."}
         </p>
         <p>
-          Mer ferskvann → lavere saltholdighet i overflaten → lavere tetthet → overflatevannet
-          synker ikke like lett → omveltningen går saktere. Mindre salt føres da nordover, slik at
+          Mer ferskvann gir lavere saltholdighet i overflaten og lavere tetthet. Overflatevannet
+          synker da ikke like lett, og omveltningen går saktere. Mindre salt føres nordover, slik at
           svekkelsen kan forsterke seg selv.
         </p>
-        <p>
-          Ferskvann har tetthet ca. 1000 kg/m³, sjøvann ca. 1025–1028 kg/m³. Ferskvann legger seg
-          som et lett ferskvannslokk øverst. Vannet blir stabilt lagdelt: det lette vannet ligger
-          over det tunge og blir værende der.
+      </div>
+
+      <details className={`${PANEL} mt-3 p-3 text-sm`}>
+        <summary className={`cursor-pointer font-semibold ${FOKUS}`}>
+          Ferskvann, tetthet og kilder
+        </summary>
+        <p className="mt-2">
+          Ferskvann har tetthet ca. 1000 kg/m³, og sjøvann har ca. 1025–1028 kg/m³. Ferskvann legger
+          seg som et lett ferskvannslokk øverst. Vannet blir stabilt lagdelt, fordi det lette vannet
+          ligger over det tunge og blir værende der.
         </p>
-        <p>
+        <p className="mt-2">
           Ferskvannet kan komme fra smelting av Grønlandsisen, mer nedbør og elvevann, og mindre
           havis. Grønlandsisen mistet i snitt ca. 243 milliarder tonn is per år i 2010–2019 (IPCC,
           2021).
         </p>
-        <p>
+        <p className="mt-2">
           Både oppvarming og mer ferskvann gjør overflatevannet i nord lettere, og begge kan svekke
           AMOC (IPCC, 2021).
         </p>
-      </div>
+      </details>
 
-      <div className={`${PANEL} mt-3 space-y-2 p-3 text-sm`}>
-        <p>
+      <details className={`${PANEL} mt-3 p-3 text-sm`}>
+        <summary className={`cursor-pointer font-semibold ${FOKUS}`}>
+          Norge, havnivå og forbehold
+        </summary>
+        <p className="mt-2">
           En svakere AMOC demper oppvarmingen rundt Nord-Atlanteren og langs norskekysten. Hvis AMOC
           bryter sammen, blir det svært sannsynlig brå endringer i vær og nedbør, blant annet
           tørrere forhold i Europa (IPCC, 2021).
         </p>
-        <p>Golfstrømmen stopper ikke helt, fordi vinden driver det meste av den (IPCC, 2021).</p>
-        <p>AMOC frakter ca. 17 Sv ved 26,5° N (Johns mfl., 2023).</p>
-        <p>
+        <p className="mt-2">
+          Golfstrømmen stopper ikke helt, fordi vinden driver det meste av den (IPCC, 2021).
+        </p>
+        <p className="mt-2">AMOC frakter ca. 17 Sv ved 26,5° N (Johns mfl., 2023).</p>
+        <p className="mt-2">
           Eldre klimamodeller ga 15–21 cm ekstra havnivåstigning for New York i dette hundreåret
           (Yin mfl., 2009).
         </p>
-        <p>
+        <p className="mt-2">
           Modellen er svært forenklet og sier ikke når et vippepunkt eventuelt nås. FNs klimapanel
           vurderer med middels sikkerhet at AMOC ikke vil bryte brått sammen før 2100 (IPCC, 2021).
         </p>
-      </div>
+      </details>
     </section>
   );
 }
