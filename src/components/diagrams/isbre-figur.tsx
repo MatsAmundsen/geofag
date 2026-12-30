@@ -203,6 +203,8 @@ export function Skyver({
 
 export type Lab = {
   text: string;
+  /** Valgfrie linjer på bred skjerm. `text` brukes fortsatt i listen på smal skjerm. */
+  linjer?: string[];
   /** Tekstens plassering på bred skjerm. */
   x: number;
   y: number;
@@ -322,9 +324,10 @@ function placeLeaders(labels: Lab[], boxes: Box[]) {
 }
 
 function estimateBox(l: Lab, size: number): Box {
-  const w = l.text.length * size * 0.56;
+  const lines = l.linjer?.length ? l.linjer : [l.text];
+  const w = Math.max(...lines.map((line) => line.length)) * size * 0.56;
   const x = l.anchor === "end" ? l.x - w : l.anchor === "middle" ? l.x - w / 2 : l.x;
-  return { x, y: l.y - size * 0.95, w, h: size * 1.25 };
+  return { x, y: l.y - size * 0.95, w, h: size * 1.25 * lines.length };
 }
 
 function sameBoxes(a: Box[], b: Box[]) {
@@ -578,7 +581,13 @@ function LabelLayer({
           paintOrder="stroke"
           opacity={l.opacity !== undefined && l.opacity < 1 ? l.opacity : undefined}
         >
-          {l.text}
+          {l.linjer?.length
+            ? l.linjer.map((line, j) => (
+                <tspan key={line} x={l.x} dy={j === 0 ? 0 : sizeOf(l) * 1.15}>
+                  {line}
+                </tspan>
+              ))
+            : l.text}
         </text>
       ))}
     </g>

@@ -583,11 +583,11 @@ export function NaoKartFigur({
   const jetLab = pos ? na(-56, 45) : na(-90, 35.2);
   const jetTekst = pos ? na(-62, 50) : na(-86, 46);
   const labels: Lab[] = [
-    { text: pos ? "Mildere og våtere" : "Kaldere og tørrere", x: pos ? nEu[0] + 52 : nEu[0] - 120, y: pos ? nEu[1] + 10 : nEu[1] - 36, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: pos ? [nEu[0] + 108, nEu[1] + 28] : [nEu[0] + 52, nEu[1] - 28] },
+    { text: pos ? "Mildere og våtere" : "Kaldere og tørrere", x: pos ? nEu[0] + 52 : nEu[0] + 8, y: pos ? nEu[1] + 10 : nEu[1] + 22, color: "#ffffff", anchor: "middle", halo: "#0b1318", linjer: pos ? undefined : ["Kaldere og", "tørrere"], badge: pos ? [nEu[0] + 108, nEu[1] + 28] : [nEu[0] + 52, nEu[1] - 28] },
     { text: pos ? "Kaldere og tørrere" : "Mildere og våtere", x: sEu[0], y: pos ? sEu[1] + 6 : sEu[1] - 22, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: pos ? [sEu[0] + 58, sEu[1] - 36] : [sEu[0] + 8, sEu[1] - 42] },
     { text: pos ? "Kaldere" : "Mildere", x: ca[0], y: ca[1] + 6, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [ca[0] - 42, ca[1] - 18] },
-    { text: pos ? "Mild, fuktig luft i Sørøst-USA" : "Kaldere", x: pos ? 292 : eUs[0] + 26, y: pos ? 408 : eUs[1] + 36, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: pos ? [eUs[0] - 8, eUs[1] + 96] : [40, 452] },
-    { text: "Varmere hav", x: warmSea[0], y: pos ? warmSea[1] + 36 : warmSea[1] + 6, color: "#ffd2ae", anchor: "middle", badge: pos ? [250, 578] : [warmSea[0] + 52, warmSea[1] - 8] },
+    { text: pos ? "Mild, fuktig luft i Sørøst-USA" : "Kaldere", x: pos ? 188 : eUs[0] + 26, y: pos ? 392 : eUs[1] + 36, color: "#ffffff", anchor: pos ? "start" : "middle", halo: "#0b1318", linjer: pos ? ["Mild, fuktig luft", "i Sørøst-USA"] : undefined, badge: pos ? [eUs[0] - 8, eUs[1] + 96] : [40, 452] },
+    { text: "Varmere hav", x: warmSea[0], y: pos ? warmSea[1] + 36 : warmSea[1] + 6, color: "#ffd2ae", anchor: "middle", badge: pos ? [160, 542] : [warmSea[0] + 52, warmSea[1] - 8] },
     { text: "Kjøligere hav", x: coolSea[0], y: pos ? coolSea[1] + 6 : coolSea[1] - 28, color: "#bfe6ff", anchor: "middle", badge: pos ? [400, 468] : [coolSea[0] + 48, coolSea[1] - 40] },
     pos
       ? { text: "Jetstrøm", x: jetTekst[0], y: jetTekst[1], at: [jetLab[0], jetLab[1] - 6], color: JET, anchor: "end", weight: 700, halo: "#0b1318", narrowHide: true }
@@ -636,9 +636,23 @@ export function NaoKartFigur({
           <Flekk x={sEu[0]} y={sEu[1]} rx={80} ry={40} color={pos ? COOL : WARM} rot={-12} />
           <Flekk x={ca[0]} y={ca[1]} rx={80} ry={50} color={pos ? COOL : WARM} />
           <Flekk x={eUs[0] + 26} y={eUs[1]} rx={66} ry={36} color={pos ? WARM : COOL} rot={-30} />
+          {sammenlign && pos ? (
+            <path
+              d={JET_KART.negativ}
+              fill="none"
+              stroke={JET}
+              strokeOpacity={0.38}
+              strokeWidth={scale > 0 ? 1.6 / scale : 1.8}
+              strokeDasharray="8 9"
+              strokeLinecap="round"
+              transform={scale > 0 ? `translate(0 ${7 / scale})` : undefined}
+              data-jet="annen"
+              data-nocheck=""
+            />
+          ) : null}
           <Isobarer x={ISL[0]} y={ISL[1]} n={pos ? 3 : 1} rx={30} ry={20} color={L_COL} />
           <Isobarer x={AZ[0]} y={AZ[1]} n={pos ? 3 : 1} rx={38} ry={22} color={H_COL} />
-          {sammenlign ? (
+          {sammenlign && !pos ? (
             <path
               d={JET_KART[pos ? "negativ" : "positiv"]}
               fill="none"
