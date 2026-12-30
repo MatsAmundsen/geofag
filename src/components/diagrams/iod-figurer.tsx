@@ -170,21 +170,6 @@ const JET_IOD = geoCurve([
   [139, -34.5],
   [150, -39],
 ]);
-/** L-merker langs jetstrømmen (lavtrykk i vestavindsbeltet), sør for linja. */
-const LAV_JET: Record<"positiv" | "negativ", [number, number][]> = {
-  positiv: [
-    [32, -43],
-    [62, -42.5],
-    [106, -40],
-  ],
-  // L-en lengst vest står sør for Afrika
-  negativ: [
-    [25, -42],
-    [62, -42.5],
-    [124, -37.5],
-  ],
-};
-
 function PoolGrad({ id, color }: { id: string; color: string }) {
   return (
     <radialGradient id={id}>
@@ -205,7 +190,7 @@ function Pool({ p, fill }: { p: { lon: number; lat: number; rx: number; ry: numb
 function Walker({ fase, m, flow }: { fase: IodFase; m: { fg: string }; flow: boolean }) {
   const [wx, ey] = xy(POOLS.vest.lon, 0);
   const [ex] = xy(POOLS.ost.lon + 4, 0);
-  const top = xy(20, 27)[1];
+  const top = xy(20, 14)[1];
   const up = fase === "positiv" ? wx : ex;
   const down = fase === "positiv" ? ex : wx;
   const d = `M${up} ${ey - 30} L${up} ${top + 30} Q${up} ${top} ${up + (down > up ? 30 : -30)} ${top} L${down + (down > up ? -30 : 30)} ${top} Q${down} ${top} ${down} ${top + 30} L${down} ${ey - 40}`;
@@ -302,7 +287,7 @@ export function IodFaseFigur({
     {
       text: pos ? "Lufta stiger: skyer og regn (konveksjon)" : "Lufta stiger over det varme havet: mer skyer og regn",
       x: pos ? 40 : 560,
-      y: xy(20, 31)[1],
+      y: xy(20, 26)[1],
       at: pos ? [afrika[0] + 40, afrika[1] - 70] : [indonesia[0] - 6, indonesia[1] - 74],
       color: C.fg,
       badge: pos ? [afrika[0] + 40, afrika[1] - 112] : [indonesia[0] - 6, indonesia[1] - 116],
@@ -310,10 +295,10 @@ export function IodFaseFigur({
     {
       text: pos ? "Lufta synker: færre skyer, tørrere i Indonesia" : "Lufta synker: tørrere i Øst-Afrika",
       x: pos ? 560 : 40,
-      y: xy(20, 31)[1],
-      at: pos ? [ox + 30, xy(20, 18)[1]] : [wx, xy(20, 18)[1]],
+      y: xy(20, 26)[1],
+      at: pos ? [ox + 30, xy(20, 16)[1]] : [wx, xy(20, 16)[1]],
       color: C.fg,
-      badge: pos ? [ox + 64, xy(20, 18)[1]] : [wx + 40, xy(20, 18)[1]],
+      badge: pos ? [ox + 64, xy(20, 16)[1]] : [wx + 40, xy(20, 16)[1]],
     },
     {
       text: pos ? "Svakere vestavind, iblant østavind: varmt vann skyves mot vest" : "Sterkere vestavind: varmt vann samles i øst",
@@ -370,6 +355,7 @@ export function IodFaseFigur({
     { text: "Kjøligere hav enn normalt", color: COOL, kind: "fill" },
     { text: "L = lavere trykk, H = høyere trykk", color: "#ff8b7a", kind: "symbol", symbol: "L" },
     { text: "Jetstrøm (skjematisk)", color: JET, kind: "line" },
+    { text: "Stiplede piler viser luftsirkulasjonen langs ekvator", color: "#f2f6f8", kind: "dash" },
   ];
   const flow = motion.playing;
   const gid = useId().replace(/:/g, "");
@@ -417,7 +403,7 @@ export function IodFaseFigur({
           {/* lavere trykk over det varme havet, høyere over det kalde */}
           <Trykk at={[POOLS.vest.lon, POOLS.vest.lat - 1]} kind={pos ? "L" : "H"} scale={scale} />
           <Trykk at={[POOLS.ost.lon - 8, POOLS.ost.lat - 4]} kind={pos ? "H" : "L"} scale={scale} />
-          {/* jetstrømlinja og L-merkene fra Mats' skisse */}
+          {/* jetstrømlinja fra Mats' skisse */}
           <path d={JET_IOD} fill="none" stroke="#0b1318" strokeOpacity={0.55} strokeWidth={12} strokeLinecap="round" data-nocheck="" />
           <path
             d={JET_IOD}
@@ -428,9 +414,6 @@ export function IodFaseFigur({
             strokeDasharray={flow ? "30 10" : undefined}
             style={flow ? { animation: "model-ocean-flow 1.4s linear infinite" } : undefined}
           />
-          {LAV_JET[fase].map((p) => (
-            <Trykk key={p[0]} at={p} kind="L" scale={scale} size={26} color={MATS_RED} />
-          ))}
         </g>
       )}
     </IsbreFigur>
@@ -483,7 +466,7 @@ export function IodHavtemperaturFigur({ heading, caption }: { heading: string; c
   const jetA = FRONT[Math.round(FRONT.length * 0.3)];
   const labels: Lab[] = [
     { text: "Grense", x: gr[0], y: gr[1] - 34, at: [gr[0], gr[1] - 3 * (960 / 130)], color: "#ffffff", anchor: "middle", weight: 700, size: 18, halo: "#0b1318", badge: [gr[0], gr[1] - 46] },
-    { text: "Jetstrøm (figur 4)", x: jetA[0], y: jetA[1] + 58, at: [jetA[0], jetA[1] + 4], color: JET, anchor: "middle", weight: 700, badge: [jetA[0] + 30, jetA[1] + 50] },
+    { text: "Jetstrøm (figur 10.21)", x: jetA[0], y: jetA[1] + 58, at: [jetA[0], jetA[1] + 4], color: JET, anchor: "middle", weight: 700, badge: [jetA[0] + 30, jetA[1] + 50] },
     { text: "Varmt vann i nord", x: xy(75, -12)[0], y: xy(75, -12)[1], color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [xy(75, -12)[0], xy(75, -12)[1]] },
     { text: "Kaldt vann lenger sør", x: xy(85, -54)[0], y: xy(85, -54)[1], color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [xy(85, -54)[0], xy(85, -54)[1]] },
   ];
@@ -582,7 +565,7 @@ export function IodJetstrommerFigur({ heading, caption }: { heading: string; cap
   const arrowTip = xy(24, -50.5);
   const labels: Lab[] = [
     { text: "Jetstrømbelte rundt 30° N", x: n[0], y: n[1] + 62, at: [n[0], n[1] + 16], color: "#ffe2a8", anchor: "middle", weight: 700, badge: [n[0], n[1] + 40] },
-    { text: "Jetstrømbelte sør for Afrika og Australia, over grensen i figur 3", x: s[0] + 30, y: RING_TOP - 22, at: [s[0] + 30, s[1] - 4.5 * (960 / 130)], color: "#ffe2a8", anchor: "middle", weight: 700, badge: [s[0] + 30, RING_TOP - 20] },
+    { text: "Jetstrømbelte sør for Afrika og Australia, over grensen i figur 10.20", x: s[0] + 30, y: RING_TOP - 22, at: [s[0] + 30, s[1] - 4.5 * (960 / 130)], color: "#ffe2a8", anchor: "middle", weight: 700, badge: [s[0] + 30, RING_TOP - 20] },
     { text: "Beltet IOD kan påvirke", x: arrowTip[0] + 30, y: arrowTip[1] + 34, at: [arrowTip[0] + 6, arrowTip[1] + 8], color: MATS_RED, anchor: "start", badge: [arrowTip[0] + 26, arrowTip[1] + 34] },
   ];
   const keys: Key[] = [

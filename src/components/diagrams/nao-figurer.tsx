@@ -411,7 +411,7 @@ export function NaoPolarvirvelFigur({ heading, caption }: { heading: string; cap
   const pole = pvp(0, 90);
   const labels: Lab[] = [
     {
-      text: "Polarvirvelen",
+      text: "Polarvirvelen (stratosfæren)",
       x: 940,
       y: 120,
       at: [pvLab[0] + 40, pvLab[1] - 14],
@@ -420,7 +420,7 @@ export function NaoPolarvirvelFigur({ heading, caption }: { heading: string; cap
       badge: [pvLab[0] + 70, pvLab[1] - 34],
     },
     {
-      text: "Polarjetstrømmen",
+      text: "Polarjetstrømmen (troposfæren)",
       x: 20,
       y: st ? 220 : 330,
       at: [jetLab[0], jetLab[1]],
@@ -573,10 +573,10 @@ export function NaoKartFigur({
   const coolSea = pos ? na(-30, 27) : na(-55, 37);
   const jetLab = pos ? na(-56, 45) : na(-47, 61.2);
   const labels: Lab[] = [
-    { text: pos ? "Mildere og våtere" : "Kaldere og tørrere", x: pos ? nEu[0] + 22 : nEu[0], y: nEu[1] + 6, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [nEu[0], nEu[1]] },
+    { text: pos ? "Mildere og våtere i Nord-Europa" : "Kaldere og tørrere", x: pos ? nEu[0] + 8 : nEu[0], y: pos ? nEu[1] - 18 : nEu[1] + 6, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [nEu[0], nEu[1]] },
     { text: pos ? "Kaldere og tørrere" : "Mildere og våtere", x: sEu[0], y: pos ? sEu[1] + 6 : sEu[1] - 22, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [sEu[0], sEu[1]] },
     { text: pos ? "Kaldere" : "Mildere", x: ca[0], y: ca[1] + 6, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [ca[0], ca[1]] },
-    { text: pos ? "Mildere og våtere" : "Kaldere", x: eUs[0] + 26, y: eUs[1] + 6, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [eUs[0] + 26, eUs[1]] },
+    { text: pos ? "Mild, fuktig luft i Sørøst-USA" : "Kaldere", x: pos ? eUs[0] + 78 : eUs[0] + 26, y: pos ? eUs[1] + 28 : eUs[1] + 6, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [eUs[0] + 26, eUs[1]] },
     { text: "Varmere hav", x: warmSea[0], y: warmSea[1] + 6, color: "#ffd2ae", anchor: "middle", badge: [warmSea[0], warmSea[1]] },
     { text: "Kjøligere hav", x: coolSea[0], y: coolSea[1] + 6, color: "#bfe6ff", anchor: "middle", badge: [coolSea[0], coolSea[1]] },
     pos

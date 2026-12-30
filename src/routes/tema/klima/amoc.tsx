@@ -30,7 +30,7 @@ function AmocPage() {
       lead={LEAD}
       banner="/images/fig-amoc.jpg"
       bannerAlt="Nord-Atlanteren med fargegradient som illustrerer varme overflatestrømmer og kalde dypstrømmer"
-      prev={{ to: "/tema/klima/nao", label: "Forrige: NAO" }}
+      prev={{ to: "/tema/klima/iod", label: "Forrige: IOD" }}
       next={{ to: "/tema/kryosfaeren", label: "Neste: Kryosfæren" }}
       kilder={KILDER.amoc}
       posterSlug="amoc"

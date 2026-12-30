@@ -30,8 +30,8 @@ function NaoPage() {
       lead={LEAD}
       banner="/images/fig-nao.jpg"
       bannerAlt="Atmosfærisk sirkulasjon og stormbaner over Nord-Atlanteren inn mot Norskehavet og Norge"
-      prev={{ to: "/tema/klima/iod", label: "Forrige: IOD" }}
-      next={{ to: "/tema/klima/amoc", label: "Neste: AMOC" }}
+      prev={{ to: "/tema/klima/enso", label: "Forrige: ENSO" }}
+      next={{ to: "/tema/klima/iod", label: "Neste: IOD" }}
       kilder={KILDER.nao}
       posterSlug="nao"
       post={post}

@@ -508,7 +508,7 @@ export const GF2_THEMES = [
     to: "/tema/klima",
     title: "Klima",
     kicker: "Jordsystemet",
-    bok: "Kap. 9–11 i boka",
+    bok: "Inngang til kap. 9–11 i boka",
     image: "/images/banner-klima.jpg",
     alt: "Grønlands innlandsis mot mørkt polarhav",
     blurb:
@@ -918,17 +918,6 @@ export const KLIMA_SUBTHEMES = [
     status: "klar" as const,
   },
   {
-    to: "/tema/klima/iod",
-    title: "IOD",
-    subtitle: "Den indiske hav-dipolen",
-    kicker: "Det indiske hav",
-    image: "/images/banner-hav.jpg",
-    alt: "Havoverflate sett ovenfra",
-    blurb:
-      "Temperaturgradienten i Det indiske hav. Positiv og negativ fase, samspill med monsunen og ekstreme tørke- og flomperioder.",
-    status: "klar" as const,
-  },
-  {
     to: "/tema/klima/nao",
     title: "NAO",
     subtitle: "Den nordatlantiske oscillasjon",
@@ -937,6 +926,17 @@ export const KLIMA_SUBTHEMES = [
     alt: "Trykksystemer og stormbaner over Nord-Atlanteren inn mot Norge",
     blurb:
       "Trykkgradienten mellom Asorene og Island. Positiv fase gir milde og våte vintre i Norge, mens negativ fase gir kalde blokkeringer.",
+    status: "klar" as const,
+  },
+  {
+    to: "/tema/klima/iod",
+    title: "IOD",
+    subtitle: "Den indiske hav-dipolen",
+    kicker: "Det indiske hav",
+    image: "/images/banner-hav.jpg",
+    alt: "Havoverflate sett ovenfra",
+    blurb:
+      "Temperaturgradienten i Det indiske hav. Positiv og negativ fase, samspill med monsunen og ekstreme tørke- og flomperioder.",
     status: "klar" as const,
   },
   {

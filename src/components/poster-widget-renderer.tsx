@@ -1109,7 +1109,10 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     GolfDiagram: () => <GolfFigurLat heading="Figur 8.7 – Golfstrømmen, tre strekninger, tre navn" />,
     NorskekystStrommer: () => <NorskekystFigurLat />,
     TetthetDiagram: () => (
-      <BarePaHavstrommer heading="Figur 8.12 – Kaldt og salt synker, varmt og ferskt flyter">
+      <BarePaHavstrommer
+        heading="Figur 8.12 – Kaldt og salt synker, varmt og ferskt flyter"
+        amocHeading="Figur 11.3 – Kaldt og salt synker, varmt og ferskt flyter"
+      >
         {(heading) => <DensityDiagram heading={heading} />}
       </BarePaHavstrommer>
     ),
@@ -1282,6 +1285,186 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   ),
 
 
+    Kap10MaleomraderKart: () => (
+    <PhotoFigure
+      src="/images/kap10-maleomrader.png"
+      alt="Verdenskart med svarte rammer rundt Niño 3.4 i Stillehavet og to måleområder i Det indiske hav, og svarte punkter ved Island og Asorene"
+      heading="Figur 10.1 – Hvor ENSO, NAO og IOD måles"
+      caption="Kartet viser måleområdene for ENSO (El Niño–sørlig oscillasjon), NAO (den nordatlantiske oscillasjonen) og IOD (den indiske hav-dipolen). ENSO måles i Niño 3.4 i det tropiske Stillehavet, NAO ut fra lufttrykket ved Island og Asorene, og IOD ut fra havtemperaturen vest og øst i den tropiske delen av Det indiske hav. Den grå linjen markerer ekvator. Kilde: Geofag.com, CC BY 4.0, basert på Climate Prediction Center (u.å.), «Den nord-atlantiske oscillasjonen» (2025) og Saji mfl. (1999). Kystlinjer fra Natural Earth, offentlig eiendom."
+      fit="contain"
+      frameAspect="2000 / 1542"
+    />
+  ),
+    Kap10IndekserGraf: () => (
+    <PhotoFigure
+      src="/images/kap10-indekser-enso-nao-iod.png"
+      alt="Tre grafer fra 1950-tallet til 2026 med røde og blå søyler for ENSO, vinter-NAO og IOD"
+      heading="Figur 10.2 – ENSO, NAO og IOD over tid"
+      caption="Tre naturlige svingninger målt med hver sin indeks fra 1950-tallet til 2026. Panel A viser ENSO med den oseaniske Niño-indeksen (ONI, fylte flater) og den relative oseaniske Niño-indeksen (RONI, svart linje). Panel B viser NAO om vinteren, bygget på trykkforskjellen mellom Asorene og Island. Panel C viser månedlige verdier for dipolindeksen i Det indiske hav (DMI), forskjellen i temperaturavvik mellom vest og øst. De stiplede linjene i A og C markerer tersklene for positive og negative faser. Kilde: Geofag.com, CC BY 4.0, basert på data fra Climate Prediction Center (u.å.) og NOAA, offentlig eiendom. DMI er beregnet fra ERSSTv5 (Huang mfl., 2017) etter Saji mfl. (1999)."
+      fit="contain"
+      frameAspect="1727 / 2000"
+    />
+  ),
+    Kap10IssSkyerFoto: () => (
+    <PhotoFigure
+      src="/images/kap10-iss-skyer-stillehavet.jpg"
+      alt="Foto fra Den internasjonale romstasjonen av høye skyer over Filippinhavet, med jordas krumme horisont og svart verdensrom bak"
+      heading="Figur 10.3 – Skyer over det vestlige Stillehavet"
+      caption="Skyer over Filippinhavet i det vestlige Stillehavet, fotografert fra Den internasjonale romstasjonen. Over det varme havet her stiger varm og fuktig luft og danner skyer, en viktig del av samspillet mellom hav og luft i ENSO. Foto: NASA, offentlig eiendom, via Wikimedia Commons."
+      fit="contain"
+      frameAspect="2000 / 1331"
+    />
+  ),
+    Kap10NinoRegionerKart: () => (
+    <PhotoFigure
+      src="/images/kap10-nino-regioner.png"
+      alt="Kart over det tropiske Stillehavet med Niño-regionene, der Niño 3.4 er markert med oransje ramme mellom 170° V og 120° V"
+      heading="Figur 10.4 – Niño-regionene i Stillehavet"
+      caption="Kartet viser Niño-regionene i det tropiske Stillehavet. Niño 3.4 har oransje ramme og ligger mellom 5° N og 5° S og mellom 170° V og 120° V. ONI bygger på temperaturavviket i denne boksen, og det gjør også den relative oseaniske Niño-indeksen (RONI). Kilde: Geofag.com, CC BY 4.0, basert på Climate Prediction Center (u.å.) og National Weather Service (2026). Kystlinjer fra Natural Earth, offentlig eiendom."
+      fit="contain"
+      frameAspect="2000 / 1781"
+    />
+  ),
+    Kap10TaoBoyeFoto: () => (
+    <PhotoFigure
+      src="/images/kap10-tao-malboye.jpg"
+      alt="Gul målebøye med mast på et rolig hav nær ekvator i Stillehavet, under mørke skyer"
+      heading="Figur 10.5 – Målebøye i Stillehavet"
+      caption="Målebøye i TAO/TRITON-nettet nær ekvator i Stillehavet, august 2013. Bøyene i nettet måler blant annet havtemperatur og vind, slik at forskerne kan følge med på El Niño og La Niña. Beskåret. Foto: Lt Cdr Matthew Wingate, NOAA Corps (2013), NOAA Photo Library, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons."
+      fit="contain"
+      frameAspect="2000 / 1500"
+    />
+  ),
+    Kap10Havtemperatur2015Kart: () => (
+    <PhotoFigure
+      src="/images/kap10-havtemperaturavvik-2015.png"
+      alt="Kart over Stillehavet i desember 2015 med et mørkerødt bånd av mye varmere hav enn normalt langs ekvator"
+      heading="Figur 10.8 – Havtemperaturen under El Niño i desember 2015"
+      caption="Avvik i havoverflatetemperaturen i desember 2015, under en sterk El Niño. Rødt viser hav som er varmere enn normalt, og blått hav som er kaldere enn normalt. Det mørkerøde båndet langs ekvator viser det varme vannet i det sentrale og østlige Stillehavet. Kilde: Geofag.com, basert på NOAA NCEI, ERSSTv5, offentlig eiendom. Kystlinjer fra Natural Earth, offentlig eiendom."
+      fit="contain"
+      frameAspect="2000 / 1752"
+    />
+  ),
+    Kap10BleketKorallFoto: () => (
+    <PhotoFigure
+      src="/images/kap10-bleket-korall-maui.jpg"
+      alt="Hvit, bleket korallkoloni på havbunnen ved Maui"
+      heading="Figur 10.9 – Bleket korall ved Maui"
+      caption="Bleket korallkoloni av arten Porites lobata ved Olowalu på Maui, Hawaii, 5. oktober 2015, under El Niño i 2015. Når sjøvannet blir for varmt, kan korallene miste algene som lever i dem, og bli hvite. Beskåret. Foto: Francois Seneca (2015), CC0, via Wikimedia Commons."
+      fit="contain"
+      frameAspect="2000 / 1320"
+    />
+  ),
+    Kap10FjernvirkningerKart: () => (
+    <PhotoFigure
+      src="/images/kap10-enso-fjernvirkninger.png"
+      alt="Fire verdenskart som viser avvik i nedbør og temperatur om vinteren under El Niño i øvre rad og La Niña i nedre rad"
+      heading="Figur 10.10 – Fjernvirkninger av El Niño og La Niña"
+      caption="Kartene viser typiske avvik i nedbør og temperatur om vinteren på den nordlige halvkulen (desember–februar) i El Niño-år (A og B) og La Niña-år (C og D). Grønt betyr mer nedbør og brunt mindre nedbør, mens rødt betyr varmere og blått kaldere enn normalt. El Niño gir mer nedbør i det sentrale og østlige tropiske Stillehavet og mindre over Indonesia og Nord-Australia (A), og varmere vær blant annet i tropene, Alaska og Canada (B). La Niña gir omtrent det motsatte mønsteret (C og D). Kartene viser gjennomsnitt av mange vintre, ikke en prognose for én enkelt vinter. Kilde: Geofag.com, CC BY 4.0, basert på data fra Adler mfl. (2003), NOAAGlobalTemp (Vose mfl., 2012) og Climate Prediction Center (u.å.), NOAA, offentlig eiendom. Kystlinjer fra Natural Earth, offentlig eiendom."
+      fit="contain"
+      frameAspect="2000 / 1642"
+    />
+  ),
+    Kap10NaoVintertrykkKart: () => (
+    <PhotoFigure
+      src="/images/kap10-nao-vintertrykk.png"
+      alt="Kart over Nord-Atlanteren med isobarer, Islandslavtrykket med L, Asorhøytrykket med H og en pil for vestavind mot Europa"
+      heading="Figur 10.13 – Middeltrykk over Nord-Atlanteren om vinteren"
+      caption="Om vinteren ligger Islandslavtrykket (L) og Asorhøytrykket (H) over Nord-Atlanteren, og mellom dem blåser vestavinden inn mot Europa. Isobarene er linjer gjennom steder med samme lufttrykk. Her viser de middeltrykket ved havnivå i desember–februar 1991–2020, med 4 hPa mellom hver linje. Kilde: Geofag.com, CC BY 4.0, basert på reanalysen NCEP/NCAR fra National Centers for Environmental Prediction og National Center for Atmospheric Research (Kalnay mfl., 1996), hentet fra NOAA Physical Sciences Laboratory, offentlig eiendom. Kystlinjer fra Natural Earth, offentlig eiendom."
+      fit="contain"
+      frameAspect="1967 / 2000"
+    />
+  ),
+    Kap10AmoGraf: () => (
+    <PhotoFigure
+      src="/images/kap10-amo-indeks.png"
+      alt="Graf til venstre viser AMO-indeksen fra 1870 til 2025 med røde og blå søyler og en svart kurve, kart til høyre viser tilhørende mønster i havtemperaturen"
+      heading="Figur 10.17 – AMO i Nord-Atlanteren 1870–2025"
+      caption="AMO, den atlantiske flertiårssvingningen, er en langsom svingning i havoverflatetemperaturen i Nord-Atlanteren. Panel A viser AMO-indeksen fra 1870 til 2025, beregnet som temperaturavviket i Nord-Atlanteren minus temperaturavviket for hele verdenshavet. Søylene viser årsverdier, og den svarte kurven viser et løpende tiårsmiddel. I panel B betyr rødt at havet er varmere enn normalt når indeksen er høy, og den stiplede boksen markerer måleområdet. Kilde: Geofag.com, CC BY 4.0, basert på ERSSTv5 (Huang mfl., 2017), NOAA, offentlig eiendom, og metoden i Climate Data Guide (u.å.). Kystlinjer fra Natural Earth, offentlig eiendom."
+      fit="contain"
+      frameAspect="2000 / 1283"
+    />
+  ),
+    Kap11StrommerMalelinjerKart: () => (
+    <PhotoFigure
+      src="/images/kap11-strommer-og-malelinjer.png"
+      alt="Kart over Nord-Atlanteren med oransje piler for varmt vann nordover, blå stiplede piler for kaldt dypvann sørover og svarte målelinjer for RAPID og OSNAP"
+      heading="Figur 11.2 – Strømmer og målelinjer i Nord-Atlanteren"
+      caption="Kartet viser varmt vann på vei nordover (oransje) og kaldt dypvann som kommer over ryggen mellom Grønland og Skottland og går sørover (blått). Merket «dypstrømmer over ryggen» har to linjer til de blå dypstrømmene. De svarte linjene viser målenettene RAPID ved 26,5° N, fra Bahamas til Kanariøyene, og OSNAP lenger nord. Kilde: Geofag.com, CC BY 4.0, basert på Fontela mfl. (2020), Fu mfl. (2023), Johns mfl. (2023) og Lozier mfl. (2019). Kystlinjer fra Natural Earth, offentlig eiendom."
+      fit="contain"
+      frameAspect="1786 / 2000"
+    />
+  ),
+    Kap11LabradorhavetFoto: () => (
+    <PhotoFigure
+      src="/images/kap11-labradorhavet-modis.jpg"
+      alt="Satellittbilde av havis til venstre og parallelle skyrekker over det mørke Labradorhavet til høyre"
+      heading="Figur 11.4 – Havis og skyrekker over Labradorhavet"
+      caption="Satellittbilde fra 19. april 2015 av havis og lange, parallelle skyrekker over Labradorhavet. Slike skyrekker dannes når kald og tørr luft strømmer ut over åpent hav. Havet avgir da varme og fuktighet til lufta og blir avkjølt. Foto: Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC (2015), offentlig eiendom."
+      fit="contain"
+      frameAspect="1538 / 2000"
+    />
+  ),
+    Kap11IrmingerBolgerFoto: () => (
+    <PhotoFigure
+      src="/images/kap11-irmingerhavet-bolger.jpg"
+      alt="Bølger som slår over baugen på et skip på et grått og urolig hav i Irmingerhavet"
+      heading="Figur 11.5 – Bølger i Irmingerhavet"
+      caption="Bølger over baugen på et skip i Irmingerhavet, mellom Grønland og Island. Irmingerhavet er et av havområdene der overflatevannet avkjøles kraftig om vinteren og kan synke ned i dypet. Foto: Ocean Observatories Initiative (NSF), offentlig eiendom."
+      fit="contain"
+      frameAspect="2000 / 1307"
+    />
+  ),
+    Kap11PakkisKulusukFoto: () => (
+    <PhotoFigure
+      src="/images/kap11-pakkis-kulusuk.jpg"
+      alt="Snødekt pakkis som strekker seg mot horisonten ved Kulusuk på Grønland, med rosa og lilla skyer etter solnedgang"
+      heading="Figur 11.6 – Pakkis ved Kulusuk"
+      caption="Pakkis ved Kulusuk på østkysten av Grønland etter solnedgang, 21. april 2017. Når havis fryser, blir mye av saltet igjen i vannet under isen. Foto: Markus Trienke (2017), «Pack ice after sunset, Kulusuk», CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/), via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Pack_ice_after_sunset,_Kulusuk.jpg). Nedskalert, og bildet deles fortsatt under samme lisens."
+      fit="contain"
+      frameAspect="2000 / 1333"
+    />
+  ),
+    Kap11NgripGraf: () => (
+    <PhotoFigure
+      src="/images/kap11-ngrip-klimaskifter.png"
+      alt="Graf over temperaturen på Grønland fra 60 000 til 10 000 år siden, med brå oppvarminger markert med røde trekanter, grå felt for Heinrich-stadialer og et blått felt for yngre dryas"
+      heading="Figur 11.8 – Brå klimaskifter i iskjernen NGRIP"
+      caption="Temperaturkurven fra iskjernen NGRIP viser mange brå oppvarminger i siste istid (røde trekanter), etterfulgt av langsommere og ujevn avkjøling. Grå felt viser Heinrich-stadialer, kalde perioder knyttet til Heinrich-hendelser, og det blå feltet viser yngre dryas. Tiden går fra venstre mot høyre, slik at venstre side er eldst. D-O er en forkortelse for Dansgaard-Oeschger. Kilde: Geofag.com, CC BY 4.0, basert på temperaturdata fra Kindler mfl. (2014), hentet fra NOAA National Centers for Environmental Information (NOAA NCEI). Tidspunktene for de milde periodene er fra Rasmussen mfl. (2014), yngre dryas fra Cohen mfl. (2025), International Commission on Stratigraphy (2026) og Mangerud (2025), og Heinrich-stadialene fra Martin mfl. (2023)."
+      fit="contain"
+      frameAspect="2000 / 1200"
+    />
+  ),
+    Kap11RapidGraf: () => (
+    <PhotoFigure
+      src="/images/kap11-rapid-amoc.png"
+      alt="Graf over AMOC målt av RAPID fra 2004 til 2024, med en tynn linje for månedlige verdier, en tykkere linje og et oransje felt i 2009–2010"
+      heading="Figur 11.9 – AMOC målt av RAPID 2004–2024"
+      caption="RAPID måler AMOC ved 26,5° N, fra Bahamas til Kanariøyene. Serien viser at AMOC svinger mye fra måned til måned (tynn linje) og fra år til år (tykk linje). Transporten er oppgitt i sverdrup (Sv), der 1 Sv er 1 million kubikkmeter per sekund. I det oransje feltet, fra tidlig i 2009 til midten av 2010, var omveltningen svært svak før den tok seg opp igjen. Kilde: Geofag.com, CC BY 4.0, basert på Johns mfl. (2023), McCarthy mfl. (2012) og Moat mfl. (2026, v2024.1a). RAPID-dataene har lisensen UK Open Government Licence v3.0 og er publisert av British Oceanographic Data Centre (BODC)."
+      fit="contain"
+      frameAspect="1789 / 2000"
+    />
+  ),
+    Kap11IrmingerBoyeFoto: () => (
+    <PhotoFigure
+      src="/images/kap11-irmingerhavet-malboye.jpg"
+      alt="Gul og blå målebøye med solcellepaneler, vindturbiner og måleinstrumenter på et blått hav"
+      heading="Figur 11.10 – Målebøye i Irmingerhavet"
+      caption="Overflatebøye fra Ocean Observatories Initiative (OOI) like etter at den ble satt ut i Irmingerhavet fra forskningsskipet R/V Knorr i september 2014. Bøya er forankret der havet er 2,8 km dypt. Den hører til OOI Global Irminger Sea Array. Foto: Bob Weller, WHOI, Ocean Observatories Initiative (NSF) (2014), offentlig eiendom."
+      fit="contain"
+      frameAspect="1333 / 2000"
+    />
+  ),
+    Kap11KaldflekkenKart: () => (
+    <PhotoFigure
+      src="/images/kap11-kaldflekken.png"
+      alt="Verdenskart over temperaturendring fra 1900 til 2025, for det meste oransje og brunt, med et blått område sør for Grønland innenfor en stiplet ring"
+      heading="Figur 11.11 – Kaldflekken sør for Grønland"
+      caption="Kartet viser endringen i årsmiddeltemperatur fra 1900 til 2025, beregnet som en jevn trend for hver rute. Nesten hele kloden er blitt varmere (oransje og brunt), mens kaldflekken sør for Grønland er blitt litt kaldere (blått, innenfor den stiplede ringen). Grå områder har for få målinger. Kilde: Geofag.com, CC BY 4.0, basert på GISTEMP Team (2026). Data fra NASA GISS (GISTEMP v4), offentlig eiendom. Kystlinjer fra Natural Earth, offentlig eiendom."
+      fit="contain"
+      frameAspect="2000 / 1963"
+    />
+  ),
     EnsoForklaring: () => (
     <Callout title="Hva betyr «ENSO»?">
       <p>
@@ -1291,8 +1474,12 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       </p>
     </Callout>
   ),
-    FaseDiagram: () => <EnsoComparisonDiagram />,
-    BjerknesLoop: () => <BjerknesLoopDiagram />,
+    FaseDiagram: () => (
+      <EnsoComparisonDiagram heading="Figur 10.6 – Walker-sirkulasjonen i de tre ENSO-fasene" />
+    ),
+    BjerknesLoop: () => (
+      <BjerknesLoopDiagram heading="Figur 10.7 – Bjerknes-tilbakekoblingen under El Niño" />
+    ),
     QuizEnso: () => (
     <Quiz questions={QUIZ_ENSO} heading={null} intro="Velg ett svar per spørsmål." />
   ),
@@ -1311,7 +1498,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     IodFigurPositiv: () => (
     <IodFaseFigur
       initialFase="positiv"
-      heading="Figur 1. Positiv IOD"
+      heading="Figur 10.18 – Positiv IOD"
       title="Kart over Det indiske hav med varmt vann ved Øst-Afrika, kaldt vann ved Indonesia og en jetstrøm over Sør-Australia"
       caption="I positiv fase er havet varmere enn normalt utenfor Øst-Afrika og kjøligere nær Indonesia. Der stiger kaldt vann opp. Over det kalde havet synker lufta, og det blir mindre regn i deler av Australia. Linjen viser hvor jetstrømmen kan gå over Sør-Australia. Illustrasjon: geofag.com etter skisse av Mats Amundsen. Kilde: BOM (u.å.)."
     />
@@ -1319,21 +1506,21 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     IodFigurNegativ: () => (
     <IodFaseFigur
       initialFase="negativ"
-      heading="Figur 2. Negativ IOD"
+      heading="Figur 10.19 – Negativ IOD"
       title="Kart med kjølig hav ved Øst-Afrika, varmt hav og regnskyer ved Indonesia og Australia"
       caption="I negativ fase er havet kjøligere enn normalt i vest og varmere i øst. Lufta stiger over det varme havet ved Indonesia og gir mer regn der og i Australia. Øst-Afrika får mindre regn. Illustrasjon: geofag.com etter skisse av Mats Amundsen. Kilde: BOM (u.å.)."
     />
   ),
     IodFigurHavtemperatur: () => (
     <IodHavtemperaturFigur
-      heading="Figur 3. Havtemperaturen i Det indiske hav"
+      heading="Figur 10.20 – Havtemperaturen i Det indiske hav"
       caption="Havtemperaturen én dag i Det indiske hav. De svarte linjene viser grensen der det varme vannet møter det kalde havet lenger sør. Data: NOAA NCEI, OISST v2.1. Påtegning: Mats Amundsen."
     />
   ),
     IodFigurJetstrommer: () => (
     <IodJetstrommerFigur
-      heading="Figur 4. Jetstrømmer over Det indiske hav"
-      caption="Vind høyt oppe i atmosfæren. Ett belte går rundt 30° nord, og ett går sør for Afrika og Australia, over grensen i figur 3. Illustrasjon: geofag.com etter skisse av Mats Amundsen. Kilde: NOAA (u.å.)."
+      heading="Figur 10.21 – Jetstrømmer over Det indiske hav"
+      caption="Vind høyt oppe i atmosfæren. Ett belte går rundt 30° nord, og ett går sør for Afrika og Australia, over grensen i figur 10.20. Illustrasjon: geofag.com etter skisse av Mats Amundsen. Kilde: NOAA (u.å.)."
     />
   ),
 
@@ -1344,26 +1531,26 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     QuizNao: () => <Quiz questions={QUIZ_NAO} heading={null} intro="Velg ett svar per spørsmål." />,
     NaoFigurFaser: () => (
     <NaoFaserFigur
-      heading="Figur 1. Positiv og negativ NAO"
+      heading="Figur 10.11 – Positiv og negativ NAO"
       caption="Ved positiv NAO er både Islandslavtrykket (L) og Asorhøytrykket (H) sterke, og stormbanen går lenger nord mot Nord-Europa. Ved negativ NAO er begge svakere, og stormbanen går lenger sør. Illustrasjon: geofag.com etter figur i Mats Amundsens notat. Kilde: NOAA (u.å.-a)."
     />
   ),
     NaoFigurOmrade: () => (
     <NaoOmradeFigur
-      heading="Figur 2. Området der NAO virker"
-      caption="Nord-Atlanteren mellom Nord-Amerika, Europa og Nord-Afrika. Islandslavtrykket ligger nær Island, Asorhøytrykket nær Asorene. Kart: geofag.com, kyster fra Natural Earth."
+      heading="Figur 10.12 – Området der NAO virker"
+      caption="Nord-Atlanteren mellom Nord-Amerika, Europa og Nord-Afrika. Islandslavtrykket ligger nær Island, Asorhøytrykket nær Asorene. Den stiplede linjen forbinder Island og Asorene, der trykkforskjellen som beskriver NAO, måles. Kart: geofag.com, kyster fra Natural Earth."
     />
   ),
     NaoFigurPolarvirvel: () => (
     <NaoPolarvirvelFigur
-      heading="Figur 3. Stabil og forstyrret polarvirvel"
+      heading="Figur 10.14 – Stabil og forstyrret polarvirvel"
       caption="Stabil: en sterk polarvirvel holder den kalde lufta i Arktis, og polarjetstrømmen går lenger nord. Forstyrret: virvelen deles, kald luft går sørover, varm luft nordover, og jetstrømmen blir bølgete. Illustrasjon: geofag.com. Etter NOAA Climate.gov (2021)."
     />
   ),
     NaoFigurPositiv: () => (
     <NaoKartFigur
       initialFase="positiv"
-      heading="Figur 4. Positiv NAO"
+      heading="Figur 10.15 – Positiv NAO"
       title="Kart over Nord-Atlanteren med sterkt lavtrykk og høytrykk og en jetstrøm mot Nord-Europa"
       caption="Sterkt lavtrykk ved Island og sterkt høytrykk ved Asorene. Jetstrømmen går mot Nord-Europa, som ofte får mildere og våtere vær enn normalt. Sør-Europa blir ofte tørrere og kjøligere enn normalt. Illustrasjon: geofag.com. Kilde: NOAA (u.å.-a)."
     />
@@ -1371,7 +1558,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     NaoFigurNegativ: () => (
     <NaoKartFigur
       initialFase="negativ"
-      heading="Figur 5. Negativ NAO"
+      heading="Figur 10.16 – Negativ NAO"
       title="Kart over Nord-Atlanteren med svake trykksystemer og en bølgete jetstrøm lenger sør"
       caption="Svakt lavtrykk og svakt høytrykk. Jetstrømmen er bølgete og ligger lenger sør. Nord-Europa får ofte kaldere og tørrere vintre enn normalt, og Sør-Europa mildere og våtere. Illustrasjon: geofag.com. Kilde: NOAA (u.å.-a)."
     />
@@ -1379,7 +1566,11 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
 
 
 
-    AmocTipping: () => <AmocTippingModel />,
+    AmocTipping: () => (
+      <BarePaAmoc heading="Figur 11.7 – AMOC-strømningsanimasjon, ferskvannspulser og Stommel-vippepunkt">
+        {(heading) => <AmocTippingModel heading={heading} />}
+      </BarePaAmoc>
+    ),
     AmocForklaring: () => (
     <Callout title="Hva betyr «den atlantiske omveltningen»?">
       <p>
@@ -1571,7 +1762,10 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   EkmanUpwellingModel: () => <EkmanUpwellingModel heading="Figur 8.5 – Ekmanspiral, oppvelling og havvirvel" />,
   ClimateContrast: () => <ClimateContrastDiagram heading="Figur 8.8 – Hvorfor Norge ikke er Labrador" />,
   Amoc: () => (
-    <BarePaHavstrommer heading="Figur 8.14 – Varmt nordover i toppen, kaldt sørover i dypet">
+    <BarePaHavstrommer
+      heading="Figur 8.14 – Varmt nordover i toppen, kaldt sørover i dypet"
+      amocHeading="Figur 11.1 – Varmt nordover i toppen, kaldt sørover i dypet"
+    >
       {(heading) => <AmocDiagram heading={heading} />}
     </BarePaHavstrommer>
   ),
@@ -2107,13 +2301,30 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
 
 function BarePaHavstrommer({
   heading,
+  amocHeading,
+  children,
+}: {
+  heading: string;
+  amocHeading?: string;
+  children: (heading?: string) => JSX.Element;
+}) {
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  if (amocHeading && (path === "/tema/klima/amoc" || path.startsWith("/poster/amoc"))) {
+    return children(amocHeading);
+  }
+  const vis = path === "/tema/havstrommer" || path.startsWith("/poster/havstrommer");
+  return children(vis ? heading : undefined);
+}
+
+function BarePaAmoc({
+  heading,
   children,
 }: {
   heading: string;
   children: (heading?: string) => JSX.Element;
 }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const vis = path === "/tema/havstrommer" || path.startsWith("/poster/havstrommer");
+  const vis = path === "/tema/klima/amoc" || path.startsWith("/poster/amoc");
   return children(vis ? heading : undefined);
 }
 
