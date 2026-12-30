@@ -28,7 +28,19 @@ Alt liv på jorda er avhengig av klimasystemet. Det består av fem deler: atmosf
 
 Klimasystemet endrer seg av to grunner. Den ene er indre svingninger i systemet selv. Vinden skyver på havet, og havtemperaturen styrer hvor lufta stiger. Når dette samspillet svinger, flyttes varme og nedbør, som i ENSO, IOD og NAO. Den andre grunnen er ytre pådriv, som vulkanutbrudd, endringer i sola og jordbanen og menneskelige utslipp av klimagasser (WMO, u.å.).
 
+Figur 10.1 viser hvor forskerne måler ENSO, NAO og IOD.
+
+```widget
+Kap10MaleomraderKart
+```
+
 Det er entydig at menneskelig påvirkning har varmet opp atmosfæren, havet og landjorda (IPCC, 2021). Svingningene kommer i tillegg til denne oppvarmingen, men de er ikke årsaken til den.
+
+Figur 10.2 viser hvordan ENSO, NAO og IOD har variert fra 1950-tallet til 2026.
+
+```widget
+Kap10IndekserGraf
+```
 
 > **Hva tror du?**
 >
@@ -36,7 +48,7 @@ Det er entydig at menneskelig påvirkning har varmet opp atmosfæren, havet og l
 
 ## Sidene om klima
 
-[Klima og klimasystemer](/tema/klima) er inngangen. Les gjerne [oversikten](/tema/klima/oversikt) først. Der lærer du om stråling, pådriv og tilbakekoblinger. Deretter kommer svingningene ENSO, IOD og NAO, og til slutt AMOC. I [paleoklima](/tema/paleoklima) og [istider](/tema/milankovitch) lærer du om klimaet i fortiden, og i [konsekvenser og tilpasning](/tema/tilpasning) lærer du om hva klimaendringene betyr for samfunnet. Om isen lærer du i [kryosfæren](/tema/kryosfaeren).
+[Klima og klimasystemer](/tema/klima) er inngangen. Les gjerne [oversikten](/tema/klima/oversikt) først. Der lærer du om stråling, pådriv og tilbakekoblinger. Deretter kommer svingningene ENSO, NAO og IOD, og til slutt AMOC. I [paleoklima](/tema/paleoklima) og [istider](/tema/milankovitch) lærer du om klimaet i fortiden, og i [konsekvenser og tilpasning](/tema/tilpasning) lærer du om hva klimaendringene betyr for samfunnet. Om isen lærer du i [kryosfæren](/tema/kryosfaeren).
 
 ```widget
 KlimaKart
@@ -56,9 +68,9 @@ SjekkKlima1
 
 **ENSO:** Svingningen i det tropiske Stillehavet.
 
-**IOD:** Svingningen i Det indiske hav.
-
 **NAO:** Svingningen over Nord-Atlanteren, som har mye å si for vinterværet i Norge.
+
+**IOD:** Svingningen i Det indiske hav.
 
 **AMOC:** Den atlantiske omveltningssirkulasjonen. Den endrer seg langsommere enn været.
 

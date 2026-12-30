@@ -53,6 +53,12 @@ I mediene brukes «Golfstrømmen» ofte om hele strømsystemet i Atlanterhavet, 
 
 Golfstrømmen går ikke helt til Norge. Den går over i Den nordatlantiske strømmen, og en gren av den fortsetter nordover langs Norge som *Den norske atlanterhavsstrømmen* (Weber og Bjørndalen, 2024). Strømmen langs Norge er altså ikke Golfstrømmen.
 
+Figur 11.2 viser strømmene i Nord-Atlanteren og hvor RAPID og OSNAP måler.
+
+```widget
+Kap11StrommerMalelinjerKart
+```
+
 ### AMOC i tall
 
 Ved 26,5 grader nord har AMOC i snitt fraktet ca. 17 Sv siden 2004 (Johns mfl., 2023). Alle verdens elver fører til sammen ca. 1,2 Sv, og Amazonas ca. 0,2 Sv (Dai og Trenberth, 2002). AMOC fører altså ca. 15 ganger så mye vann som alle elver til sammen, og over 80 ganger så mye som Amazonas. Den frakter også ca. 1,2 petawatt (10¹⁵ W) varme nordover (Johns mfl., 2023). Det tilsvarer omtrent en million kraftverk på 1 GW.
@@ -101,7 +107,25 @@ TetthetDiagram
 2. **Kraftig avkjøling i nord:** Om vinteren møter vannet kald og tørr luft i de nordiske hav, Irmingerhavet og Labradorhavet. I disse havområdene kan havet da gi fra seg flere hundre watt per kvadratmeter til lufta. I Labradorhavet var varmetapet 200–300 W/m² i månedssnitt vinteren 1994/95 (Lilly mfl., 1999), og ved svært sterk avkjøling kan det komme opp i ca. 1000 W/m² (Marshall og Schott, 1999). Avkjølingen er hovedmekanismen. I Nord-Atlanteren blir overflatevannet tungt nok til å synke først og fremst fordi det blir kraftig avkjølt om vinteren (Sælen mfl., 2025).
 3. **Konveksjon og nedsynking:** Lav temperatur og høy saltholdighet gjør overflatevannet tyngre enn lagene under. Vannsøylen blir ustabil, og vannet synker. Når vann synker fordi det er tyngre enn vannet under, kaller vi det *konveksjon*. Konveksjonen skjer i smale søyler, ofte kalt skorsteiner (*chimneys*). Slik dannes *nordatlantisk dypvann* (NADW), som går sørover i dypet (Talley mfl., 2011).
 
+Figur 11.4 viser skyrekker som dannes når kald luft strømmer ut over Labradorhavet.
+
+```widget
+Kap11LabradorhavetFoto
+```
+
+Figur 11.5 viser Irmingerhavet, et annet område der det dannes dypvann om vinteren.
+
+```widget
+Kap11IrmingerBolgerFoto
+```
+
 Når havis fryser, blir mye av saltet igjen i vannet under. Det gjør vannet tyngre, men har størst betydning rundt Antarktis, der det meste av bunnvannet dannes (Barthel, 2025).
+
+Figur 11.6 viser pakkis ved østkysten av Grønland.
+
+```widget
+Kap11PakkisKulusukFoto
+```
 
 ### Salttilbakekoblingen
 
@@ -154,6 +178,12 @@ Under siste istid skjedde det 25 *Dansgaard-Oeschger-hendelser*, slik de er funn
 
 Under *Heinrich-hendelser* brakk det av store mengder isfjell fra den laurentiske innlandsisen i Nord-Amerika. Kornene isfjellene førte med seg, ligger som lag med mye sand og småstein i borekjerner fra Atlanterhavet, i en sone fra munningen av Hudsonbukta til Portugal. Hvorfor det i noen perioder brakk av så mye is, er ukjent, men isfjellene kjølte ned Nord-Atlanteren og landene rundt (Mangerud, 2025a).
 
+Figur 11.8 viser temperaturen på Grønland i de siste delene av siste istid.
+
+```widget
+Kap11NgripGraf
+```
+
 ```widget
 SjekkAmoc4
 ```
@@ -162,9 +192,27 @@ SjekkAmoc4
 
 Siden 2004 har målenettet RAPID fulgt AMOC ved 26,5 grader nord. Det består av instrumenter som er forankret til havbunnen på tvers av Atlanterhavet, fra Florida til Afrika. Britiske og amerikanske forskningsinstitusjoner driver det sammen (Johns mfl., 2023). Siden 2014 har det internasjonale måleprogrammet OSNAP målt på samme måte i den subpolare Nord-Atlanteren, mellom Canada, Grønland og Skottland (Lozier mfl., 2019). De første 21 månedene med OSNAP-målinger viste at det meste av omveltningen i nord skjer øst for Grønland, og bare en liten del i Labradorhavet (Lozier mfl., 2019). Måleseriene er ennå for korte til å skille en trend fra den vanlige variasjonen. FNs klimapanel har lav sikkerhet for hvor mye AMOC endret seg på 1900-tallet. AMOC vil svært sannsynlig svekkes i dette hundreåret, men det er middels sikkerhet for at den ikke bryter brått sammen før 2100 (IPCC, 2021).
 
+Figur 11.9 viser hvordan AMOC har variert i perioden RAPID har målt.
+
+```widget
+Kap11RapidGraf
+```
+
+Figur 11.10 viser en målebøye som samler data fra Irmingerhavet.
+
+```widget
+Kap11IrmingerBoyeFoto
+```
+
 ### Kaldflekken sør for Grønland
 
 Havet sør for Grønland og Island er et av få områder på jorda som er blitt kaldere siden slutten av 1800-tallet, mens nesten resten av kloden er blitt varmere. Mange forskere tolker denne *kaldflekken* («the cold blob») som et tegn på at AMOC og varmetransporten nordover har blitt svakere (Rahmstorf mfl., 2015; Caesar mfl., 2018). FNs klimapanel slår fast at havsirkulasjonen har gitt langsom oppvarming eller avkjøling i Nord-Atlanteren siden 1950-tallet. Fordi panelet har lav sikkerhet for hvor mye AMOC endret seg på 1900-tallet, er det usikkert hvor mye av kaldflekken som skyldes AMOC (IPCC, 2021).
+
+Figur 11.11 viser kaldflekken sør for Grønland sammenlignet med resten av kloden.
+
+```widget
+Kap11KaldflekkenKart
+```
 
 ```widget
 SjekkAmoc5

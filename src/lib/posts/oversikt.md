@@ -174,8 +174,8 @@ SjekkOversikt7
 *Indre svingninger* oppstår i selve klimasystemet uten et nytt ytre pådriv. De flytter varme og nedbør mellom områder, men endrer ikke jordas totale energibalanse vesentlig (WMO, u.å.).
 
 - [El Niño–sørlig oscillasjon (ENSO)](/tema/klima/enso) veksler mellom varmt og kaldt overflatevann i tropisk Stillehav.
-- [Dipolen i Det indiske hav (IOD)](/tema/klima/iod) er forskjeller i havtemperatur mellom vest og øst i dette havet.
 - [Den nordatlantiske oscillasjonen (NAO)](/tema/klima/nao) er svingninger i trykkforskjellen mellom Island og Asorene og påvirker norske vintre.
+- [Dipolen i Det indiske hav (IOD)](/tema/klima/iod) er forskjeller i havtemperatur mellom vest og øst i dette havet.
 
 Den [atlantiske omveltningssirkulasjonen (AMOC)](/tema/klima/amoc) er ikke en slik indre svingning, men en havsirkulasjon som fører varmt overflatevann nordover i Atlanterhavet, mens kaldt og tungt vann synker og strømmer sørover i dypet ([Havstrømmer](/tema/havstrommer)). AMOC endrer seg mye langsommere enn været. Mer ferskvann fra smeltende is kan gjøre overflatevannet i de nordiske hav lettere og svekke synkingen. Da kan oppvarmingen i Nord-Atlanteren dempes, men sirkulasjonen slås ikke av som en bryter.
 

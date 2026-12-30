@@ -38,12 +38,12 @@ const LANINA_STATUS = [
   "Forsterket Walker-sirkulasjon.",
 ];
 
-const BJERKNES_STEPS = ["1 Vind", "2 Overflate", "3 Regn", "4 Luft", "5 Løkke"];
+const BJERKNES_STEPS = ["1 Vind", "2 Overflate", "3 Regn", "4 Trykk", "5 Løkke"];
 const BJERKNES_STATUS = [
   "1 · De østlige vindene svekkes",
   "2 · Sentrum og øst blir varmere",
   "3 · Regnet flytter seg",
-  "4 · Lufta følger med",
+  "4 · Trykket faller i øst, og passaten svekkes ytterligere",
   "Hav og luft må begge være med.",
 ];
 
@@ -168,7 +168,7 @@ function RainStreaks({ x, y0, y1, n = 3 }: { x: number; y0: number; y1: number; 
   );
 }
 
-export function EnsoComparisonDiagram() {
+export function EnsoComparisonDiagram({ heading: headingProp }: { heading?: string } = {}) {
   const uid = useId().replace(/:/g, "");
   const [phase, setPhase] = useState<EnsoPhase>("neutral");
   const motion = useAnimationPlaying();
@@ -191,15 +191,16 @@ export function EnsoComparisonDiagram() {
       : "Pause stopper på valgt trinn";
 
   const heading =
-    phase === "neutral"
+    headingProp ??
+    (phase === "neutral"
       ? "Normaltilstand: Passatvinder og Walker-sirkulasjon"
       : phase === "elnino"
         ? "El Niño: Varmtvannet flyter østover — tørke i vest, regn i øst"
-        : "La Niña: Sterkere østlige vinder og kaldere hav i øst";
+        : "La Niña: Sterkere østlige vinder og kaldere hav i øst");
 
   const caption =
     phase === "neutral"
-      ? "Passatvindene blåser fra øst mot vest og skyver sjøvann vestover. Vannet varmes på veien, så vest er varmere og øst kjøligere. Luft stiger over det varme vannet i vest og synker over det kjøligere vannet i øst (Di Liberto, 2014)."
+      ? "Passatvindene blåser fra øst mot vest og skyver sjøvann vestover. Passatvindene samler varmt overflatevann i vest, mens oppvelling holder overflaten kjølig i øst. Luft stiger over det varme vannet i vest og synker over det kjøligere vannet i øst (Di Liberto, 2014)."
       : phase === "elnino"
         ? "Overflaten i det sentrale og østlige tropiske Stillehavet blir varmere enn vanlig. De østlige vindene svekkes eller snur. Det blir mindre regn over Indonesia og mer over det tropiske Stillehavet (L'Heureux, 2014)."
         : "Overflaten i det sentrale og østlige tropiske Stillehavet blir kaldere enn vanlig. De østlige vindene blir sterkere. Det blir mer regn over Indonesia og mindre over det sentrale tropiske Stillehavet (L'Heureux, 2014).";
@@ -390,17 +391,17 @@ function NeutralScene({
     <>
       {/* Steg-badge */}
       <g>
-        <rect x="150" y="36" width="210" height="26" rx="6" fill="#0d151c" stroke="#334155" strokeWidth="1" />
+        <rect x="150" y="36" width="280" height="26" rx="6" fill="#0d151c" stroke="#334155" strokeWidth="1" />
         <L x="160" y="54" fill="#94a3b8" size={12} weight={800}>
           {step === 1
-            ? "NYTT · passatvinder"
+            ? "Passatvinder"
             : step === 2
-              ? "NYTT · vann skyves vest"
+              ? "Vann skyves vest"
               : step === 3
-                ? "NYTT · termoklin + oppvelling"
+                ? "Termoklin og oppvelling"
                 : step === 4
-                  ? "NYTT · stig / synk + regn"
-                  : "NYTT · full Walker-krets"}
+                  ? "Stigende og synkende luft og regn"
+                  : "Full Walker-krets"}
         </L>
       </g>
 
@@ -522,14 +523,14 @@ function ElNinoScene({
         <rect x="150" y="36" width="250" height="26" rx="6" fill="#0d151c" stroke="#334155" strokeWidth="1" />
         <L x="160" y="54" fill="#fbbf24" size={12} weight={800}>
           {step === 1
-            ? "NYTT · svekket østlig vind"
+            ? "Svekket østlig vind"
             : step === 2
-              ? "NYTT · varme mot øst"
+              ? "Varme mot øst"
               : step === 3
-                ? "NYTT · dempet oppvelling"
+                ? "Dempet oppvelling"
                 : step === 4
-                  ? "NYTT · regn flytter øst"
-                  : "NYTT · full El Niño-fase"}
+                  ? "Regn flytter øst"
+                  : "Full El Niño-fase"}
         </L>
       </g>
 
@@ -668,14 +669,14 @@ function LaNinaScene({
         <rect x="150" y="36" width="230" height="26" rx="6" fill="#0d151c" stroke="#334155" strokeWidth="1" />
         <L x="160" y="54" fill="#38bdf8" size={12} weight={800}>
           {step === 1
-            ? "NYTT · sterkere passat"
+            ? "Sterkere passat"
             : step === 2
-              ? "NYTT · kaldere øst"
+              ? "Kaldere øst"
               : step === 3
-                ? "NYTT · sterk oppvelling"
+                ? "Sterk oppvelling"
                 : step === 4
-                  ? "NYTT · mer regn vest"
-                  : "NYTT · forsterket Walker"}
+                  ? "Mer regn vest"
+                  : "Forsterket Walker"}
         </L>
       </g>
 
@@ -764,7 +765,7 @@ function LaNinaScene({
   );
 }
 
-export function BjerknesLoopDiagram() {
+export function BjerknesLoopDiagram({ heading }: { heading?: string } = {}) {
   const uid = useId().replace(/:/g, "");
   const motion = useAnimationPlaying();
   const playing = motion.playing;
@@ -780,14 +781,14 @@ export function BjerknesLoopDiagram() {
     { id: 1, label: "Østlige vinder\nsvekkes", x: 450, y: 78 },
     { id: 2, label: "Overflate varmere\nsentrum/øst", x: 700, y: 230 },
     { id: 3, label: "Regn flytter\nmot øst", x: 450, y: 390 },
-    { id: 4, label: "Lufta følger\nmed", x: 200, y: 230 },
+    { id: 4, label: "Trykkfall i øst\nsvekker passaten", x: 200, y: 230 },
   ];
 
   return (
     <Diagram
       title={`Bjerknes-tilbakekobling (El Niño) · steg ${showStep}`}
-      heading="Hav og luft henger sammen"
-      caption="ENSO krever endring både i havet og i lufta. Svakere østlige vinder, varmere sentrum og øst, og mer regn der, hører til samme fase (L'Heureux, 2014)."
+      heading={heading ?? "Hav og luft henger sammen"}
+      caption="ENSO krever endring både i havet og i lufta. Svakere østlige vinder, varmere sentrum og øst, og mer regn der, hører til samme fase (L'Heureux, 2014). Figuren viser El Niño. Når regnet flytter seg mot øst, faller lufttrykket der, og passatvindene svekkes ytterligere. Da blir havet i øst enda varmere."
       viewBox="0 0 900 480"
       wide
       scroll
@@ -921,7 +922,7 @@ export function BjerknesLoopDiagram() {
                   <circle
                     cx={node.x}
                     cy={node.y}
-                    r="46"
+                    r={node.id === 4 ? 54 : 46}
                     fill={current ? "#1c140e" : "#0f1620"}
                     stroke={current ? C.warm : "#475569"}
                     strokeWidth={current ? 3 : 1.6}

@@ -275,4 +275,16 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g2-havstrommer-steg3-tekst-2026-12-28", slug: "havstrommer", stale: ["[Havstrømmer](/tema/havstrommer)", "Stewart, 2008"] },
   // Geofag 2 kap. 9: tolags tekstmal med dybdeforklaring, «Prøv i modellen» og APA 7-kilder.
   { flag: "g2-oversikt-steg3-tekst-2026-12-28", slug: "oversikt", stale: ["[Klimasystemet (oversikt)](/tema/klima/oversikt)", "Lacis mfl., 2010"] },
+  // Geofag 2 kap. 10: ekte bilder og kart, figurrettelser og figurnummer på inngangssiden.
+  { flag: "g2-klima-steg1-figurer-2026-12-30", slug: "klima", stale: ["men de er ikke årsaken til den.\n\n> **Hva tror du?**"] },
+  // Geofag 2 kap. 10: ekte bilder og kart, figurrettelser og figurnummer på ENSO-siden.
+  { flag: "g2-enso-steg1-figurer-2026-12-30", slug: "enso", stale: ["(USAs hav- og atmosfæremyndighet [NOAA], u.å.-a).\n\nENSO er ikke det samme som den langsiktige oppvarmingstrenden."] },
+  // Geofag 2 kap. 10: ekte bilder og kart, figurrettelser og figurnummer på NAO-siden.
+  { flag: "g2-nao-steg1-figurer-2026-12-30", slug: "nao", stale: ["Se figur 1."] },
+  // Geofag 2 kap. 10: figurrettelser og figurnummer på IOD-siden.
+  { flag: "g2-iod-steg1-figurer-2026-12-30", slug: "iod", stale: ["se figur 2"] },
+  // Geofag 2 kap. 11: ekte bilder og kart, figurrettelser og figurnummer på AMOC-siden.
+  { flag: "g2-amoc-steg1-figurer-2026-12-30", slug: "amoc", stale: [" langs Norge er altså ikke Golfstrømmen.\n\n### AMOC i tall"] },
+  // Geofag 2 kap. 9: NAO-lenken står foran IOD-lenken i oversikten.
+  { flag: "g2-oversikt-steg1-figurer-2026-12-30", slug: "oversikt", stale: ["- [Dipolen i Det indiske hav (IOD)](/tema/klima/iod) er forskjeller i havtemperatur mellom vest og øst i dette havet.\n- [Den nordatlantiske oscillasjonen (NAO)](/tema/klima/nao) er svingninger i trykkforskjellen mellom Island og Asorene og påvirker norske vintre."] },
 ];

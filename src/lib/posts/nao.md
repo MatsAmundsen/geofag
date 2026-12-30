@@ -20,7 +20,7 @@ NaoForklaring
 
 [Den nordatlantiske oscillasjonen](/tema/klima/nao) (North Atlantic Oscillation, NAO) er et viktig klima- og værfenomen på den nordlige halvkule. Den påvirker været over Nord-Atlanteren, Europa og deler av Nord-Amerika (USAs hav- og atmosfæremyndighet [NOAA], u.å.-a). NAO beskriver svingninger i styrken på to trykksystemer: det subtropiske høytrykket ved Asorene, Asorhøytrykket, og lavtrykket nær Island, Islandslavtrykket. Svingningene påvirker vind, stormbaner, temperatur og nedbør i regionen (NOAA, u.å.-a).
 
-NAO beskrives som positiv eller negativ, etter hvor stor trykkforskjellen mellom Asorene og Island er (NOAA, u.å.-a). Vi skiller mellom positiv og negativ fase. Se figur 1.
+NAO beskrives som positiv eller negativ, etter hvor stor trykkforskjellen mellom Asorene og Island er (NOAA, u.å.-a). Vi skiller mellom positiv og negativ fase. Se figur 10.11.
 
 ```widget
 NaoFigurFaser
@@ -41,6 +41,12 @@ Høytrykket er en del av det subtropiske høytrykksbeltet, som dannes av synkend
 ### Islandslavtrykket
 
 Lavtrykket ligger ved polarfronten, der kald polarluft møter varmere luft fra sør. Temperaturkontrasten driver sterke vinder og gir mange lavtrykk (sykloner) som passerer. Lavtrykket og NAO er tydeligst om vinteren, når temperaturkontrasten mellom Arktis og subtropene er størst (Store norske leksikon, u.å.; NOAA, u.å.-c).
+
+Figur 10.13 viser det gjennomsnittlige lufttrykket over Nord-Atlanteren om vinteren.
+
+```widget
+Kap10NaoVintertrykkKart
+```
 
 ## Hva endrer trykkforskjellen mellom Asorene og Island?
 
@@ -64,7 +70,7 @@ NAO er likevel i hovedsak drevet av atmosfæren selv. Se «Hvorfor varierer NAO?
 
 Polarvirvelen er et belte av sterk vestavind i stratosfæren (laget over troposfæren, ca. 10–50 km) over Arktis, omtrent 16–48 km over bakken. Den dannes hver vinter og holder på et stort område med svært kald luft. Den må ikke forveksles med polarjetstrømmen, som ligger lavere, i troposfæren – værlaget nærmest bakken (NOAA Climate.gov, en tjeneste fra NOAA, 2021).
 
-Når virvelen er sterk og stabil, holder den den kalde lufta i Arktis, og polarjetstrømmen ligger lenger nord med en jevn strøm fra vest mot øst. Av og til blir virvelen forstyrret av kraftige bølger i atmosfæren som bryter opp fra troposfæren. Da kan den svekkes, flytte seg eller dele seg, og polarjetstrømmen blir ofte svært bølgete (NOAA Climate.gov, 2021). Se figur 3.
+Når virvelen er sterk og stabil, holder den den kalde lufta i Arktis, og polarjetstrømmen ligger lenger nord med en jevn strøm fra vest mot øst. Av og til blir virvelen forstyrret av kraftige bølger i atmosfæren som bryter opp fra troposfæren. Da kan den svekkes, flytte seg eller dele seg, og polarjetstrømmen blir ofte svært bølgete (NOAA Climate.gov, 2021). Se figur 10.14.
 
 Forstyrrelser i polarvirvelen kan forplante seg nedover i atmosfæren og styrke eller svekke Islandslavtrykket. Ikke alle forstyrrelser gir slike utslag ved bakken (NOAA Climate.gov, 2021).
 
@@ -129,9 +135,9 @@ Virkninger:
 
 Svaret på «Hva tror du?» er at vinteren i Nord-Europa vanligvis blir mildere enn normalt når trykkforskjellen er stor. Da ligger jetstrømmen og stormbanen lenger nord, og mild atlanterluft treffer oftere (NOAA, u.å.-a).
 
-**Varm luft i Nord-Europa.** Figur 4 viser mild og fuktig luft over det sørøstlige USA og det varme havet utenfor. Jetstrømmen fører lavtrykk med varm og fuktig luft fra Atlanterhavet mot Nord-Europa. Det gir ofte mildere og våtere vintre enn normalt der (NOAA, u.å.-a).
+**Varm luft i Nord-Europa.** Figur 10.15 viser mild og fuktig luft over det sørøstlige USA og det varme havet utenfor. Jetstrømmen fører lavtrykk med varm og fuktig luft fra Atlanterhavet mot Nord-Europa. Det gir ofte mildere og våtere vintre enn normalt der (NOAA, u.å.-a).
 
-**Ofte kaldere og tørrere i Sør-Europa.** Sør for jetstrømmen er havet kjøligere enn normalt, nær Sør-Europa og Middelhavet (figur 4). Det sterke Asorhøytrykket holder lavtrykkene unna. Sør-Europa får mindre storm og nedbør, og ofte kaldere vær enn normalt (NOAA, u.å.-a).
+**Ofte kaldere og tørrere i Sør-Europa.** Sør for jetstrømmen er havet kjøligere enn normalt, nær Sør-Europa og Middelhavet (figur 10.15). Det sterke Asorhøytrykket holder lavtrykkene unna. Sør-Europa får mindre storm og nedbør, og ofte kaldere vær enn normalt (NOAA, u.å.-a).
 
 **Virkning på jetstrømmen.** Under positiv fase er temperaturforskjellen mellom den kalde arktiske lufta og den varme subtropiske lufta stor. Jo større forskjellen er, desto sterkere blir vinden i høyden (NOAA, u.å.-c). Jetstrømmen blir sterk og ligger lenger nord, sammen med stormbanen (NOAA, u.å.-a). Den fører lavtrykk raskt over Atlanterhavet mot Nord-Europa, mens Sør-Europa ligger under høytrykk.
 
@@ -143,7 +149,7 @@ I negativ fase er både Asorhøytrykket og Islandslavtrykket svakere enn gjennom
 NaoFigurNegativ
 ```
 
-**Endring i hvor varm og kald luft havner.** Figur 5 viser at havtemperaturen har endret seg. Havet er varmere enn normalt i et belte fra subtropene og nordover mot Island. Lenger vest er havet kjøligere. Temperaturforskjellen mellom subtropisk og arktisk luft er mindre. Da blir jetstrømmen svakere, fordi styrken til jetstrømmen drives av kontrasten mellom varm og kald luft (NOAA, u.å.-c).
+**Endring i hvor varm og kald luft havner.** Figur 10.16 viser at havtemperaturen har endret seg. Havet er varmere enn normalt i et belte fra subtropene og nordover mot Island. Lenger vest er havet kjøligere. Temperaturforskjellen mellom subtropisk og arktisk luft er mindre. Da blir jetstrømmen svakere, fordi styrken til jetstrømmen drives av kontrasten mellom varm og kald luft (NOAA, u.å.-c).
 
 **Bølget jetstrøm.** En bølgete jetstrøm oppstår lettere når temperaturforskjellen mellom polområdene og subtropene er liten. Det henger sammen med
 
@@ -172,6 +178,12 @@ NAO er i stor grad drevet av naturlig variasjon inne i klimasystemet. Den er kao
 NAO er sterkest om vinteren, når kontrasten mellom varm tropeluft og kald polarluft er størst (Store norske leksikon, u.å.).
 
 NAO kan også påvirkes av tilbakekoblinger. Endringer i havtemperaturen kan for eksempel endre atmosfæren, som igjen påvirker havet. Slik kan svingningene forsterkes eller svekkes. Her kan også ENSO spille en rolle (Brönnimann, 2007).
+
+Havtemperaturen i Nord-Atlanteren har også langsommere svingninger, og figur 10.17 viser AMO fra 1870 til 2025.
+
+```widget
+Kap10AmoGraf
+```
 
 > **Vanlige misforståelser**
 >

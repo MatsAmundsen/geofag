@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ModelFrame, ModelMarkers, ModelNote, ModelPanel, ModelTab } from "./model-chrome";
 
-export function AmocTippingModel() {
+export function AmocTippingModel({ heading }: { heading?: string } = {}) {
   const [tab, setTab] = useState<"circulation" | "tipping_hysteresis">("circulation");
 
   // Ferskvannspulskontroll (Sv = 10^6 m^3/s)
@@ -62,7 +62,7 @@ export function AmocTippingModel() {
   return (
     <ModelFrame
       kicker="Interaktiv klimamodell"
-      title="AMOC-strømningsanimasjon, ferskvannspulser og Stommel-vippepunkt"
+      title={heading ?? "AMOC-strømningsanimasjon, ferskvannspulser og Stommel-vippepunkt"}
       lead="Simuler hvordan økt smelting fra Grønland og arktisk elveavrenning skaper et lett ferskvannslokk i Nord-Atlanteren og kan svekke AMOC. Modellen viser også Stommels vippepunkt."
       toolbar={
         <div className="flex flex-wrap gap-2">
@@ -232,7 +232,7 @@ export function AmocTippingModel() {
                   <p>
                     Saltvann fra tropene strømmer nordover med Den nordatlantiske strømmen. I de nordiske
                     hav og Labradorhavet avkjøles det kraftig av arktisk luft, blir tungt nok og
-                    synker ned i dypet for å returnere som NADW langs havbunnen.
+                    synker ned i dypet for å returnere som NADW i dypet.
                   </p>
                 )}
               </ModelNote>

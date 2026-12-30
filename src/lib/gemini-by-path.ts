@@ -95,18 +95,18 @@ export const NAV_BY_PATH: Record<string, { prev?: NavLink; next?: NavLink }> = {
   },
   "/tema/klima/enso": {
     prev: { to: "/tema/klima/oversikt", label: "Forrige: Klimasystemet (oversikt)" },
-    next: { to: "/tema/klima/iod", label: "Neste: IOD" },
-  },
-  "/tema/klima/iod": {
-    prev: { to: "/tema/klima/enso", label: "Forrige: ENSO" },
     next: { to: "/tema/klima/nao", label: "Neste: NAO" },
   },
   "/tema/klima/nao": {
-    prev: { to: "/tema/klima/iod", label: "Forrige: IOD" },
+    prev: { to: "/tema/klima/enso", label: "Forrige: ENSO" },
+    next: { to: "/tema/klima/iod", label: "Neste: IOD" },
+  },
+  "/tema/klima/iod": {
+    prev: { to: "/tema/klima/nao", label: "Forrige: NAO" },
     next: { to: "/tema/klima/amoc", label: "Neste: AMOC" },
   },
   "/tema/klima/amoc": {
-    prev: { to: "/tema/klima/nao", label: "Forrige: NAO" },
+    prev: { to: "/tema/klima/iod", label: "Forrige: IOD" },
     next: { to: "/tema/kryosfaeren", label: "Neste: Kryosfæren" },
   },
   "/tema/kryosfaeren": {

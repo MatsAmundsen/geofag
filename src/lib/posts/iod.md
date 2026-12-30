@@ -20,7 +20,7 @@ IodForklaring
 
 [Indian Ocean Dipole (IOD)](/tema/klima/iod), på norsk den indiske hav-dipolen, er en naturlig klimasvingning i Det indiske hav. Ordet dipol forteller hva det handler om (di = to, pol = ende). Mønsteret har to ender, én i hver side av havet. Når den ene enden er varmere enn normalt, er den andre ofte kjøligere enn normalt.
 
-Australias meteorologiske institutt, Bureau of Meteorology (BOM), beskriver dipolen som forskjellen i havtemperatur mellom to områder. Det ene er den tropiske delen av havet i vest, nær Afrika. Det andre ligger i øst, nær Indonesia (BOM, u.å.). Svingningene i havet henger sammen med endringer i vind, skyer og nedbør. Derfor påvirker dipolen været i landene rundt Det indiske hav, blant annet Øst-Afrika, Indonesia og Australia (Saji mfl., 1999; BOM, u.å.). Den kan også påvirke monsunregnet i India (Ashok mfl., 2001). Se figur 1.
+Australias meteorologiske institutt, Bureau of Meteorology (BOM), beskriver dipolen som forskjellen i havtemperatur mellom to områder. Det ene er den tropiske delen av havet i vest, nær Afrika. Det andre ligger i øst, nær Indonesia (BOM, u.å.). Svingningene i havet henger sammen med endringer i vind, skyer og nedbør. Derfor påvirker dipolen været i landene rundt Det indiske hav, blant annet Øst-Afrika, Indonesia og Australia (Saji mfl., 1999; BOM, u.å.). Den kan også påvirke monsunregnet i India (Ashok mfl., 2001). Se figur 10.18.
 
 En IOD-hendelse starter vanligvis rundt mai eller juni og er sterkest mellom august og oktober. Den dør raskt ut når monsunen kommer til den sørlige halvkulen. Monsunen er vinden som skifter retning med årstidene. Den kommer i november–desember, rundt slutten av våren på den sørlige halvkulen. Da endrer vindene seg over hele området, og havtemperaturen går tilbake mot det normale (BOM, u.å.; BOM, 2019).
 
@@ -42,7 +42,7 @@ Dersom indeksen holder seg over +0,4 °C i minst åtte uker, regner BOM det som 
 
 Vannet er varmere enn normalt utenfor Øst-Afrika og kjøligere enn normalt nær Indonesia. Kaldt vann fra dypet stiger opp (oppvelling) sør for Indonesia, utenfor Sumatra og Java (BOM, u.å.; Saji mfl., 1999).
 
-Temperaturen i havoverflaten påvirker lufta over. Over varmt hav stiger varm og fuktig luft, og lufttrykket ved bakken blir lavere. Over kaldt hav synker lufta, og trykket blir høyere. Når havtemperaturen endrer seg, endrer derfor også vinden seg. I positiv fase svekkes vestavinden langs ekvator, og noen ganger blåser det østavind, fra Indonesia mot Afrika. Det varme overflatevannet skyves da mot Afrika (BOM, u.å.). Se figur 1.
+Temperaturen i havoverflaten påvirker lufta over. Over varmt hav stiger varm og fuktig luft, og lufttrykket ved bakken blir lavere. Over kaldt hav synker lufta, og trykket blir høyere. Når havtemperaturen endrer seg, endrer derfor også vinden seg. I positiv fase svekkes vestavinden langs ekvator, og noen ganger blåser det østavind, fra Indonesia mot Afrika. Det varme overflatevannet skyves da mot Afrika (BOM, u.å.). Se figur 10.18.
 
 Hvorfor varer mønsteret i flere måneder? Forklaringen er at vind og hav forsterker hverandre. Kjeden ser slik ut:
 
@@ -73,7 +73,7 @@ I 2019 kom en av de sterkeste positive IOD-hendelsene som er målt. Fra mai lign
 
 ### Negativ fase
 
-I negativ fase snur mønsteret. Vannet er kjøligere enn normalt i vest og varmere enn normalt i øst (se figur 2). Vestavinden langs ekvator blir sterkere og samler det varme vannet nær Indonesia og Australia. Da blir det vanskeligere for kaldt vann å stige opp nær Indonesia (BOM, u.å.). Lufta stiger over det varme havet i øst og synker over det kjøligere havet i vest. Vindene blir dermed motsatt av i positiv fase.
+I negativ fase snur mønsteret. Vannet er kjøligere enn normalt i vest og varmere enn normalt i øst (se figur 10.19). Vestavinden langs ekvator blir sterkere og samler det varme vannet nær Indonesia og Australia. Da blir det vanskeligere for kaldt vann å stige opp nær Indonesia (BOM, u.å.). Lufta stiger over det varme havet i øst og synker over det kjøligere havet i vest. Vindene blir dermed motsatt av i positiv fase.
 
 ```widget
 IodFigurNegativ
@@ -86,13 +86,13 @@ Negativ IOD gir:
 
 ## Påvirkning på jetstrømmer
 
-Jetstrømmer er smale belter med sterk vind høyt oppe i atmosfæren. De ligger der temperaturforskjellene i lufta er store, og de er sterkest om vinteren, når forskjellene er størst (USAs nasjonale havs- og atmosfæremyndighet [NOAA], u.å.). Det er altså sirkulasjonen i atmosfæren som først og fremst styrer jetstrømmene. Havet kan likevel forsterke dem. Havtemperaturen påvirker temperaturen i lufta over. Der havet har en skarp temperaturgrense, blir derfor også temperaturforskjellen i lufta nær bakken stor. Det kan gjøre en jetstrøm sterkere og holde den på plass (Nakamura mfl., 2004). Hvordan jetstrømmene oppstår, står i kapitlet [Jetstrømmer](/tema/jetstrommer). For å se sammenhengen over Det indiske hav må vi se på havtemperaturen i figur 3.
+Jetstrømmer er smale belter med sterk vind høyt oppe i atmosfæren. De ligger der temperaturforskjellene i lufta er store, og de er sterkest om vinteren, når forskjellene er størst (USAs nasjonale havs- og atmosfæremyndighet [NOAA], u.å.). Det er altså sirkulasjonen i atmosfæren som først og fremst styrer jetstrømmene. Havet kan likevel forsterke dem. Havtemperaturen påvirker temperaturen i lufta over. Der havet har en skarp temperaturgrense, blir derfor også temperaturforskjellen i lufta nær bakken stor. Det kan gjøre en jetstrøm sterkere og holde den på plass (Nakamura mfl., 2004). Hvordan jetstrømmene oppstår, står i kapitlet [Jetstrømmer](/tema/jetstrommer). For å se sammenhengen over Det indiske hav må vi se på havtemperaturen i figur 10.20.
 
 ```widget
 IodFigurHavtemperatur
 ```
 
-Den skarpeste grensen ligger sør i bildet, mellom ca. 40° og 48° sør. Der møter det varme vannet det kalde havet lenger sør. Figur 4 viser at et jetstrømbelte ligger over denne grensen, sør for Afrika og Australia. Det er polarjeten, også kalt polarfrontjetstrømmen. Forskerne har dokumentert at polarjeten og banen til lavtrykkene i det sørlige Indiahavet følger denne havfronten tett (Nakamura mfl., 2004). Beltet rundt 30° nord er den subtropiske jetstrømmen. Vanligvis ligger den subtropiske jetstrømmen rundt 30° bredde og polarjeten mellom 50° og 60° bredde (NOAA, u.å.). I figur 4 ligger polarjeten litt nærmere ekvator, over havfronten.
+Den skarpeste grensen ligger sør i bildet, mellom ca. 40° og 48° sør. Der møter det varme vannet det kalde havet lenger sør. Figur 10.21 viser at et jetstrømbelte ligger over denne grensen, sør for Afrika og Australia. Det er polarjeten, også kalt polarfrontjetstrømmen. Forskerne har dokumentert at polarjeten og banen til lavtrykkene i det sørlige Indiahavet følger denne havfronten tett (Nakamura mfl., 2004). Beltet rundt 30° nord er den subtropiske jetstrømmen. Vanligvis ligger den subtropiske jetstrømmen rundt 30° bredde og polarjeten mellom 50° og 60° bredde (NOAA, u.å.). I figur 10.21 ligger polarjeten litt nærmere ekvator, over havfronten.
 
 ```widget
 IodFigurJetstrommer

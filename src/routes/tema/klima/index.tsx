@@ -13,7 +13,7 @@ export const Route = createFileRoute("/tema/klima/")({
     topicHead({
       title: "Klima og klimasystemer · Geofag 2",
       description:
-        "Inngangen til klima: klimasystemet, indre svingninger og ytre pådriv, med videre lesing om oversikten, ENSO, IOD, NAO og AMOC.",
+        "Inngangen til klima: klimasystemet, indre svingninger og ytre pådriv, med videre lesing om oversikten, ENSO, NAO, IOD og AMOC.",
       path: "/tema/klima",
     }),
   component: KlimaHubPage,

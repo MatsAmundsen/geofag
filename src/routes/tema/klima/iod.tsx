@@ -30,8 +30,8 @@ function IodPage() {
       lead={LEAD}
       banner="/images/banner-hav.jpg"
       bannerAlt="Havoverflate sett ovenfra"
-      prev={{ to: "/tema/klima/enso", label: "Forrige: ENSO" }}
-      next={{ to: "/tema/klima/nao", label: "Neste: NAO" }}
+      prev={{ to: "/tema/klima/nao", label: "Forrige: NAO" }}
+      next={{ to: "/tema/klima/amoc", label: "Neste: AMOC" }}
       kilder={KILDER.iod}
       posterSlug="iod"
       post={post}

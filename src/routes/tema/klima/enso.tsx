@@ -31,7 +31,7 @@ function EnsoPage() {
       banner="/images/fig-enso.jpg"
       bannerAlt="Det tropiske Stillehavet sett fra verdensrommet med konveksjonsskyer over varmt hav"
       prev={{ to: "/tema/klima/oversikt", label: "Forrige: Klimasystemet (oversikt)" }}
-      next={{ to: "/tema/klima/iod", label: "Neste: IOD" }}
+      next={{ to: "/tema/klima/nao", label: "Neste: NAO" }}
       kilder={KILDER.enso}
       posterSlug="enso"
       post={post}
