@@ -469,7 +469,7 @@ export function NaoPolarvirvelFigur({ heading, caption }: { heading: string; cap
       }
       labels={labels}
       keys={keys}
-      notes={["Etter NOAA Climate.gov (2021), skjematisk", "Kyster: Natural Earth"]}
+      notes={["Etter Lindsey (2021), skjematisk", "Kyster: Natural Earth"]}
       viewBox="0 0 960 556"
       narrowViewBox="200 0 560 556"
     >
@@ -537,16 +537,14 @@ const JET_KART = {
     [20, 67],
   ]),
   negativ: curveThrough(naXY, [
-    [-95, 42],
-    [-82, 36],
-    [-68, 44],
-    [-55, 58],
-    [-40, 62],
-    [-28, 54],
-    [-18, 44],
-    [-5, 40],
-    [12, 38],
-    [28, 37],
+    [-95, 40],
+    [-78, 39.5],
+    [-56, 39],
+    [-35, 38.5],
+    [-15, 38.5],
+    [5, 39],
+    [20, 39.5],
+    [28, 40],
   ]),
 };
 
@@ -571,7 +569,7 @@ export function NaoKartFigur({
   const eUs = na(-79, 33.5);
   const warmSea = pos ? na(-62, 33) : na(-28, 47);
   const coolSea = pos ? na(-30, 27) : na(-55, 37);
-  const jetLab = pos ? na(-56, 45) : na(-47, 61.2);
+  const jetLab = pos ? na(-56, 45) : na(-40, 38.5);
   const labels: Lab[] = [
     { text: pos ? "Mildere og våtere i Nord-Europa" : "Kaldere og tørrere", x: pos ? nEu[0] + 8 : nEu[0], y: pos ? nEu[1] - 18 : nEu[1] + 6, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [nEu[0], nEu[1]] },
     { text: pos ? "Kaldere og tørrere" : "Mildere og våtere", x: sEu[0], y: pos ? sEu[1] + 6 : sEu[1] - 22, color: "#ffffff", anchor: "middle", halo: "#0b1318", badge: [sEu[0], sEu[1]] },
@@ -605,7 +603,7 @@ export function NaoKartFigur({
       status={
         pos
           ? "Positiv NAO: sterkt lavtrykk og høytrykk, jetstrømmen går mot Nord-Europa."
-          : "Negativ NAO: svake trykksystemer, jetstrømmen er bølgete og ligger lenger sør."
+          : "Negativ NAO: svake trykksystemer, svakere jetstrøm i en mer rett vest–østlig bane lenger sør."
       }
       labels={labels}
       keys={keys}

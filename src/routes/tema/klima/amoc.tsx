@@ -33,6 +33,7 @@ function AmocPage() {
       prev={{ to: "/tema/klima/iod", label: "Forrige: IOD" }}
       next={{ to: "/tema/kryosfaeren", label: "Neste: Kryosfæren" }}
       kilder={KILDER.amoc}
+      kilderSorter={false}
       posterSlug="amoc"
       post={post}
       bodyMode="poster"

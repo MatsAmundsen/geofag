@@ -1320,7 +1320,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       src="/images/kap10-nino-regioner.png"
       alt="Kart over det tropiske Stillehavet med Niño-regionene, der Niño 3.4 er markert med oransje ramme mellom 170° V og 120° V"
       heading="Figur 10.4 – Niño-regionene i Stillehavet"
-      caption="Kartet viser Niño-regionene i det tropiske Stillehavet. Niño 3.4 har oransje ramme og ligger mellom 5° N og 5° S og mellom 170° V og 120° V. ONI bygger på temperaturavviket i denne boksen, og det gjør også den relative oseaniske Niño-indeksen (RONI). Kilde: Geofag.com, CC BY 4.0, basert på Climate Prediction Center (u.å.) og National Weather Service (2026). Kystlinjer fra Natural Earth, offentlig eiendom."
+      caption="Kartet viser Niño-regionene i det tropiske Stillehavet. Niño 3.4 har oransje ramme og ligger mellom 5° N og 5° S og mellom 170° V og 120° V. ONI bygger på temperaturavviket i denne boksen, og det gjør også den relative oseaniske Niño-indeksen (RONI). Kilde: Geofag.com, CC BY 4.0, basert på Climate Prediction Center (u.å.-a) og National Weather Service (2026). Kystlinjer fra Natural Earth, offentlig eiendom."
       fit="contain"
       frameAspect="2000 / 1781"
     />
@@ -1360,7 +1360,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       src="/images/kap10-enso-fjernvirkninger.png"
       alt="Fire verdenskart som viser avvik i nedbør og temperatur om vinteren under El Niño i øvre rad og La Niña i nedre rad"
       heading="Figur 10.10 – Fjernvirkninger av El Niño og La Niña"
-      caption="Kartene viser typiske avvik i nedbør og temperatur om vinteren på den nordlige halvkulen (desember–februar) i El Niño-år (A og B) og La Niña-år (C og D). Grønt betyr mer nedbør og brunt mindre nedbør, mens rødt betyr varmere og blått kaldere enn normalt. El Niño gir mer nedbør i det sentrale og østlige tropiske Stillehavet og mindre over Indonesia og Nord-Australia (A), og varmere vær blant annet i tropene, Alaska og Canada (B). La Niña gir omtrent det motsatte mønsteret (C og D). Kartene viser gjennomsnitt av mange vintre, ikke en prognose for én enkelt vinter. Kilde: Geofag.com, CC BY 4.0, basert på data fra Adler mfl. (2003), NOAAGlobalTemp (Vose mfl., 2012) og Climate Prediction Center (u.å.), NOAA, offentlig eiendom. Kystlinjer fra Natural Earth, offentlig eiendom."
+      caption="Kartene viser typiske avvik i nedbør og temperatur om vinteren på den nordlige halvkulen (desember–februar) i El Niño-år (A og B) og La Niña-år (C og D). Grønt betyr mer nedbør og brunt mindre nedbør, mens rødt betyr varmere og blått kaldere enn normalt. El Niño gir mer nedbør i det sentrale og østlige tropiske Stillehavet og mindre over Indonesia og Nord-Australia (A), og varmere vær blant annet i tropene, Alaska og Canada (B). La Niña gir omtrent det motsatte mønsteret (C og D). Kartene viser gjennomsnitt av mange vintre, ikke en prognose for én enkelt vinter. Kilde: Geofag.com, CC BY 4.0, basert på data fra Adler mfl. (2003), NOAAGlobalTemp (Vose mfl., 2012) og Climate Prediction Center (u.å.-a), NOAA, offentlig eiendom. Kystlinjer fra Natural Earth, offentlig eiendom."
       fit="contain"
       frameAspect="2000 / 1642"
     />
@@ -1430,7 +1430,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       src="/images/kap11-ngrip-klimaskifter.png"
       alt="Graf over temperaturen på Grønland fra 60 000 til 10 000 år siden, med brå oppvarminger markert med røde trekanter, grå felt for Heinrich-stadialer og et blått felt for yngre dryas"
       heading="Figur 11.8 – Brå klimaskifter i iskjernen NGRIP"
-      caption="Temperaturkurven fra iskjernen NGRIP viser mange brå oppvarminger i siste istid (røde trekanter), etterfulgt av langsommere og ujevn avkjøling. Grå felt viser Heinrich-stadialer, kalde perioder knyttet til Heinrich-hendelser, og det blå feltet viser yngre dryas. Tiden går fra venstre mot høyre, slik at venstre side er eldst. D-O er en forkortelse for Dansgaard-Oeschger. Kilde: Geofag.com, CC BY 4.0, basert på temperaturdata fra Kindler mfl. (2014), hentet fra NOAA National Centers for Environmental Information (NOAA NCEI). Tidspunktene for de milde periodene er fra Rasmussen mfl. (2014), yngre dryas fra Cohen mfl. (2025), International Commission on Stratigraphy (2026) og Mangerud (2025), og Heinrich-stadialene fra Martin mfl. (2023)."
+      caption="Temperaturkurven fra iskjernen NGRIP viser mange brå oppvarminger i siste istid (røde trekanter), etterfulgt av langsommere og ujevn avkjøling. Grå felt viser Heinrich-stadialer, kalde perioder knyttet til Heinrich-hendelser, og det blå feltet viser yngre dryas. Tiden går fra venstre mot høyre, slik at venstre side er eldst. D-O er en forkortelse for Dansgaard-Oeschger. Kilde: Geofag.com, CC BY 4.0, basert på temperaturdata fra Kindler mfl. (2014), hentet fra NOAA National Centers for Environmental Information (NOAA NCEI). Tidspunktene for de milde periodene er fra Rasmussen mfl. (2014), yngre dryas fra Cohen mfl. (2025, 2026) og Mangerud (2025b), og Heinrich-stadialene fra Martin mfl. (2023)."
       fit="contain"
       frameAspect="2000 / 1200"
     />
@@ -1489,7 +1489,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     <Callout title="Hva betyr «indisk hav-dipol»?">
       <p>
         Den indiske hav-dipolen er en vedvarende endring i forskjellen mellom havtemperaturen vest og
-        øst i det tropiske Indiahavet. Positiv fase har varmere vann i vest og kjøligere i øst (BOM,
+        øst i den tropiske delen av Det indiske hav. Positiv fase har varmere vann i vest og kjøligere i øst (BOM,
         u.å.).
       </p>
     </Callout>
@@ -1547,7 +1547,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     NaoFigurPolarvirvel: () => (
     <NaoPolarvirvelFigur
       heading="Figur 10.14 – Stabil og forstyrret polarvirvel"
-      caption="Stabil: en sterk polarvirvel holder den kalde lufta i Arktis, og polarjetstrømmen går lenger nord. Forstyrret: virvelen deles, kald luft går sørover, varm luft nordover, og jetstrømmen blir bølgete. Illustrasjon: geofag.com. Etter NOAA Climate.gov (2021)."
+      caption="Stabil: en sterk polarvirvel holder den kalde lufta i Arktis, og polarjetstrømmen går lenger nord. Forstyrret: virvelen deles, kald luft går sørover, varm luft nordover, og jetstrømmen blir bølgete. Illustrasjon: geofag.com. Etter Lindsey (2021)."
     />
   ),
     NaoFigurPositiv: () => (
@@ -1562,8 +1562,8 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     <NaoKartFigur
       initialFase="negativ"
       heading="Figur 10.16 – Negativ NAO"
-      title="Kart over Nord-Atlanteren med svake trykksystemer og en bølgete jetstrøm lenger sør"
-      caption="Svakt lavtrykk og svakt høytrykk. Jetstrømmen er bølgete og ligger lenger sør. Nord-Europa får ofte kaldere og tørrere vintre enn normalt, og Sør-Europa mildere og våtere. Illustrasjon: geofag.com. Kilde: NOAA (u.å.-a)."
+      title="Kart over Nord-Atlanteren med svake trykksystemer og en svakere jetstrøm i en mer rett vest–østlig bane lenger sør"
+      caption="Svakt lavtrykk og svakt høytrykk. Jetstrømmen er svakere og går lenger sør, i en mer rett vest–østlig bane. Nord-Europa får ofte kaldere og tørrere vintre enn normalt, og Sør-Europa mildere og våtere. Illustrasjon: geofag.com. Kilde: NOAA (u.å.-a)."
     />
   ),
 
@@ -1577,8 +1577,9 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
     AmocForklaring: () => (
     <Callout title="Hva betyr «den atlantiske omveltningen»?">
       <p>
-        Den atlantiske omveltningen, AMOC, er starten på det trege beltet. Kaldt og salt vann synker
-        i Nord-Atlanteren og går sørover i dypet. En runde tar omtrent tusen år (NOAA, u.å.-a).
+        AMOC er den atlantiske delen av den globale dype sirkulasjonen. Varmt vann går nordover nær
+        overflaten, og kaldt og salt vann synker i Nord-Atlanteren og går sørover i dypet. AMOC
+        drives mest av tetthetsforskjeller, men vinden bidrar også (Rahmstorf mfl., 2015).
       </p>
     </Callout>
   ),

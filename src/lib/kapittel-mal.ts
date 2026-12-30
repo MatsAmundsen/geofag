@@ -303,7 +303,7 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
   Nao: [
     "NAO er den nordatlantiske oscillasjonen: svingninger i trykkforskjellen mellom Islandslavtrykket og Asorhøytrykket.",
     "I positiv fase er trykkforskjellen stor. Jetstrømmen blir sterk og ligger lenger nord, og Nord-Europa får ofte mildere og våtere vintre enn normalt.",
-    "I negativ fase er trykkforskjellen liten. Jetstrømmen blir svakere og mer bølgete, og Nord-Europa får ofte kaldere og tørrere vintre enn normalt.",
+    "I negativ fase er trykkforskjellen liten. Jetstrømmen blir svakere og går lenger sør, i en mer rett vest–østlig bane, og Nord-Europa får ofte kaldere og tørrere vintre enn normalt.",
     "Polarvirvelen ligger i stratosfæren over Arktis. Den er ikke det samme som polarjetstrømmen i troposfæren.",
     "NAO er i stor grad naturlig og kaotisk, og vanskelig å varsle mer enn en uke eller to fram. Norsk vinter styres mer av NAO enn av ENSO.",
   ],
@@ -318,7 +318,7 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
     "ENSO er El Niño–sørlig oscillasjon, et naturlig samspill mellom hav og luft i det tropiske Stillehavet som skifter omtrent hvert andre til sjuende år.",
     "Walker-sirkulasjonen er kretsen langs ekvator med stigning i vest og synking i øst. Passaten skyver varmt overflatevann vestover.",
     "El Niño er den varme fasen: varmere sentrum og øst, svakere passat og ofte mindre regn over Indonesia. La Niña er den kalde fasen med motsatt mønster.",
-    "ONI er et tremåneders middel av temperaturavviket i Niño 3.4. CPC markerer varm eller kald periode når avviket ligger minst 0,5 grader over eller under normalen i fem overlappende sesonger.",
+    "ONI er et tremåneders middel av temperaturavviket i Niño 3.4. CPC markerer varm eller kald periode når avviket ligger minst 0,5 °C over normalen, eller på −0,5 °C eller lavere, i minst fem overlappende tremånedersperioder.",
     "Teleconnections er fjernvirkninger via endret sirkulasjon. De er sannsynlige, men ikke sikre. ENSO preger den globale middeltemperaturen mer enn norsk vinter, som styres mer av NAO.",
   ],
   Energi: [
@@ -487,7 +487,7 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
   Klima: [
     "Klimasystemet består av atmosfæren, hydrosfæren, kryosfæren, geosfæren og biosfæren og samspillet mellom dem.",
     "Klimaet endrer seg både av indre svingninger og av ytre pådriv.",
-    "ENSO, IOD og NAO er indre svingninger som flytter varme og nedbør. AMOC endrer seg langsommere.",
+    "ENSO, NAO, IOD og AMO er indre svingninger som flytter varme og nedbør. AMOC endrer seg langsommere.",
     "Det er entydig at menneskelig påvirkning har varmet opp atmosfæren, havet og landjorda.",
   ],
   Tilpasning: [
@@ -507,7 +507,7 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
     "Jorda var 1,09 °C varmere i 2011–2020 enn i 1850–1900, og menneskelig påvirkning er årsaken. CO₂ har steget fra ca. 280 til ca. 426 ppm, og havnivået steg ca. 0,20 m fra 1901 til 2018.",
   ],
   Amoc: [
-    "AMOC er den atlantiske omveltningssirkulasjonen. Varmt vann går nordover nær overflaten, avkjøles, synker og går sørover i dypet. Den frakter ca. 17 Sv og 1,2 PW varme, ca. 15 ganger så mye vann som alle verdens elver.",
+    "AMOC er den atlantiske omveltningssirkulasjonen. Varmt vann går nordover nær overflaten, avkjøles, synker og går sørover i dypet. Den frakter ca. 17 Sv og 1,2 PW varme, ca. 14 ganger så mye vann som alle verdens elver.",
     "Golfstrømmen er en vinddrevet randstrøm, med ca. 32 Sv i Floridastredet. Den ville ikke stoppe helt selv om AMOC gjorde det. Strømmen langs Norge er Den norske atlanterhavsstrømmen.",
     "Overflatevannet i Nord-Atlanteren synker først og fremst fordi det blir kraftig avkjølt om vinteren. Saltet fra subtropene gjør det tyngre, og salt-adveksjons-tilbakekoblingen holder AMOC i gang.",
     "Oppvarming og mer ferskvann fra Grønland, nedbør og elver gjør overflaten lettere og kan svekke AMOC. Stommels modell viser at AMOC kan ha to stabile tilstander, med vippepunkt og hysterese. Modellen sier ikke når et vippepunkt kan nås.",

@@ -33,6 +33,7 @@ function EnsoPage() {
       prev={{ to: "/tema/klima/oversikt", label: "Forrige: Klimasystemet (oversikt)" }}
       next={{ to: "/tema/klima/nao", label: "Neste: NAO" }}
       kilder={KILDER.enso}
+      kilderSorter={false}
       posterSlug="enso"
       post={post}
       bodyMode="poster"

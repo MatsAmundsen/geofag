@@ -759,7 +759,7 @@ describe("chapter posters from this pull request", () => {
     assert.equal(md.includes("Noen ganger ser havet ut som El Niño eller La Niña"), false);
     assert.equal(md.includes("Kompetansemål i Geofag 2"), true);
     assert.equal(md.includes("## Viktige begreper"), true);
-    assert.equal(md.includes("/tema/klima/enso"), true);
+    assert.equal(md.includes("/tema/klima/enso"), false);
   });
 });
 
@@ -787,7 +787,7 @@ describe("chapter posters from this pull request", () => {
     assert.equal(md.includes("Black Summer"), false);
     assert.equal(md.includes("Kompetansemål i Geofag 2"), true);
     assert.equal(md.includes("## Viktige begreper"), true);
-    assert.equal(md.includes("/tema/klima/iod"), true);
+    assert.equal(md.includes("/tema/klima/iod"), false);
   });
 });
 
@@ -808,7 +808,7 @@ describe("chapter posters from this pull request", () => {
     assert.equal(md.includes("ikke automatisk det samme utslaget i hver landsdel"), false);
     assert.equal(md.includes("Kompetansemål i Geofag 2"), true);
     assert.equal(md.includes("## Viktige begreper"), true);
-    assert.equal(md.includes("/tema/klima/nao"), true);
+    assert.equal(md.includes("/tema/klima/nao"), false);
   });
 });
 
@@ -844,13 +844,13 @@ describe("chapter posters from this pull request", () => {
     assert.equal(md.includes("Her kan du redigere"), false);
     assert.equal(md.includes("## Ferskvann kan bremse beltet"), false);
     assert.equal(md.includes("siden 2004"), true);
-    assert.equal(md.includes("ca. 15 ganger"), true);
+    assert.equal(md.includes("ca. 14 ganger"), true);
     assert.equal(md.includes("100 ganger"), false);
     assert.equal(md.includes("Utdanningsdirektoratet, 2020"), false);
     assert.equal(md.includes("32 Sv"), true);
     assert.equal(md.includes("Kompetansemål i Geofag 2"), true);
     assert.equal(md.includes("## Viktige begreper"), true);
-    assert.equal(md.includes("/tema/klima/amoc"), true);
+    assert.equal(md.includes("/tema/klima/amoc"), false);
   });
 });
 

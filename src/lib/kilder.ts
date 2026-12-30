@@ -3870,27 +3870,89 @@ export const KILDER = {
   ],
   klimaHub: [
     {
+      prefix: "Australian Bureau of Meteorology [BOM]. (u.å.). ",
+      italic: "Indian Ocean Dipole",
+      suffix: ". Hentet 10. oktober 2026 fra",
+      href: "https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/climate-factors/indian-ocean-dipole",
+    },
+    {
+      prefix: "Climate Data Guide. (u.å.). ",
+      italic: "Atlantic Multi-decadal Oscillation (AMO) and Atlantic Multidecadal Variability (AMV)",
+      suffix: ". National Center for Atmospheric Research. Hentet 26. desember 2026 fra",
+      href: "https://climatedataguide.ucar.edu/climate-data/atlantic-multi-decadal-oscillation-amo",
+    },
+    {
+      prefix: "Climate Prediction Center. (u.å.). ",
+      italic: "Oceanic Niño Index (ONI)",
+      suffix: ". National Oceanic and Atmospheric Administration. Hentet 26. desember 2026 fra",
+      href: "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/",
+    },
+    {
+      prefix: "Den nord-atlantiske oscillasjonen. (2025, 4. juli). I ",
+      italic: "Store norske leksikon",
+      suffix: ".",
+      href: "https://snl.no/Den_nord-atlantiske_oscillasjonen",
+    },
+    {
+      prefix:
+        "Huang, B., Thorne, P. W., Banzon, V. F., Boyer, T., Chepurin, G., Lawrimore, J. H., Menne, M. J., Smith, T. M., Vose, R. S. & Zhang, H.-M. (2017). Extended Reconstructed Sea Surface Temperature, version 5 (ERSSTv5): Upgrades, validations, and intercomparisons. ",
+      italic: "Journal of Climate, 30",
+      suffix: "(20), 8179–8205.",
+      href: "https://doi.org/10.1175/JCLI-D-16-0836.1",
+    },
+    {
       prefix: "Intergovernmental Panel on Climate Change [IPCC]. (2021). ",
       italic: "Climate change 2021: The physical science basis. Summary for policymakers",
       suffix: ".",
       href: "https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/",
     },
     {
+      prefix: "L'Heureux, M. (2014, 5. mai). ",
+      italic: "What is the El Niño–Southern Oscillation (ENSO) in a nutshell?",
+      suffix: " NOAA Climate.gov.",
+      href: "https://www.climate.gov/news-features/blogs/enso/what-el-nino-southern-oscillation-enso-nutshell",
+    },
+    {
+      prefix: "Medhaug, I. & Benestad, R. (2026, 16. desember). El Niño. I ",
+      italic: "Store norske leksikon",
+      suffix: ".",
+      href: "https://snl.no/El_Niño",
+    },
+    {
+      prefix: "Natural Earth. (u.å.). ",
+      italic: "Natural Earth",
+      suffix: ". Free vector and raster map data. Hentet 27. desember 2026 fra",
+      href: "https://www.naturalearthdata.com/",
+    },
+    {
+      prefix: "NOAA Climate.gov. (u.å.). ",
+      italic: "El Niño & La Niña (El Niño-Southern Oscillation)",
+      suffix: ". Hentet 26. desember 2026 fra",
+      href: "https://www.climate.gov/enso",
+    },
+    {
+      prefix:
+        "Saji, N. H., Goswami, B. N., Vinayachandran, P. N. & Yamagata, T. (1999). A dipole mode in the tropical Indian Ocean. ",
+      italic: "Nature, 401",
+      suffix: "(6751), 360–363.",
+      href: "https://doi.org/10.1038/43854",
+    },
+    {
       prefix: "Utdanningsdirektoratet [Udir]. (u.å.-a). ",
       italic: "Kjerneelementer",
-      suffix: ".",
+      suffix: ". Hentet 26. desember 2026 fra",
       href: "https://www.udir.no/lk20/gfg01-03/om-faget/kjerneelementer",
     },
     {
       prefix: "Utdanningsdirektoratet [Udir]. (u.å.-b). ",
       italic: "Kompetansemål etter geofag 2",
-      suffix: ".",
+      suffix: ". Hentet 26. desember 2026 fra",
       href: "https://www.udir.no/lk20/gfg01-03/kompetansemaal-og-vurdering/kv973",
     },
     {
       prefix: "World Meteorological Organization [WMO]. (u.å.). ",
       italic: "Climate",
-      suffix: ".",
+      suffix: ". Hentet 26. desember 2026 fra",
       href: "https://wmo.int/topics/climate",
     },
   ],
@@ -4104,46 +4166,90 @@ export const KILDER = {
   ],
   enso: [
     {
-      prefix: "National Oceanic and Atmospheric Administration [NOAA]. (u.å.-a). ",
-      italic: "El Niño & La Niña (El Niño-Southern Oscillation)",
-      suffix: ".",
-      href: "https://www.climate.gov/enso",
+      prefix:
+        "Adler, R. F., Huffman, G. J., Chang, A., Ferraro, R., Xie, P.-P., Janowiak, J., Rudolf, B., Schneider, U., Curtis, S., Bolvin, D., Gruber, A., Susskind, J., Arkin, P. & Nelkin, E. (2003). The version-2 Global Precipitation Climatology Project (GPCP) monthly precipitation analysis (1979–present). ",
+      italic: "Journal of Hydrometeorology, 4",
+      suffix: "(6), 1147–1167.",
+      href: "https://doi.org/10.1175/1525-7541(2003)004<1147:TVGPCP>2.0.CO;2",
     },
     {
-      prefix: "L'Heureux, M. (2014). ",
-      italic: "What is the El Niño–Southern Oscillation (ENSO) in a nutshell?",
-      suffix: " NOAA Climate.gov.",
-      href: "https://www.climate.gov/news-features/blogs/enso/what-el-nino-southern-oscillation-enso-nutshell",
-    },
-    {
-      prefix: "Di Liberto, T. (2014). ",
-      italic: "The Walker circulation: ENSO's atmospheric buddy",
-      suffix: ". NOAA Climate.gov.",
-      href: "https://www.climate.gov/news-features/blogs/enso/walker-circulation-ensos-atmospheric-buddy",
-    },
-    {
-      prefix: "Barnston, A. (2014). ",
+      prefix: "Barnston, A. (2014, 19. mai). ",
       italic: "How ENSO leads to a cascade of global impacts",
       suffix: ". NOAA Climate.gov.",
       href: "https://www.climate.gov/news-features/blogs/enso/how-enso-leads-cascade-global-impacts",
     },
     {
-      prefix: "National Oceanic and Atmospheric Administration [NOAA]. (u.å.-b). ",
-      italic: "El Niño and La Niña: Frequently asked questions",
+      prefix: "Bell, G. (2014, 30. mai). ",
+      italic: "Impacts of El Niño and La Niña on the hurricane season",
+      suffix: ". NOAA Climate.gov.",
+      href: "https://www.climate.gov/news-features/blogs/enso/impacts-el-nino-and-la-nina-hurricane-season",
+    },
+    {
+      prefix: "Benestad, R. (2026, 6. oktober). ENSO. I ",
+      italic: "Store norske leksikon",
       suffix: ".",
-      href: "https://www.climate.gov/news-features/understanding-climate/el-nino-and-la-nina-frequently-asked-questions",
+      href: "https://snl.no/ENSO",
+    },
+    {
+      prefix: "Camargo, S. J. & Sobel, A. H. (2005). Western North Pacific tropical cyclone intensity and ENSO. ",
+      italic: "Journal of Climate, 18",
+      suffix: "(15), 2996–3006.",
+      href: "https://doi.org/10.1175/JCLI3457.1",
     },
     {
       prefix: "Climate Prediction Center. (u.å.-a). ",
       italic: "Oceanic Niño Index (ONI)",
-      suffix: ". National Oceanic and Atmospheric Administration.",
+      suffix: ". National Oceanic and Atmospheric Administration. Hentet 26. desember 2026 fra",
       href: "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/",
     },
     {
       prefix: "Climate Prediction Center. (u.å.-b). ",
       italic: "Relative Oceanic Niño Index (RONI)",
-      suffix: ". National Oceanic and Atmospheric Administration.",
+      suffix: ". National Oceanic and Atmospheric Administration. Hentet 26. desember 2026 fra",
       href: "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/",
+    },
+    {
+      prefix: "Di Liberto, T. (2014, 1. august). ",
+      italic: "The Walker circulation: ENSO's atmospheric buddy",
+      suffix: ". NOAA Climate.gov.",
+      href: "https://www.climate.gov/news-features/blogs/enso/walker-circulation-ensos-atmospheric-buddy",
+    },
+    {
+      prefix:
+        "Huang, B., Thorne, P. W., Banzon, V. F., Boyer, T., Chepurin, G., Lawrimore, J. H., Menne, M. J., Smith, T. M., Vose, R. S. & Zhang, H.-M. (2017). Extended Reconstructed Sea Surface Temperature, version 5 (ERSSTv5): Upgrades, validations, and intercomparisons. ",
+      italic: "Journal of Climate, 30",
+      suffix: "(20), 8179–8205.",
+      href: "https://doi.org/10.1175/JCLI-D-16-0836.1",
+    },
+    {
+      prefix: "Johnson, N. (2020, 27. februar). ",
+      italic: "Meet ENSO's neighbor, the Indian Ocean Dipole",
+      suffix: ". NOAA Climate.gov.",
+      href: "https://www.climate.gov/news-features/blogs/enso/meet-enso%E2%80%99s-neighbor-indian-ocean-dipole",
+    },
+    {
+      prefix: "L'Heureux, M. (2014, 5. mai). ",
+      italic: "What is the El Niño–Southern Oscillation (ENSO) in a nutshell?",
+      suffix: " NOAA Climate.gov.",
+      href: "https://www.climate.gov/news-features/blogs/enso/what-el-nino-southern-oscillation-enso-nutshell",
+    },
+    {
+      prefix: "Medhaug, I. & Benestad, R. (2026, 16. desember). El Niño. I ",
+      italic: "Store norske leksikon",
+      suffix: ".",
+      href: "https://snl.no/El_Niño",
+    },
+    {
+      prefix: "National Oceanic and Atmospheric Administration [NOAA]. (u.å.-a). ",
+      italic: "El Niño & La Niña (El Niño-Southern Oscillation)",
+      suffix: ". Hentet 26. desember 2026 fra",
+      href: "https://www.climate.gov/enso",
+    },
+    {
+      prefix: "National Oceanic and Atmospheric Administration [NOAA]. (u.å.-b). ",
+      italic: "El Niño and La Niña: Frequently asked questions",
+      suffix: ". Hentet 26. desember 2026 fra",
+      href: "https://www.climate.gov/news-features/understanding-climate/el-nino-and-la-nina-frequently-asked-questions",
     },
     {
       prefix: "National Weather Service [NWS]. (2026, 13. januar). ",
@@ -4152,22 +4258,41 @@ export const KILDER = {
       href: "https://www.weather.gov/media/notification/pdf_2026/pns26-05_Relative_ONI.pdf",
     },
     {
-      prefix: "Utdanningsdirektoratet [Udir]. (u.å.-a). ",
-      italic: "Kjerneelementer – Geofag (GFG01-03)",
+      prefix: "Natural Earth. (u.å.). ",
+      italic: "Natural Earth",
+      suffix: ". Free vector and raster map data. Hentet 27. desember 2026 fra",
+      href: "https://www.naturalearthdata.com/",
+    },
+    {
+      prefix: "Schyberg, H. (2026, 19. november). Rossbybølger. I ",
+      italic: "Store norske leksikon",
       suffix: ".",
+      href: "https://snl.no/rossbybølger",
+    },
+    {
+      prefix: "Utdanningsdirektoratet [Udir]. (u.å.-a). ",
+      italic: "Kjerneelementer",
+      suffix: ". Hentet 26. desember 2026 fra",
       href: "https://www.udir.no/lk20/gfg01-03/om-faget/kjerneelementer",
     },
     {
       prefix: "Utdanningsdirektoratet [Udir]. (u.å.-b). ",
-      italic: "Kompetansemål etter geofag 2 (GFG01-03)",
-      suffix: ".",
+      italic: "Kompetansemål etter geofag 2",
+      suffix: ". Hentet 26. desember 2026 fra",
       href: "https://www.udir.no/lk20/gfg01-03/kompetansemaal-og-vurdering/kv973",
+    },
+    {
+      prefix:
+        "Vose, R. S., Arndt, D., Banzon, V. F., Easterling, D. R., Gleason, B., Huang, B., Kearns, E., Lawrimore, J. H., Menne, M. J., Peterson, T. C., Reynolds, R. W., Smith, T. M., Williams, C. N., Jr. & Wuertz, D. B. (2012). NOAA's merged land–ocean surface temperature analysis. ",
+      italic: "Bulletin of the American Meteorological Society, 93",
+      suffix: "(11), 1677–1685.",
+      href: "https://doi.org/10.1175/BAMS-D-11-00241.1",
     },
   ],
   iod: [
     {
       prefix:
-        "Ashok, K., Guan, Z., & Yamagata, T. (2001). Impact of the Indian Ocean dipole on the relationship between the Indian monsoon rainfall and ENSO. ",
+        "Ashok, K., Guan, Z. & Yamagata, T. (2001). Impact of the Indian Ocean dipole on the relationship between the Indian monsoon rainfall and ENSO. ",
       italic: "Geophysical Research Letters, 28",
       suffix: "(23), 4499–4502.",
       href: "https://doi.org/10.1029/2001GL013294",
@@ -4175,31 +4300,37 @@ export const KILDER = {
     {
       prefix: "Australian Bureau of Meteorology [BOM]. (u.å.). ",
       italic: "Indian Ocean Dipole",
-      suffix: ". Lest 10. oktober 2026.",
+      suffix: ". Hentet 10. oktober 2026 fra",
       href: "https://www.bom.gov.au/resources/learn-and-explore/climate-knowledge-centre/climate-factors/indian-ocean-dipole",
     },
     {
       prefix: "Australian Bureau of Meteorology [BOM]. (2019, 17. september). ",
       italic: "Climate Driver Update",
-      suffix: ". Lest 26. oktober 2026.",
+      suffix: ".",
       href: "https://www.bom.gov.au/climate/enso/wrap-up/archive/20190917.archive.shtml",
     },
     {
       prefix: "Australian Bureau of Meteorology [BOM]. (2020, 9. januar). ",
       italic: "Annual climate statement 2019",
-      suffix: ". Lest 26. oktober 2026.",
+      suffix: ".",
       href: "https://www.bom.gov.au/climate/current/annual/aus/2019/",
     },
     {
       prefix:
-        "Cai, W., van Rensch, P., Cowan, T., & Hendon, H. H. (2011). Teleconnection pathways of ENSO and the IOD and the mechanisms for impacts on Australian rainfall. ",
+        "Cai, W., van Rensch, P., Cowan, T. & Hendon, H. H. (2011). Teleconnection pathways of ENSO and the IOD and the mechanisms for impacts on Australian rainfall. ",
       italic: "Journal of Climate, 24",
       suffix: "(15), 3910–3923.",
       href: "https://doi.org/10.1175/2011JCLI4129.1",
     },
     {
+      prefix: "Johnson, N. (2020, 27. februar). ",
+      italic: "Meet ENSO's neighbor, the Indian Ocean Dipole",
+      suffix: ". NOAA Climate.gov.",
+      href: "https://www.climate.gov/news-features/blogs/enso/meet-enso%E2%80%99s-neighbor-indian-ocean-dipole",
+    },
+    {
       prefix:
-        "Nakamura, H., Sampe, T., Tanimoto, Y., & Shimpo, A. (2004). Observed associations among storm tracks, jet streams and midlatitude oceanic fronts. I C. Wang, S.-P. Xie & J. A. Carton (Red.), ",
+        "Nakamura, H., Sampe, T., Tanimoto, Y. & Shimpo, A. (2004). Observed associations among storm tracks, jet streams and midlatitude oceanic fronts. I C. Wang, S.-P. Xie & J. A. Carton (Red.), ",
       italic: "Earth's climate: The ocean–atmosphere interaction",
       suffix: " (Geophysical Monograph 147, s. 329–345). American Geophysical Union.",
       href: "https://doi.org/10.1029/147GM18",
@@ -4207,32 +4338,32 @@ export const KILDER = {
     {
       prefix: "National Oceanic and Atmospheric Administration [NOAA]. (u.å.). ",
       italic: "The jet stream",
-      suffix: ".",
+      suffix: ". Hentet 26. desember 2026 fra",
       href: "https://www.noaa.gov/jetstream/global/jet-stream",
     },
     {
       prefix: "NOAA NCEI. (u.å.). ",
       italic: "Optimum Interpolation Sea Surface Temperature (OISST) v2.1",
-      suffix: ".",
+      suffix: ". Hentet 26. desember 2026 fra",
       href: "https://www.ncei.noaa.gov/products/optimum-interpolation-sst",
     },
     {
       prefix:
-        "Saji, N. H., Goswami, B. N., Vinayachandran, P. N., & Yamagata, T. (1999). A dipole mode in the tropical Indian Ocean. ",
+        "Saji, N. H., Goswami, B. N., Vinayachandran, P. N. & Yamagata, T. (1999). A dipole mode in the tropical Indian Ocean. ",
       italic: "Nature, 401",
       suffix: "(6751), 360–363.",
       href: "https://doi.org/10.1038/43854",
     },
     {
       prefix: "Utdanningsdirektoratet [Udir]. (u.å.-a). ",
-      italic: "Kjerneelementer – Geofag (GFG01-03)",
-      suffix: ".",
+      italic: "Kjerneelementer",
+      suffix: ". Hentet 26. desember 2026 fra",
       href: "https://www.udir.no/lk20/gfg01-03/om-faget/kjerneelementer",
     },
     {
       prefix: "Utdanningsdirektoratet [Udir]. (u.å.-b). ",
-      italic: "Kompetansemål etter geofag 2 (GFG01-03)",
-      suffix: ".",
+      italic: "Kompetansemål etter geofag 2",
+      suffix: ". Hentet 26. desember 2026 fra",
       href: "https://www.udir.no/lk20/gfg01-03/kompetansemaal-og-vurdering/kv973",
     },
     {
@@ -4242,8 +4373,8 @@ export const KILDER = {
       href: "https://wmo.int/resources/publication-series/state-of-global-climate/state-of-global-climate-2019",
     },
     {
-      prefix: "World Meteorological Organization [WMO]. (2022). ",
-      italic: "East Africa seasonal outlook: short rains season",
+      prefix: "World Meteorological Organization [WMO]. (2022, 3. juni). ",
+      italic: "East Africa seasonal outlook: Short rains season",
       suffix: ".",
       href: "https://wmo.int/media/news/east-africa-seasonal-outlook-short-rains-season",
     },
@@ -4256,65 +4387,136 @@ export const KILDER = {
       href: "https://doi.org/10.1029/2006RG000199",
     },
     {
-      prefix:
-        "Doblas-Reyes, F. J., Sörensson, A. A., Almazroui, M., m.fl. (2021). Linking global to regional climate change. I ",
-      italic:
-        "Climate Change 2021: The Physical Science Basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change",
-      suffix: " (s. 1363–1512). Cambridge University Press. Siteres som (IPCC, 2021), Cross-Chapter Box 10.1.",
-      href: "https://doi.org/10.1017/9781009157896.012",
+      prefix: "Climate Data Guide. (u.å.). ",
+      italic: "Atlantic Multi-decadal Oscillation (AMO) and Atlantic Multidecadal Variability (AMV)",
+      suffix: ". National Center for Atmospheric Research. Hentet 26. desember 2026 fra",
+      href: "https://climatedataguide.ucar.edu/climate-data/atlantic-multi-decadal-oscillation-amo",
     },
     {
-      prefix: "Lindsey, R. (2021, 5. mars). ",
-      italic: "Understanding the Arctic polar vortex",
-      suffix: ". NOAA Climate.gov. Siteres som (NOAA Climate.gov, 2021).",
-      href: "https://www.climate.gov/news-features/understanding-climate/understanding-arctic-polar-vortex",
+      prefix: "Climate Prediction Center. (u.å.). ",
+      italic: "Teleconnections: North Atlantic Oscillation",
+      suffix: ". National Oceanic and Atmospheric Administration. Hentet 26. desember 2026 fra",
+      href: "https://www.cpc.ncep.noaa.gov/products/precip/CWlink/pna/nao.shtml",
     },
     {
-      prefix: "National Oceanic and Atmospheric Administration [NOAA]. (u.å.-a). ",
-      italic: "Climate variability: North Atlantic Oscillation",
-      suffix: ". NOAA Climate.gov.",
-      href: "https://www.climate.gov/news-features/understanding-climate/climate-variability-north-atlantic-oscillation",
-    },
-    {
-      prefix: "National Oceanic and Atmospheric Administration [NOAA]. (u.å.-b). ",
-      italic: "Longwaves and shortwaves",
-      suffix: ".",
-      href: "https://www.noaa.gov/jetstream/upper-air-charts/longwaves-and-shortwaves",
-    },
-    {
-      prefix: "National Oceanic and Atmospheric Administration [NOAA]. (u.å.-c). ",
-      italic: "The jet stream",
-      suffix: ".",
-      href: "https://www.noaa.gov/jetstream/global/jet-stream",
-    },
-    {
-      prefix: "National Oceanic and Atmospheric Administration [NOAA]. (u.å.-d). ",
-      italic: "Global atmospheric circulations",
-      suffix: ".",
-      href: "https://www.noaa.gov/jetstream/global/global-atmospheric-circulations",
-    },
-    {
-      prefix: "NOAA Ocean Service. (u.å.). ",
-      italic: "What is a Rossby wave?",
-      suffix: ".",
-      href: "https://oceanservice.noaa.gov/facts/rossby-wave.html",
-    },
-    {
-      prefix: "Store norske leksikon. (u.å.). ",
-      italic: "Den nord-atlantiske oscillasjonen",
+      prefix: "Den nord-atlantiske oscillasjonen. (2025, 4. juli). I ",
+      italic: "Store norske leksikon",
       suffix: ".",
       href: "https://snl.no/Den_nord-atlantiske_oscillasjonen",
     },
     {
-      prefix: "Utdanningsdirektoratet [Udir]. (u.å.-a). ",
-      italic: "Kjerneelementer – Geofag (GFG01-03)",
+      prefix:
+        "Doblas-Reyes, F. J., Sörensson, A. A., Almazroui, M., Dosio, A., Gutowski, W. J., Haarsma, R., Hamdi, R., Hewitson, B., Kwon, W.-T., Lamptey, B. L., Maraun, D., Stephenson, T. S., Takayabu, I., Terray, L., Turner, A. & Zuo, Z. (2021). Linking global to regional climate change. I V. Masson-Delmotte, P. Zhai, A. Pirani, S. L. Connors, C. Péan, S. Berger, N. Caud, Y. Chen, L. Goldfarb, M. I. Gomis, M. Huang, K. Leitzell, E. Lonnoy, J. B. R. Matthews, T. K. Maycock, T. Waterfield, O. Yelekçi, R. Yu & B. Zhou (Red.), ",
+      italic:
+        "Climate change 2021: The physical science basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change",
+      suffix: " (s. 1363–1512). Cambridge University Press.",
+      href: "https://doi.org/10.1017/9781009157896.012",
+    },
+    {
+      prefix: "Hadleycellen. (2018, 22. november). I ",
+      italic: "Store norske leksikon",
       suffix: ".",
+      href: "https://snl.no/Hadleycellen",
+    },
+    {
+      prefix:
+        "Huang, B., Thorne, P. W., Banzon, V. F., Boyer, T., Chepurin, G., Lawrimore, J. H., Menne, M. J., Smith, T. M., Vose, R. S. & Zhang, H.-M. (2017). Extended Reconstructed Sea Surface Temperature, version 5 (ERSSTv5): Upgrades, validations, and intercomparisons. ",
+      italic: "Journal of Climate, 30",
+      suffix: "(20), 8179–8205.",
+      href: "https://doi.org/10.1175/JCLI-D-16-0836.1",
+    },
+    {
+      prefix: "Iden, K., Isaksen, K., Kristiansen, S., Mamen, J. & Szewczyk-Bartnicka, H. (2011). ",
+      italic: "Været i Norge. Klimatologisk oversikt. Året 2010",
+      suffix: " (MET-info 13/2010). Meteorologisk institutt.",
+      href: "https://www.met.no/publikasjoner/met-info/met-info-2010/_/attachment/download/a902b7ff-e2e1-4ab1-b2f9-236ec1eb0255:3f49f82e88e4e7f6b461af43959b9a1243c62d31/MET-info-13-2010.pdf",
+    },
+    {
+      prefix:
+        "Kalnay, E., Kanamitsu, M., Kistler, R., Collins, W., Deaven, D., Gandin, L., Iredell, M., Saha, S., White, G., Woollen, J., Zhu, Y., Chelliah, M., Ebisuzaki, W., Higgins, W., Janowiak, J., Mo, K. C., Ropelewski, C., Wang, J., Leetmaa, A. & Joseph, D. (1996). The NCEP/NCAR 40-year reanalysis project. ",
+      italic: "Bulletin of the American Meteorological Society, 77",
+      suffix: "(3), 437–471.",
+      href: "https://doi.org/10.1175/1520-0477(1996)077<0437:TNYRP>2.0.CO;2",
+    },
+    {
+      prefix: "Lindsey, R. (2021, 5. mars). ",
+      italic: "Understanding the Arctic polar vortex",
+      suffix: ". NOAA Climate.gov.",
+      href: "https://www.climate.gov/news-features/understanding-climate/understanding-arctic-polar-vortex",
+    },
+    {
+      prefix:
+        "Matthews, J. B. R., Möller, V., van Diemen, R., Fuglestvedt, J. S., Masson-Delmotte, V., Méndez, C., Semenov, S. & Reisinger, A. (Red.). (2021). Annex VII: Glossary. I V. Masson-Delmotte, P. Zhai, A. Pirani, S. L. Connors, C. Péan, S. Berger, N. Caud, Y. Chen, L. Goldfarb, M. I. Gomis, M. Huang, K. Leitzell, E. Lonnoy, J. B. R. Matthews, T. K. Maycock, T. Waterfield, O. Yelekçi, R. Yu & B. Zhou (Red.), ",
+      italic:
+        "Climate change 2021: The physical science basis. Contribution of Working Group I to the Sixth Assessment Report of the Intergovernmental Panel on Climate Change",
+      suffix: " (s. 2215–2256). Cambridge University Press.",
+      href: "https://doi.org/10.1017/9781009157896.022",
+    },
+    {
+      prefix:
+        "Miles, M. W., Divine, D. V., Furevik, T., Jansen, E., Moros, M. & Ogilvie, A. E. J. (2014). A signal of persistent Atlantic multidecadal variability in Arctic sea ice. ",
+      italic: "Geophysical Research Letters, 41",
+      suffix: "(2), 463–469.",
+      href: "https://doi.org/10.1002/2013GL058084",
+    },
+    {
+      prefix: "National Oceanic and Atmospheric Administration [NOAA]. (u.å.-a). ",
+      italic: "Climate variability: North Atlantic Oscillation",
+      suffix: ". NOAA Climate.gov. Hentet 26. desember 2026 fra",
+      href: "https://www.climate.gov/news-features/understanding-climate/climate-variability-north-atlantic-oscillation",
+    },
+    {
+      prefix: "National Oceanic and Atmospheric Administration [NOAA]. (u.å.-b). ",
+      italic: "Global atmospheric circulations",
+      suffix: ". Hentet 26. desember 2026 fra",
+      href: "https://www.noaa.gov/jetstream/global/global-atmospheric-circulations",
+    },
+    {
+      prefix: "National Oceanic and Atmospheric Administration [NOAA]. (u.å.-c). ",
+      italic: "The jet stream",
+      suffix: ". Hentet 26. desember 2026 fra",
+      href: "https://www.noaa.gov/jetstream/global/jet-stream",
+    },
+    {
+      prefix: "National Oceanic and Atmospheric Administration [NOAA]. (u.å.-d). ",
+      italic: "Longwaves and shortwaves",
+      suffix: ". Hentet 26. desember 2026 fra",
+      href: "https://www.noaa.gov/jetstream/upper-air-charts/longwaves-and-shortwaves",
+    },
+    {
+      prefix: "Natural Earth. (u.å.). ",
+      italic: "Natural Earth",
+      suffix: ". Free vector and raster map data. Hentet 27. desember 2026 fra",
+      href: "https://www.naturalearthdata.com/",
+    },
+    {
+      prefix: "NOAA Ocean Service. (u.å.). ",
+      italic: "What is a Rossby wave?",
+      suffix: " Hentet 26. desember 2026 fra",
+      href: "https://oceanservice.noaa.gov/facts/rossby-wave.html",
+    },
+    {
+      prefix: "Osborn, T. J. (2011). Winter 2009/2010 temperatures and a record-breaking North Atlantic Oscillation index. ",
+      italic: "Weather, 66",
+      suffix: "(1), 19–21.",
+      href: "https://doi.org/10.1002/wea.660",
+    },
+    {
+      prefix: "Sivle, A. D. (2026, 16. juni). Brå stratosfærisk oppvarming. I ",
+      italic: "Store norske leksikon",
+      suffix: ".",
+      href: "https://snl.no/brå_stratosfærisk_oppvarming",
+    },
+    {
+      prefix: "Utdanningsdirektoratet [Udir]. (u.å.-a). ",
+      italic: "Kjerneelementer",
+      suffix: ". Hentet 26. desember 2026 fra",
       href: "https://www.udir.no/lk20/gfg01-03/om-faget/kjerneelementer",
     },
     {
       prefix: "Utdanningsdirektoratet [Udir]. (u.å.-b). ",
-      italic: "Kompetansemål etter geofag 2 (GFG01-03)",
-      suffix: ".",
+      italic: "Kompetansemål etter geofag 2",
+      suffix: ". Hentet 26. desember 2026 fra",
       href: "https://www.udir.no/lk20/gfg01-03/kompetansemaal-og-vurdering/kv973",
     },
   ],
@@ -4338,34 +4540,65 @@ export const KILDER = {
       href: "https://doi.org/10.5670/oceanog.1991.07",
     },
     {
-      prefix: "Caesar, L., Rahmstorf, S., Robinson, A., Feulner, G., & Saba, V. (2018). Observed fingerprint of a weakening Atlantic Ocean overturning circulation. ",
+      prefix:
+        "Caesar, L., Rahmstorf, S., Robinson, A., Feulner, G. & Saba, V. (2018). Observed fingerprint of a weakening Atlantic Ocean overturning circulation. ",
       italic: "Nature, 556",
       suffix: "(7700), 191–196.",
       href: "https://doi.org/10.1038/s41586-018-0006-5",
     },
     {
-      prefix: "Cohen, K. M., Finney, S. C., Gibbard, P. L., & Fan, J.-X. (2026). ",
+      prefix:
+        "Cohen, K. M., Harper, D. A. T., Gibbard, P. L. & Car, N. (2025). The ICS international chronostratigraphic chart this decade. ",
+      italic: "Episodes, 48",
+      suffix: "(1), 105–115.",
+      href: "https://doi.org/10.18814/epiiugs/2025/025001",
+    },
+    {
+      prefix: "Cohen, K. M., Finney, S. C., Gibbard, P. L. & Fan, J.-X. (2026). ",
       italic: "The ICS International Chronostratigraphic Chart (v2026/06)",
       suffix: ". International Commission on Stratigraphy.",
       href: "https://stratigraphy.org/ICSchart/ChronostratChart2026-06.pdf",
     },
     {
-      prefix: "Dai, A., & Trenberth, K. E. (2002). Estimates of freshwater discharge from continents: Latitudinal and seasonal variations. ",
+      prefix:
+        "Dai, A. & Trenberth, K. E. (2002). Estimates of freshwater discharge from continents: Latitudinal and seasonal variations. ",
       italic: "Journal of Hydrometeorology, 3",
       suffix: "(6), 660–687.",
       href: "https://doi.org/10.1175/1525-7541(2002)003<0660:EOFDFC>2.0.CO;2",
     },
     {
-      prefix: "Ditlevsen, P., & Ditlevsen, S. (2023). Warning of a forthcoming collapse of the Atlantic meridional overturning circulation. ",
+      prefix:
+        "Ditlevsen, P. & Ditlevsen, S. (2023). Warning of a forthcoming collapse of the Atlantic meridional overturning circulation. ",
       italic: "Nature Communications, 14",
       suffix: "(1), 4254.",
       href: "https://doi.org/10.1038/s41467-023-39810-w",
     },
     {
-      prefix: "Intergovernmental Panel on Climate Change [IPCC]. (2019). Summary for policymakers. I ",
-      italic: "The ocean and cryosphere in a changing climate",
-      suffix: " (s. 3–36). Cambridge University Press.",
-      href: "https://doi.org/10.1017/9781009157964.001",
+      prefix:
+        "Fontela, M., Pérez, F. F., Mercier, H. & Lherminier, P. (2020). North Atlantic western boundary currents are intense dissolved organic carbon streams. ",
+      italic: "Frontiers in Marine Science, 7",
+      suffix: ", Artikkel 593757.",
+      href: "https://doi.org/10.3389/fmars.2020.593757",
+    },
+    {
+      prefix:
+        "Fu, Y., Lozier, M. S., Carrilho Biló, T., Bower, A., Cunningham, S., Cyr, F., de Jong, M. F., deYoung, B., Drysdale, L., Fraser, N., Fried, N., Furey, H., Han, G., Handmann, P., Holliday, N. P., Holte, J., Inall, M. E., Johns, W. E., Jones, S., . . . Straneo, F. (2023). ",
+      italic:
+        "Meridional overturning circulation observed by the Overturning in the Subpolar North Atlantic Program (OSNAP) array from August 2014 to June 2020",
+      suffix: " [Datasett]. Georgia Institute of Technology.",
+      href: "https://doi.org/10.35090/gatech/70342",
+    },
+    {
+      prefix: "GISTEMP Team. (2026). ",
+      italic: "GISS Surface Temperature Analysis (GISTEMP), version 4",
+      suffix: ". NASA Goddard Institute for Space Studies. Hentet 26. desember 2026 fra",
+      href: "https://data.giss.nasa.gov/gistemp/",
+    },
+    {
+      prefix: "Havforskningsinstituttet. (2026, 10. februar). ",
+      italic: "Klimaet i Norskehavet",
+      suffix: ".",
+      href: "https://www.hi.no/hi/temasider/hav-og-kyst/klimaet-i-havet/klimastatus/norskehavet",
     },
     {
       prefix: "Intergovernmental Panel on Climate Change [IPCC]. (2021). ",
@@ -4374,25 +4607,22 @@ export const KILDER = {
       href: "https://doi.org/10.1017/9781009157896",
     },
     {
-      prefix: "Johns, W. E., Elipot, S., Smeed, D. A., Moat, B., King, B., Volkov, D. L., & Smith, R. H. (2023). Towards two decades of Atlantic Ocean mass and heat transports at 26.5° N. ",
+      prefix:
+        "Johns, W. E., Elipot, S., Smeed, D. A., Moat, B., King, B., Volkov, D. L. & Smith, R. H. (2023). Towards two decades of Atlantic Ocean mass and heat transports at 26.5° N. ",
       italic: "Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences, 381",
       suffix: "(2262), 20220188.",
       href: "https://doi.org/10.1098/rsta.2022.0188",
     },
     {
-      prefix: "Kindler, P., Guillevic, M., Baumgartner, M., Schwander, J., Landais, A., & Leuenberger, M. (2014). Temperature reconstruction from 10 to 120 kyr b2k from the NGRIP ice core. ",
+      prefix:
+        "Kindler, P., Guillevic, M., Baumgartner, M., Schwander, J., Landais, A. & Leuenberger, M. (2014). Temperature reconstruction from 10 to 120 kyr b2k from the NGRIP ice core. ",
       italic: "Climate of the Past, 10",
       suffix: "(2), 887–902.",
       href: "https://doi.org/10.5194/cp-10-887-2014",
     },
     {
-      prefix: "Lilly, J. M., Rhines, P. B., Visbeck, M., Davis, R., Lazier, J. R. N., Schott, F., & Farmer, D. (1999). Observing deep convection in the Labrador Sea during winter 1994/95. ",
-      italic: "Journal of Physical Oceanography, 29",
-      suffix: "(8), 2065–2098.",
-      href: "https://doi.org/10.1175/1520-0485(1999)029<2065:ODCITL>2.0.CO;2",
-    },
-    {
-      prefix: "Lozier, M. S., Li, F., Bacon, S., Bahr, F., Bower, A. S., Cunningham, S. A., de Jong, M. F., de Steur, L., deYoung, B., Fischer, J., Gary, S. F., Greenan, B. J. W., Holliday, N. P., Houk, A., Houpert, L., Inall, M. E., Johns, W. E., Johnson, H. L., Johnson, C., … Zhao, J. (2019). A sea change in our view of overturning in the subpolar North Atlantic. ",
+      prefix:
+        "Lozier, M. S., Li, F., Bacon, S., Bahr, F., Bower, A. S., Cunningham, S. A., de Jong, M. F., de Steur, L., deYoung, B., Fischer, J., Gary, S. F., Greenan, B. J. W., Holliday, N. P., Houk, A., Houpert, L., Inall, M. E., Johns, W. E., Johnson, H. L., Johnson, C., . . . Zhao, J. (2019). A sea change in our view of overturning in the subpolar North Atlantic. ",
       italic: "Science, 363",
       suffix: "(6426), 516–521.",
       href: "https://doi.org/10.1126/science.aau6592",
@@ -4410,22 +4640,65 @@ export const KILDER = {
       href: "https://snl.no/yngre_dryas",
     },
     {
-      prefix: "Marshall, J., & Schott, F. (1999). Open-ocean convection: Observations, theory, and models. ",
-      italic: "Reviews of Geophysics, 37",
-      suffix: "(1), 1–64.",
-      href: "https://doi.org/10.1029/98RG02739",
+      prefix:
+        "Martin, K. C., Buizert, C., Edwards, J. S., Kalk, M. L., Riddell-Young, B., Brook, E. J., Beaudette, R., Severinghaus, J. P. & Sowers, T. A. (2023). Bipolar impact and phasing of Heinrich-type climate variability. ",
+      italic: "Nature, 617",
+      suffix: "(7959), 100–104.",
+      href: "https://doi.org/10.1038/s41586-023-05875-2",
+    },
+    {
+      prefix:
+        "McCarthy, G., Frajka-Williams, E., Johns, W. E., Baringer, M. O., Meinen, C. S., Bryden, H. L., Rayner, D., Duchez, A., Roberts, C. & Cunningham, S. A. (2012). Observed interannual variability of the Atlantic meridional overturning circulation at 26.5°N. ",
+      italic: "Geophysical Research Letters, 39",
+      suffix: "(19), L19609.",
+      href: "https://doi.org/10.1029/2012GL052933",
+    },
+    {
+      prefix:
+        "Moat, B. I., Smeed, D., Rayner, D., Johns, W. E., Smith, R. H., Volkov, D. L., Elipot, S., Petit, T., Kajtar, J. B., Baringer, M. O. & Collins, J. (2026). ",
+      italic:
+        "Atlantic meridional overturning circulation observed by the RAPID-MOCHA-WBTS (RAPID-Meridional Overturning Circulation and Heatflux Array-Western Boundary Time Series) array at 26N from 2004 to 2024 (v2024.1a)",
+      suffix: " [Datasett]. NERC EDS British Oceanographic Data Centre NOC.",
+      href: "https://doi.org/10.5285/48d0bf43-0598-ceb2-e063-7086abc062f1",
+    },
+    {
+      prefix: "Mork, K. A. (u.å.). ",
+      italic: "Transport av atlanterhavsvann inn i Norskehavet",
+      suffix: " [Havindikator]. Miljøstatus, Miljødirektoratet. Hentet 26. desember 2026 fra",
+      href: "https://miljostatus.miljodirektoratet.no/miljomal/havindikatorer/norskehavet/havklima/transport-av-atlanterhavsvann-inn-i-norskehavet/",
+    },
+    {
+      prefix: "Natural Earth. (u.å.). ",
+      italic: "Natural Earth",
+      suffix: ". Free vector and raster map data. Hentet 27. desember 2026 fra",
+      href: "https://www.naturalearthdata.com/",
     },
     {
       prefix: "NOAA Atlantic Oceanographic and Meteorological Laboratory [NOAA AOML]. (u.å.). ",
       italic: "Florida Current transport",
-      suffix: ".",
+      suffix: ". Hentet 26. desember 2026 fra",
       href: "https://www.aoml.noaa.gov/phod/floridacurrent/",
     },
     {
-      prefix: "Rahmstorf, S., Box, J. E., Feulner, G., Mann, M. E., Robinson, A., Rutherford, S., & Schaffernicht, E. J. (2015). Exceptional twentieth-century slowdown in Atlantic Ocean overturning circulation. ",
+      prefix:
+        "Rahmstorf, S., Box, J. E., Feulner, G., Mann, M. E., Robinson, A., Rutherford, S. & Schaffernicht, E. J. (2015). Exceptional twentieth-century slowdown in Atlantic Ocean overturning circulation. ",
       italic: "Nature Climate Change, 5",
       suffix: "(5), 475–480.",
       href: "https://doi.org/10.1038/nclimate2554",
+    },
+    {
+      prefix:
+        "Rasmussen, S. O., Bigler, M., Blockley, S. P., Blunier, T., Buchardt, S. L., Clausen, H. B., Cvijanovic, I., Dahl-Jensen, D., Johnsen, S. J., Fischer, H., Gkinis, V., Guillevic, M., Hoek, W. Z., Lowe, J. J., Pedro, J. B., Popp, T., Seierstad, I. K., Steffensen, J. P., Svensson, A. M., . . . Winstrup, M. (2014). A stratigraphic framework for abrupt climatic changes during the Last Glacial period based on three synchronized Greenland ice-core records: Refining and extending the INTIMATE event stratigraphy. ",
+      italic: "Quaternary Science Reviews, 106",
+      suffix: ", 14–28.",
+      href: "https://doi.org/10.1016/j.quascirev.2014.09.007",
+    },
+    {
+      prefix:
+        "Roberts, C. D., Waters, J., Peterson, K. A., Palmer, M. D., McCarthy, G. D., Frajka-Williams, E., Haines, K., Lea, D. J., Martin, M. J., Storkey, D., Blockley, E. W. & Zuo, H. (2013). Atmosphere drives recent interannual variability of the Atlantic meridional overturning circulation at 26.5°N. ",
+      italic: "Geophysical Research Letters, 40",
+      suffix: "(19), 5164–5170.",
+      href: "https://doi.org/10.1002/grl.50930",
     },
     {
       prefix: "Stommel, H. (1961). Thermohaline convection with two stable regimes of flow. ",
@@ -4434,13 +4707,13 @@ export const KILDER = {
       href: "https://doi.org/10.1111/j.2153-3490.1961.tb00079.x",
     },
     {
-      prefix: "Sælen, O. H., Barthel, K., & Spjeldnæs, N. (2025, 13. august). Norskehavet. I ",
+      prefix: "Sælen, O. H., Barthel, K. & Spjeldnæs, N. (2025, 13. august). Norskehavet. I ",
       italic: "Store norske leksikon",
       suffix: ".",
       href: "https://snl.no/Norskehavet",
     },
     {
-      prefix: "Talley, L. D., Pickard, G. L., Emery, W. J., & Swift, J. H. (2011). ",
+      prefix: "Talley, L. D., Pickard, G. L., Emery, W. J. & Swift, J. H. (2011). ",
       italic: "Descriptive physical oceanography: An introduction",
       suffix: " (6. utg.). Academic Press.",
       href: "https://doi.org/10.1016/C2009-0-24322-4",
@@ -4448,37 +4721,40 @@ export const KILDER = {
     {
       prefix: "Utdanningsdirektoratet [Udir]. (u.å.-a). ",
       italic: "Kjerneelementer",
-      suffix: ".",
+      suffix: ". Hentet 26. desember 2026 fra",
       href: "https://www.udir.no/lk20/gfg01-03/om-faget/kjerneelementer",
     },
     {
       prefix: "Utdanningsdirektoratet [Udir]. (u.å.-b). ",
       italic: "Kompetansemål etter geofag 2",
-      suffix: ".",
+      suffix: ". Hentet 26. desember 2026 fra",
       href: "https://www.udir.no/lk20/gfg01-03/kompetansemaal-og-vurdering/kv973",
     },
     {
-      prefix: "van Westen, R. M., Kliphuis, M., & Dijkstra, H. A. (2024). Physics-based early warning signal shows that AMOC is on tipping course. ",
+      prefix:
+        "van Westen, R. M., Kliphuis, M. & Dijkstra, H. A. (2024). Physics-based early warning signal shows that AMOC is on tipping course. ",
       italic: "Science Advances, 10",
       suffix: "(6), eadk1189.",
       href: "https://doi.org/10.1126/sciadv.adk1189",
     },
     {
-      prefix: "Volkov, D. L., Smith, R. H., Garcia, R. F., Smeed, D. A., Moat, B. I., Johns, W. E., & Baringer, M. O. (2024). Florida Current transport observations reveal four decades of steady state. ",
+      prefix:
+        "Volkov, D. L., Smith, R. H., Garcia, R. F., Smeed, D. A., Moat, B. I., Johns, W. E. & Baringer, M. O. (2024). Florida Current transport observations reveal four decades of steady state. ",
       italic: "Nature Communications, 15",
       suffix: ", 7780.",
       href: "https://doi.org/10.1038/s41467-024-51879-5",
     },
     {
-      prefix: "Weber, J. E., & Bjørndalen, E. (2024, 25. november). Den norske atlanterhavsstrømmen. I ",
+      prefix: "Weber, J. E. & Bjørndalen, E. (2024, 25. november). Den norske atlanterhavsstrømmen. I ",
       italic: "Store norske leksikon",
       suffix: ".",
       href: "https://snl.no/Den_norske_atlanterhavsstrømmen",
     },
     {
-      prefix: "Yin, J., Schlesinger, M. E., & Stouffer, R. J. (2009). Model projections of rapid sea-level rise on the northeast coast of the United States. ",
+      prefix:
+        "Yin, J., Schlesinger, M. E. & Stouffer, R. J. (2009). Model projections of rapid sea-level rise on the northeast coast of the United States. ",
       italic: "Nature Geoscience, 2",
-      suffix: ", 262–266.",
+      suffix: "(4), 262–266.",
       href: "https://doi.org/10.1038/ngeo462",
     },
   ],

@@ -663,8 +663,8 @@ export function IodModeExplorer({ heading, theme }: { heading?: string; theme?: 
         <p className="mt-2">
           DMI nådde +2,15 °C i uken fram til 13. oktober 2019, mens ENSO var nøytral (BOM, 2020).
           Øst-Afrika fikk to til fire ganger så mye nedbør som normalt (WMO, 2020). Australia fikk
-          277,6 mm nedbør i 2019, 40 prosent mindre enn normalt (BOM, 2020). Boka oppgir ikke de to
-          separate boksavvikene for 2019, så året er ikke et forvalg i modellen.
+          277,6 mm nedbør i 2019, 40 prosent mindre enn normalt (BOM, 2020). Modellen har ikke egne
+          verdier for 2019, så året er ikke et forvalg.
         </p>
       </details>
 

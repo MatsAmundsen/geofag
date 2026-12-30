@@ -293,4 +293,14 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g2-iod-steg2-modell-2026-12-30", slug: "iod", stale: ["IodFigurNegativ", "se figur 10.19"] },
   // Geofag 2 kap. 11: rettet AMOC-modell med felles terskel og ekte hysterese i figur 11.7.
   { flag: "g2-amoc-steg2-modell-2026-12-30", slug: "amoc", stale: ["\nAmocTipping\n"] },
+  // Geofag 2 kap. 10: tolags tekstmal med dybdeforklaring, «Prøv i modellen» og APA 7-kilder på inngangssiden.
+  { flag: "g2-klima-steg3-tekst-2026-12-30", slug: "klima", stale: ["Figur 10.1 viser hvor forskerne måler ENSO, NAO og IOD."] },
+  // Geofag 2 kap. 10: tolags tekstmal med dybdeforklaring, «Prøv i modellen» og APA 7-kilder på ENSO-siden.
+  { flag: "g2-enso-steg3-tekst-2026-12-30", slug: "enso", stale: ["fem overlappende sesonger"] },
+  // Geofag 2 kap. 10: tolags tekstmal med dybdeforklaring, «Prøv i modellen» og APA 7-kilder på NAO-siden.
+  { flag: "g2-nao-steg3-tekst-2026-12-30", slug: "nao", stale: ["Figur 10.16 viser at havtemperaturen har endret seg."] },
+  // Geofag 2 kap. 10: tolags tekstmal med dybdeforklaring, «Prøv i modellen» og APA 7-kilder på IOD-siden.
+  { flag: "g2-iod-steg3-tekst-2026-12-30", slug: "iod", stale: ["## To hovedfaser"] },
+  // Geofag 2 kap. 11: tolags tekstmal med dybdeforklaring, «Prøv i modellen» og APA 7-kilder på AMOC-siden.
+  { flag: "g2-amoc-steg3-tekst-2026-12-30", slug: "amoc", stale: ["ca. 15 ganger"] },
 ];
