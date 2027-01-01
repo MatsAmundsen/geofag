@@ -304,25 +304,44 @@ function EnergyBand() {
     { x: 840, w: 300, color: "#38bdf8", title: "Mot nordpolen", text: "Energiunderskudd" },
   ];
   return (
-    <svg viewBox="0 0 1160 200" className="block h-auto w-full" role="img" aria-label="Årsgjennomsnitt. Luft og hav transporterer varme fra tropene mot polene.">
-      <rect width="1160" height="200" fill="#0f172a" />
-      <text x="580" y="28" textAnchor="middle" fontSize="19" fontWeight="600" fill="#f8fafc">Energibalansen som årsgjennomsnitt</text>
-      {boxes.map((box) => (
-        <g key={box.x}>
-          <rect x={box.x} y="44" width={box.w} height="108" rx="12" fill="none" stroke={box.color} strokeWidth="3" />
-          <text x={box.x + box.w / 2} y="88" textAnchor="middle" fontSize="18" fill="#f8fafc">{box.title}</text>
-          <text x={box.x + box.w / 2} y="122" textAnchor="middle" fontSize="20" fontWeight="600" fill={box.color}>{box.text}</text>
-        </g>
-      ))}
-      <Arrow from={[422, 74]} to={[328, 74]} color="#34d399" width={7} head={20} />
-      <Arrow from={[738, 74]} to={[832, 74]} color="#34d399" width={7} head={20} />
-      <Arrow from={[422, 122]} to={[328, 122]} color="#60a5fa" width={7} head={20} />
-      <Arrow from={[738, 122]} to={[832, 122]} color="#60a5fa" width={7} head={20} />
-      <Arrow from={[205, 179]} to={[250, 179]} color="#34d399" />
-      <text x="260" y="185" fontSize="16" fill="#f8fafc">Varmetransport med luft (atmosfæren)</text>
-      <Arrow from={[645, 179]} to={[690, 179]} color="#60a5fa" />
-      <text x="700" y="185" fontSize="16" fill="#f8fafc">Varmetransport med hav (havstrømmer)</text>
-    </svg>
+    <>
+      <svg viewBox="0 0 1160 200" className="hidden h-auto w-full max-w-full md:block" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Årsgjennomsnitt. Luft og hav transporterer varme fra tropene mot polene.">
+        <rect width="1160" height="200" fill="#0f172a" />
+        <text x="580" y="28" textAnchor="middle" fontSize="19" fontWeight="600" fill="#f8fafc">Energibalansen som årsgjennomsnitt</text>
+        {boxes.map((box) => (
+          <g key={box.x}>
+            <rect x={box.x} y="44" width={box.w} height="108" rx="12" fill="none" stroke={box.color} strokeWidth="3" />
+            <text x={box.x + box.w / 2} y="88" textAnchor="middle" fontSize="18" fill="#f8fafc">{box.title}</text>
+            <text x={box.x + box.w / 2} y="122" textAnchor="middle" fontSize="20" fontWeight="600" fill={box.color}>{box.text}</text>
+          </g>
+        ))}
+        <Arrow from={[422, 74]} to={[328, 74]} color="#34d399" width={7} head={20} />
+        <Arrow from={[738, 74]} to={[832, 74]} color="#34d399" width={7} head={20} />
+        <Arrow from={[422, 122]} to={[328, 122]} color="#60a5fa" width={7} head={20} />
+        <Arrow from={[738, 122]} to={[832, 122]} color="#60a5fa" width={7} head={20} />
+        <Arrow from={[205, 179]} to={[250, 179]} color="#34d399" />
+        <text x="260" y="185" fontSize="16" fill="#f8fafc">Varmetransport med luft (atmosfæren)</text>
+        <Arrow from={[645, 179]} to={[690, 179]} color="#60a5fa" />
+        <text x="700" y="185" fontSize="16" fill="#f8fafc">Varmetransport med hav (havstrømmer)</text>
+      </svg>
+      <div className="space-y-2 p-3 md:hidden">
+        <p className="text-center text-base font-semibold text-slate-50">Energibalansen som årsgjennomsnitt</p>
+        {boxes.map((box) => (
+          <div key={box.title} className="rounded-xl border-2 px-3 py-3 text-center" style={{ borderColor: box.color }}>
+            <p className="text-slate-50">{box.title}</p>
+            <p className="text-lg font-semibold" style={{ color: box.color }}>{box.text}</p>
+          </div>
+        ))}
+        <p className="flex items-center gap-2 text-sm text-slate-50">
+          <span aria-hidden="true" className="inline-block h-1.5 w-8 rounded bg-emerald-400" />
+          Varmetransport med luft (atmosfæren)
+        </p>
+        <p className="flex items-center gap-2 text-sm text-slate-50">
+          <span aria-hidden="true" className="inline-block h-1.5 w-8 rounded bg-blue-400" />
+          Varmetransport med hav (havstrømmer)
+        </p>
+      </div>
+    </>
   );
 }
 
@@ -367,7 +386,7 @@ function WindParticles({ flows, running }: { flows: Flow[]; running: boolean }) 
   );
 }
 
-function ItczMap({ month, shift, clipId, windOn }: { month: number; shift: number; clipId: string; windOn: boolean }) {
+function ItczMap({ month, shift, clipId, windOn, viewBox = "0 0 1160 530" }: { month: number; shift: number; clipId: string; windOn: boolean; viewBox?: string }) {
   const summerWind = month >= 4 && month <= 8;
   const summer = month >= 5 && month <= 8;
   const winter = month === 11 || month <= 1;
@@ -406,7 +425,7 @@ function ItczMap({ month, shift, clipId, windOn }: { month: number; shift: numbe
   ];
 
   return (
-    <svg viewBox="0 0 1160 530" className="block h-auto w-full" role="img" aria-label={`Skjematisk kart over ITCZ og monsun i ${MONTHS[month].toLowerCase()}.`}>
+    <svg viewBox={viewBox} className="block h-auto w-full max-w-full" preserveAspectRatio="xMidYMid meet" role="img" aria-label={`Skjematisk kart over ITCZ og monsun i ${MONTHS[month].toLowerCase()}.`}>
       <defs>
         <clipPath id={clipId}>
           <rect x="70" y="20" width="900" height="487.5" />
@@ -602,7 +621,7 @@ export function InsolationItczModel() {
   return (
     <div
       id="solinnstraling-itcz"
-      className="modell-mork-lerret my-8 w-full rounded-2xl border border-slate-700 bg-slate-900 p-4 text-slate-100 sm:p-6"
+      className="modell-mork-lerret my-8 w-full min-w-0 max-w-full rounded-2xl border border-slate-700 bg-slate-900 p-4 text-slate-100 sm:p-6"
       style={{ fontFamily: '"Source Sans 3", "Source Sans Fallback", ui-sans-serif, system-ui, sans-serif' }}
     >
       <h2 className="text-2xl font-medium" style={{ fontFamily: "Fraunces, ui-serif, Georgia, serif" }}>Figur 3.1 – Solinnstråling, årstider og ITCZ</h2>
@@ -645,18 +664,36 @@ export function InsolationItczModel() {
 
       {tab === "areal" ? (
         <div className="mt-3 space-y-3">
-          <div className="overflow-x-auto rounded-xl border border-slate-700" style={{ background: "#0f172a" }}>
-            <svg viewBox="0 0 1160 485" className="block h-auto w-full min-w-[900px]" role="img" aria-label={`Jordkloden og to solstrålebunter i ${MONTHS[month].toLowerCase()}. Relativt areal ved valgt breddegrad er ${fmt(area)}.`}>
+          <div className="hidden min-w-0 overflow-hidden rounded-xl border border-slate-700 md:block" style={{ background: "#0f172a" }}>
+            <svg viewBox="0 0 1160 485" className="block h-auto w-full max-w-full" preserveAspectRatio="xMidYMid meet" role="img" aria-label={`Jordkloden og to solstrålebunter i ${MONTHS[month].toLowerCase()}. Relativt areal ved valgt breddegrad er ${fmt(area)}.`}>
               <rect width="1160" height="485" fill="#0f172a" />
               <Globe latitude={latitude} decl={decl} month={month} />
               <Section x={502} title="Referanse – solen i senit" subtitle={`Breddegrad ${fmtLat(decl)}`} angle={0} beam={beam} clipId={`${uid}-reference`} />
               <Section x={832} title="Valgt breddegrad" subtitle={latitude === 0 ? "Ekvator (0°)" : `${latitude}° N`} angle={angle} beam={beam} clipId={`${uid}-chosen`} />
             </svg>
           </div>
-          <div className="overflow-x-auto rounded-xl border border-slate-700" style={{ background: "#0f172a" }}>
-            <div className="min-w-[900px]">
-              <Perspective month={month} />
+          <div className="grid min-w-0 gap-3 md:hidden">
+            <div className="overflow-hidden rounded-xl border border-slate-700" style={{ background: "#0f172a" }}>
+              <svg viewBox="0 0 500 485" className="block h-auto w-full max-w-full" preserveAspectRatio="xMidYMid meet" role="img" aria-label={`Jordkloden og to solstrålebunter i ${MONTHS[month].toLowerCase()}. Relativt areal ved valgt breddegrad er ${fmt(area)}.`}>
+                <rect width="1160" height="485" fill="#0f172a" />
+                <Globe latitude={latitude} decl={decl} month={month} />
+              </svg>
             </div>
+            <div className="overflow-hidden rounded-xl border border-slate-700" style={{ background: "#0f172a" }}>
+              <svg viewBox="502 0 330 485" className="block h-auto w-full max-w-full" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Referanse – solen i senit">
+                <rect width="1160" height="485" fill="#0f172a" />
+                <Section x={502} title="Referanse – solen i senit" subtitle={`Breddegrad ${fmtLat(decl)}`} angle={0} beam={beam} clipId={`${uid}-reference-m`} />
+              </svg>
+            </div>
+            <div className="overflow-hidden rounded-xl border border-slate-700" style={{ background: "#0f172a" }}>
+              <svg viewBox="832 0 328 485" className="block h-auto w-full max-w-full" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Valgt breddegrad">
+                <rect width="1160" height="485" fill="#0f172a" />
+                <Section x={832} title="Valgt breddegrad" subtitle={latitude === 0 ? "Ekvator (0°)" : `${latitude}° N`} angle={angle} beam={beam} clipId={`${uid}-chosen-m`} />
+              </svg>
+            </div>
+          </div>
+          <div className="min-w-0 overflow-hidden rounded-xl border border-slate-700" style={{ background: "#0f172a" }}>
+            <Perspective month={month} />
           </div>
           <div className="rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm leading-relaxed">
             <p>
@@ -672,10 +709,8 @@ export function InsolationItczModel() {
               De hvite strekene viser at buntene er like brede, målt vinkelrett på strålene. Lav solhøyde fordeler energien på et større areal. Tallene gjelder middag og ser bort fra atmosfæren.
             </p>
           </div>
-          <div className="overflow-x-auto rounded-xl border border-slate-700" style={{ background: "#0f172a" }}>
-            <div className="min-w-[900px]">
-              <EnergyBand />
-            </div>
+          <div className="min-w-0 overflow-hidden rounded-xl border border-slate-700" style={{ background: "#0f172a" }}>
+            <EnergyBand />
           </div>
           <p className="text-sm leading-relaxed">
             Tropene får mer energi fra solen enn de sender ut igjen, mens områdene mot polene får mindre. Forskjeller i temperatur og trykk setter luft og havvann i bevegelse, slik at varme transporteres mot polene.
@@ -686,10 +721,24 @@ export function InsolationItczModel() {
           <div className="flex justify-end">
             <Choice selected={windOn} onClick={() => setWindOn(!windOn)}>{windOn ? "Pause vind" : "Spill av vind"}</Choice>
           </div>
-          <div className="overflow-x-auto rounded-xl border border-slate-700" style={{ background: "#0f172a" }}>
-            <div className="min-w-[900px]">
-              <ItczMap month={month} shift={shift} clipId={`${uid}-map`} windOn={windOn} />
-            </div>
+          <div className="hidden min-w-0 overflow-hidden rounded-xl border border-slate-700 md:block" style={{ background: "#0f172a" }}>
+            <ItczMap month={month} shift={shift} clipId={`${uid}-map`} windOn={windOn} />
+          </div>
+          <div className="min-w-0 overflow-hidden rounded-xl border border-slate-700 md:hidden" style={{ background: "#0f172a" }}>
+            <ItczMap month={month} shift={shift} clipId={`${uid}-map-m`} windOn={windOn} viewBox="0 0 980 530" />
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-1 px-3 pb-3 text-sm text-slate-50">
+              <li>ITCZ</li>
+              <li>Regnbånd</li>
+              <li>Passatvind</li>
+              <li>Monsunvind</li>
+              <li>Fuktig luft</li>
+              <li>Tørr luft</li>
+              <li>L – lavtrykk</li>
+              <li>H – høytrykk</li>
+              <li>A – savanne 12° N</li>
+              <li>B – savanne 12° S</li>
+              <li>C – India</li>
+            </ul>
           </div>
           <div className="grid gap-3 md:grid-cols-3" aria-live={playing ? "off" : "polite"}>
             {cards.map((card) => (

@@ -342,105 +342,20 @@ export function GlobalWindInteractiveModel() {
     return `translate(${x} ${y}) rotate(${(sor ? -v : v) / RAD})`;
   };
 
-  return (
-    <div
-      id="modell-c"
-      className="gwm-rot modell-mork-lerret my-8 w-full rounded-2xl border border-slate-700 bg-slate-900 p-4 text-slate-100 sm:p-6"
-      style={{ fontFamily: '"Source Sans 3", "Source Sans Fallback", ui-sans-serif, system-ui, sans-serif' }}
-    >
-      <style dangerouslySetInnerHTML={{ __html: CSS }} />
-
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-2xl font-medium" style={{ fontFamily: "Fraunces, ui-serif, Georgia, serif" }}>
-          Figur 3.8 – Jordas globale vinder
-        </h2>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Velg visning">
-          {([["bakke", "Vinder ved bakken"], ["celler", "Trecellemodellen"]] as const).map(([verdi, tekst]) => (
-            <button
-              key={verdi}
-              type="button"
-              aria-pressed={fane === verdi}
-              className={knapp(fane === verdi)}
-              onClick={() => {
-                setSpiller(false);
-                setFane(verdi);
-              }}
-            >
-              {tekst}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Velg halvkule">
-          {([["nord", "Nordlig halvkule"], ["sor", "Sørlig halvkule"]] as const).map(([verdi, tekst]) => (
-            <button
-              key={verdi}
-              type="button"
-              aria-pressed={halvkule === verdi}
-              className={knapp(halvkule === verdi)}
-              onClick={() => {
-                settPosisjon(0);
-                setHalvkule(verdi);
-              }}
-            >
-              {tekst}
-            </button>
-          ))}
-        </div>
-        <div className="ml-auto flex flex-wrap gap-2">
-          <button type="button" className={knapp(false)} onClick={spillAv}>
-            {spiller ? "Pause" : "Spill av"}
-          </button>
-          <button type="button" className={knapp(false)} onClick={startPaNytt}>
-            Start på nytt
-          </button>
-        </div>
-      </div>
-
-      {fane === "bakke" ? (
-        <>
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            <div className="flex flex-wrap gap-2" role="group" aria-label="Velg vindbelte">
-              {RUTER.map((r) => (
-                <button key={r} type="button" aria-pressed={rute === r} className={knapp(rute === r)} onClick={() => velgRute(r)}>
-                  {ruteTekst[r]}
-                </button>
-              ))}
-            </div>
-            <div className="ml-auto flex flex-wrap gap-2" role="group" aria-label="Corioliseffekt">
-              {[true, false].map((pa) => (
-                <button
-                  key={String(pa)}
-                  type="button"
-                  aria-pressed={coriolis === pa}
-                  className={knapp(coriolis === pa)}
-                  onClick={() => {
-                    settPosisjon(0);
-                    setCoriolis(pa);
-                  }}
-                >
-                  {pa ? "Corioliseffekt på" : "Corioliseffekt av"}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-3 overflow-x-auto rounded-xl border border-slate-700">
-            <svg viewBox="0 0 1160 545" className="block h-auto w-full min-w-[900px]" role="group" aria-labelledby={`${id}-kart`}>
-              <title id={`${id}-kart`}>
+  const KartFigur = ({ viewBox, suffix }: { viewBox: string; suffix: string }) => (
+            <svg viewBox={viewBox} className="block h-auto w-full max-w-full" preserveAspectRatio="xMidYMid meet" role="group" aria-labelledby={`${id}-kart${suffix}`}>
+              <title id={`${id}-kart${suffix}`}>
                 {`Klode med vinder ved bakken på ${sor ? "den sørlige" : "den nordlige"} halvkulen`}
               </title>
               <defs>
-                <radialGradient id={`${id}-hav`} cx="0.42" cy={sor ? "0.62" : "0.38"} r="0.7">
+                <radialGradient id={`${id}-hav${suffix}`} cx="0.42" cy={sor ? "0.62" : "0.38"} r="0.7">
                   <stop offset="0" stopColor="#1d4f7c" />
                   <stop offset="1" stopColor="#102a4a" />
                 </radialGradient>
               </defs>
               <rect width={1160} height={545} fill="#0f172a" />
 
-              <path d={klode} fill={`url(#${id}-hav)`} stroke="#7dd3fc" strokeWidth={2} />
+              <path d={klode} fill={`url(#${id}-hav${suffix})`} stroke="#7dd3fc" strokeWidth={2} />
 
               <g fill="none" stroke="#64748b" strokeWidth={1.2} opacity={0.6}>
                 {[-150, -120, -90, -60, -30, 0, 30, 60, 90, 120, 150, 180].map((lon) => (
@@ -584,58 +499,11 @@ export function GlobalWindInteractiveModel() {
                 {sor ? "Sørlig halvkule sett på skrå" : "Nordlig halvkule sett på skrå"}
               </text>
             </svg>
-          </div>
+  );
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-            <span className="flex items-center gap-2">
-              <span aria-hidden="true" className="inline-block w-8 border-t-4 border-emerald-400" />
-              Bane med Corioliseffekt
-            </span>
-            <span className="flex items-center gap-2">
-              <span aria-hidden="true" className="inline-block w-8 border-t-4 border-dashed border-slate-400" />
-              Bane uten Corioliseffekt
-            </span>
-            <label className="ml-auto flex min-w-64 flex-1 items-center gap-3 sm:max-w-md">
-              <span className="whitespace-nowrap">Posisjon langs banen</span>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                step={1}
-                value={Math.round(posisjon * 100)}
-                aria-valuetext={`${formater(posisjon * 100)} prosent`}
-                className={`w-full accent-sky-400 ${FOKUS}`}
-                onChange={(e) => settPosisjon(Number(e.target.value) / 100)}
-              />
-            </label>
-          </div>
-
-          <div className="mt-3 grid gap-3 md:grid-cols-2">
-            <div className="rounded-xl border border-slate-700 bg-slate-950 p-3">
-              <p className="font-semibold">{coriolis ? vind.navn : "Bane uten avbøyning"}</p>
-              <p>
-                {coriolis
-                  ? `Lufta går ${vind.retning} og avbøyes mot ${vind.side}. Vinden kommer fra ${vind.fra}.`
-                  : `Uten Corioliseffekten ville lufta gått rett ${vind.retning} og kommet fra ${vind.utenFra}.`}{" "}
-                En vind får navn etter retningen den kommer fra.
-                {rute === "passat" && " Passat er en stabil vind som blåser mot ekvator."}
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-700 bg-slate-950 p-3">
-              <p className="font-semibold">Corioliseffekten</p>
-              <p>
-                Fordi jorda roterer, avbøyes luft som beveger seg. På den {sor ? "sørlige" : "nordlige"} halvkulen skjer det mot{" "}
-                {sor ? "venstre" : "høyre"} i fartsretningen. Et trykkbelte er en sone rundt jorda med høyt eller lavt
-                lufttrykk. Ved bakken går lufta fra høytrykk mot lavtrykk.
-              </p>
-            </div>
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="mt-3 overflow-x-auto rounded-xl border border-slate-700">
-            <svg viewBox="0 0 1160 590" className="block h-auto w-full min-w-[900px]" role="img" aria-labelledby={`${id}-celler`}>
-              <title id={`${id}-celler`}>
+  const CelleFigur = ({ suffix }: { suffix: string }) => (
+            <svg viewBox="0 0 1160 590" className="block h-auto w-full max-w-full" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby={`${id}-celler${suffix}`}>
+              <title id={`${id}-celler${suffix}`}>
                 {`Tverrsnitt av Hadley-cellen, Ferrel-cellen og polarcellen mellom ekvator og ${polnavn.toLowerCase()}`}
               </title>
               <rect width={1160} height={590} fill="#0f172a" />
@@ -715,6 +583,202 @@ export function GlobalWindInteractiveModel() {
                 );
               })}
             </svg>
+  );
+
+  return (
+    <div
+      id="modell-c"
+      className="gwm-rot modell-mork-lerret my-8 w-full min-w-0 max-w-full rounded-2xl border border-slate-700 bg-slate-900 p-4 text-slate-100 sm:p-6"
+      style={{ fontFamily: '"Source Sans 3", "Source Sans Fallback", ui-sans-serif, system-ui, sans-serif' }}
+    >
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-2xl font-medium" style={{ fontFamily: "Fraunces, ui-serif, Georgia, serif" }}>
+          Figur 3.8 – Jordas globale vinder
+        </h2>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Velg visning">
+          {([["bakke", "Vinder ved bakken"], ["celler", "Trecellemodellen"]] as const).map(([verdi, tekst]) => (
+            <button
+              key={verdi}
+              type="button"
+              aria-pressed={fane === verdi}
+              className={knapp(fane === verdi)}
+              onClick={() => {
+                setSpiller(false);
+                setFane(verdi);
+              }}
+            >
+              {tekst}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Velg halvkule">
+          {([["nord", "Nordlig halvkule"], ["sor", "Sørlig halvkule"]] as const).map(([verdi, tekst]) => (
+            <button
+              key={verdi}
+              type="button"
+              aria-pressed={halvkule === verdi}
+              className={knapp(halvkule === verdi)}
+              onClick={() => {
+                settPosisjon(0);
+                setHalvkule(verdi);
+              }}
+            >
+              {tekst}
+            </button>
+          ))}
+        </div>
+        <div className="ml-auto flex flex-wrap gap-2">
+          <button type="button" className={knapp(false)} onClick={spillAv}>
+            {spiller ? "Pause" : "Spill av"}
+          </button>
+          <button type="button" className={knapp(false)} onClick={startPaNytt}>
+            Start på nytt
+          </button>
+        </div>
+      </div>
+
+      {fane === "bakke" ? (
+        <>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Velg vindbelte">
+              {RUTER.map((r) => (
+                <button key={r} type="button" aria-pressed={rute === r} className={knapp(rute === r)} onClick={() => velgRute(r)}>
+                  {ruteTekst[r]}
+                </button>
+              ))}
+            </div>
+            <div className="ml-auto flex flex-wrap gap-2" role="group" aria-label="Corioliseffekt">
+              {[true, false].map((pa) => (
+                <button
+                  key={String(pa)}
+                  type="button"
+                  aria-pressed={coriolis === pa}
+                  className={knapp(coriolis === pa)}
+                  onClick={() => {
+                    settPosisjon(0);
+                    setCoriolis(pa);
+                  }}
+                >
+                  {pa ? "Corioliseffekt på" : "Corioliseffekt av"}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-3 hidden min-w-0 overflow-hidden rounded-xl border border-slate-700 md:block">
+            <KartFigur viewBox="0 0 1160 545" suffix="" />
+          </div>
+          <div className="mt-3 grid min-w-0 gap-3 md:hidden">
+            <div className="overflow-hidden rounded-xl border border-slate-700">
+              <KartFigur viewBox="248 18 664 520" suffix="-m" />
+            </div>
+            <div className="grid gap-2">
+              {belter.map((b) => (
+                <button
+                  key={b.grad}
+                  type="button"
+                  className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-left"
+                  onClick={() => velgBelte(b.grad)}
+                >
+                  <p className="font-semibold text-slate-50">{b.tittel}</p>
+                  {b.linjer.map((linje) => (
+                    <p key={linje} className="text-sm text-slate-300">{linje}</p>
+                  ))}
+                </button>
+              ))}
+            </div>
+            <div className="grid gap-2">
+              {RUTER.map((r) => {
+                const v = VINDER[halvkule][r];
+                const aktiv = r === rute;
+                return (
+                  <button
+                    key={r}
+                    type="button"
+                    aria-pressed={aktiv}
+                    className={`rounded-xl border px-3 py-2 text-left ${aktiv ? "border-sky-400 bg-slate-950" : "border-slate-700 bg-slate-950"}`}
+                    onClick={() => velgRute(r)}
+                  >
+                    <p className="font-semibold text-slate-50">{coriolis ? v.navn : "Uten avbøyning"}</p>
+                    <p className="text-sm text-slate-300">{`kommer fra ${coriolis ? v.fra : v.utenFra}`}</p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-3 flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+            <span className="flex items-center gap-2">
+              <span aria-hidden="true" className="inline-block w-8 border-t-4 border-emerald-400" />
+              Bane med Corioliseffekt
+            </span>
+            <span className="flex items-center gap-2">
+              <span aria-hidden="true" className="inline-block w-8 border-t-4 border-dashed border-slate-400" />
+              Bane uten Corioliseffekt
+            </span>
+            <label className="flex w-full min-w-0 flex-col gap-2 md:ml-auto md:w-auto md:min-w-64 md:flex-1 md:flex-row md:items-center md:gap-3 md:max-w-md">
+              <span className="md:whitespace-nowrap">Posisjon langs banen</span>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                step={1}
+                value={Math.round(posisjon * 100)}
+                aria-valuetext={`${formater(posisjon * 100)} prosent`}
+                className={`w-full min-w-0 accent-sky-400 ${FOKUS}`}
+                onChange={(e) => settPosisjon(Number(e.target.value) / 100)}
+              />
+            </label>
+          </div>
+
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            <div className="rounded-xl border border-slate-700 bg-slate-950 p-3">
+              <p className="font-semibold">{coriolis ? vind.navn : "Bane uten avbøyning"}</p>
+              <p>
+                {coriolis
+                  ? `Lufta går ${vind.retning} og avbøyes mot ${vind.side}. Vinden kommer fra ${vind.fra}.`
+                  : `Uten Corioliseffekten ville lufta gått rett ${vind.retning} og kommet fra ${vind.utenFra}.`}{" "}
+                En vind får navn etter retningen den kommer fra.
+                {rute === "passat" && " Passat er en stabil vind som blåser mot ekvator."}
+              </p>
+            </div>
+            <div className="rounded-xl border border-slate-700 bg-slate-950 p-3">
+              <p className="font-semibold">Corioliseffekten</p>
+              <p>
+                Fordi jorda roterer, avbøyes luft som beveger seg. På den {sor ? "sørlige" : "nordlige"} halvkulen skjer det mot{" "}
+                {sor ? "venstre" : "høyre"} i fartsretningen. Et trykkbelte er en sone rundt jorda med høyt eller lavt
+                lufttrykk. Ved bakken går lufta fra høytrykk mot lavtrykk.
+              </p>
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="mt-3 min-w-0 overflow-hidden rounded-xl border border-slate-700">
+            <CelleFigur suffix="" />
+          </div>
+          <div className="mt-3 grid gap-2 md:hidden">
+            {celler.map((c) => (
+              <div key={c.navn} className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2">
+                <p className="font-semibold text-slate-50">{c.navn}</p>
+                <p className="text-sm text-slate-300">{c.omrade}</p>
+                {c.linjer.map((linje) => (
+                  <p key={linje} className="text-sm text-slate-100">{linje}</p>
+                ))}
+              </div>
+            ))}
+            {grenser.map((g) => (
+              <div key={g.lat} className="rounded-xl border border-slate-700 bg-slate-950 px-3 py-2">
+                <p className="font-semibold text-slate-50">{g.navn}</p>
+                <p className="text-sm" style={{ color: g.farge }}>{g.trykk}</p>
+                <p className="text-sm text-slate-300">{g.klima}</p>
+              </div>
+            ))}
           </div>
 
           <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
