@@ -268,141 +268,11 @@ export function AirParcelPressureModel() {
   };
   const pilLengde = 0.3 + 0.4 * styrke;
   const vindBredde = 2 + 3.5 * styrke;
+  const figurTittel = `Tverrsnitt og kart over et ${lav ? "lavtrykk" : "høytrykk"}. Luftpakken er ${tall(h, 0)} meter over bakken og holder ${tall(temp)} °C.`;
 
-  return (
-    <section
-      id="modell-a"
-      className="modell-mork-lerret my-8 rounded-2xl border border-slate-700 bg-slate-900 p-4 text-slate-100 sm:p-6"
-      style={{ fontFamily: '"Source Sans 3", "Source Sans Fallback", ui-sans-serif, system-ui, sans-serif' }}
-      aria-labelledby={`${id}-overskrift`}
-    >
-      <h2 id={`${id}-overskrift`} className="text-2xl font-medium" style={{ fontFamily: "Fraunces, ui-serif, Georgia, serif" }}>
-        Figur 2.3 – Lavtrykk, høytrykk og luftpakker
-      </h2>
-
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        {(["lav", "hoy"] as const).map((m) => (
-          <Valg
-            key={m}
-            valgt={modus === m}
-            onClick={() => {
-              setModus(m);
-              nullstill();
-            }}
-          >
-            {m === "lav" ? "Lavtrykk" : "Høytrykk"}
-          </Valg>
-        ))}
-        {!lav && (
-          <>
-            <span className="mx-1 h-6 border-l border-slate-600" aria-hidden="true" />
-            {(["sommer", "vinter"] as const).map((s) => (
-              <Valg
-                key={s}
-                valgt={sesong === s}
-                onClick={() => {
-                  setSesong(s);
-                  nullstill();
-                }}
-              >
-                {s === "sommer" ? "Sommer" : "Vinter (bakkeinversjon)"}
-              </Valg>
-            ))}
-          </>
-        )}
-        <span className="mx-1 h-6 border-l border-slate-600" aria-hidden="true" />
-        {[true, false].map((f) => (
-          <Valg
-            key={String(f)}
-            valgt={fuktig === f}
-            onClick={() => {
-              setFuktig(f);
-              setDuggLav(f ? 7 : -20);
-              setAvstandTopp(f ? 0 : 12);
-            }}
-          >
-            {f ? "Fuktig luft" : "Tørr luft"}
-          </Valg>
-        ))}
-        <span className="mx-1 h-6 border-l border-slate-600" aria-hidden="true" />
-        <Valg
-          onClick={() => {
-            if (!spiller && strekning >= MAKS) setStrekning(0);
-            setSpiller(!spiller);
-          }}
-        >
-          {spiller ? "Pause" : "Spill av"}
-        </Valg>
-        <Valg onClick={nullstill}>Start på nytt</Valg>
-        <Valg onClick={() => setVindpause((v) => !v)}>{vindpause ? "Start vind i kartet" : "Pause vind i kartet"}</Valg>
-      </div>
-
-      <div className="mt-3 grid gap-x-6 gap-y-2 rounded-xl border border-slate-700 bg-slate-950 p-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Glidebryter
-          navn="Høyde"
-          visning={`${tall(h, 0)} m`}
-          min={0}
-          maks={MAKS}
-          steg={50}
-          verdi={Math.round(h / 50) * 50}
-          endre={(v) => {
-            setSpiller(false);
-            setStrekning(lav ? v : MAKS - v);
-          }}
-        />
-        {vinter ? (
-          <Glidebryter
-            navn="Temperatur ved bakken om vinteren"
-            visning={`${tall(vintertemp, 0)} °C`}
-            min={-15}
-            maks={5}
-            steg={1}
-            verdi={vintertemp}
-            endre={setVintertemp}
-          />
-        ) : (
-          <Glidebryter
-            navn="Starttemperatur ved bakken"
-            visning={`${tall(starttemp, 0)} °C`}
-            min={5}
-            maks={25}
-            steg={1}
-            verdi={starttemp}
-            endre={(v) => {
-              setStarttemp(v);
-              setDuggLav((d) => Math.min(d, v));
-            }}
-          />
-        )}
-        {lav ? (
-          <Glidebryter
-            navn="Duggpunkt ved bakken"
-            visning={`${tall(dugg0, 0)} °C`}
-            min={duggMin}
-            maks={duggMaks}
-            steg={1}
-            verdi={dugg0}
-            endre={setDuggLav}
-          />
-        ) : (
-          <Glidebryter
-            navn="Duggpunkt ved 3000 m"
-            visning={`${tall(duggTopp, 0)} °C`}
-            min={toppTemp - 30}
-            maks={toppTemp}
-            steg={1}
-            verdi={duggTopp}
-            endre={(v) => setAvstandTopp(toppTemp - v)}
-          />
-        )}
-        <Glidebryter navn="Trykkforskjell (liten til stor)" visning={`${trykk} hPa`} min={4} maks={24} steg={4} verdi={trykk} endre={setTrykk} />
-      </div>
-
-      <div className="mt-3 overflow-x-auto">
-        <svg viewBox="0 0 1160 600" className="block h-auto w-full min-w-[900px]" role="img" aria-labelledby={`${id}-figur`}>
-          <title id={`${id}-figur`}>
-            {`Tverrsnitt og kart over et ${lav ? "lavtrykk" : "høytrykk"}. Luftpakken er ${tall(h, 0)} meter over bakken og holder ${tall(temp)} °C.`}
-          </title>
+  const Figur = ({ viewBox, titleId }: { viewBox: string; titleId: string }) => (
+        <svg viewBox={viewBox} className="block h-auto w-full max-w-full" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby={titleId}>
+          <title id={titleId}>{figurTittel}</title>
           <rect width="1160" height="600" rx="12" fill="#0f172a" />
           <line x1="738" y1="12" x2="738" y2="588" stroke="#475569" />
 
@@ -562,6 +432,143 @@ export function AirParcelPressureModel() {
             {lav ? "Inn mot lavtrykket, mot urviseren" : "Ut fra høytrykket, med urviseren"}
           </text>
         </svg>
+  );
+
+  return (
+    <section
+      id="modell-a"
+      className="modell-mork-lerret my-8 w-full min-w-0 max-w-full rounded-2xl border border-slate-700 bg-slate-900 p-4 text-slate-100 sm:p-6"
+      style={{ fontFamily: '"Source Sans 3", "Source Sans Fallback", ui-sans-serif, system-ui, sans-serif' }}
+      aria-labelledby={`${id}-overskrift`}
+    >
+      <h2 id={`${id}-overskrift`} className="text-2xl font-medium" style={{ fontFamily: "Fraunces, ui-serif, Georgia, serif" }}>
+        Figur 2.3 – Lavtrykk, høytrykk og luftpakker
+      </h2>
+
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        {(["lav", "hoy"] as const).map((m) => (
+          <Valg
+            key={m}
+            valgt={modus === m}
+            onClick={() => {
+              setModus(m);
+              nullstill();
+            }}
+          >
+            {m === "lav" ? "Lavtrykk" : "Høytrykk"}
+          </Valg>
+        ))}
+        {!lav && (
+          <>
+            <span className="mx-1 h-6 border-l border-slate-600" aria-hidden="true" />
+            {(["sommer", "vinter"] as const).map((s) => (
+              <Valg
+                key={s}
+                valgt={sesong === s}
+                onClick={() => {
+                  setSesong(s);
+                  nullstill();
+                }}
+              >
+                {s === "sommer" ? "Sommer" : "Vinter (bakkeinversjon)"}
+              </Valg>
+            ))}
+          </>
+        )}
+        <span className="mx-1 h-6 border-l border-slate-600" aria-hidden="true" />
+        {[true, false].map((f) => (
+          <Valg
+            key={String(f)}
+            valgt={fuktig === f}
+            onClick={() => {
+              setFuktig(f);
+              setDuggLav(f ? 7 : -20);
+              setAvstandTopp(f ? 0 : 12);
+            }}
+          >
+            {f ? "Fuktig luft" : "Tørr luft"}
+          </Valg>
+        ))}
+        <span className="mx-1 h-6 border-l border-slate-600" aria-hidden="true" />
+        <Valg
+          onClick={() => {
+            if (!spiller && strekning >= MAKS) setStrekning(0);
+            setSpiller(!spiller);
+          }}
+        >
+          {spiller ? "Pause" : "Spill av"}
+        </Valg>
+        <Valg onClick={nullstill}>Start på nytt</Valg>
+        <Valg onClick={() => setVindpause((v) => !v)}>{vindpause ? "Start vind i kartet" : "Pause vind i kartet"}</Valg>
+      </div>
+
+      <div className="mt-3 grid gap-x-6 gap-y-2 rounded-xl border border-slate-700 bg-slate-950 p-3 sm:grid-cols-2 lg:grid-cols-4">
+        <Glidebryter
+          navn="Høyde"
+          visning={`${tall(h, 0)} m`}
+          min={0}
+          maks={MAKS}
+          steg={50}
+          verdi={Math.round(h / 50) * 50}
+          endre={(v) => {
+            setSpiller(false);
+            setStrekning(lav ? v : MAKS - v);
+          }}
+        />
+        {vinter ? (
+          <Glidebryter
+            navn="Temperatur ved bakken om vinteren"
+            visning={`${tall(vintertemp, 0)} °C`}
+            min={-15}
+            maks={5}
+            steg={1}
+            verdi={vintertemp}
+            endre={setVintertemp}
+          />
+        ) : (
+          <Glidebryter
+            navn="Starttemperatur ved bakken"
+            visning={`${tall(starttemp, 0)} °C`}
+            min={5}
+            maks={25}
+            steg={1}
+            verdi={starttemp}
+            endre={(v) => {
+              setStarttemp(v);
+              setDuggLav((d) => Math.min(d, v));
+            }}
+          />
+        )}
+        {lav ? (
+          <Glidebryter
+            navn="Duggpunkt ved bakken"
+            visning={`${tall(dugg0, 0)} °C`}
+            min={duggMin}
+            maks={duggMaks}
+            steg={1}
+            verdi={dugg0}
+            endre={setDuggLav}
+          />
+        ) : (
+          <Glidebryter
+            navn="Duggpunkt ved 3000 m"
+            visning={`${tall(duggTopp, 0)} °C`}
+            min={toppTemp - 30}
+            maks={toppTemp}
+            steg={1}
+            verdi={duggTopp}
+            endre={(v) => setAvstandTopp(toppTemp - v)}
+          />
+        )}
+        <Glidebryter navn="Trykkforskjell (liten til stor)" visning={`${trykk} hPa`} min={4} maks={24} steg={4} verdi={trykk} endre={setTrykk} />
+      </div>
+
+      <div className="mt-3 hidden min-w-0 md:block">
+        <Figur viewBox="0 0 1160 600" titleId={`${id}-figur`} />
+      </div>
+      <div className="mt-3 grid min-w-0 gap-3 md:hidden">
+        <Figur viewBox="0 0 738 600" titleId={`${id}-figur-snitt`} />
+        <Figur viewBox="738 0 422 600" titleId={`${id}-figur-kart`} />
       </div>
 
       <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -597,7 +604,7 @@ export function AirParcelPressureModel() {
           )}
         </div>
         {vinter && (
-          <svg viewBox="390 146 186 236" className="h-[236px] w-[186px] shrink-0 self-center" role="img" aria-label="Temperaturprofil om vinteren">
+          <svg viewBox="390 146 186 236" className="mx-auto h-auto w-full max-w-[186px] self-center" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Temperaturprofil om vinteren">
               <rect x="394" y="150" width="178" height="228" rx="8" fill="#020617" stroke="#475569" />
               <text x="483" y="174" fill="#f8fafc" fontSize="15" textAnchor="middle">
                 Temperaturprofil
