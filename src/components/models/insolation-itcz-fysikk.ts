@@ -124,8 +124,17 @@ export function solhoydeMiddag(bredde: number, dekl: number): number {
 }
 
 export function relativtAreal(hoyde: number): number {
-  if (hoyde <= 0.4) return Infinity;
-  return 1 / Math.sin((hoyde * PI) / 180);
+  if (hoyde < -1) return Infinity;
+  return 1 / Math.sin((Math.max(hoyde, 0.2) * PI) / 180);
+}
+
+/** Solen står i horisonten når middagshøyden er mellom −1° og 1°. */
+export function solIHorisonten(hoyde: number): boolean {
+  return hoyde >= -1 && hoyde <= 1;
+}
+
+export function solUnderHorisonten(hoyde: number): boolean {
+  return hoyde < -1;
 }
 
 export function senitBredde(dekl: number): number {

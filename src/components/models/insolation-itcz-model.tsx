@@ -16,6 +16,8 @@ import {
   monsunFase,
   relativtAreal,
   savanneStatus,
+  solIHorisonten,
+  solUnderHorisonten,
   sesongNavn,
   sesongSteg,
   solhoydeMiddag,
@@ -108,16 +110,24 @@ export function InsolationItczModel() {
           : "";
   const nabosteg = maned === 3 ? [1, 2] : maned === 7 ? [2, 3] : maned === 9 ? [3, 4] : [];
 
+  const jevndognEllerSolverv = maned === 2 || maned === 5 || maned === 8 || maned === 11;
   const stegTekst = spiller
     ? MANEDER[maned]
     : steg === 5
-      ? "Overgang"
-      : `${steg}. ${sesongNavn(steg)}`;
+      ? `${MANEDER[maned]}, overgang`
+      : jevndognEllerSolverv
+        ? `${steg}. ${sesongNavn(steg)}`
+        : `${MANEDER[maned]}, ${sesongNavn(steg).toLowerCase()}`;
+  const horisont = solIHorisonten(hoyde);
+  const natt = solUnderHorisonten(hoyde);
+  const polHoyde = solhoydeMiddag(90, dekl);
   const statusRa =
     fane === "areal"
-      ? hoyde <= 0.4
+      ? natt
         ? `${stegTekst}. Ved ${breddeTekst(bredde)} står solen under horisonten ved middag. Deklinasjonen er ${deklinasjonTekst(dekl)}.`
-        : `${stegTekst}. Solen står i senit ved ${deklinasjonTekst(dekl)}. Ved ${breddeTekst(bredde)} er solhøyden ${tallGrad(hoyde)}, og samme strålebunt dekker ${tall(areal)} ganger så stort areal som ved senit.`
+        : horisont
+          ? `${stegTekst}. Ved ${breddeTekst(bredde)} står solen i horisonten ved middag. Dette er overgangen mellom polardag og polarnatt.`
+          : `${stegTekst}. Solen står i senit ved ${deklinasjonTekst(dekl)}. Ved ${breddeTekst(bredde)} er solhøyden ${tallGrad(hoyde)}, og samme strålebunt dekker ${tall(areal)} ganger så stort areal som ved senit.`
       : fane === "inn"
         ? `${stegTekst}. Daglig middelinnstråling ved toppen av atmosfæren er ${tall(q, 0)} W/m² ved ${breddeTekst(bredde)} og ${tall(qEkv, 0)} W/m² ved ekvator.`
         : monsun === "sommer"
@@ -142,18 +152,21 @@ export function InsolationItczModel() {
     {
       kicker: "Solhøyde",
       farge: "text-amber-500",
-      tittel: hoyde <= 0.4 ? "Polarnatt ved valgt bredde" : `Solhøyde ${tallGrad(hoyde)}`,
-      tekst:
-        hoyde <= 0.4
-          ? "Når solen ikke kommer over horisonten, blir innstrålingen null. Det skjer ved polen i vinterhalvåret."
+      tittel: natt ? "Polarnatt ved valgt bredde" : horisont ? "Solen i horisonten ved valgt bredde" : `Solhøyde ${tallGrad(hoyde)}`,
+      tekst: natt
+        ? "Når solen ikke kommer over horisonten, blir innstrålingen null. Det skjer ved polen i vinterhalvåret."
+        : horisont
+          ? "Ved jevndøgn står solen i horisonten ved polen. Strålene kommer langs bakken, og innstrålingen er nesten null."
           : "Solhøyden er vinkelen mellom solstrålene og horisonten ved middag. Lav sol sprer samme energi over et større areal.",
       fot: `Eksempel, ${breddeTekst(bredde)} i ${MANEDER[maned].toLowerCase()}.`,
     },
     {
       kicker: "Areal",
       farge: "text-rose-500",
-      tittel: hoyde <= 0.4 ? "Ingen strålebunt treffer flaten" : `Relativt areal ${tall(areal)}`,
-      tekst: "De hvite strekene viser at buntene er like brede, målt vinkelrett på strålene. Den oransje streken viser arealet på bakken.",
+      tittel: natt ? "Ingen strålebunt treffer flaten" : horisont ? "Strålebunten blir svært bred" : `Relativt areal ${tall(areal)}`,
+      tekst: horisont
+        ? "Strålebunten blir svært bred fordi strålene kommer nesten parallelt med bakken."
+        : "De hvite strekene viser at buntene er like brede, målt vinkelrett på strålene. Den oransje streken viser arealet på bakken.",
       fot: "Tallene gjelder middag og ser bort fra atmosfæren.",
     },
   ];
@@ -178,7 +191,11 @@ export function InsolationItczModel() {
     {
       kicker: "Polen",
       farge: "text-rose-500",
-      tittel: dagligInnstralingManed(90, pos) < 1 ? "Polarnatt, om lag 0 W/m²" : `${tall(dagligInnstralingManed(90, pos), 0)} W/m²`,
+      tittel: solIHorisonten(polHoyde)
+        ? "Om lag 0 W/m², overgang mellom polardag og polarnatt"
+        : dagligInnstralingManed(90, pos) < 1
+          ? "Polarnatt, om lag 0 W/m²"
+          : `${tall(dagligInnstralingManed(90, pos), 0)} W/m²`,
       tekst: "Ved sommersolverv får nordpolen om lag 524 W/m² fordi solen er oppe hele døgnet. Ved vintersolverv er innstrålingen null.",
       fot: "Jorda heller like mye hele året.",
     },

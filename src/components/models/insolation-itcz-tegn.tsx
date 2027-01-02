@@ -14,6 +14,8 @@ import {
   monsunFase,
   relativtAreal,
   solhoydeMiddag,
+  solIHorisonten,
+  solUnderHorisonten,
   tall,
   tallGrad,
 } from "./insolation-itcz-fysikk";
@@ -278,11 +280,12 @@ export function Globus({ id, pos, bredde, smal }: { id: string; pos: number; bre
 
 export function StraaleSnitt({ id, bredde, dekl, tittel }: { id: string; bredde: number; dekl: number; tittel: string }) {
   const hoyde = solhoydeMiddag(bredde, dekl);
-  const natt = hoyde <= 0.4;
+  const natt = solUnderHorisonten(hoyde);
+  const horisont = solIHorisonten(hoyde);
   const areal = relativtAreal(hoyde);
   const bakke = 198;
   const beam = 52;
-  const vinkel = natt ? 8 : Math.max(8, Math.min(90, hoyde));
+  const vinkel = natt ? 8 : horisont ? 4 : Math.max(8, Math.min(90, hoyde));
   const t = (vinkel * Math.PI) / 180;
   const fot = natt ? 90 : Math.min(220, beam / Math.sin(t));
   const mid = 160;
@@ -292,7 +295,7 @@ export function StraaleSnitt({ id, bredde, dekl, tittel }: { id: string; bredde:
   const bak = (x: number): Pt => [x - Math.cos(t) * lengde, bakke - Math.sin(t) * lengde];
 
   return (
-    <svg viewBox="0 0 320 278" className="block h-auto w-full" role="img" aria-label={`${tittel}. Solhøyde ${natt ? "under horisonten" : tallGrad(hoyde)}.`}>
+    <svg viewBox="0 0 320 278" className="block h-auto w-full" role="img" aria-label={`${tittel}. Solhøyde ${natt ? "under horisonten" : horisont ? "om lag 0°" : tallGrad(hoyde)}.`}>
       <title>{`${tittel}. Solhøyde ved middag.`}</title>
       <defs>
         <linearGradient id={`${id}-bakke`} x1="0" y1="0" x2="0" y2="1">
@@ -306,7 +309,7 @@ export function StraaleSnitt({ id, bredde, dekl, tittel }: { id: string; bredde:
       </defs>
       <rect width="320" height="278" fill={`url(#${id}-himmel2)`} />
       <Etikett x={160} y={24} tekst={tittel} storrelse={15} />
-      <Etikett x={160} y={50} tekst={breddeTekst(bredde)} farge={DEMPET} vekt={600} storrelse={14} />
+      <Etikett x={160} y={50} tekst={tittel.startsWith("Referanse") ? deklinasjonTekst(bredde) : breddeTekst(bredde)} farge={DEMPET} vekt={600} storrelse={14} />
       {!natt && (
         <g data-rolle="straale">
           <polygon points={`${a},${bakke} ${b},${bakke} ${bak(b)[0]},${bak(b)[1]} ${bak(a)[0]},${bak(a)[1]}`} fill="#fde047" opacity={0.18} data-rolle="fyll" data-fyll="bunt" />
@@ -318,8 +321,8 @@ export function StraaleSnitt({ id, bredde, dekl, tittel }: { id: string; bredde:
       )}
       <rect x={8} y={bakke} width={304} height={16} fill={`url(#${id}-bakke)`} data-rolle="fyll" data-fyll="bakke" />
       {!natt && <line x1={a} y1={bakke + 3} x2={b} y2={bakke + 3} stroke="#fb923c" strokeWidth={6} data-rolle="akse" />}
-      <Etikett x={160} y={236} tekst={natt ? "Solen er under horisonten" : `Solhøyde ${tallGrad(hoyde)}`} farge={natt ? "#93c5fd" : TEKST} storrelse={15} />
-      <Etikett x={160} y={262} tekst={natt ? "Ingen innstråling ved middag" : `Relativt areal ${tall(areal)}`} farge={natt ? DEMPET : "#fb923c"} vekt={600} storrelse={14} />
+      <Etikett x={160} y={236} tekst={natt ? "Solen er under horisonten" : horisont ? "Solen står i horisonten" : `Solhøyde ${tallGrad(hoyde)}`} farge={natt ? "#93c5fd" : TEKST} storrelse={15} />
+      <Etikett x={160} y={262} tekst={natt ? "Ingen innstråling ved middag" : horisont ? "Solhøyde om lag 0°" : `Relativt areal ${tall(areal)}`} farge={natt ? DEMPET : "#fb923c"} vekt={600} storrelse={14} />
     </svg>
   );
 }
