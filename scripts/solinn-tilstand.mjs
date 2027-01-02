@@ -116,6 +116,10 @@ for (const [knapp, maned, dekl] of [
   }
   if (tilstand.maned === "Januar") {
     krev(tilstand.status.startsWith("Januar, nordlig vinter"), `januarstatus ${tilstand.status}`);
+    krev(tilstand.status.includes("21,3° S") && tilstand.status.includes("8,7°") && tilstand.status.includes("6,6"), `januarverdier ${tilstand.status}`);
+    krev(tilstand.kort.includes("21,3° S"), `januarkort ${tilstand.kort}`);
+    krev(tilstand.referanse.includes("21,3° S") && tilstand.referanse.includes("Innstråling per flate 1,00"), `januarreferanse ${tilstand.referanse}`);
+    krev(tilstand.valgt.includes("Solhøyde 8,7°") && tilstand.valgt.includes("Relativt areal 6,6") && tilstand.valgt.includes("Innstråling per flate 0,15"), `januarpanel ${tilstand.valgt}`);
   }
 }
 
@@ -137,8 +141,10 @@ await page.locator("#solinnstraling-itcz").getByRole("button", { name: "3 Septem
 await page.locator('#solinnstraling-itcz input[aria-label="Breddegrad"]').fill("90");
 tilstand = await les(page);
 krev(tilstand.status.includes("Septemberjevndøgn") && tilstand.status.includes("står solen i horisonten ved middag"), `september 90 status ${tilstand.status}`);
-krev(tilstand.referanse.includes("0°"), `september referanse ${tilstand.referanse}`);
-krev(tilstand.valgt.includes("Solen står i horisonten"), `september 90 panel ${tilstand.valgt}`);
+krev(tilstand.referanse.includes("0°") && tilstand.referanse.includes("Innstråling per flate 1,00"), `september referanse ${tilstand.referanse}`);
+krev(tilstand.valgt.includes("Solen står i horisonten") && tilstand.valgt.includes("Innstråling per flate om lag 0"), `september 90 panel ${tilstand.valgt}`);
+krev(tilstand.kortTekst.includes("Solen i horisonten ved valgt bredde"), `september 90 solhøydekort ${tilstand.kortTekst}`);
+krev(tilstand.kortTekst.includes("Strålebunten blir svært bred"), `september 90 arealkort ${tilstand.kortTekst}`);
 
 await page.locator("#solinnstraling-itcz").getByRole("button", { name: "Innstråling etter breddegrad" }).click();
 tilstand = await les(page);

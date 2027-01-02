@@ -278,24 +278,47 @@ export function Globus({ id, pos, bredde, smal }: { id: string; pos: number; bre
   );
 }
 
+function innstralingPerFlate(hoyde: number): string {
+  if (solUnderHorisonten(hoyde)) return "0";
+  if (solIHorisonten(hoyde)) return "om lag 0";
+  return tall(Math.sin((hoyde * Math.PI) / 180), 2);
+}
+
 export function StraaleSnitt({ id, bredde, dekl, tittel }: { id: string; bredde: number; dekl: number; tittel: string }) {
   const hoyde = solhoydeMiddag(bredde, dekl);
   const natt = solUnderHorisonten(hoyde);
   const horisont = solIHorisonten(hoyde);
   const areal = relativtAreal(hoyde);
   const bakke = 198;
+  const bunn = bakke - 4;
   const beam = 52;
+  const kant = 14;
   const vinkel = natt ? 8 : horisont ? 4 : Math.max(8, Math.min(90, hoyde));
+  const overdrevet = !natt && vinkel > hoyde + 0.05;
+  const merknad = overdrevet && tittel.startsWith("Valgt");
   const t = (vinkel * Math.PI) / 180;
-  const fot = natt ? 90 : Math.min(220, beam / Math.sin(t));
-  const mid = 160;
-  const a = mid - fot / 2;
-  const b = mid + fot / 2;
-  const lengde = 124;
-  const bak = (x: number): Pt => [x - Math.cos(t) * lengde, bakke - Math.sin(t) * lengde];
+  const cos = Math.cos(t);
+  let fot = natt ? 90 : Math.min(292, beam / Math.sin(t));
+  let a = 160 - fot / 2;
+  let lengde = 124;
+  if (!natt && cos > 0.05) {
+    const plass = a - kant;
+    if (plass / cos < lengde) lengde = Math.max(28, plass / cos);
+    const venstre = a - cos * lengde;
+    if (venstre < kant) {
+      const dx = kant - venstre;
+      a += dx;
+    }
+    if (a + fot > 320 - kant) fot = 320 - kant - a;
+  }
+  const b = a + fot;
+  const mid = (a + b) / 2;
+  const bak = (x: number): Pt => [x - cos * lengde, bunn - Math.sin(t) * lengde];
+  const flate = innstralingPerFlate(hoyde);
+  const aria = `${tittel}. Solhøyde ${natt ? "under horisonten" : horisont ? "om lag 0°" : tallGrad(hoyde)}. Innstråling per flate ${flate}.${merknad ? " Vinkelen er tegnet større for at den skal synes." : ""}`;
 
   return (
-    <svg viewBox="0 0 320 278" className="block h-auto w-full" role="img" aria-label={`${tittel}. Solhøyde ${natt ? "under horisonten" : horisont ? "om lag 0°" : tallGrad(hoyde)}.`}>
+    <svg viewBox="0 0 320 312" className="block h-auto w-full" role="img" aria-label={aria}>
       <title>{`${tittel}. Solhøyde ved middag.`}</title>
       <defs>
         <linearGradient id={`${id}-bakke`} x1="0" y1="0" x2="0" y2="1">
@@ -307,22 +330,24 @@ export function StraaleSnitt({ id, bredde, dekl, tittel }: { id: string; bredde:
           <stop offset="100%" stopColor="#2a4a62" />
         </linearGradient>
       </defs>
-      <rect width="320" height="278" fill={`url(#${id}-himmel2)`} />
+      <rect width="320" height="312" fill={`url(#${id}-himmel2)`} />
       <Etikett x={160} y={24} tekst={tittel} storrelse={15} />
       <Etikett x={160} y={50} tekst={tittel.startsWith("Referanse") ? deklinasjonTekst(bredde) : breddeTekst(bredde)} farge={DEMPET} vekt={600} storrelse={14} />
       {!natt && (
         <g data-rolle="straale">
-          <polygon points={`${a},${bakke} ${b},${bakke} ${bak(b)[0]},${bak(b)[1]} ${bak(a)[0]},${bak(a)[1]}`} fill="#fde047" opacity={0.18} data-rolle="fyll" data-fyll="bunt" />
+          <polygon points={`${a},${bunn} ${b},${bunn} ${bak(b)[0]},${bak(b)[1]} ${bak(a)[0]},${bak(a)[1]}`} fill="#fde047" opacity={0.18} data-rolle="fyll" data-fyll="bunt" />
           {[a, mid, b].map((x) => (
-            <line key={x} x1={bak(x)[0]} y1={bak(x)[1]} x2={x} y2={bakke} stroke={STRAAL} strokeWidth={2.2} />
+            <line key={x} x1={bak(x)[0]} y1={bak(x)[1]} x2={x} y2={bunn} stroke={STRAAL} strokeWidth={2.2} />
           ))}
           <line x1={bak(a)[0]} y1={bak(a)[1]} x2={bak(b)[0]} y2={bak(b)[1]} stroke="#f8fafc" strokeWidth={2.4} data-rolle="akse" />
         </g>
       )}
       <rect x={8} y={bakke} width={304} height={16} fill={`url(#${id}-bakke)`} data-rolle="fyll" data-fyll="bakke" />
-      {!natt && <line x1={a} y1={bakke + 3} x2={b} y2={bakke + 3} stroke="#fb923c" strokeWidth={6} data-rolle="akse" />}
+      {!natt && <line x1={a} y1={bakke - 2} x2={b} y2={bakke - 2} stroke="#fb923c" strokeWidth={5} data-rolle="akse" />}
       <Etikett x={160} y={236} tekst={natt ? "Solen er under horisonten" : horisont ? "Solen står i horisonten" : `Solhøyde ${tallGrad(hoyde)}`} farge={natt ? "#93c5fd" : TEKST} storrelse={15} />
-      <Etikett x={160} y={262} tekst={natt ? "Ingen innstråling ved middag" : horisont ? "Solhøyde om lag 0°" : `Relativt areal ${tall(areal)}`} farge={natt ? DEMPET : "#fb923c"} vekt={600} storrelse={14} />
+      <Etikett x={160} y={258} tekst={natt ? "Ingen innstråling ved middag" : horisont ? "Solhøyde om lag 0°" : `Relativt areal ${tall(areal)}`} farge={natt ? DEMPET : "#fb923c"} vekt={600} storrelse={14} />
+      <Etikett x={160} y={280} tekst={`Innstråling per flate ${flate}`} farge={TEKST} vekt={600} storrelse={14} />
+      {merknad && <Etikett x={160} y={300} tekst="Vinkelen er tegnet større for at den skal synes." farge={DEMPET} vekt={600} storrelse={12} />}
     </svg>
   );
 }
