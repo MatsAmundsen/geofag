@@ -2003,10 +2003,10 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       src="/images/kap1-geirangerfjorden.jpg"
       alt="Geirangerfjorden sett fra Flydalsjuvet, med bratte dalsider på begge sider og bygda Geiranger i dalbunnen der fjorden begynner"
       heading="Dal og fjord gravd av is"
-      caption="Geirangerfjorden sett fra Flydalsjuvet. Breisen grov ut dalen, og havet fylte den delen som ligger under havnivå. Beskåret. Foto: Diego Delso, delso.photo (2019), CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Fiordo_de_Geiranger_desde_Flydalsjuvet,_Noruega,_2019-09-07,_DD_59.jpg)."
+      caption="Geirangerfjorden sett fra Flydalsjuvet. Breisen grov ut dalen, og havet fylte den delen som ligger under havnivå. Beskåret. Foto: Diego Delso, delso.photo (2019), CC BY-SA 4.0, via Wikimedia Commons. Lisens: https://creativecommons.org/licenses/by-sa/4.0/"
       marks={[
         { x: 8, y: 36, n: "1", text: "Bratt dalside", tone: "cold" },
-        { x: 46, y: 80, n: "2", text: "Dalbunn på land", tone: "warm" },
+        { x: 54, y: 80, n: "2", text: "Dalbunn på land", tone: "warm", align: "center" },
         { x: 47, y: 58, n: "3", text: "Fjord", tone: "teal", align: "center" },
       ]}
       points={[

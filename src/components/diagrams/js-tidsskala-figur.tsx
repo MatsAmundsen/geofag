@@ -47,7 +47,7 @@ const lab = (r: (typeof RADER)[number], tekst: string, venstre = false): Lab => 
   const xb = xT(r.til);
   const midt = (xa + xb) / 2;
   const tx = venstre ? xa - 12 : xb + 12;
-  return L(tekst, tx, r.y + 5, { anchor: venstre ? "end" : "start", color: SFARE[r.sf], size: 13, at: [r1(midt), r.y], badge: [r1(Math.max(30, Math.min(930, midt))), r.y - 18] });
+  return L(tekst, tx, r.y + 5, { anchor: venstre ? "end" : "start", color: SFARE[r.sf], size: 13, at: [r1(xb - xa > 150 ? xb - 10 : midt), r.y], badge: [r1(Math.max(30, Math.min(930, midt))), r.y - 18] });
 };
 
 const etiketter: Lab[][] = [1, 2, 3, 4, 5].map((k) =>

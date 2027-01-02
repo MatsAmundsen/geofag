@@ -161,7 +161,7 @@ function Maal({ navn, verdi, farge }: { navn: string; verdi: ReactNode; farge: s
   );
 }
 
-const G = { x0: 62, x1: 500, y0: 22, y1: 190 };
+const G = { x0: 56, x1: 496, y0: 44, y1: 200 };
 const gx = (aar: number) => G.x0 + (aar / HORISONT) * (G.x1 - G.x0);
 
 function Graf({
@@ -195,18 +195,18 @@ function Graf({
   const naa = punkter[indeks];
   return (
     <svg
-      viewBox="0 0 520 250"
-      className="h-auto w-full min-w-[440px] rounded-lg bg-[#0f171c]"
+      viewBox="0 0 520 280"
+      className="h-auto w-full rounded-lg bg-[#0f171c]"
       role="img"
       aria-label={`${tittel}. ${serier.map((s) => `${s.navn}: ${tall(naa[s.felt], desimaler)} ${enhet}`).join(". ")} etter ${aarTekst(naa.aar)}.`}
     >
-      <text x={G.x0} y={14} fill="#cbd5e1" fontSize="12" fontWeight="600">
+      <text x={16} y={24} fill="#e2e8f0" fontSize="14" fontWeight="600">
         {tittel} ({enhet})
       </text>
       {merker.map((m) => (
         <g key={m}>
           <line x1={G.x0} x2={G.x1} y1={gy(m)} y2={gy(m)} stroke="#334155" />
-          <text x={G.x0 - 8} y={gy(m) + 4} textAnchor="end" fill="#cbd5e1" fontSize="12">
+          <text x={G.x0 - 8} y={gy(m) + 4} textAnchor="end" fill="#cbd5e1" fontSize="13">
             {tall(m, desimaler ? 1 : 0)}
           </text>
         </g>
@@ -218,11 +218,14 @@ function Graf({
           y={G.y1 + 18}
           textAnchor={a === HORISONT ? "end" : "middle"}
           fill="#cbd5e1"
-          fontSize="12"
+          fontSize="13"
         >
-          {a === 0 ? "0" : a === HORISONT ? "1 mill. år" : `${a / 1000} 000`}
+          {a / 1000}
         </text>
       ))}
+      <text x={(G.x0 + G.x1) / 2} y={G.y1 + 38} textAnchor="middle" fill="#cbd5e1" fontSize="13">
+        Tusen år etter endringen
+      </text>
       {serier.map((s) => (
         <path
           key={s.felt}
@@ -254,15 +257,15 @@ function Graf({
             strokeWidth="1.5"
           />
           <line
-            x1={G.x0 + i * 220}
-            x2={G.x0 + i * 220 + 24}
-            y1={234}
-            y2={234}
+            x1={G.x0 + i * 200}
+            x2={G.x0 + i * 200 + 24}
+            y1={262}
+            y2={262}
             stroke={s.farge}
             strokeWidth="2.5"
             strokeDasharray={s.stiplet ? "7 5" : undefined}
           />
-          <text x={G.x0 + i * 220 + 30} y={238} fill="#e2e8f0" fontSize="12">
+          <text x={G.x0 + i * 200 + 30} y={266} fill="#e2e8f0" fontSize="13">
             {s.navn}
           </text>
         </g>
@@ -521,7 +524,7 @@ function KarbonFane() {
             <text x="320" y="36" textAnchor="middle" fill="#7dd3fc" fontSize="14" fontWeight="bold">
               Atmosfæren: {tall(p.co2)} ppm CO₂
             </text>
-            <text x="320" y="55" textAnchor="middle" fill="#cbd5e1" fontSize="12">
+            <text x="320" y="55" textAnchor="middle" fill="#cbd5e1" fontSize="13">
               CO₂ + H₂O → karbonsyre (H₂CO₃)
             </text>
 
@@ -531,7 +534,7 @@ function KarbonFane() {
               strokeWidth={tykk(p.opptak)}
               markerEnd={`url(#${id}-b)`}
             />
-            <text x="244" y="96" fill="#7dd3fc" fontSize="12">
+            <text x="244" y="96" fill="#7dd3fc" fontSize="13">
               Regn med karbonsyre
             </text>
 
@@ -559,10 +562,10 @@ function KarbonFane() {
               strokeWidth={tykk(p.opptak)}
               markerEnd={`url(#${id}-t)`}
             />
-            <text x="318" y="160" fill="#5eead4" fontSize="12">
+            <text x="318" y="160" fill="#5eead4" fontSize="13">
               Elva fører
             </text>
-            <text x="318" y="176" fill="#5eead4" fontSize="12">
+            <text x="318" y="176" fill="#5eead4" fontSize="13">
               Ca²⁺ og HCO₃⁻
             </text>
 
@@ -583,15 +586,15 @@ function KarbonFane() {
             <text x="515" y="199" textAnchor="middle" fill="#f1f5f9" fontSize="13">
               CaCO₃ + CO₂ + H₂O
             </text>
-            <text x="515" y="224" textAnchor="middle" fill="#cbd5e1" fontSize="12">
+            <text x="515" y="224" textAnchor="middle" fill="#cbd5e1" fontSize="13">
               Kalkstein lagres i
             </text>
-            <text x="515" y="240" textAnchor="middle" fill="#cbd5e1" fontSize="12">
+            <text x="515" y="240" textAnchor="middle" fill="#cbd5e1" fontSize="13">
               millioner av år
             </text>
 
             <polygon points="40,240 76,180 88,180 124,240" fill="#475569" stroke="#94a3b8" />
-            <text x="82" y="230" textAnchor="middle" fill="#f1f5f9" fontSize="12" fontWeight="bold">
+            <text x="82" y="230" textAnchor="middle" fill="#f1f5f9" fontSize="13" fontWeight="bold">
               Vulkan
             </text>
             <path
@@ -600,7 +603,7 @@ function KarbonFane() {
               strokeWidth={tykk(p.utslipp)}
               markerEnd={`url(#${id}-o)`}
             />
-            <text x="96" y="130" fill="#fdba74" fontSize="12">
+            <text x="96" y="130" fill="#fdba74" fontSize="13">
               CO₂
             </text>
             <path
@@ -611,7 +614,7 @@ function KarbonFane() {
               strokeDasharray="7 5"
               markerEnd={`url(#${id}-o)`}
             />
-            <text x="300" y="312" textAnchor="middle" fill="#fdba74" fontSize="12">
+            <text x="300" y="312" textAnchor="middle" fill="#fdba74" fontSize="13">
               Subduksjon fører karbonet ned, og vulkaner gir det tilbake (100–200 mill. år)
             </text>
           </svg>
@@ -632,7 +635,7 @@ function KarbonFane() {
   );
 }
 
-const PERIODER = [1, 1000, 100_000, 1_000_000];
+const PERIODER = [1, 1000, 10_000, 100_000];
 const OVERSKUDD = 0.1;
 
 function VulkanFane() {
@@ -724,12 +727,12 @@ function VulkanFane() {
             <rect x="60" y={y(48)} width="560" height={y(tp) - y(48)} fill="#0f1f38" />
             <rect x="60" y={y(tp)} width="560" height={y(0) - y(tp)} fill="#24405c" />
             {[0, 10, 20, 30, 40].map((km) => (
-              <text key={km} x="52" y={y(km) + 4} textAnchor="end" fill="#cbd5e1" fontSize="12">
+              <text key={km} x="52" y={y(km) + 4} textAnchor="end" fill="#cbd5e1" fontSize="13">
                 {km} km
               </text>
             ))}
             <line x1="60" x2="620" y1={y(tp)} y2={y(tp)} stroke="#fbbf24" strokeDasharray="6 4" />
-            <text x="610" y={y(tp) - 6} textAnchor="end" fill="#fcd34d" fontSize="12">
+            <text x="610" y={y(tp) - 6} textAnchor="end" fill="#fcd34d" fontSize="13">
               Tropopausen, ca. {tp} km
             </text>
             <text x="610" y={y(45)} textAnchor="end" fill="#bfdbfe" fontSize="13" fontWeight="bold">
@@ -821,7 +824,7 @@ function VulkanFane() {
               aria-pressed={periode === a}
               onClick={() => setPeriode(a)}
             >
-              {a === 1 ? "1 år" : aarTekst(a)}
+              {a < 10_000 ? `${a} år` : aarTekst(a)}
             </Button>
           ))}
         </div>

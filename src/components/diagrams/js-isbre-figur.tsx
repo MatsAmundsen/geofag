@@ -64,8 +64,8 @@ const etiketter: Lab[][] = [
   [
     L("skuringsstriper i berget", 150, 340, { color: BG.tekst, at: [172, 216], badge: [150, 340] }),
     L("morenen demmer en ny innsjø", 470, 160, { color: BG.sedimentaerLys, at: [392, 228], badge: [470, 160] }),
-    L("brefronten har smeltet tilbake", 190, 70, { color: BG.is, at: [110, 140], badge: [190, 70] }),
-    Skala("isen glir fortsatt nedover", 190, 96),
+    L("brefronten har smeltet tilbake", 150, 60, { color: BG.is, at: [110, 128], badge: [150, 60] }),
+    Skala("isen glir fortsatt nedover", 160, 120, { anchor: "start" }),
     Skala("innsjøen fylles sakte opp", 640, 450),
   ],
 ];
@@ -106,9 +106,9 @@ const def: Def<S> = {
     const fase = (sek * 0.25) % 1;
     const front = FRONT0 - (FRONT0 - FRONT1) * s.tilb;
     const terrD = linjeD(TERR) + " L960 540 L0 540 Z";
-    const isX = spenn(20, front, 8);
+    const isX = spenn(0, front, 8);
     const tykk = 58 - 14 * s.tilb;
-    const isTopp = (x: number) => r1(t(x) - tykk * Math.pow(Math.max(0, (front - x) / (front - 20)), 0.4));
+    const isTopp = (x: number) => r1(t(x) - tykk * Math.pow(Math.max(0, (front - x) / front), 0.4));
     const isD = linjeD([...isX.map((x): P => [x, isTopp(x)]), ...[...isX].reverse().map((x): P => [x, t(x)])]) + " Z";
     const sjoX = spenn(560, 768);
     const sjoD = vann(560, 768, SJO, t);
@@ -140,7 +140,7 @@ const def: Def<S> = {
         <path d={linjeD([...sjoX.map((x): P => [x, Math.max(SJO, t(x) - slamH * Math.max(0, Math.min(1, (t(x) - SJO) / 18)))]), ...[...sjoX].reverse().map((x): P => [x, Math.max(SJO, t(x))])]) + " Z"} fill="#b7a98e" opacity={op(s.sjo)} />
         <g opacity={op(s.sjo)}>
           {Array.from({ length: 14 }, (_, i) => (
-            <circle key={i} cx={r1(600 + ((i * 37) % 110))} cy={r1(SJO + 4 + ((i * 7 + fase * 16) % 16))} r={1.6} fill="#f1f5f9" data-nocheck="" />
+            <circle key={i} cx={r1(598 + i * 8.3)} cy={r1(SJO + 4 + ((i * 7 + fase * 16) % 16))} r={1.6} fill="#f1f5f9" data-nocheck="" />
           ))}
         </g>
         <path d={linjeD([[768, SJO], [770, 338], [820, 380]])} stroke={BG.vann} strokeWidth={4} fill="none" />

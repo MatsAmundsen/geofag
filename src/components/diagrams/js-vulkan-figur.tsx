@@ -26,7 +26,7 @@ const ASKE = Array.from({ length: 40 }, () => ({ x: 150 + rA() * 120, h: 6 + rA(
 const AERO = Array.from({ length: 90 }, () => ({ x: rA() * 960, km: 18 + rA() * 9, r: 1.2 + rA() * 1.6 }));
 // CO₂ blandes i hele lufta. Punktene ligger på et forskjøvet rutenett, fri fra etiketten og stolpediagrammet.
 const VH = 30; // vulkanens tegnede høyde i piksler
-const CO2 = Array.from({ length: 24 }, (_, i) => ({ x: 90 + (i % 6) * 108 + (Math.floor(i / 6) % 2) * 40 + rA() * 30, km: [4, 22, 31, 41][Math.floor(i / 6)] + rA() * 4 })).concat([0, 1, 2, 3].map((i) => ({ x: 300 + i * 115 + rA() * 30, km: 9 + rA() * 2 })));
+const CO2 = Array.from({ length: 24 }, (_, i) => ({ x: 90 + (i % 6) * 108 + (Math.floor(i / 6) % 2) * 40 + rA() * 30, km: [5, 21, 31, 41][Math.floor(i / 6)] + rA() * 5 }));
 
 const etiketter: Lab[][] = [
   [
@@ -51,7 +51,7 @@ const etiketter: Lab[][] = [
     L("ca. 0,5 °C kjøligere i ca. tre år", 520, 440, { color: BG.kaldLys, at: [520, BAKKE - 6], badge: [520, 440] }),
   ],
   [
-    L("CO₂ blandes i hele lufta og blir værende", 420, y(16), { color: BG.varmLys, at: [420, y(11)], badge: [420, y(16)] }),
+    L("CO₂ blandes i hele lufta og blir værende", 420, y(16), { color: BG.varmLys, at: [420, y(11.5)], badge: [420, y(16)] }),
     L("drivhusgass: virker oppvarmende over lang tid", 480, 516, { color: BG.varmLys, size: 13, at: [470, BAKKE - 6], badge: [470, 516] }),
     Skala("gigatonn CO₂ per år", 860, 120),
   ],

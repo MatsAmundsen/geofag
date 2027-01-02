@@ -69,7 +69,7 @@ export function SpheresDiagram({ heading = "Vekselvirkninger mellom sfærene" }:
             <Note x={228} y={140} lines={["livet danner", "jordsmonn"]} fill={C.teal} />
 
             <Arrow d="M 388 88 L 388 212" marker={m.fg} color={C.fg} />
-            <Note x={380} y={180} lines={["isen sliper", "berg"]} fill={C.fg} anchor="end" />
+            <Note x={376} y={176} lines={["isen sliper", "berg"]} fill={C.fg} anchor="end" />
             <Arrow d="M 424 88 L 424 380" marker={m.fg} color={C.fg} />
             <Note x={432} y={300} lines={["smeltevann", "til elva"]} fill={C.fg} />
 
