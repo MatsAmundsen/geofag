@@ -665,7 +665,7 @@ export function Tverrsnitt(inn: SceneInn) {
               }
               storrelse={13}
             />
-            {inn.vinter && <Etikett x={skalaX + 14} y={yFor(400) - 28} tekst="Bakkeinversjon 0–400 m" storrelse={12} anker="start" farge="#bae6fd" />}
+            {inn.vinter && <Etikett x={skalaX + 14} y={yFor(400) - 48} tekst="Bakkeinversjon 0–400 m" storrelse={12} anker="start" farge="#bae6fd" />}
             {inn.vinter && inn.fuktig && <Etikett x={W - 28} y={H - 28} tekst="Lav tåke i dalbunnen" storrelse={12} anker="end" />}
           </>
         )}
@@ -783,15 +783,15 @@ export function Isobarkart(inn: SceneInn) {
         return (
           <g key={i}>
             <circle cx={kx} cy={ky} r={r} fill="none" stroke="#cbd5e1" strokeWidth={1.3} opacity={0.72} />
-            {vis && (
+            {vis && i === 0 && (
               <Etikett
-                x={i === 0 ? kx : 10}
-                y={i === 0 ? ky + 28 : ky - 2}
+                x={kx}
+                y={ky + 30}
                 tekst={`${Math.round(trykkverdi)} hPa`}
                 farge={SKALA}
                 storrelse={11}
                 vekt={600}
-                anker={i === 0 ? "middle" : "start"}
+                anker="middle"
               />
             )}
           </g>
@@ -815,6 +815,7 @@ export function Isobarkart(inn: SceneInn) {
       <text x={kx} y={ky + 10} fill={inn.lav ? OPP : NED} fontSize={32} fontWeight={800} textAnchor="middle" stroke={HALO} strokeWidth={4} paintOrder="stroke">
         {inn.lav ? "L" : "H"}
       </text>
+      <Etikett x={8} y={258} tekst="1012 hPa" farge={SKALA} storrelse={11} anker="start" vekt={600} />
       <Etikett x={kx} y={272} tekst={`${midt} hPa i midten, 1012 hPa ytterst`} storrelse={12} />
       <Etikett x={kx} y={290} tekst="4 hPa mellom isobarene" storrelse={12} farge={DEMPET} vekt={600} />
     </svg>
