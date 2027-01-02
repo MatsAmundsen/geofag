@@ -350,8 +350,8 @@ export function Tverrsnitt(inn: SceneInn) {
       ]
     : [
         [px - prx - 16, bakkeStrom],
-        [90, bakkeStrom - 4],
-        [36, bakkeStrom],
+        [inn.vinter ? 104 : 90, bakkeStrom - 4],
+        [inn.vinter ? 78 : 36, bakkeStrom],
       ];
   const innHoyre: P[] = inn.lav
     ? [
@@ -665,7 +665,24 @@ export function Tverrsnitt(inn: SceneInn) {
               }
               storrelse={13}
             />
-            {inn.vinter && <Etikett x={skalaX + 14} y={yFor(400) - 48} tekst="Bakkeinversjon 0–400 m" storrelse={12} anker="start" farge="#bae6fd" />}
+            {inn.vinter && (
+              <>
+                <path
+                  d={`M${skalaX + 3} ${yFor(400)} H${skalaX + 9} V${yFor(0)} H${skalaX + 3}`}
+                  fill="none"
+                  stroke={HALO}
+                  strokeWidth={3.6}
+                />
+                <path
+                  d={`M${skalaX + 3} ${yFor(400)} H${skalaX + 9} V${yFor(0)} H${skalaX + 3}`}
+                  fill="none"
+                  stroke="#e0f2fe"
+                  strokeWidth={1.6}
+                />
+                <Etikett x={px} y={yFor(400) + 18} tekst="Bakkeinversjon" storrelse={12} farge="#bae6fd" />
+                <Etikett x={px} y={yFor(400) + 32} tekst="0–400 m" storrelse={12} farge="#bae6fd" />
+              </>
+            )}
             {inn.vinter && inn.fuktig && <Etikett x={W - 28} y={H - 28} tekst="Lav tåke i dalbunnen" storrelse={12} anker="end" />}
           </>
         )}
