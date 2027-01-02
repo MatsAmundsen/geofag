@@ -1,0 +1,202 @@
+/**
+ * Regnemotor for figur 3.1, solinnstråling, årstider og ITCZ.
+ * Daglig middelinnstråling ved toppen av atmosfæren følger standard formel
+ * med solkonstant 1361 W/m², deklinasjon og jord–sol-avstand.
+ */
+
+export const SOLKONSTANT = 1361;
+export const HELNING = 23.44;
+export const PI = Math.PI;
+
+export const MANEDER = [
+  "Januar",
+  "Februar",
+  "Mars",
+  "April",
+  "Mai",
+  "Juni",
+  "Juli",
+  "August",
+  "September",
+  "Oktober",
+  "November",
+  "Desember",
+] as const;
+
+export const MANED_KORT = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"] as const;
+
+/** Representativ dag i hver måned. Mars og september ligger ved jevndøgn, juni og desember ved solverv. */
+export const MANED_DAG = [21, 52, 80, 111, 141, 172, 202, 233, 264, 294, 325, 355] as const;
+
+export const BREDDER = [0, 15, 30, 45, 60, 75, 90] as const;
+
+export type Fane = "areal" | "inn" | "itcz";
+
+export const klem = (v: number, min: number, maks: number) => Math.min(maks, Math.max(min, v));
+
+export function tall(v: number, desimaler = 1): string {
+  const faktor = 10 ** desimaler;
+  let avrundet = Math.round(v * faktor) / faktor;
+  if (avrundet === 0) avrundet = 0;
+  return avrundet.toFixed(desimaler).replace(".", ",").replace("-", "−");
+}
+
+export function tallGrad(v: number): string {
+  const avrundet = Math.round(v * 10) / 10;
+  return `${tall(avrundet, Number.isInteger(avrundet) ? 0 : 1)}°`;
+}
+
+export function breddeTekst(lat: number): string {
+  if (Math.abs(lat) < 0.05) return "0°";
+  return `${tallGrad(Math.abs(lat))} ${lat > 0 ? "N" : "S"}`;
+}
+
+export function dagForPosisjon(pos: number): number {
+  const p = ((pos % 12) + 12) % 12;
+  const i = Math.floor(p);
+  const f = p - i;
+  const d0 = MANED_DAG[i];
+  const d1 = i === 11 ? MANED_DAG[0] + 365 : MANED_DAG[i + 1];
+  return d0 + (d1 - d0) * f;
+}
+
+export function manedFraPosisjon(pos: number): number {
+  return Math.round(((pos % 12) + 12) % 12) % 12;
+}
+
+/** Deklinasjon i grader. Spencer-tilnærming, dag 1 er 1. januar. */
+export function deklinasjon(dag: number): number {
+  const g = (2 * PI * (dag - 1)) / 365;
+  const rad =
+    0.006918 -
+    0.399912 * Math.cos(g) +
+    0.070257 * Math.sin(g) -
+    0.006758 * Math.cos(2 * g) +
+    0.000907 * Math.sin(2 * g) -
+    0.002697 * Math.cos(3 * g) +
+    0.00148 * Math.sin(3 * g);
+  return (rad * 180) / PI;
+}
+
+/** (middelavstand / avstand)². */
+export function avstandsfaktor(dag: number): number {
+  const g = (2 * PI * (dag - 1)) / 365;
+  return 1.00011 + 0.034221 * Math.cos(g) + 0.00128 * Math.sin(g) + 0.000719 * Math.cos(2 * g) + 0.000077 * Math.sin(2 * g);
+}
+
+export function timevinkelSolnedgang(bredde: number, dekl: number): number {
+  const x = -Math.tan((bredde * PI) / 180) * Math.tan((dekl * PI) / 180);
+  if (x <= -1) return PI;
+  if (x >= 1) return 0;
+  return Math.acos(x);
+}
+
+/** Daglig middelinnstråling ved toppen av atmosfæren, W/m². */
+export function dagligInnstraling(bredde: number, dag: number): number {
+  const dekl = deklinasjon(dag);
+  const H = timevinkelSolnedgang(bredde, dekl);
+  if (H <= 0) return 0;
+  const phi = (bredde * PI) / 180;
+  const delta = (dekl * PI) / 180;
+  const verdi =
+    (SOLKONSTANT / PI) *
+    avstandsfaktor(dag) *
+    (H * Math.sin(phi) * Math.sin(delta) + Math.cos(phi) * Math.cos(delta) * Math.sin(H));
+  return Math.max(0, verdi);
+}
+
+export function dagligInnstralingManed(bredde: number, pos: number): number {
+  return dagligInnstraling(bredde, dagForPosisjon(pos));
+}
+
+export function solhoydeMiddag(bredde: number, dekl: number): number {
+  return 90 - Math.abs(bredde - dekl);
+}
+
+export function relativtAreal(hoyde: number): number {
+  if (hoyde <= 0.4) return Infinity;
+  return 1 / Math.sin((hoyde * PI) / 180);
+}
+
+export function senitBredde(dekl: number): number {
+  return dekl;
+}
+
+export function polarSirkel(dekl: number): number {
+  return 90 - Math.abs(dekl);
+}
+
+/** Sesongsteg 1–4 følger måneden. */
+export function sesongSteg(maned: number): number {
+  if (maned === 2) return 1;
+  if (maned >= 4 && maned <= 6) return 2;
+  if (maned === 8) return 3;
+  if (maned === 11 || maned <= 1) return 4;
+  if (maned === 3) return 2;
+  if (maned === 7) return 2;
+  if (maned === 9 || maned === 10) return 4;
+  return 1;
+}
+
+export function sesongNavn(steg: number): string {
+  if (steg === 1) return "Marsjevndøgn";
+  if (steg === 2) return "Nordlig sommer";
+  if (steg === 3) return "Septemberjevndøgn";
+  return "Nordlig vinter";
+}
+
+function glatt(t: number): number {
+  const x = klem(t, 0, 1);
+  return x * x * (3 - 2 * x);
+}
+
+function lengdeVekt(lon: number, midt: number, bredde: number): number {
+  let d = Math.abs(lon - midt);
+  if (d > 180) d = 360 - d;
+  return Math.exp(-((d / bredde) ** 2));
+}
+
+/**
+ * Skjematisk ITCZ-bredde. Over hav følger sonen deklinasjonen med etterslep.
+ * Over Afrika og Sør-Asia flytter den seg lenger fra ekvator, særlig i juli.
+ */
+export function itczBredde(lon: number, pos: number): number {
+  const dag = dagForPosisjon(pos);
+  const dekl = deklinasjon(dag);
+  const hav = 0.42 * dekl;
+  const sommer = Math.sin((2 * PI * (dag - 80)) / 365);
+  const afrika = lengdeVekt(lon, 20, 28);
+  const asia = lengdeVekt(lon, 80, 22);
+  const amerika = lengdeVekt(lon, -60, 24);
+  const australia = lengdeVekt(lon, 135, 18);
+  const land = Math.max(afrika, asia, amerika * 0.7, australia * 0.8);
+  const ekstraNord = (asia * 14 + afrika * 8 + amerika * 4) * Math.max(0, sommer);
+  const ekstraSor = (afrika * 7 + australia * 8 + amerika * 5) * Math.max(0, -sommer);
+  return hav + land * (ekstraNord - ekstraSor) * 0.92;
+}
+
+export function monsunFase(maned: number): "sommer" | "vinter" | "skifte" {
+  if (maned >= 5 && maned <= 8) return "sommer";
+  if (maned === 11 || maned <= 1) return "vinter";
+  return "skifte";
+}
+
+export const REGN_NORD = [0.05, 0.05, 0.1, 0.2, 0.45, 0.85, 1, 0.95, 0.6, 0.25, 0.08, 0.05];
+export const REGN_SOR = [1, 0.9, 0.7, 0.35, 0.12, 0.05, 0.05, 0.05, 0.1, 0.25, 0.55, 0.9];
+export const REGN_INDIA = [0.08, 0.08, 0.1, 0.12, 0.25, 0.85, 1, 0.95, 0.75, 0.35, 0.2, 0.1];
+
+export function savanneStatus(nord: boolean, maned: number): "Regntid" | "Tørketid" | "Overgangstid" {
+  const sommer = maned >= 5 && maned <= 7;
+  const vinter = maned === 11 || maned <= 1;
+  if (nord) return sommer ? "Regntid" : vinter ? "Tørketid" : "Overgangstid";
+  return sommer ? "Tørketid" : vinter ? "Regntid" : "Overgangstid";
+}
+
+/** Lineær fargeskala for innstråling, 0–560 W/m². */
+export function innstralingFarge(q: number): string {
+  const a = klem(q / 560, 0, 1);
+  const kald = [30, 64, 110];
+  const varm = [253, 224, 71];
+  const bland = (i: number) => Math.round(kald[i] + (varm[i] - kald[i]) * a);
+  return `rgb(${bland(0)}, ${bland(1)}, ${bland(2)})`;
+}
