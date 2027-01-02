@@ -4,7 +4,6 @@ import { useBoxWidth, useInView } from "@/components/diagrams/isbre-kit";
 import { useAnimationPlaying, useChoiceAnnouncement } from "@/components/diagrams/use-motion";
 import {
   BREDDER,
-  HELNING,
   MANEDER,
   REGN_INDIA,
   REGN_NORD,
@@ -38,7 +37,8 @@ export function InsolationItczModel() {
   const varsel = useChoiceAnnouncement(aar.playing);
   const [boksRef, boksBredde] = useBoxWidth<HTMLDivElement>();
   const [synRef, synlig] = useInView<HTMLDivElement>();
-  const smal = (boksBredde || 800) < 640;
+  const maalt = boksBredde > 0;
+  const smal = boksBredde > 0 && boksBredde < 640;
 
   const maned = Math.round(pos) % 12;
   const dag = dagForPosisjon(pos);
@@ -86,7 +86,17 @@ export function InsolationItczModel() {
     velgManed(STEG_MANED[n - 1]);
   };
 
-  const status =
+  const overgang =
+    maned === 3
+      ? "April ligger mellom steg 1, marsjevndøgn, og steg 2, nordlig sommer."
+      : maned === 7
+        ? "August ligger mellom steg 2, nordlig sommer, og steg 3, septemberjevndøgn."
+        : maned === 9
+          ? "Oktober ligger mellom steg 3, septemberjevndøgn, og steg 4, nordlig vinter."
+          : "";
+  const nabosteg = maned === 3 ? [1, 2] : maned === 7 ? [2, 3] : maned === 9 ? [3, 4] : [];
+
+  const statusRa =
     fane === "areal"
       ? hoyde <= 0.4
         ? `${steg}. ${sesongNavn(steg)}. Ved ${breddeTekst(bredde)} står solen under horisonten ved middag. Deklinasjonen er ${breddeTekst(dekl)}.`
@@ -102,6 +112,7 @@ export function InsolationItczModel() {
             : maned === 8
               ? `${steg}. ${sesongNavn(steg)}. ITCZ er på vei sørover fra sommerposisjonen. Monsunen skifter retning, og pilene er derfor borte.`
               : `${steg}. ${sesongNavn(steg)}. ITCZ ligger nær ekvator, og monsunen skifter retning.`;
+  const status = overgang ? `${statusRa} ${overgang}` : statusRa;
 
   const kortAreal = [
     {
@@ -109,7 +120,7 @@ export function InsolationItczModel() {
       farge: "text-primary",
       tittel: `Solen står i senit ved ${breddeTekst(dekl)}`,
       tekst: "Deklinasjonen er breddegraden der solen står rett over hodet ved middag. Den flytter seg fordi jordaksen heller 23,4°.",
-      fot: `Vendekretsene ligger ved ${tallGrad(HELNING)} N og ${tallGrad(HELNING)} S.`,
+      fot: "Vendekretsene ligger ved 23,4° N og 23,4° S.",
     },
     {
       kicker: "Solhøyde",
@@ -151,14 +162,14 @@ export function InsolationItczModel() {
       kicker: "Polen",
       farge: "text-rose-500",
       tittel: dagligInnstralingManed(90, pos) < 1 ? "Polarnatt, om lag 0 W/m²" : `${tall(dagligInnstralingManed(90, pos), 0)} W/m²`,
-      tekst: "Ved sommersolverv får nordpolen om lag 525 W/m² fordi solen er oppe hele døgnet. Ved vintersolverv er innstrålingen null.",
+      tekst: "Ved sommersolverv får nordpolen om lag 524 W/m² fordi solen er oppe hele døgnet. Ved vintersolverv er innstrålingen null.",
       fot: "Jorda heller like mye hele året.",
     },
   ];
 
   const kortItcz = [
     {
-      kicker: "Savanne 12° N",
+      kicker: "Savanne 12,4° N",
       farge: "text-primary",
       tittel: savanneStatus(true, maned),
       tekst:
@@ -317,7 +328,11 @@ export function InsolationItczModel() {
                   aria-pressed={steg === n}
                   onClick={() => velgSteg(n)}
                   className={`min-h-8 rounded-full border px-2.5 py-1 text-xs font-semibold ${FOKUS} ${
-                    steg === n ? "border-primary bg-primary text-primary-foreground" : "border-border/80 bg-muted/60"
+                    steg === n
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : nabosteg.includes(n)
+                        ? "border-primary bg-primary/20 text-foreground"
+                        : "border-border/80 bg-muted/60"
                   }`}
                 >
                   {n} {sesongNavn(n)}
@@ -340,7 +355,8 @@ export function InsolationItczModel() {
         </div>
 
         <div className={`overflow-hidden rounded-xl border border-border bg-[#0a1118] p-2 sm:p-3 ${aar.motionClass}`}>
-          {fane === "areal" && (
+          {!maalt && <div className="min-h-[28rem]" aria-hidden="true" />}
+          {maalt && fane === "areal" && (
             <div className="grid gap-3">
               <div className={`grid gap-3 ${smal ? "grid-cols-1" : "grid-cols-[1.2fr_0.8fr]"}`}>
                 <Globus id={`${id}-g`} pos={pos} bredde={bredde} smal={smal} />
@@ -361,7 +377,7 @@ export function InsolationItczModel() {
               </div>
             </div>
           )}
-          {fane === "inn" && (
+          {maalt && fane === "inn" && (
             <div>
               <InnstralingFigur id={`${id}-inn`} pos={pos} bredde={bredde} smal={smal} />
               <InnstralingManedFigur pos={pos} bredde={bredde} smal={smal} />
@@ -370,7 +386,7 @@ export function InsolationItczModel() {
               </div>
             </div>
           )}
-          {fane === "itcz" && (
+          {maalt && fane === "itcz" && (
             <div id="itcz-og-monsun">
               <ItczKart id={`${id}-kart`} pos={pos} fase={aar.playing && synlig ? monsunFaseAnim : 0} smal={smal} />
               <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 px-1 text-sm text-slate-200 sm:grid-cols-3">
@@ -382,9 +398,18 @@ export function InsolationItczModel() {
                   <span className="inline-block h-3 w-6 rounded-sm bg-sky-300/70" aria-hidden="true" />
                   Blått bånd er regnbåndet
                 </li>
-                <li>A Ouagadougou</li>
-                <li>B Ndola</li>
-                <li>C Mumbai</li>
+                <li className="flex items-center gap-2">
+                  <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white text-[11px] font-bold text-slate-900" aria-hidden="true">A</span>
+                  A Ouagadougou
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white text-[11px] font-bold text-slate-900" aria-hidden="true">B</span>
+                  B Ndola
+                </li>
+                <li className="flex items-center gap-2">
+                  <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-white text-[11px] font-bold text-slate-900" aria-hidden="true">C</span>
+                  C Mumbai
+                </li>
                 {monsun === "sommer" && (
                   <li className="flex items-center gap-2">
                     <span className="inline-block h-0.5 w-6 bg-emerald-400" aria-hidden="true" />
@@ -399,17 +424,28 @@ export function InsolationItczModel() {
                 )}
               </ul>
               <p className="mt-2 px-1 text-xs text-slate-300">Kartutsnittet går fra 70° N til 55° S. Kartet er ikke i målestokk for areal.</p>
-              <p className="mt-1 px-1 text-xs text-slate-300">
-                Kilde: Natural Earth. (u.å.). Natural Earth. https://www.naturalearthdata.com. World Meteorological Organization. (2021). WMO
-                climatological standard normals 1991–2020. NOAA National Centers for Environmental Information.
-              </p>
+              <div className="mt-1 space-y-1 px-1 text-xs text-slate-300">
+                <p>
+                  Kilde: Natural Earth. (u.å.). <em>Natural Earth</em>. https://www.naturalearthdata.com
+                </p>
+                <p>
+                  World Meteorological Organization. (2023). <em>WMO climatological standard normals 1991–2020</em> [Datasett]. NOAA National
+                  Centers for Environmental Information. https://doi.org/10.25921/800j-vn07
+                </p>
+              </div>
             </div>
           )}
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">
-          Jordaksen heller alltid 23,4°. Kloden er sett fra siden, med solen til venstre. Innstrålingen er daglig middel ved toppen av atmosfæren.
-          {fane === "inn" ? " Fargestolpen går fra 0 til 560 W/m²." : ""}
-        </p>
+        {fane === "areal" && (
+          <p className="mt-2 text-xs text-muted-foreground">
+            Jordaksen heller alltid 23,4°. Kloden er sett fra siden, med solen til venstre.
+          </p>
+        )}
+        {fane === "inn" && (
+          <p className="mt-2 text-xs text-muted-foreground">
+            Innstrålingen er daglig middel ved toppen av atmosfæren. Fargestolpen går fra 0 til 560 W/m².
+          </p>
+        )}
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {kort.map((k) => (

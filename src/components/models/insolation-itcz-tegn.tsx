@@ -251,9 +251,15 @@ export function Globus({ id, pos, bredde, smal }: { id: string; pos: number; bre
       )}
       {senit[2] >= -0.02 && <circle cx={senitP[0]} cy={senitP[1]} r={6} fill={GUL} stroke="#0f172a" strokeWidth={1.5} data-rolle="merke" />}
       {sted[2] >= -0.02 && !sammePunkt && <circle cx={stedP[0]} cy={stedP[1]} r={5.5} fill="#fb923c" stroke="#f8fafc" strokeWidth={1.4} data-rolle="merke" />}
-      <Etikett x={nordUt[0]} y={Math.max(18, nordUt[1] - 12)} tekst="Nordpol" storrelse={skrift} />
-      <Etikett x={(smal ? 400 : 540) - 14} y={cy + r + 22} tekst="Sørpol" anker="end" storrelse={skrift} />
-      <Etikett x={14} y={bunn - 36} tekst={`Senit ${breddeTekst(dekl)}`} farge={GUL} anker="start" storrelse={skrift} />
+      <Etikett x={nordUt[0]} y={Math.max(18, nordUt[1] - 14)} tekst="Nordpol" storrelse={skrift} />
+      <Etikett
+        x={sorUt[0] + (sorUt[0] >= cx ? 16 : -16)}
+        y={Math.min(bunn - 58, sorUt[1] + (sorUt[1] >= cy ? 18 : -10))}
+        tekst="Sørpol"
+        anker={sorUt[0] >= cx ? "start" : "end"}
+        storrelse={skrift}
+      />
+      <Etikett x={14} y={bunn - 40} tekst={`Senit ${breddeTekst(dekl)}`} farge={GUL} anker="start" storrelse={skrift} />
       <Etikett
         x={14}
         y={bunn - 12}
@@ -273,7 +279,7 @@ export function StraaleSnitt({ id, bredde, dekl, tittel }: { id: string; bredde:
   const hoyde = solhoydeMiddag(bredde, dekl);
   const natt = hoyde <= 0.4;
   const areal = relativtAreal(hoyde);
-  const bakke = 176;
+  const bakke = 198;
   const beam = 52;
   const vinkel = natt ? 8 : Math.max(8, Math.min(90, hoyde));
   const t = (vinkel * Math.PI) / 180;
@@ -285,7 +291,7 @@ export function StraaleSnitt({ id, bredde, dekl, tittel }: { id: string; bredde:
   const bak = (x: number): Pt => [x - Math.cos(t) * lengde, bakke - Math.sin(t) * lengde];
 
   return (
-    <svg viewBox="0 0 320 250" className="block h-auto w-full" role="img" aria-label={`${tittel}. Solhøyde ${natt ? "under horisonten" : tallGrad(hoyde)}.`}>
+    <svg viewBox="0 0 320 278" className="block h-auto w-full" role="img" aria-label={`${tittel}. Solhøyde ${natt ? "under horisonten" : tallGrad(hoyde)}.`}>
       <title>{`${tittel}. Solhøyde ved middag.`}</title>
       <defs>
         <linearGradient id={`${id}-bakke`} x1="0" y1="0" x2="0" y2="1">
@@ -297,9 +303,9 @@ export function StraaleSnitt({ id, bredde, dekl, tittel }: { id: string; bredde:
           <stop offset="100%" stopColor="#2a4a62" />
         </linearGradient>
       </defs>
-      <rect width="320" height="250" fill={`url(#${id}-himmel2)`} />
-      <Etikett x={160} y={22} tekst={tittel} storrelse={15} />
-      <Etikett x={160} y={42} tekst={breddeTekst(bredde)} farge={DEMPET} vekt={600} storrelse={14} />
+      <rect width="320" height="278" fill={`url(#${id}-himmel2)`} />
+      <Etikett x={160} y={24} tekst={tittel} storrelse={15} />
+      <Etikett x={160} y={50} tekst={breddeTekst(bredde)} farge={DEMPET} vekt={600} storrelse={14} />
       {!natt && (
         <g data-rolle="straale">
           <polygon points={`${a},${bakke} ${b},${bakke} ${bak(b)[0]},${bak(b)[1]} ${bak(a)[0]},${bak(a)[1]}`} fill="#fde047" opacity={0.18} data-rolle="fyll" data-fyll="bunt" />
@@ -311,8 +317,8 @@ export function StraaleSnitt({ id, bredde, dekl, tittel }: { id: string; bredde:
       )}
       <rect x={8} y={bakke} width={304} height={16} fill={`url(#${id}-bakke)`} data-rolle="fyll" data-fyll="bakke" />
       {!natt && <line x1={a} y1={bakke + 3} x2={b} y2={bakke + 3} stroke="#fb923c" strokeWidth={6} data-rolle="akse" />}
-      <Etikett x={160} y={216} tekst={natt ? "Solen er under horisonten" : `Solhøyde ${tallGrad(hoyde)}`} farge={natt ? "#93c5fd" : TEKST} storrelse={15} />
-      <Etikett x={160} y={238} tekst={natt ? "Ingen innstråling ved middag" : `Relativt areal ${tall(areal)}`} farge={natt ? DEMPET : "#fb923c"} vekt={600} storrelse={14} />
+      <Etikett x={160} y={236} tekst={natt ? "Solen er under horisonten" : `Solhøyde ${tallGrad(hoyde)}`} farge={natt ? "#93c5fd" : TEKST} storrelse={15} />
+      <Etikett x={160} y={262} tekst={natt ? "Ingen innstråling ved middag" : `Relativt areal ${tall(areal)}`} farge={natt ? DEMPET : "#fb923c"} vekt={600} storrelse={14} />
     </svg>
   );
 }
@@ -480,9 +486,9 @@ export function ItczKart({ id, pos, fase, smal }: { id: string; pos: number; fas
   const pilTil = monsun === "sommer" ? indiaHav : hav;
   const pilFarge = monsun === "sommer" ? MONSUN_SOMMER : MONSUN_VINTER;
   const navn = [
-    { tekst: "Afrika", lon: -32, lat: -46 },
-    { tekst: "Asia", lon: 168, lat: 48 },
-    { tekst: "Det indiske hav", lon: 78, lat: -48 },
+    { tekst: "Afrika", lon: 18, lat: 25.5, land: true },
+    { tekst: "Asia", lon: 100, lat: 42, land: true },
+    { tekst: "Det indiske hav", lon: 80, lat: -40, land: false },
   ];
 
   return (
@@ -509,7 +515,24 @@ export function ItczKart({ id, pos, fase, smal }: { id: string; pos: number; fas
         ))}
         {[-30, 0, 30].map((lat) => {
           const y = kartXY(0, lat, w, h, pad)[1];
-          return <line key={lat} x1={pad.l} x2={w - pad.r} y1={y} y2={y} stroke="#94a3b8" strokeWidth={1} strokeDasharray="5 4" opacity={0.7} data-rolle="stiplet" />;
+          const hull = navn
+            .filter((n) => Math.abs(kartXY(n.lon, n.lat, w, h, pad)[1] - y) < 16)
+            .map((n) => kartXY(n.lon, n.lat, w, h, pad)[0]);
+          if (!hull.length) {
+            return <line key={lat} x1={pad.l} x2={w - pad.r} y1={y} y2={y} stroke="#94a3b8" strokeWidth={1} strokeDasharray="5 4" opacity={0.7} data-rolle="stiplet" />;
+          }
+          const kutt = hull.sort((a, b) => a - b);
+          const deler: Array<[number, number]> = [];
+          let start = pad.l;
+          for (const x of kutt) {
+            const venstre = x - (smal ? 28 : 34);
+            if (venstre - start > 8) deler.push([start, venstre]);
+            start = x + (smal ? 28 : 34);
+          }
+          if (w - pad.r - start > 8) deler.push([start, w - pad.r]);
+          return deler.map(([x1, x2]) => (
+            <line key={`${lat}-${x1}`} x1={x1} x2={x2} y1={y} y2={y} stroke="#94a3b8" strokeWidth={1} strokeDasharray="5 4" opacity={0.7} data-rolle="stiplet" />
+          ));
         })}
         <polygon points={band} fill={REGN} opacity={0.38} data-rolle="fyll" data-fyll="regn" />
         {linje().map((punkter) => (
@@ -531,7 +554,11 @@ export function ItczKart({ id, pos, fase, smal }: { id: string; pos: number; fas
         )}
         {navn.map((n) => {
           const [x, y] = kartXY(n.lon, n.lat, w, h, pad);
-          return <Etikett key={n.tekst} x={x} y={y} tekst={n.tekst} storrelse={smal ? 13 : 14} />;
+          return (
+            <g key={n.tekst} data-stedsnavn={n.land ? "land" : "hav"}>
+              <Etikett x={x} y={y} tekst={n.tekst} storrelse={smal ? 13 : 14} />
+            </g>
+          );
         })}
         {merker.map((m) => {
           const [x, y] = kartXY(m.lon, m.lat, w, h, pad);
@@ -555,77 +582,142 @@ export function ItczKart({ id, pos, fase, smal }: { id: string; pos: number; fas
 export function Banefigur({ pos, smal }: { pos: number; smal: boolean }) {
   const maned = Math.round(pos) % 12;
   const w = smal ? 360 : 520;
-  const h = smal ? 270 : 280;
+  const h = smal ? 340 : 350;
   const cx = w / 2;
-  const cy = 118;
-  const rx = smal ? 108 : 150;
-  const ry = smal ? 46 : 54;
+  const cy = 140;
+  const rx = smal ? 92 : 132;
+  const ry = smal ? 40 : 48;
+  const helling = (23.4 * Math.PI) / 180;
+  const merke: Record<number, string> = { 2: "Mars", 5: "Juni", 8: "September", 11: "Desember" };
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="block h-auto w-full" role="img" aria-label={`Jorda rundt solen i ${MANEDER[maned].toLowerCase()}. Aksen peker samme vei hele året.`}>
       <title>Jorda rundt solen. Banen er ikke i målestokk.</title>
       <rect width={w} height={h} fill="#12110f" />
       <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke="#475569" strokeWidth={2} data-rolle="akse" />
       <circle cx={cx} cy={cy} r={16} fill="#fde047" />
-      <Etikett x={cx + 28} y={cy + 6} tekst="Solen" farge={GUL} anker="start" storrelse={16} />
+      <Etikett x={cx - 40} y={cy + ry + 36} tekst="Solen" farge={GUL} anker="end" storrelse={16} />
       {MANEDER.map((navn, m) => {
         const a = ((90 + 30 * (m - 2)) * Math.PI) / 180;
         const x = cx + rx * Math.cos(a);
         const y = cy - ry * Math.sin(a);
         const valgt = m === maned;
+        const akse = 16;
+        const x1 = x - Math.sin(helling) * akse;
+        const y1 = y + Math.cos(helling) * akse;
+        const x2 = x + Math.sin(helling) * akse;
+        const y2 = y - Math.cos(helling) * akse;
+        const etikett = merke[m];
+        const over = m === 5 || m === 2;
         return (
           <g key={navn}>
-            {valgt && <circle cx={x} cy={y} r={14} fill="none" stroke={GUL} strokeWidth={2} data-rolle="merke" />}
+            {valgt && <circle cx={x} cy={y} r={13} fill="none" stroke={GUL} strokeWidth={2} data-rolle="merke" />}
             <circle cx={x} cy={y} r={valgt ? 8 : 6} fill="#1a5f8a" stroke="#cbd5e1" />
+            <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#f8fafc" strokeWidth={2} data-rolle="akse" />
+            {etikett && (
+              <Etikett
+                x={m === 5 ? cx - rx - 36 : m === 11 ? (smal ? cx + rx - 6 : Math.min(w - 86, cx + rx + 28)) : m === 8 ? cx + 36 : cx}
+                y={m === 2 ? cy - ry - 40 : m === 8 ? cy + ry + 36 : m === 11 && smal ? cy - ry - 18 : cy + 5}
+                tekst={etikett}
+                farge={valgt ? GUL : DEMPET}
+                anker={m === 5 || m === 11 ? (m === 5 ? "end" : "start") : m === 8 ? "start" : "middle"}
+                storrelse={17}
+              />
+            )}
           </g>
         );
       })}
-      <Etikett x={12} y={h - 40} tekst={`${MANEDER[maned]}. Banen er ikke i målestokk.`} farge={DEMPET} anker="start" storrelse={16} vekt={600} />
-      <Etikett x={12} y={h - 14} tekst="Aksen peker samme vei hele året." farge={DEMPET} anker="start" storrelse={16} vekt={600} />
+      <Etikett x={12} y={h - 48} tekst={`${MANEDER[maned]}. Banen er ikke i målestokk.`} farge={DEMPET} anker="start" storrelse={16} vekt={600} />
+      <Etikett x={12} y={h - 16} tekst="Aksene er parallelle og peker samme vei." farge={DEMPET} anker="start" storrelse={16} vekt={600} />
     </svg>
+  );
+}
+
+function VarmePil({ x1, y1, x2, y2, farge }: { x1: number; y1: number; x2: number; y2: number; farge: string }) {
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len;
+  const uy = dy / len;
+  return (
+    <g data-rolle="straale">
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={farge} strokeWidth={4} />
+      <polygon points={`${x2},${y2} ${x2 - ux * 10 - uy * 5},${y2 - uy * 10 + ux * 5} ${x2 - ux * 10 + uy * 5},${y2 - uy * 10 - ux * 5}`} fill={farge} />
+    </g>
   );
 }
 
 export function Energibalanse({ smal }: { smal: boolean }) {
   const w = smal ? 360 : 820;
-  const h = smal ? 230 : 168;
-  const bokser = smal
-    ? [
-        { x: 20, y: 36, tekst: "Mot polene", under: "Energiunderskudd", farge: "#7dd3fc" },
-        { x: 20, y: 108, tekst: "Tropene", under: "Energioverskudd", farge: "#fb923c" },
-      ]
-    : [
-        { x: 24, y: 40, tekst: "Mot polene", under: "Energiunderskudd", farge: "#7dd3fc" },
-        { x: w / 2 - 80, y: 40, tekst: "Tropene", under: "Energioverskudd", farge: "#fb923c" },
-        { x: w - 184, y: 40, tekst: "Mot polene", under: "Energiunderskudd", farge: "#7dd3fc" },
-      ];
+  const h = smal ? 300 : 196;
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className="block h-auto w-full" role="img" aria-label="Årsgjennomsnitt. Luft og hav flytter varme fra tropene mot polene.">
       <title>Energibalansen som årsgjennomsnitt.</title>
       <rect width={w} height={h} fill="#12110f" />
       <Etikett x={w / 2} y={22} tekst="Energibalansen som årsgjennomsnitt" storrelse={14} />
-      {bokser.map((b) => (
-        <g key={`${b.x}-${b.y}`}>
-          <rect x={b.x} y={b.y} width={smal ? 320 : 160} height={68} rx={10} fill="none" stroke={b.farge} strokeWidth={2} />
-          <Etikett x={b.x + (smal ? 160 : 80)} y={b.y + 26} tekst={b.tekst} storrelse={14} />
-          <Etikett x={b.x + (smal ? 160 : 80)} y={b.y + 50} tekst={b.under} farge={b.farge} storrelse={13} />
-        </g>
-      ))}
-      <Etikett x={w / 2} y={h - 14} tekst="Luft og hav flytter varme fra tropene mot polene." farge={DEMPET} storrelse={13} vekt={600} />
+      {smal ? (
+        <>
+          <rect x={20} y={36} width={320} height={64} rx={10} fill="none" stroke="#7dd3fc" strokeWidth={2} />
+          <Etikett x={180} y={60} tekst="Mot polene" storrelse={14} />
+          <Etikett x={180} y={86} tekst="Energiunderskudd" farge="#7dd3fc" storrelse={13} />
+          <VarmePil x1={180} y1={156} x2={180} y2={108} farge="#34d399" />
+          <VarmePil x1={204} y1={156} x2={204} y2={108} farge="#60a5fa" />
+          <rect x={20} y={164} width={320} height={64} rx={10} fill="none" stroke="#fb923c" strokeWidth={2} />
+          <Etikett x={180} y={188} tekst="Tropene" storrelse={14} />
+          <Etikett x={180} y={214} tekst="Energioverskudd" farge="#fb923c" storrelse={13} />
+          <VarmePil x1={180} y1={236} x2={180} y2={268} farge="#34d399" />
+          <Etikett x={196} y={264} tekst="Luft" farge="#34d399" anker="start" storrelse={13} />
+          <VarmePil x1={250} y1={236} x2={250} y2={268} farge="#60a5fa" />
+          <Etikett x={266} y={264} tekst="Hav" farge="#60a5fa" anker="start" storrelse={13} />
+        </>
+      ) : (
+        <>
+          {[
+            { x: 24, tekst: "Mot polene", under: "Energiunderskudd", farge: "#7dd3fc" },
+            { x: w / 2 - 90, tekst: "Tropene", under: "Energioverskudd", farge: "#fb923c" },
+            { x: w - 204, tekst: "Mot polene", under: "Energiunderskudd", farge: "#7dd3fc" },
+          ].map((b) => (
+            <g key={b.x}>
+              <rect x={b.x} y={40} width={180} height={72} rx={10} fill="none" stroke={b.farge} strokeWidth={2} />
+              <Etikett x={b.x + 90} y={70} tekst={b.tekst} storrelse={14} />
+              <Etikett x={b.x + 90} y={94} tekst={b.under} farge={b.farge} storrelse={13} />
+            </g>
+          ))}
+          <VarmePil x1={w / 2 - 98} y1={64} x2={212} y2={64} farge="#34d399" />
+          <VarmePil x1={w / 2 + 98} y1={64} x2={w - 212} y2={64} farge="#34d399" />
+          <VarmePil x1={w / 2 - 98} y1={92} x2={212} y2={92} farge="#60a5fa" />
+          <VarmePil x1={w / 2 + 98} y1={92} x2={w - 212} y2={92} farge="#60a5fa" />
+          <VarmePil x1={24} y1={140} x2={64} y2={140} farge="#34d399" />
+          <Etikett x={74} y={145} tekst="Varmetransport med luft" farge={TEKST} anker="start" storrelse={13} />
+          <VarmePil x1={360} y1={140} x2={400} y2={140} farge="#60a5fa" />
+          <Etikett x={410} y={145} tekst="Varmetransport med hav" farge={TEKST} anker="start" storrelse={13} />
+          <Etikett x={w / 2} y={178} tekst="Luft og hav flytter varme fra tropene mot polene." farge={DEMPET} storrelse={13} vekt={600} />
+        </>
+      )}
     </svg>
   );
 }
 
 export function RegnMini({ niva, maned, navn }: { niva: number[]; maned: number; navn: string }) {
-  const maks = Math.max(REGN_MAKS, ...niva);
+  const topp = Math.max(...niva);
+  const maks = topp > 400 ? 800 : topp > 200 ? 400 : 250;
+  const merker = maks === 800 ? [0, 400, 800] : maks === 400 ? [0, 200, 400] : [0, 125, 250];
+  const bunn = 100;
+  const hoyde = 68;
+  const yAv = (v: number) => bunn - (v / maks) * hoyde;
   return (
-    <svg viewBox="0 0 260 118" className="mt-2 block h-auto w-full" role="img" aria-label={`Nedbør i millimeter for ${navn}.`}>
-      <rect width="260" height="118" fill="#12110f" rx="6" />
-      <Etikett x={8} y={16} tekst="mm" farge={SKALA} anker="start" storrelse={16} />
-      <rect x={8 + maned * 20} y={24} width={18} height={76} rx={3} fill="#1b262e" stroke={GUL} strokeWidth={1.4} />
+    <svg viewBox="0 0 320 136" className="mt-2 block h-auto w-full" role="img" aria-label={`Nedbør i millimeter for ${navn}.`}>
+      <rect width="320" height="136" fill="#12110f" rx="6" />
+      {merker.map((v) => (
+        <g key={v}>
+          <line x1={78} y1={yAv(v)} x2={312} y2={yAv(v)} stroke="#334155" strokeWidth={1} data-rolle="stiplet" />
+          <Etikett x={62} y={yAv(v) + 5} tekst={`${v} mm`} farge={SKALA} anker="end" storrelse={17} vekt={600} />
+        </g>
+      ))}
+      <rect x={70 + maned * 20} y={24} width={17} height={78} rx={3} fill="#1b262e" stroke={GUL} strokeWidth={1.4} />
       {niva.map((v, i) => (
         <g key={i}>
-          <rect x={10 + i * 20} y={92 - (v / maks) * 64} width={14} height={(v / maks) * 64} fill="#60a5fa" data-rolle="fyll" data-fyll="regnsoyle" />
-          <text x={17 + i * 20} y={112} textAnchor="middle" fontSize={16} fill={i === maned ? GUL : TEKST} fontWeight={i === maned ? 700 : 500}>
+          <rect x={72 + i * 20} y={yAv(v)} width={13} height={(v / maks) * hoyde} fill="#60a5fa" data-rolle="fyll" data-fyll="regnsoyle" />
+          <text x={78.5 + i * 20} y={126} textAnchor="middle" fontSize={17} fill={i === maned ? GUL : TEKST} fontWeight={i === maned ? 700 : 500}>
             {MANED_KORT[i]}
           </text>
         </g>

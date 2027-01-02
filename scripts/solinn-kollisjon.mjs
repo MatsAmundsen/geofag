@@ -33,15 +33,52 @@ const MINSTE_ITCZ = 10;
 
 async function pause(page) {
   const knapp = page.locator("#solinnstraling-itcz").getByRole("button", { name: /Pause animasjon|Start animasjon/ });
-  if ((await knapp.count()) && (await knapp.textContent())?.includes("Pause")) await knapp.click();
+  await knapp.waitFor();
+  if ((await knapp.textContent())?.includes("Pause")) await knapp.click();
+  await page.waitForFunction(() => {
+    const knapp = [...document.querySelectorAll("#solinnstraling-itcz button")].find((el) => /animasjon/i.test(el.textContent || ""));
+    return Boolean(knapp && (knapp.textContent || "").includes("Start"));
+  });
+}
+
+async function laasManed(page, maned) {
+  await pause(page);
+  await page.locator('input[aria-label="Måned"]').fill(String(maned));
+  await page.waitForFunction((m) => {
+    const felt = document.querySelector('#solinnstraling-itcz input[aria-label="Måned"]');
+    return felt && Number(felt.value) === m;
+  }, maned);
 }
 
 async function ventPaaLayout(page) {
   await page.evaluate(async () => {
     if (document.fonts?.ready) await document.fonts.ready;
-    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    if (document.fonts?.load) {
+      await Promise.all([
+        document.fonts.load('16px "Source Sans 3"'),
+        document.fonts.load('700 16px "Source Sans 3"'),
+      ]);
+    }
   });
-  await page.waitForTimeout(80);
+  await page.waitForFunction(() => {
+    const rot = document.getElementById("solinnstraling-itcz");
+    if (!rot) return false;
+    const tekster = [...rot.querySelectorAll("svg text")];
+    if (tekster.length < 4) return false;
+    const nokkel = () =>
+      tekster
+        .map((el) => {
+          const r = el.getBoundingClientRect();
+          return `${r.left.toFixed(1)},${r.top.toFixed(1)},${r.width.toFixed(1)},${r.height.toFixed(1)}`;
+        })
+        .join("|");
+    return new Promise((resolve) => {
+      requestAnimationFrame(() => {
+        const a = nokkel();
+        requestAnimationFrame(() => resolve(a === nokkel() && a.length > 0));
+      });
+    });
+  }, null, { timeout: 8000 });
 }
 
 async function maal(page, bredde) {
@@ -213,8 +250,7 @@ async function maal(page, bredde) {
         for (const t of tekster) {
           innenfor(`tekst «${t.tekst}»`, t.boks);
           const vist = Number.parseFloat(getComputedStyle(t.el).fontSize) * px;
-          const minFont = krevElleve ? 11 : 10;
-          if (vist + 0.05 < minFont) feil.push(`skrift «${t.tekst}» er ${vist.toFixed(1)} px`);
+          if (vist + 0.05 < 11) feil.push(`skrift «${t.tekst}» er ${vist.toFixed(1)} px`);
         }
         for (const m of merker) innenfor("merke", m.boks);
 
@@ -239,9 +275,11 @@ async function maal(page, bredde) {
         }
         for (const flateFyll of fyll) {
           const slag = flateFyll.getAttribute("data-fyll") || "fyll";
-          if (slag === "hav" || slag === "bunt" || slag === "bakke" || slag === "regnsoyle") continue;
           for (const t of tekster) {
             if (t.el.closest("[data-rolle='merke']")) continue;
+            const stedsnavn = t.el.closest("[data-stedsnavn]")?.getAttribute("data-stedsnavn");
+            if ((slag === "land" || slag === "hav") && stedsnavn === "land") continue;
+            if (slag === "hav" && stedsnavn === "hav") continue;
             if (tekstTrefferFyll(t.boks, flateFyll)) feil.push(`tekst «${t.tekst}» treffer ${slag}`);
           }
         }
@@ -280,7 +318,7 @@ async function maal(page, bredde) {
         dekning: { tekster: teksterN, straaler: straalerN, linjer: linjerN, merker: merkerN, straalePunkter, fyll: fyllN },
       };
     },
-    { minste: MINSTE_AVSTAND, minsteItcz: MINSTE_ITCZ, krevElleve: bredde >= 1024 },
+    { minste: MINSTE_AVSTAND, minsteItcz: MINSTE_ITCZ },
   );
 }
 
@@ -292,14 +330,15 @@ const dekning = { tekster: 0, straaler: 0, linjer: 0, merker: 0, straalePunkter:
 for (const bredde of BREDDER) {
   const page = await browser.newPage({ viewport: { width: bredde, height: bredde === 390 ? 3200 : 2200 } });
   await page.goto(`${BASE}/tema/vindsystemet`, { waitUntil: "networkidle" });
-  await ventPaaLayout(page);
+  await page.locator("#solinnstraling-itcz svg").first().waitFor();
   await pause(page);
+  await ventPaaLayout(page);
   for (const fane of FANER) {
     await page.getByRole("button", { name: fane.navn }).click();
-    await ventPaaLayout(page);
     await pause(page);
+    await ventPaaLayout(page);
     for (const maned of MANEDER) {
-      await page.locator('input[aria-label="Måned"]').fill(String(maned));
+      await laasManed(page, maned);
       const latListe = fane.id === "itcz" ? [60] : LATITUDER;
       for (const lat of latListe) {
         if (fane.id !== "itcz") await page.locator('input[aria-label="Breddegrad"]').fill(String(lat));
@@ -333,7 +372,7 @@ console.log(
   `dekning maks per visning: tekst ${dekning.tekster}, stråler ${dekning.straaler}, akse og stiplet ${dekning.linjer}, merker ${dekning.merker}, fyll ${dekning.fyll}, strålepunkter ${dekning.straalePunkter}`,
 );
 console.log(
-  "målt: tekst mot tekst, tekst mot strålestrek, tekst mot akse og stiplet linje, tekst mot land, nattskygge, regnbånd og fargestolpe, merke A/B/C mot ITCZ med 10 px, merke mot tekst og stråle, klipping mot tegneflaten, minste viste skrift",
+  "målt: tekst mot tekst, tekst mot strålestrek, tekst mot akse og stiplet linje, tekst mot hav, land, nattskygge, strålebunt, bakke, regnbånd, regnsøyle og fargestolpe, merke A/B/C mot ITCZ med 10 px, merke mot tekst og stråle, klipping mot tegneflaten, minste viste skrift 11 px",
 );
 console.log(`feilkombinasjoner ${funn.length}`);
 if (funn.length === 0) {
