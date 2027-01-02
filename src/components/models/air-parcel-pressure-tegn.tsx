@@ -170,12 +170,6 @@ function skillMerker(merker: Merke[], W: number, H: number) {
   return pos;
 }
 
-function ovalHoyre(px: number, cy: number, prx: number, pry: number, y: number) {
-  const t = (y - cy) / (pry || 1);
-  if (Math.abs(t) >= 1) return px;
-  return px + prx * Math.sqrt(1 - t * t);
-}
-
 function plasserMerke2(
   m: Merke,
   g: {
@@ -191,42 +185,60 @@ function plasserMerke2(
     skyrestHoyre: number;
     skyrestTopp: number;
     skyrestBunn: number;
+    skyVenstre: number;
+    skyHoyre: number;
+    skyTopp: number;
+    skyBunn: number;
   },
 ): Merke {
-  const hvit = g.lav ? 20 : 8;
-  const plass = (yy: number) => {
-    const y = Math.min(g.cy + g.pry - 8, Math.max(g.cy - g.pry + 8, yy));
-    const kant = ovalHoyre(g.px, g.cy, g.prx, g.pry, y);
-    const ut = Math.abs(y - g.cy) < 16 ? hvit : 10;
-    return { y, x: kant + ut + 18 };
+  const R = 10;
+  const gap = 9;
+  const klaring = R + gap;
+  const ut = (vinkel: number) => {
+    const x = g.px + g.prx * Math.cos(vinkel);
+    const y = g.cy + g.pry * Math.sin(vinkel);
+    let nx = Math.cos(vinkel) / (g.prx || 1);
+    let ny = Math.sin(vinkel) / (g.pry || 1);
+    const len = Math.hypot(nx, ny) || 1;
+    nx /= len;
+    ny /= len;
+    return { x: x + nx * klaring, y: y + ny * klaring };
+  };
+  const kandidater = [ut(0), ut(-0.55), ut(0.55), ut(-0.9), ut(0.9), ut(-0.35), ut(0.35), ut(-Math.PI / 2), ut(Math.PI), ut(Math.PI + 0.6), ut(Math.PI - 0.6)];
+
+  const fri = (p: { x: number; y: number }) => {
+    if (p.y < 26 || p.y > 456 || p.x < 18 || p.x > 330) return false;
+    if (g.linjeY > 0 && Math.abs(p.y - g.linjeY) < R + 4) return false;
+    if (g.lav && Math.abs(p.y - g.cy) < 16 && p.x > g.px && p.x < g.px + g.prx + 26) return false;
+    if (g.lav && Math.abs(p.y - g.cy) < 16 && p.x < g.px && p.x > g.px - g.prx - 26) return false;
+    if (g.cy < g.hoydeStrom + 58 && Math.abs(p.y - g.hoydeStrom) < 20) return false;
+    if (Math.abs(p.y - g.bakkeStrom) < R + 10 && p.x > g.px - 8) return false;
+    if (
+      g.skyrestHoyre > 0 &&
+      p.x + R > g.skyrestVenstre - 4 &&
+      p.x - R < g.skyrestHoyre + 4 &&
+      p.y + R > g.skyrestTopp - 8 &&
+      p.y - R < g.skyrestBunn + 4
+    ) {
+      return false;
+    }
+    if (
+      g.skyHoyre > 0 &&
+      p.x + R > g.skyVenstre - 4 &&
+      p.x - R < g.skyHoyre + 4 &&
+      p.y + R > g.skyTopp - 6 &&
+      p.y - R < g.skyBunn + 6
+    ) {
+      return false;
+    }
+    return true;
   };
 
-  let p = plass(g.cy);
-  if (!g.lav && Math.abs(g.cy - g.bakkeStrom) < 22) {
-    const y = Math.max(g.cy - g.pry + 8, g.cy - 26);
-    const kant = ovalHoyre(g.px, g.cy, g.prx, g.pry, y);
-    p = { y, x: kant + 28 };
-  }
-  if (g.cy < g.hoydeStrom + 22) {
-    const y = g.hoydeStrom + 28;
-    p = { y, x: g.px + g.prx + (g.lav ? 36 : 22) };
-  }
-  if (g.linjeY > 0 && Math.abs(p.y - g.linjeY) < 20) {
-    const underY = g.linjeY + 24;
-    const overY = g.linjeY - 24;
-    const brukUnder = Math.abs(underY - g.bakkeStrom) >= 26 && underY <= g.cy + g.pry - 4;
-    const y = brukUnder ? underY : overY;
-    const kant = ovalHoyre(g.px, g.cy, g.prx, g.pry, Math.min(g.cy + g.pry, Math.max(g.cy - g.pry, y)));
-    p = { y, x: Math.max(kant + 24, g.px + g.prx + (g.lav ? 36 : 28)) };
-  }
-  if (g.skyrestHoyre > 0 && p.x + 12 > g.skyrestVenstre - 8 && p.y + 12 > g.skyrestTopp - 8) {
-    const y = Math.max(g.hoydeStrom + 20, Math.min(p.y, g.skyrestTopp - 24));
-    p = { y, x: Math.max(p.x, g.px + g.prx + 22) };
-  }
-
-  const x = Math.min(p.x, 304);
-  const y = Math.max(26, p.y);
-  return { ...m, x, y, atX: x, atY: y, via: [] };
+  const utenSky = (k: { x: number; y: number }) =>
+    !(g.skyHoyre > 0 && k.x + R > g.skyVenstre - 6 && k.x - R < g.skyHoyre + 6 && k.y + R > g.skyTopp - 6 && k.y - R < g.skyBunn + 6) &&
+    !(g.skyrestHoyre > 0 && k.x + R > g.skyrestVenstre - 6 && k.x - R < g.skyrestHoyre + 6 && k.y + R > g.skyrestTopp - 6 && k.y - R < g.skyrestBunn + 6);
+  const p = kandidater.find(fri) ?? kandidater.find((k) => k.x >= g.px - 4 && utenSky(k)) ?? kandidater.find(utenSky) ?? kandidater[5];
+  return { ...m, x: p.x, y: p.y, atX: p.x, atY: p.y, via: [] };
 }
 
 function bakkeY(pts: P[], x: number): number {
@@ -390,7 +402,8 @@ export function Tverrsnitt(inn: SceneInn) {
   const cy = yFor(inn.h) - 18 * (1 - andel);
   const skyY = yFor(Math.min(inn.skybase, MAKS));
   const vekst = inn.vekst;
-  const skyB = Math.min((75 + 100 * Math.sqrt(vekst)) * (inn.smal ? 0.72 : 0.78), inn.smal ? 72 : 84);
+  const skyBRa = Math.min((75 + 100 * Math.sqrt(vekst)) * (inn.smal ? 0.72 : 0.78), inn.smal ? 72 : 84);
+  const skyB = inn.smal ? Math.min(skyBRa, Math.max(26, prx - 4)) : skyBRa;
   const skyH = Math.max(14, Math.min(skyY - (topp + 42), 28 + Math.max(0, skyY - (cy - pry)) + 18 * vekst));
   const visSky = inn.lav && inn.fuktig && inn.mettetLav && inn.skybase <= MAKS;
   const visRegn = visSky && vekst > 0.18;
@@ -404,6 +417,10 @@ export function Tverrsnitt(inn: SceneInn) {
   const hoydeHoyre = pakkeTrefferHoyde ? px + hoydeKlaring : inn.smal ? px + 56 : px + 40;
   const hoydeKant = pakkeTrefferHoyde ? Math.max(hoydeStrom + 10, cy + pry + 20) : hoydeStrom;
   const stromVenstre = inn.smal ? 58 : Math.max(skalaX + 14, 64);
+  const gulHoyre = skalaX + 16;
+  const markorY = yFor(inn.h);
+  const toppVenstre = Math.abs(markorY - topp) < 18 ? Math.max(stromVenstre, gulHoyre + 10) : stromVenstre;
+  const bakkeVenstre = Math.abs(markorY - bakkeStrom) < 18 ? gulHoyre + 10 : null;
   const stromHoyre = inn.smal ? 292 : W - 64;
   const loddX = inn.smal ? 76 : 58;
   const loddHoyre = inn.smal ? 112 : 58;
@@ -412,14 +429,14 @@ export function Tverrsnitt(inn: SceneInn) {
 
   const innVenstre: P[] = inn.lav
     ? [
-        [36, bakkeStrom],
+        [bakkeVenstre ?? 36, bakkeStrom],
         [90, bakkeStrom - 4],
         [px - prx - 30, bakkeStrom],
       ]
     : [
         [px - prx - 30, bakkeStrom],
         [inn.vinter ? 104 : 90, bakkeStrom - 4],
-        [inn.vinter ? 78 : 36, bakkeStrom],
+        [inn.vinter ? Math.max(78, bakkeVenstre ?? 78) : (bakkeVenstre ?? 36), bakkeStrom],
       ];
   const innHoyre: P[] = inn.lav
     ? [
@@ -458,10 +475,10 @@ export function Tverrsnitt(inn: SceneInn) {
     ? [
         [hoydeVenstre, hoydeStrom],
         [90, hoydeStrom - 6],
-        [stromVenstre, hoydeStrom],
+        [toppVenstre, hoydeStrom],
       ]
     : [
-        [stromVenstre, hoydeStrom],
+        [toppVenstre, hoydeStrom],
         [90, hoydeStrom - 6],
         [hoydeVenstre, hoydeStrom],
       ];
@@ -528,6 +545,10 @@ export function Tverrsnitt(inn: SceneInn) {
               skyrestHoyre: inn.skyrest > 0 ? skyrestX + skyrestBredde : 0,
               skyrestTopp: skyrestBase - (12 + 12 * inn.skyrest),
               skyrestBunn: skyrestBase + 10,
+              skyVenstre: visSky ? px - skyB * 1.05 : 0,
+              skyHoyre: visSky ? px + skyB * 1.05 : 0,
+              skyTopp: visSky ? skyY - skyH - 14 : 0,
+              skyBunn: visSky ? skyY + 16 : 0,
             })
           : m.n === 4
             ? { ...m, x: 112, y: Math.min(H - 22, bakkeStrom + 34) }
@@ -705,13 +726,6 @@ export function Tverrsnitt(inn: SceneInn) {
             <Etikett x={skalaX - 9} y={m === 0 ? yFor(m) - 6 : yFor(m) + 4} tekst={`${m} m`} farge={SKALA} storrelse={11} anker="end" vekt={600} />
           </g>
         ))}
-        <polygon
-          points={`${skalaX + 10},${yFor(inn.h)} ${skalaX + 22},${yFor(inn.h) - 6} ${skalaX + 22},${yFor(inn.h) + 6}`}
-          fill={GUL}
-          stroke={HALO}
-          strokeWidth={0.8}
-        />
-
         {visSkybase && (
           <line data-rolle="stiplet" x1={skalaX + 8} y1={skyY} x2={W - 28} y2={skyY} stroke="#e8eef2" strokeWidth={1.2} strokeDasharray="6 5" opacity={0.8} />
         )}
@@ -752,6 +766,13 @@ export function Tverrsnitt(inn: SceneInn) {
         <Strom pts={oppHoyre} farge={stromFarge} antall={4} fase={inn.fase + 0.2} r={3.4} />
         <Strom pts={utVenstre} farge="#f1f5f9" antall={3} fase={inn.fase + 0.1} r={3.2} />
         <Strom pts={utHoyre} farge="#f1f5f9" antall={3} fase={inn.fase + 0.4} r={3.2} />
+        <polygon
+          data-rolle="hoydemarkor"
+          points={`${skalaX + 4},${yFor(inn.h)} ${skalaX + 16},${yFor(inn.h) - 6} ${skalaX + 16},${yFor(inn.h) + 6}`}
+          fill={GUL}
+          stroke={HALO}
+          strokeWidth={0.8}
+        />
 
         {visSkybase && !inn.smal && (
           <g>

@@ -10,6 +10,8 @@
  * - nummererte merker mot piler, tekst og andre merker
  * - lederstreker mot piler, tekst og andre merker, målt langs streken
  * - tekst mot akselinjer, aksesøyle og stiplede linjer, målt langs streken
+ * - merke 2 høyst 12 px fra kanten av ovalen
+ * - den gule høydemarkøren mot pilene
  * - klipping av figurer, tekst, merker og lederstreker
  *
  * Lederstreken får treffe sitt eget mål de siste 16 px, for eksempel pilspissen merke 1 peker på.
@@ -241,6 +243,15 @@ async function maal(page) {
       for (const t of tekster) {
         if (f.el.contains(t.el)) continue;
         if (pakkeTekst(t) && f.rolle === "sky") continue;
+        if (f.rolle === "pakke" && t.tekst === "2") {
+          const oval = f.el.querySelector("ellipse");
+          if (oval) {
+            const kant = punkterLangs(oval, 1);
+            const dOval = minstePunktBoks(kant, t.boks);
+            if (dOval < minste) feil.push(`pakke mot «2» har ${dOval.toFixed(1)} px`);
+            continue;
+          }
+        }
         const d = avstandBoks(f.boks, t.boks);
         if (d < minste) feil.push(`${f.rolle} mot «${t.tekst}» har ${d.toFixed(1)} px`);
       }
@@ -261,6 +272,28 @@ async function maal(page) {
         if (a.el.closest("[data-rolle='pakke']") && a.el.closest("[data-rolle='pakke']") === b.el.closest("[data-rolle='pakke']")) continue;
         const d = avstandBoks(a.boks, b.boks);
         if (d < minste) feil.push(`tekst «${a.tekst}» mot «${b.tekst}» har ${d.toFixed(1)} px`);
+      }
+    }
+
+    const ovalEl = snitt.querySelector("[data-rolle='pakke'] ellipse");
+    const merke2 = merker.find((m) => m.n === "2" && m.sirkel);
+    if (ovalEl && merke2) {
+      const kant = punkterLangs(ovalEl, 1);
+      const midt = tilSkjerm(merke2.sirkel, Number(merke2.sirkel.getAttribute("cx")), Number(merke2.sirkel.getAttribute("cy")));
+      let naer = Infinity;
+      for (const p of kant) naer = Math.min(naer, Math.hypot(p.x - midt.x, p.y - midt.y));
+      const radius = Number(merke2.sirkel.getAttribute("r") || 10) * px;
+      const gap = (naer - radius) / px;
+      if (gap > 12) feil.push(`merke 2 er ${gap.toFixed(1)} px fra ovalen`);
+    }
+
+    const hoydemarkor = snitt.querySelector("[data-rolle='hoydemarkor']");
+    if (hoydemarkor && synlig(boks(hoydemarkor))) {
+      const punkter = punkterLangs(hoydemarkor);
+      const halv = halvStrek(hoydemarkor);
+      for (const pil of piler) {
+        const d = minstePunktSett(punkter, pil.punkter) - halv - pil.halv;
+        if (d < minste) feil.push(`høydemarkør mot pil har ${d.toFixed(1)} px`);
       }
     }
 
@@ -386,7 +419,7 @@ console.log(`kombinasjoner ${kombinasjoner}`);
 console.log(
   `dekning maks per visning: figurer ${dekning.figurer}, pilstreker ${dekning.piler}, tekst ${dekning.tekster}, merker ${dekning.merker}, lederstreker ${dekning.ledere}, akse og stiplet ${dekning.linjer}, pilpunkter ${dekning.pilpunkter}, lederpunkter ${dekning.lederpunkter}`,
 );
-console.log("målt: tekst mot pakke og sky, tekst mot pilestrek, tekst mot tekst, merke og lederstrek mot pil, tekst og andre merker, tekst mot akse og stiplet linje");
+console.log("målt: tekst mot pakke og sky, tekst mot pilestrek, tekst mot tekst, merke og lederstrek mot pil, tekst og andre merker, tekst mot akse og stiplet linje, merke 2 mot ovalen, høydemarkør mot pil");
 console.log(`feilkombinasjoner ${funn.length}`);
 if (funn.length === 0) {
   console.log("alle kombinasjoner er fri");
