@@ -75,10 +75,6 @@ function Etikett({
   );
 }
 
-function Leder({ x1, y1, x2, y2 }: { x1: number; y1: number; x2: number; y2: number }) {
-  return <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={HALO} strokeWidth={2.4} />;
-}
-
 function himmelFarger(inn: SceneInn): [string, string] {
   if (inn.lav && inn.fuktig && inn.mettetLav) return ["#3a4654", "#6a7884"];
   if (inn.lav && inn.fuktig && inn.skybase <= MAKS && inn.h > inn.skybase * 0.7) return ["#2a3d52", "#5a7388"];
@@ -91,53 +87,89 @@ function terrengPunkter(vinter: boolean, bunn: number, W: number): P[] {
   const sx = (x: number) => (x / 400) * W;
   if (vinter) {
     return [
-      [sx(28), bunn - 18],
-      [sx(62), bunn - 52],
-      [sx(96), bunn - 28],
-      [sx(128), bunn - 8],
-      [sx(168), bunn + 10],
-      [sx(210), bunn + 16],
-      [sx(248), bunn + 8],
-      [sx(286), bunn - 22],
-      [sx(324), bunn - 58],
-      [sx(362), bunn - 30],
-      [sx(400), bunn - 16],
+      [sx(20), bunn - 14],
+      [sx(48), bunn - 46],
+      [sx(72), bunn - 62],
+      [sx(98), bunn - 34],
+      [sx(124), bunn - 10],
+      [sx(156), bunn + 8],
+      [sx(188), bunn + 18],
+      [sx(220), bunn + 14],
+      [sx(252), bunn + 4],
+      [sx(284), bunn - 18],
+      [sx(312), bunn - 48],
+      [sx(338), bunn - 66],
+      [sx(366), bunn - 36],
+      [sx(400), bunn - 14],
     ];
   }
   return [
-    [sx(36), bunn - 6],
-    [sx(58), bunn - 22],
-    [sx(92), bunn - 10],
-    [sx(124), bunn - 38],
-    [sx(156), bunn - 18],
-    [sx(188), bunn - 46],
-    [sx(222), bunn - 20],
-    [sx(254), bunn - 34],
-    [sx(286), bunn - 12],
-    [sx(318), bunn - 4],
-    [sx(348), bunn + 8],
-    [sx(372), bunn + 18],
+    [sx(28), bunn - 4],
+    [sx(52), bunn - 18],
+    [sx(78), bunn - 8],
+    [sx(104), bunn - 32],
+    [sx(128), bunn - 44],
+    [sx(154), bunn - 22],
+    [sx(180), bunn - 50],
+    [sx(206), bunn - 28],
+    [sx(232), bunn - 16],
+    [sx(258), bunn - 38],
+    [sx(284), bunn - 14],
+    [sx(312), bunn - 6],
+    [sx(340), bunn + 6],
+    [sx(368), bunn + 16],
     [sx(400), bunn + 22],
   ];
 }
 
 function Traer({ pts, fra, til }: { pts: P[]; fra: number; til: number }) {
   const xs = [];
-  for (let x = fra; x <= til; x += 22) xs.push(x);
+  for (let x = fra; x <= til; x += 18) xs.push(x);
   return (
     <g aria-hidden="true">
       {xs.map((x, i) => {
         const y = bakkeY(pts, x);
-        const h = 11 + (i % 3) * 3;
+        const h = 10 + (i % 4) * 3;
+        const bred = 4.4 + (i % 3) * 0.7;
         return (
           <g key={x}>
             <rect x={x - 1} y={y - 3} width={2} height={4} fill="#3b2a1e" />
-            <polygon points={`${x},${y - h} ${x - 5},${y - 2} ${x + 5},${y - 2}`} fill="#2f6b45" />
+            <polygon points={`${x},${y - h} ${x - bred},${y - 2} ${x + bred},${y - 2}`} fill={i % 2 === 0 ? "#2f6b45" : "#3d7a4e"} />
+            <polygon points={`${x},${y - h - 4} ${x - bred * 0.7},${y - h + 3} ${x + bred * 0.7},${y - h + 3}`} fill="#24583a" />
           </g>
         );
       })}
     </g>
   );
+}
+
+function skillMerker(
+  merker: { n: number; x: number; y: number; atX: number; atY: number }[],
+  W: number,
+  H: number,
+) {
+  const pos = merker.map((m) => ({ ...m }));
+  const gap = 24;
+  for (let it = 0; it < 36; it++) {
+    for (let i = 0; i < pos.length; i++) {
+      for (let j = i + 1; j < pos.length; j++) {
+        const dx = pos[j].x - pos[i].x;
+        const dy = pos[j].y - pos[i].y;
+        const d = Math.hypot(dx, dy) || 0.01;
+        if (d < gap) {
+          const push = (gap - d) / 2;
+          pos[i].x -= (dx / d) * push;
+          pos[i].y -= (dy / d) * push;
+          pos[j].x += (dx / d) * push;
+          pos[j].y += (dy / d) * push;
+        }
+      }
+      pos[i].x = Math.min(W - 58, Math.max(16, pos[i].x));
+      pos[i].y = Math.min(H - 18, Math.max(18, pos[i].y));
+      if (pos[i].y < 52) pos[i].x = Math.min(pos[i].x, W - 74);
+    }
+  }
+  return pos;
 }
 
 function bakkeY(pts: P[], x: number): number {
@@ -251,9 +283,19 @@ function Pakke({
       ].map(([ux, uy], i) => {
         const x1 = x + ux * (rx + 3);
         const y1 = y + uy * (ry + 3);
-        const x2 = x + ux * (rx + 3 + pil * 9);
-        const y2 = y + uy * (ry + 3 + pil * 9);
-        return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#f8fafc" strokeWidth={1.8} strokeLinecap="round" />;
+        const x2 = x + ux * (rx + 3 + pil * 11);
+        const y2 = y + uy * (ry + 3 + pil * 11);
+        const hx = x2 + ux * pil * 5;
+        const hy = y2 + uy * pil * 5;
+        return (
+          <g key={i}>
+            <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#f8fafc" strokeWidth={1.8} strokeLinecap="round" />
+            <polygon
+              points={`${hx},${hy} ${x2 - uy * 3.2},${y2 + ux * 3.2} ${x2 + uy * 3.2},${y2 - ux * 3.2}`}
+              fill="#f8fafc"
+            />
+          </g>
+        );
       })}
       <text
         x={x}
@@ -280,7 +322,7 @@ export function Tverrsnitt(inn: SceneInn) {
   const topp = 42;
   const yFor = (h: number) => bakke - (h * (bakke - topp)) / MAKS;
   const pts = terrengPunkter(inn.vinter, bakke, W);
-  const skalaX = 46;
+  const skalaX = 54;
   const landD = `${smoothPath(pts)} L${W} ${H} L0 ${H} Z`;
   const [himTopp, himBunn] = himmelFarger(inn);
   const { andel, rx, ry } = pakkeStorrelse(inn.h);
@@ -313,14 +355,14 @@ export function Tverrsnitt(inn: SceneInn) {
       ];
   const innHoyre: P[] = inn.lav
     ? [
-        [W - 28, bakkeStrom],
-        [W - 90, bakkeStrom - 4],
+        [W - 58, bakkeStrom],
+        [W - 108, bakkeStrom - 4],
         [px + prx + 16, bakkeStrom],
       ]
     : [
         [px + prx + 16, bakkeStrom],
-        [W - 90, bakkeStrom - 4],
-        [W - 28, bakkeStrom],
+        [W - 108, bakkeStrom - 4],
+        [W - 58, bakkeStrom],
       ];
   const oppVenstre: P[] = inn.lav
     ? [
@@ -367,13 +409,34 @@ export function Tverrsnitt(inn: SceneInn) {
         [px + 40, hoydeStrom],
       ];
 
+  const pakkeHoyre = px + prx;
+  const brukHoyreMerke2 = pakkeHoyre + 28 < W - 58 && cy > 78;
+  const merke2Y = cy > bakke - 56 ? Math.max(64, cy - pry - 22) : Math.min(bakke - 52, Math.max(64, cy));
+  const merke2 = {
+    n: 2,
+    x: brukHoyreMerke2 ? pakkeHoyre + 18 : Math.max(28, px - prx - 18),
+    y: merke2Y,
+    atX: brukHoyreMerke2 ? pakkeHoyre + 2 : px - prx - 2,
+    atY: cy,
+  };
+  const landX = W * 0.3;
+  const landY = bakkeY(pts, landX);
+  const merke3 = visSkybase
+    ? { n: 3, x: 88, y: Math.max(hoydeStrom + 40, skyY - 26), atX: W * 0.36, atY: skyY }
+    : inn.vinter
+      ? { n: 3, x: 88, y: Math.max(hoydeStrom + 40, yFor(400) - 28), atX: W * 0.34, atY: yFor(400) }
+      : { n: 3, x: 96, y: bakke - 86, atX: landX, atY: landY - 6 };
   const merker = inn.smal
-    ? [
-        { n: 1, x: 28, y: 22 },
-        { n: 2, x: W - 28, y: 22 },
-        { n: 3, x: 28, y: H - 22 },
-        { n: 4, x: W - 28, y: H - 22 },
-      ]
+    ? skillMerker(
+        [
+          { n: 1, x: 28, y: hoydeStrom + 22, atX: W * 0.42, atY: hoydeStrom },
+          merke2,
+          merke3,
+          { n: 4, x: 34, y: bakke - 62, atX: 78, atY: bakkeStrom },
+        ],
+        W,
+        H,
+      )
     : [];
 
   return (
@@ -429,6 +492,31 @@ export function Tverrsnitt(inn: SceneInn) {
           d={`${smoothPath(
             inn.vinter
               ? [
+                  [0, bakke - 78],
+                  [W * 0.14, bakke - 108],
+                  [W * 0.3, bakke - 84],
+                  [W * 0.48, bakke - 104],
+                  [W * 0.66, bakke - 116],
+                  [W * 0.84, bakke - 88],
+                  [W, bakke - 80],
+                ]
+              : [
+                  [0, bakke - 64],
+                  [W * 0.14, bakke - 92],
+                  [W * 0.3, bakke - 70],
+                  [W * 0.48, bakke - 104],
+                  [W * 0.66, bakke - 76],
+                  [W * 0.82, bakke - 96],
+                  [W, bakke - 66],
+                ],
+          )} L${W} ${H} L0 ${H} Z`}
+          fill={inn.vinter ? "#7f96a4" : "#6f5a40"}
+          opacity={0.42}
+        />
+        <path
+          d={`${smoothPath(
+            inn.vinter
+              ? [
                   [0, bakke - 70],
                   [W * 0.18, bakke - 108],
                   [W * 0.34, bakke - 78],
@@ -450,6 +538,31 @@ export function Tverrsnitt(inn: SceneInn) {
           fill={inn.vinter ? "#9bb0bc" : "#8a6d4a"}
           opacity={0.55}
         />
+        <path
+          d={`${smoothPath(
+            inn.vinter
+              ? [
+                  [0, bakke - 42],
+                  [W * 0.14, bakke - 70],
+                  [W * 0.3, bakke - 48],
+                  [W * 0.48, bakke - 78],
+                  [W * 0.66, bakke - 52],
+                  [W * 0.82, bakke - 74],
+                  [W, bakke - 46],
+                ]
+              : [
+                  [0, bakke - 36],
+                  [W * 0.12, bakke - 58],
+                  [W * 0.28, bakke - 40],
+                  [W * 0.46, bakke - 66],
+                  [W * 0.62, bakke - 42],
+                  [W * 0.8, bakke - 60],
+                  [W, bakke - 34],
+                ],
+          )} L${W} ${H} L0 ${H} Z`}
+          fill={inn.vinter ? "#c5d4de" : "#a78458"}
+          opacity={0.72}
+        />
         {!inn.vinter && (
           <path
             d={`M${W * 0.78} ${bakke - 2} Q ${W * 0.86} ${bakke + 16} ${W} ${bakke + 24} L${W} ${H} L${W * 0.78} ${H} Z`}
@@ -457,12 +570,14 @@ export function Tverrsnitt(inn: SceneInn) {
           />
         )}
         <path d={landD} fill={`url(#${inn.id}-land)`} stroke={inn.vinter ? "#9bb0bc" : "#3b2a16"} strokeWidth={1.3} />
+        <path d={smoothPath(pts)} fill="none" stroke={inn.vinter ? "#f8fafc" : "#c4a574"} strokeWidth={1.6} opacity={0.45} />
         {!inn.vinter && (
           <>
             <path d={smoothPath(pts)} fill="none" stroke="#6f8f55" strokeWidth={3.2} opacity={0.55} />
             <Traer pts={pts} fra={skalaX + 18} til={W * 0.72} />
           </>
         )}
+        {inn.vinter && <path d={smoothPath(pts)} fill="none" stroke="#f8fafc" strokeWidth={2.4} opacity={0.5} />}
         {inn.vinter && (
           <g>
             <path
@@ -493,7 +608,7 @@ export function Tverrsnitt(inn: SceneInn) {
         {[0, 1000, 2000, 3000].map((m) => (
           <g key={m}>
             <line x1={skalaX} y1={yFor(m)} x2={skalaX + 8} y2={yFor(m)} stroke={SKALA} strokeWidth={1.4} />
-            <Etikett x={skalaX - 4} y={yFor(m) + 4} tekst={`${m} m`} farge={SKALA} storrelse={inn.smal ? 11 : 10} anker="end" vekt={600} />
+            <Etikett x={skalaX - 4} y={m === 0 ? yFor(m) - 6 : yFor(m) + 4} tekst={`${m} m`} farge={SKALA} storrelse={11} anker="end" vekt={600} />
           </g>
         ))}
         <polygon
@@ -504,15 +619,7 @@ export function Tverrsnitt(inn: SceneInn) {
         />
 
         {visSkybase && (
-          <g>
-            <line x1={skalaX + 8} y1={skyY} x2={W - 28} y2={skyY} stroke="#e8eef2" strokeWidth={1.2} strokeDasharray="6 5" opacity={0.8} />
-            {!inn.smal && (
-              <>
-                <Leder x1={skalaX + 18} y1={skyY - 16} x2={skalaX + 28} y2={skyY} />
-                <Etikett x={W - 28} y={skyY - 10} tekst={`Skybase ${tall(inn.skybase, 0)} m`} storrelse={12} anker="end" />
-              </>
-            )}
-          </g>
+          <line x1={skalaX + 8} y1={skyY} x2={W - 28} y2={skyY} stroke="#e8eef2" strokeWidth={1.2} strokeDasharray="6 5" opacity={0.8} />
         )}
 
         {visSky && <Cumulus x={px} base={skyY} bredde={skyB} hoyde={skyH} id={inn.id} opacity={0.92} />}
@@ -537,6 +644,14 @@ export function Tverrsnitt(inn: SceneInn) {
 
         <Pakke x={px} y={cy} rx={prx} ry={pry} temp={inn.temp} id={inn.id} stiger={inn.lav} />
 
+        {visSkybase && !inn.smal && (
+          <g>
+            <line x1={W - 148} y1={skyY} x2={W - 116} y2={skyY - 16} stroke={HALO} strokeWidth={3.2} />
+            <line x1={W - 148} y1={skyY} x2={W - 116} y2={skyY - 16} stroke="#e8eef2" strokeWidth={1.4} />
+            <Etikett x={W - 32} y={skyY - 16} tekst={`Skybase ${tall(inn.skybase, 0)} m`} storrelse={12} anker="end" />
+          </g>
+        )}
+
         {!inn.smal && (
           <>
             <Etikett x={W / 2} y={18} tekst={inn.lav ? "Divergens i høyden" : "Konvergens i høyden"} storrelse={13} />
@@ -552,23 +667,40 @@ export function Tverrsnitt(inn: SceneInn) {
               }
               storrelse={13}
             />
-            {inn.vinter && <Etikett x={skalaX + 12} y={yFor(400) - 22} tekst="Bakkeinversjon 0–400 m" storrelse={12} anker="start" farge="#bae6fd" />}
+            {inn.vinter && <Etikett x={skalaX + 14} y={yFor(400) - 28} tekst="Bakkeinversjon 0–400 m" storrelse={12} anker="start" farge="#bae6fd" />}
             {inn.vinter && inn.fuktig && <Etikett x={W - 28} y={H - 28} tekst="Lav tåke i dalbunnen" storrelse={12} anker="end" />}
           </>
         )}
 
         {inn.smal &&
-          merker.map((m) => (
-            <g key={m.n}>
-              <circle cx={m.x} cy={m.y} r={10} fill={TEKST} stroke={HALO} strokeWidth={1.6} />
-              <text x={m.x} y={m.y + 4} textAnchor="middle" fontSize={12} fontWeight={800} fill={HALO}>
-                {m.n}
-              </text>
-            </g>
-          ))}
+          merker.map((m) => {
+            const dx = m.atX - m.x;
+            const dy = m.atY - m.y;
+            const len = Math.hypot(dx, dy) || 1;
+            const ux = dx / len;
+            const uy = dy / len;
+            return (
+              <g key={m.n}>
+                {len > 16 ? (
+                  <>
+                    <line x1={m.x + ux * 10} y1={m.y + uy * 10} x2={m.atX} y2={m.atY} stroke={HALO} strokeWidth={3} />
+                    <line x1={m.x + ux * 10} y1={m.y + uy * 10} x2={m.atX} y2={m.atY} stroke={TEKST} strokeWidth={1.2} />
+                    <circle cx={m.atX} cy={m.atY} r={2.2} fill={TEKST} stroke={HALO} />
+                  </>
+                ) : null}
+                <circle cx={m.x} cy={m.y} r={10} fill={TEKST} stroke={HALO} strokeWidth={1.6} />
+                <text x={m.x} y={m.y + 4} textAnchor="middle" fontSize={12} fontWeight={800} fill={HALO}>
+                  {m.n}
+                </text>
+              </g>
+            );
+          })}
 
         <rect x={W - 18} y={topp} width={8} height={bakke - topp} rx={2} fill={`url(#${inn.id}-temp)`} stroke={HALO} strokeWidth={0.6} />
-        <Etikett x={W - 14} y={topp - 8} tekst="°C" farge={SKALA} storrelse={10} vekt={600} />
+        <Etikett x={W - 24} y={topp + 12} tekst="25" farge={SKALA} storrelse={11} anker="end" vekt={600} />
+        <Etikett x={W - 24} y={(topp + bakke) / 2 + 4} tekst="0" farge={SKALA} storrelse={11} anker="end" vekt={600} />
+        <Etikett x={W - 24} y={bakke - 40} tekst="−25" farge={SKALA} storrelse={11} anker="end" vekt={600} />
+        <Etikett x={W - 36} y={topp - 8} tekst="°C" farge={SKALA} storrelse={11} anker="end" vekt={600} />
       </g>
     </svg>
   );
@@ -599,8 +731,12 @@ export function TverrsnittListe({ inn }: { inn: SceneInn }) {
 }
 
 function spiralPunkt(kx: number, ky: number, lav: boolean, start: number, u: number) {
-  const radius = lav ? 118 - 86 * u : 32 + 86 * u;
-  const vinkel = start + (lav ? 1.2 : -1.2) * u;
+  const rYtre = 118;
+  const rIndre = 44;
+  const kryss = Math.tan((30 * Math.PI) / 180);
+  const radius = lav ? rYtre * (rIndre / rYtre) ** u : rIndre * (rYtre / rIndre) ** u;
+  const dVinkel = Math.log(lav ? rYtre / radius : radius / rIndre) / kryss;
+  const vinkel = start + (lav ? 1 : -1) * dVinkel;
   return { x: kx + radius * Math.cos(vinkel), y: ky - radius * Math.sin(vinkel) };
 }
 
@@ -649,7 +785,7 @@ export function Isobarkart(inn: SceneInn) {
                 y={i === 0 ? ky - 22 : ky + 4}
                 tekst={`${Math.round(trykkverdi)} hPa`}
                 farge={SKALA}
-                storrelse={10}
+                storrelse={11}
                 vekt={600}
                 anker="start"
               />
@@ -688,38 +824,50 @@ export function Barometer({ modus, trykk, id }: { modus: Modus; trykk: number; i
   const vinkel = (v: number) => -120 + ((v - min) / (max - min)) * 240;
   const naal = (v: number, lengde: number) => {
     const a = ((vinkel(v) - 90) * Math.PI) / 180;
-    return { x: 90 + lengde * Math.cos(a), y: 92 + lengde * Math.sin(a) };
+    return { x: 100 + lengde * Math.cos(a), y: 86 + lengde * Math.sin(a) };
   };
-  const nMidt = naal(midt, 52);
-  const nYtter = naal(1012, 40);
+  const nMidt = naal(midt, 48);
+  const nYtter = naal(1012, 36);
   return (
     <div className="rounded-xl border border-border bg-[#0a1118] p-3">
       <p className="text-xs font-semibold uppercase tracking-wider text-primary">Barometer</p>
-      <svg viewBox="0 0 180 128" className="mx-auto mt-1 h-auto w-full max-w-[220px]" role="img" aria-label={`Barometeret viser ${midt} hPa i midten og 1012 hPa ytterst`}>
+      <svg viewBox="0 0 200 158" className="mx-auto mt-1 h-auto w-full max-w-[240px]" role="img" aria-label={`Barometeret viser ${midt} hPa i midten og 1012 hPa ytterst`}>
         <defs>
           <linearGradient id={`${id}-baro`} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#1b262e" />
             <stop offset="100%" stopColor="#0a1118" />
           </linearGradient>
         </defs>
-        <circle cx={90} cy={92} r={70} fill={`url(#${id}-baro)`} stroke="#2a3943" strokeWidth={1.4} />
-        <path d="M28 92 A62 62 0 0 1 152 92" fill="none" stroke="#334155" strokeWidth={8} />
+        <circle cx={100} cy={86} r={62} fill={`url(#${id}-baro)`} stroke="#2a3943" strokeWidth={1.4} />
+        <path d="M42 86 A58 58 0 0 1 158 86" fill="none" stroke="#334155" strokeWidth={8} />
         {[980, 1000, 1012, 1020, 1040].map((v) => {
           const a = ((vinkel(v) - 90) * Math.PI) / 180;
-          const x1 = 90 + 50 * Math.cos(a);
-          const y1 = 92 + 50 * Math.sin(a);
-          const x2 = 90 + 60 * Math.cos(a);
-          const y2 = 92 + 60 * Math.sin(a);
-          return <line key={v} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#cbd5e1" strokeWidth={1.4} />;
+          const x1 = 100 + 46 * Math.cos(a);
+          const y1 = 86 + 46 * Math.sin(a);
+          const x2 = 100 + 56 * Math.cos(a);
+          const y2 = 86 + 56 * Math.sin(a);
+          const tx = 100 + 74 * Math.cos(a);
+          const ty = 86 + 74 * Math.sin(a);
+          return (
+            <g key={v}>
+              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#cbd5e1" strokeWidth={1.4} />
+              <text x={tx} y={ty + 3} fill="#cbd5e1" fontSize={11} fontWeight={600} textAnchor="middle">
+                {v}
+              </text>
+            </g>
+          );
         })}
-        <line x1={90} y1={92} x2={nYtter.x} y2={nYtter.y} stroke="#a9b8c4" strokeWidth={2} />
-        <line x1={90} y1={92} x2={nMidt.x} y2={nMidt.y} stroke={modus === "lav" ? OPP : NED} strokeWidth={3} />
-        <circle cx={90} cy={92} r={5} fill="#e8eef2" />
-        <text x={90} y={118} fill="#e8eef2" fontSize={12} fontWeight={700} textAnchor="middle">
+        <line x1={100} y1={86} x2={nYtter.x} y2={nYtter.y} stroke="#a9b8c4" strokeWidth={2} />
+        <line x1={100} y1={86} x2={nMidt.x} y2={nMidt.y} stroke={modus === "lav" ? OPP : NED} strokeWidth={3} />
+        <circle cx={100} cy={86} r={5} fill="#e8eef2" />
+        <text x={100} y={148} fill="#e8eef2" fontSize={12} fontWeight={700} textAnchor="middle">
           {midt} hPa
         </text>
       </svg>
       <p className="mt-1 text-center text-sm text-muted-foreground">I midten {midt} hPa, ytterst 1012 hPa</p>
+      <p className="mt-1 text-center text-xs text-muted-foreground">
+        Den lange viseren viser trykket i midten. Den korte viseren viser 1012 hPa ytterst.
+      </p>
     </div>
   );
 }

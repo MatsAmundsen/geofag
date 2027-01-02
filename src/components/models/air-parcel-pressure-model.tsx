@@ -32,6 +32,28 @@ function stegHoyder(lav: boolean, vinter: boolean, fuktig: boolean, skybase: num
   return [MAKS, 2000, 1000, 0];
 }
 
+function naermesteSteg(h: number, hoyder: number[]): number {
+  let best = 0;
+  let avstand = Infinity;
+  hoyder.forEach((hoyde, i) => {
+    const d = Math.abs(hoyde - h);
+    if (d < avstand) {
+      avstand = d;
+      best = i;
+    }
+  });
+  return best + 1;
+}
+
+function stegEtikett(n: number, lav: boolean, fuktig: boolean, skybase: number): string {
+  if (n === 1) return "1 Start";
+  if (n === 2) return "2 Underveis";
+  if (n === 4) return "4 Slutt";
+  if (lav && fuktig && skybase <= MAKS) return "3 Ved skybasen";
+  if (lav && fuktig) return "3 Over 3000 m";
+  return "3 Videre";
+}
+
 function stegTekst(
   steg: number,
   lav: boolean,
@@ -47,6 +69,7 @@ function stegTekst(
       if (fuktig && skybase <= MAKS) {
         return `3. Ved skybasen ${tall(skybase, 0)} m er lufta mettet, og vanndampen kondenserer til skydråper.`;
       }
+      if (fuktig) return "3. Skybasen ligger over 3000 m, så det dannes ingen sky i figuren.";
       return "3. Lufta er tørr, så himmelen holder seg klar selv om pakken stiger.";
     }
     return `4. ${forklaring}`;
@@ -74,7 +97,6 @@ export function AirParcelPressureModel() {
   const [strekning, setStrekning] = useState(0);
   const [fase, setFase] = useState(0);
   const [spiller, setSpiller] = useState(false);
-  const [steg, setSteg] = useState(1);
 
   const vind = useAnimationPlaying();
   const varsel = useChoiceAnnouncement(spiller || vind.playing);
@@ -126,20 +148,16 @@ export function AirParcelPressureModel() {
     setSpiller(false);
     setStrekning(0);
     setFase(0);
-    setSteg(1);
   };
 
   const settHoyde = (v: number) => {
     setSpiller(false);
     setStrekning(lav ? v : MAKS - v);
-    const naer = hoyder.findIndex((hoyde) => Math.abs(hoyde - v) <= 25);
-    if (naer >= 0) setSteg(naer + 1);
   };
 
   const velgSteg = (n: number) => {
     const mal = hoyder[n - 1] ?? (lav ? 0 : MAKS);
     varsel.choose(() => {
-      setSteg(n);
       settHoyde(mal);
     });
   };
@@ -163,8 +181,8 @@ export function AirParcelPressureModel() {
     vintertemp,
   };
 
-  const paaSteg = hoyder.some((hoyde) => Math.abs(hoyde - h) <= 25);
-  const status = paaSteg ? stegTekst(steg, lav, vinter, fuktig, fys.skybase, fys.forklaring) : fys.forklaring;
+  const aktivtSteg = naermesteSteg(h, hoyder);
+  const status = stegTekst(aktivtSteg, lav, vinter, fuktig, fys.skybase, fys.forklaring);
   const trykksystem = lav
     ? "Lufta stiger i midten. Ved bakken strømmer luft inn, og i høyden strømmer den fra hverandre. Vinden går i spiral inn mot L, mot urviseren."
     : "Lufta synker i midten. Ved bakken strømmer luft ut, og i høyden strømmer den sammen. Vinden går i spiral ut fra H, med urviseren.";
@@ -172,7 +190,9 @@ export function AirParcelPressureModel() {
     ? fuktig
       ? fys.mettetLav
         ? "Skyen vokser over den flate skybasen, og det kan falle nedbør. Større trykkforskjell gir tettere isobarer og sterkere vind."
-        : `Skyen begynner å vokse når pakken når skybasen ${tall(fys.skybase, 0)} m over bakken.`
+        : fys.skybase <= MAKS
+          ? `Skyen begynner å vokse når pakken når skybasen ${tall(fys.skybase, 0)} m over bakken.`
+          : "Skybasen ligger over 3000 m, så det dannes ingen sky i figuren."
       : "Lufta er tørr, så himmelen holder seg klar selv om pakken stiger."
     : vinter
       ? "Om vinteren kan et høytrykk gi bakkeinversjon. På Røros og Finnmarksvidda kan kald luft, tåke og vedrøyk bli liggende i dalbunnen."
@@ -285,7 +305,7 @@ export function AirParcelPressureModel() {
               onChange={(e) => settHoyde(Number(e.target.value))}
               className="mt-2 w-full cursor-pointer accent-primary"
             />
-            <span className="text-[10px] text-muted-foreground">Dra for å følge luftpakken fra 0 til 3000 m.</span>
+            <span className="text-[11px] text-muted-foreground">Dra for å følge luftpakken fra 0 til 3000 m.</span>
           </div>
           <div>
             {vinter ? (
@@ -385,7 +405,7 @@ export function AirParcelPressureModel() {
               onChange={(e) => setTrykk(Number(e.target.value))}
               className="mt-2 w-full cursor-pointer accent-primary"
             />
-            <span className="text-[10px] text-muted-foreground">Større trykkforskjell gir tettere isobarer og sterkere vind.</span>
+            <span className="text-[11px] text-muted-foreground">Større trykkforskjell gir tettere isobarer og sterkere vind.</span>
           </div>
         </div>
 
@@ -397,13 +417,13 @@ export function AirParcelPressureModel() {
                 <button
                   key={n}
                   type="button"
-                  aria-pressed={steg === n}
+                  aria-pressed={aktivtSteg === n}
                   onClick={() => velgSteg(n)}
                   className={`min-h-8 rounded-full border px-2.5 py-1 text-xs font-semibold ${
-                    steg === n ? "border-primary bg-primary text-primary-foreground" : "border-border/80 bg-muted/60"
+                    aktivtSteg === n ? "border-primary bg-primary text-primary-foreground" : "border-border/80 bg-muted/60"
                   }`}
                 >
-                  {n === 1 ? "1 Start" : n === 2 ? "2 Underveis" : n === 3 ? (lav && fuktig ? "3 Ved skybasen" : "3 Videre") : "4 Slutt"}
+                  {stegEtikett(n, lav, fuktig, fys.skybase)}
                 </button>
               );
             })}
