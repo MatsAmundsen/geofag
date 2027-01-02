@@ -3290,7 +3290,7 @@ export const QUIZ_JORDSYSTEMENE: QuizQuestion[] = [
       "Månen og havstrømmene",
     ],
     answer: 1,
-    explain: "Solenergien driver vannets kretsløp sammen med tyngdekraften. Varmen i jordas indre kommer særlig fra radioaktive mineraler som spaltes, og driver platebevegelsene.",
+    explain: "Solenergien driver vannets kretsløp sammen med tyngdekraften. Varmen i jordas indre kommer fra radioaktive grunnstoffer som spaltes, og fra varme som er igjen fra da jorda ble dannet. Den driver platebevegelsene.",
   },
   {
     prompt: "Hvorfor ligger det marin leire på land rundt Oslo og Trondheim?",
@@ -3315,15 +3315,15 @@ export const QUIZ_JORDSYSTEMENE: QuizQuestion[] = [
     explain: "Slam er svært fine korn som holder seg svevende i rennende vann. I innsjøen faller farten, slammet synker, og innsjøen blir en felle for sediment.",
   },
   {
-    prompt: "Hvilke sfærer er mottakerne i geofag 1?",
+    prompt: "En isbre sliper berget. Senere sender en vulkan gass opp i lufta. Hvilken rolle har geosfæren?",
     options: [
-      "Atmosfæren og biosfæren",
-      "Geosfæren og hydrosfæren",
-      "Kryosfæren og atmosfæren",
-      "Biosfæren og kryosfæren",
+      "Geosfæren er alltid mottaker",
+      "Geosfæren er mottaker i det første tilfellet og driver i det andre",
+      "Geosfæren er driver i det første tilfellet og mottaker i det andre",
+      "Geosfæren er alltid driver",
     ],
     answer: 1,
-    explain: "I geofag 1 følger vi hvordan atmosfæren, kryosfæren og biosfæren endrer berg, løsmasser, jord, elver, innsjøer og grunnvann.",
+    explain: "Rollene avhenger av prosessen. Når isen sliper berget, er geosfæren mottaker. Når vulkanen sender gass til atmosfæren, er geosfæren driver.",
   },
   {
     prompt: "Hvorfor kan et stort eksplosivt utbrudd kjøle jorda i noen år?",
@@ -3339,13 +3339,13 @@ export const QUIZ_JORDSYSTEMENE: QuizQuestion[] = [
   {
     prompt: "Hva skiller det raske karbonkretsløpet fra det trege?",
     options: [
-      "Det raske går gjennom livet på måneder til år, det trege gjennom berg, hav og vulkaner på 100–200 millioner år",
+      "Det raske går gjennom livet på dager til noen tusen år, det trege gjennom berg, hav og vulkaner på 100–200 millioner år",
       "Det raske går gjennom vulkaner, det trege gjennom planter",
       "Det finnes bare ett karbonkretsløp",
       "Det trege går raskere når det er kaldt",
     ],
     answer: 0,
-    explain: "Fotosyntese og nedbrytning flytter karbon raskt. Forvitring, kalkstein og vulkaner flytter det langsomt.",
+    explain: "Fotosyntese og nedbrytning flytter karbon raskt, men noe karbon blir i trær og jord i tiår eller lenger. Forvitring, kalkstein og vulkaner flytter det langsomt.",
   },
   {
     prompt: "Hva er riktig om termostaten i den trege karbonsløyfen?",
@@ -3367,10 +3367,10 @@ export const QUIZ_JORDSYSTEMENE: QuizQuestion[] = [
       "At geosfæren kan flytte hydrosfæren på menneskelig tidsskala",
     ],
     answer: 3,
-    explain: "Magma hevet bakken om lag 14 meter, og Nordlaguna ble stengt fra havet. Det skjedde i løpet av et utbrudd.",
+    explain: "Bakken ble hevet om lag 14 meter, trolig fordi magma trengte opp i skorpen, og Nordlaguna ble stengt fra havet. Det skjedde i løpet av et utbrudd.",
   },
   {
-    prompt: "Hvorfor er Pinatubo-kjølingen og den trege karbonsløyfen ikke samme vulkan–klima?",
+    prompt: "Hva skiller Pinatubo-kjølingen fra den trege karbonsløyfen?",
     options: [
       "De virker på helt ulike tidsskalaer: år mot hundre tusener av år",
       "Pinatubo slapp ikke ut gass",
@@ -4758,7 +4758,7 @@ export const QUIZ_SJEKK_JORDSYSTEMENE_2: QuizQuestion[] = [
       "Vulkansk CO₂ forsvinner i løpet av noen uker",
     ],
     answer: 1,
-    explain: "Vulkaner slipper ut 0,13–0,44 gigatonn CO₂ i året (USGS), mens fossilt brensel ga 37,8 gigatonn i 2024. De menneskeskapte utslippene er ca. 80–270 ganger større (USGS).",
+    explain: "Vulkaner slipper ut 0,13–0,44 gigatonn CO₂ i året (USGS), mens fossilt brensel ga 37,8 gigatonn i 2024. De fossile utslippene er dermed ca. 85–290 ganger større.",
   },
 ];
 
@@ -4771,7 +4771,7 @@ export const QUIZ_SJEKK_JORDSYSTEMENE_3: QuizQuestion[] = [
       "Ingenting, for sløyfen er for treg til å svare",
     ],
     answer: 0,
-    explain: "Varmere klima gir mer regn og raskere forvitring. Flere ioner når havet og lagres som kalkstein. Det er en negativ tilbakekobling.",
+    explain: "Varmere klima gir mer regn og raskere forvitring. Mer kalsium og hydrogenkarbonat når havet og lagres som kalkstein. Det er en negativ tilbakekobling.",
   },
   {
     prompt: "Hvordan kommer karbonet i kalkstein tilbake til atmosfæren?",

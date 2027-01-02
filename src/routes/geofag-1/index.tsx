@@ -55,8 +55,8 @@ function Geofag1() {
           <div className="max-w-2xl">
             <h2 className="font-display text-3xl font-medium tracking-tight">Temaer</h2>
             <p className="mt-3 text-muted-foreground">
-              Tolv temaer om geosfæren og hydrosfæren. Naturfarer sitter i tre av dem: vulkaner og
-              jordskjelv, vann og flom, og skred.
+              Fjorten temaer om geosfæren og hydrosfæren. Naturfarer er tema i fem av dem: vulkaner,
+              jordskjelv, tsunami, vann og flom, og skred.
             </p>
           </div>
 

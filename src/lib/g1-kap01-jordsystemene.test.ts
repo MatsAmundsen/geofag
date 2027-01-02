@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
+import { CO2_START, karbonForlop, likevekt, vulkanUtbrudd } from "./jordsystem-modell.ts";
 import { figurSerie, gf1KapittelNr, lesFigurhenvisninger } from "./figur-nummer.ts";
 
 const les = (rel: string) => readFileSync(new URL(rel, import.meta.url), "utf8");
@@ -106,10 +107,51 @@ describe("jordsystemene-tekst og kilder", () => {
     const start = kilder.indexOf("  jordsystemene: [");
     assert.ok(start >= 0);
     const bolk = kilder.slice(start, kilder.indexOf("\n  ],", start));
-    const par: [string, string][] = [["https://snl.no/jordsmonn","SNL, 2026"],["https://snl.no/geotermisk_energi","Spjeldnæs og Fossen, 2026"],["https://snl.no/vannets_kretsl%C3%B8p_i_naturen","Vestgarden, 2026"]];
+    const par: [string, string][] = [["https://snl.no/jordsmonn","SNL, 2024"],["https://doi.org/10.1038/ngeo1205","The KamLAND Collaboration, 2011"],["https://snl.no/vannets_kretsl%C3%B8p_i_naturen","Vestgarden, 2026"],["https://snl.no/Den_kaledonske_fjellkjeden","Bryhni og Fossen, 2025"],["https://www.geologi.no/images/Landet_blir_til/PDF_kapitler/LBT_kapittel_16_web.pdf","Vorren mfl., 2013"],["https://snl.no/grunnvann","Tollan, 2026"]];
     for (const [url, sitat] of par) {
       assert.ok(bolk.includes(`href: "${url}"`), url);
       assert.ok(POST.includes(sitat) || WIDGETS.includes(sitat), sitat);
+    }
+  });
+});
+
+describe("jordsystemene-rettelser", () => {
+  it("har reseed-flagg, og markøren finnes ikke i ny tekst", () => {
+    assert.match(les("./copy-reseeds-b.ts"), /flag: "g1-jordsystemene-fagrettelser-2027-01-02", slug: "jordsystemene"/);
+    assert.doesNotMatch(POST, /I geofag 1 er geosfæren og hydrosfæren mottakerne\./);
+  });
+
+  it("hver NGU-bokstav i teksten finnes i kildelista", () => {
+    const kilder = les("./kilder.ts");
+    const start = kilder.indexOf("  jordsystemene: [");
+    const bolk = kilder.slice(start, kilder.indexOf("\n  ],", start));
+    for (const [, b] of POST.matchAll(/NGU, u\.å\.-(\w)/g)) assert.ok(bolk.includes(`[NGU]. (u.å.-${b})`), b);
+  });
+});
+
+describe("jordsystem-modell", () => {
+  it("fjerner et plutselig utslipp over noen hundre tusen år", () => {
+    const f = karbonForlop({ vulkan: 1, berg: 1, puls: true });
+    assert.equal(f[0]!.co2, 2 * CO2_START);
+    assert.ok(f[10]!.co2 > 1.5 * CO2_START, "mye er igjen etter 100 000 år");
+    assert.ok(f[100]!.co2 < 1.05 * CO2_START);
+    assert.equal(f[100]!.uten, 2 * CO2_START);
+  });
+
+  it("finner ny balanse når utslipp eller blottlagt berg endres", () => {
+    for (const innst of [{ vulkan: 1.2, berg: 1, puls: false }, { vulkan: 1, berg: 1.2, puls: false }]) {
+      const slutt = karbonForlop(innst).at(-1)!;
+      assert.ok(Math.abs(slutt.co2 - likevekt(innst)) < 5);
+      assert.equal(slutt.temp > 0, innst.vulkan > innst.berg);
+    }
+  });
+
+  it("gir realistisk avkjøling for Pinatubo og Tambora", () => {
+    assert.ok(Math.abs(vulkanUtbrudd(20, 32, "tropene").kjoling + 0.5) < 0.01);
+    const tambora = -vulkanUtbrudd(55, 40, "tropene").kjoling;
+    assert.ok(tambora > 0.5 && tambora <= 0.8);
+    for (const m of [1, 20, 60]) {
+      assert.ok(vulkanUtbrudd(m, 30, "tropene").kjoling < vulkanUtbrudd(m, 8, "tropene").kjoling);
     }
   });
 });

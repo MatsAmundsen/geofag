@@ -44,13 +44,15 @@ Vi skiller mellom fem sfærer. **Geosfæren** er den faste jorda: skorpe, mantel
 
 Vekselvirkningene trenger energi, og vi skiller mellom to kilder. Den første er sola. Solenergien varmer hav og land, slik at vann fordamper og senere faller som nedbør. Sammen med tyngdekraften driver solenergien vannets kretsløp (Vestgarden, 2026). Det er altså sola som gir elva vann å grave med og breen snø å vokse av.
 
-Den andre kilden er varmen i jordas indre. Den viktigste kilden til denne varmen er radioaktive mineraler i bergartene som spaltes (Spjeldnæs og Fossen, 2026). Varmen strømmer sakte ut mot overflaten. Den driver bevegelsene i mantelen, som flytter platene og gir vulkaner og jordskjelv. Det kan du lese mer om i kapitlet [Platetektonikk](/geofag-1/platetektonikk).
+Den andre kilden er varmen i jordas indre. Omtrent halvparten av denne varmen kommer fra radioaktive grunnstoffer, som uran, thorium og kalium, som spaltes i bergartene. Resten er trolig varme som er igjen fra da jorda ble dannet (The KamLAND Collaboration, 2011). Varmen strømmer sakte ut mot overflaten. Den driver bevegelsene i mantelen, som flytter platene og gir vulkaner og jordskjelv. Det kan du lese mer om i kapitlet [Platetektonikk](/geofag-1/platetektonikk).
 
 Tyngdekraften trekker vann, is og stein nedover. Sola løfter vann opp i lufta, og jordas indre krefter løfter fjell opp. Tyngdekraften gir dem en vei ned igjen, og det er på veien ned at elva og breen graver.
 
 ### Drivere og mottakere
 
-I geofag 1 er geosfæren og hydrosfæren mottakerne. Atmosfæren, kryosfæren og biosfæren er drivere: de løser, transporterer og endrer berg og vann. Prosessene vi ser på, er elvas arbeid, isbreens arbeid, vulkansk gass og aske, og karbonat–silikat-syklusen. Figur 1.1 viser hvilke sfærer som driver, og hvilke som tar imot.
+I en vekselvirkning kan vi kalle sfæren som setter i gang endringen, for driver, og sfæren som blir endret, for mottaker. Rollene er ikke faste. Når isbreen sliper berget, er kryosfæren driver og geosfæren mottaker. Når en vulkan sender gass opp i lufta, er geosfæren driver og atmosfæren mottaker. Når elva graver, er hydrosfæren driver og geosfæren mottaker.
+
+I geofag 1 følger vi særlig hvordan vekselvirkningene påvirker geosfæren og hydrosfæren (Udir, u.å.-b). Prosessene vi ser på, er elvas arbeid, isbreens arbeid, vulkansk gass og aske, og karbonat–silikat-syklusen. Figur 1.1 viser eksempler på vekselvirkninger mellom sfærene.
 
 ```widget
 JsSfaerer
@@ -64,9 +66,9 @@ YtMaria28
 
 Nær overflaten skiller vi mellom tre lag som er lette å blande sammen: berggrunn, løsmasser og jordsmonn.
 
-Norges geologiske undersøkelse (NGU) beskriver berggrunnen som fast fjell. Den strekker seg fra overflaten og nedover i dypet, og er underlaget for løsmassene (NGU, u.å.-e). Berget slites hele tiden ned, og materialet fraktes bort med vann, is eller tyngdekraften. Det kaller vi erosjon. Harde bergarter tåler erosjon bedre enn svake. Derfor blir harde bergarter ofte stående igjen i de høyeste områdene, mens svakere berg blir til daler og lavere terreng (NGU, u.å.-b). Slik former vann og is berggrunnen gjennom millioner av år.
+Norges geologiske undersøkelse (NGU) beskriver berggrunnen som fast fjell. Den strekker seg fra overflaten og nedover i dypet, og er underlaget for løsmassene (NGU, u.å.-c). Berget slites hele tiden ned, og materialet fraktes bort med vann, is eller tyngdekraften. Det kaller vi erosjon. Harde bergarter tåler erosjon bedre enn svake. Derfor blir harde bergarter ofte stående igjen i de høyeste områdene, mens svakere berg blir til daler og lavere terreng (NGU, u.å.-a). Slik former vann og is berggrunnen gjennom millioner av år.
 
-Løsmassene ligger oppå fjellet. De består av stein, grus, sand, silt og leire, ordnet her fra grove til fine korn, og av torv, som er delvis nedbrutte planterester. Hvor løsmassene ligger, henger i stor grad sammen med istidene de siste ca. 2,6 millioner årene (NGU, u.å.-f). Særlig viktig er den siste istida, *weichsel*, som varte fra ca. 117 000 til ca. 11 700 år siden (Mangerud, 2025; Cohen mfl., 2026).
+Løsmassene ligger oppå fjellet. De består av stein, grus, sand, silt og leire, ordnet her fra grove til fine korn, og av torv, som er delvis nedbrutte planterester. Hvor løsmassene ligger, henger i stor grad sammen med istidene de siste ca. 2,6 millioner årene (NGU, u.å.-d). Særlig viktig er den siste istida, *weichsel*, som varte fra ca. 117 000 til ca. 11 700 år siden (Mangerud, 2025; Cohen mfl., 2025).
 
 Is og vann har lagt igjen løsmassene på ulike måter:
 
@@ -77,9 +79,9 @@ Is og vann har lagt igjen løsmassene på ulike måter:
 
 Løsmassene er altså en del av geosfæren, men det er kryosfæren og hydrosfæren som har laget dem.
 
-Jordsmonn er den øvre, omdannede delen av løsmassene, der vann, organismer og tid virker sammen. Organisk materiale binder vann. Her endrer altså biosfæren en del av geosfæren. Store norske leksikon definerer jordsmonn som den delen av løsmassene som er påvirket av klima, vegetasjon, dyreliv og mikrober, slik at den skiller seg ut fra jorda under (SNL, 2026).
+Jordsmonn er den øvre, omdannede delen av løsmassene, der vann, organismer og tid virker sammen. Organisk materiale binder vann. Her endrer altså biosfæren en del av geosfæren. Store norske leksikon definerer jordsmonn som den delen av løsmassene som er påvirket av klima, vegetasjon, dyreliv og mikrober, slik at den skiller seg ut fra jorda under (SNL, 2024).
 
-Rekkefølgen lagene ble lagt i, forteller historien. Nederst ligger berggrunnen. Over den ligger morenen fra isen, så sand, grus og leire fra breelvene og havet, og øverst jordsmonnet. Figur 1.2 viser hvordan isen, havet, elvene og livet har bygd lagene steg for steg.
+Rekkefølgen lagene ble lagt i, forteller historien. Hvilke lag som finnes, varierer fra sted til sted. I lavlandet som lå under havet etter istida, ligger berggrunnen nederst. Over den ligger ofte morene fra isen, så sand, grus og leire fra breelvene og havet, og øverst jordsmonnet. Høyere oppe, der havet aldri nådde, mangler leira fra havet, og morenen ligger ofte rett under jordsmonnet. Figur 1.2 viser hvordan isen, havet, elvene og livet har bygd lagene steg for steg.
 
 ```widget
 JsLosmasser
@@ -89,9 +91,9 @@ Les mer om hvordan platene flytter geosfæren i kapitlet [Platetektonikk](/geofa
 
 ## Hydrosfæren: elver, innsjøer og grunnvann
 
-I dette kapitlet handler hydrosfæren om ferskvannet som renner over og gjennom berg og løsmasser. Grunnvann er vann som ligger skjult i bakken (NGU, u.å.-c). Hvordan lagene lagrer og avgir det vannet, tar vi i kapitlet [Vann og flom](/geofag-1/vann-og-flom).
+I dette kapitlet handler hydrosfæren om ferskvannet som renner over og gjennom berg og løsmasser. Grunnvann er vann i bakken der alle porer og sprekker er helt fylt med vann. Øverst i bakken er porene bare delvis fylt, og det vannet kalles markvann. Grensen mellom de to lagene kalles grunnvannsspeilet (Tollan, 2026). Hvordan lagene lagrer og avgir det vannet, tar vi i kapitlet [Vann og flom](/geofag-1/vann-og-flom).
 
-Elva graver i berget og frakter materialet videre. Hvor store korn elva kan frakte, kaller vi kornstørrelsen. Den avhenger av vannføringen, det vil si hvor mye vann som renner forbi per sekund, og av fallet. Jo større vannføring og fall, desto større korn kan elva frakte. I bratt fjell frakter elva blokker og grus. Den graver seg ned og lager en dal med smal bunn og bratte sider, en V-dal. På elvesletta er fallet lite, og elva frakter sand og silt. Løpet kan da svinge fram og tilbake i store sløyfer (meandre = elvesvinger). Der elva munner ut i en innsjø eller fjord, faller farten. Materialet synker, og det bygges en vifte av sand og grus ut i vannet, et delta. Elva er altså hydrosfære som former geosfæren. Geosfæren styrer også elva, gjennom fallet, bergarten og typen løsmasser.
+Elva graver i berget og frakter materialet videre. Kornstørrelse er hvor store kornene er. Hvor store korn elva klarer å frakte, kaller vi kompetansen til elva (Bryhni, 2025). Den avhenger av vannføringen, det vil si hvor mye vann som renner forbi per sekund, og av fallet. Jo større vannføring og fall, desto større korn kan elva frakte. I bratt fjell frakter elva blokker og grus. Den graver seg ned og lager en dal med smal bunn og bratte sider, en V-dal. På elvesletta er fallet lite, og elva frakter sand og silt. Løpet kan da svinge fram og tilbake i store sløyfer (meandre = elvesvinger). Der elva munner ut i en innsjø eller fjord, faller farten. Materialet synker, og det bygges en vifte av sand og grus ut i vannet, et delta. Elva er altså hydrosfære som former geosfæren. Geosfæren styrer også elva, gjennom fallet, bergarten og typen løsmasser.
 
 Innsjøer er feller for sediment, det vil si korn som vannet har fraktet og lagt fra seg, og for kjemiske stoffer. Breelver, altså elver med smeltevann fra isbreer, fører med seg slam. Slammet er svært fine korn som gjør vannet melkeaktig. I innsjøen faller farten, slammet synker til bunns, og vannet som renner ut, blir klarere. Mange norske innsjøer ligger i fordypninger som isen gravde ut i fast fjell, eller i bassenger som morener demte opp (Kjensmo og Hongve, 2025). Bunnen av innsjøen fylles derfor sakte opp med sediment. Et skred kan også tappe en innsjø eller demme opp en ny.
 
@@ -103,17 +105,17 @@ SjekkJordsystemene1
 
 Kryosfæren hører hjemme her fordi isen graver i geosfæren og gir vann til hydrosfæren. Her ser vi ikke på isen som en del av klimasystemet.
 
-For ca. 2,6 millioner år siden begynte kvartær, den geologiske perioden vi fortsatt lever i. Klimaet ble kaldere, og det ble dannet isbreer. Før det hadde elvene gravd ut daler i millioner av år. Nå fortsatte isbreene den erosjonen elvene hadde begynt på (NGU, u.å.-b). Flere ganger dekket isen nesten hele landet. En slik isbre kaller vi en innlandsis. Innlandsisene fraktet store mengder stein, grus og leire ut i havet. Der bygde materialet ut kontinentalsokkelen, den grunne havbunnen utenfor kysten.
+For ca. 2,6 millioner år siden begynte kvartær, den geologiske perioden vi fortsatt lever i. Klimaet ble kaldere, og det ble dannet isbreer. Før det hadde elvene gravd ut daler i millioner av år. Nå fortsatte isbreene den erosjonen elvene hadde begynt på (NGU, u.å.-a). Flere ganger dekket isen nesten hele landet. En slik isbre kaller vi en innlandsis. Innlandsisene fraktet store mengder stein, grus og leire ut i havet. Der bygde materialet ut kontinentalsokkelen, den grunne havbunnen utenfor kysten.
 
 Isen grov også ut landformer vi ser i dag:
 
 - En **botn** er en skålformet fordypning med bratt bakvegg høyt oppe i en fjellside. Den er gravd ut av en liten bre.
 - En **U-dal** er en dal med bred bunn og bratte sider. Isen fylte dalen og grov den om fra V-form til U-form.
-- En **fjord** er en U-dal som isen grov ned under havnivå. Da isen smeltet, fylte havet dalen. Sognefjorden er 1308 meter dyp på det dypeste.
+- En **fjord** er en U-dal som isen grov ned under havnivå. Da isen smeltet, fylte havet dalen. Sognefjorden er 1303 meter dyp på det dypeste (Askheim mfl., 2026).
 
 De fleste norske U-dalene er fossile former. Det betyr at isen som laget dem, er borte. Jostedalsbreen, Folgefonna og små botnbreer i Nord-Norge graver og avsetter fortsatt.
 
-Stein som sitter fast i bunnen av isen, bresålen, sliper berget under. Da kan det bli rette riper i berget, som vi kaller skuringsstriper. Smeltevann under trykk kan grave smale, dype kløfter (gjel). Isen legger igjen materialet som usortert morene. Breelvene sorterer det i stedet til lag av sand og grus. Der breelvene møtte havet eller en innsjø, ble det bygd deltaer. Under isen rant smeltevannet i tunneler. Der la vannet igjen lange, svingete rygger av sand og grus, som vi kaller esker (NGU, u.å.-f). Da isen sto ute i fjordene, ble leire og silt avsatt i saltvann. Den leira møter vi igjen i avsnittet om kvikkleire lenger ned.
+Stein som sitter fast i bunnen av isen, bresålen, sliper berget under. Da kan det bli rette riper i berget, som vi kaller skuringsstriper. Smeltevann under trykk kan grave smale, dype kløfter (gjel). Isen legger igjen materialet som usortert morene. Breelvene sorterer det i stedet til lag av sand og grus. Der breelvene møtte havet eller en innsjø, ble det bygd deltaer. Under isen rant smeltevannet i tunneler. Der la vannet igjen lange, svingete rygger av sand og grus, som vi kaller esker (NGU, u.å.-d). Da isen sto ute i fjordene, ble leire og silt avsatt i saltvann. Den leira møter vi igjen i avsnittet om kvikkleire lenger ned.
 
 Figur 1.3 følger kjeden fra breen til innsjøen: kryosfæren graver i geosfæren og mater hydrosfæren.
 
@@ -141,7 +143,7 @@ Vulkaner slipper også ut CO₂. CO₂ er en drivhusgass, det vil si en gass som
 JsVulkan
 ```
 
-Jan Mayen er et norsk eksempel på at geosfæren kan endre hydrosfæren på kort tid. NGU har kartlagt et område sørvest for vulkanen Beerenberg. Der er bakken hevet ca. 14 meter, og hevingen henger sammen med utbruddet i 1732 som dannet Eggøya. Magma, det vil si smeltet stein, trengte opp i skorpen fire–fem kilometer fra selve utbruddet, uten å nå overflaten. Bakken over ble presset opp. Hevingen stengte utløpet fra Nordlaguna, og innsjøen ble avstengt fra havet (NGU, u.å.-a). Geosfæren endret altså hydrosfæren i løpet av kort tid.
+Jan Mayen er et norsk eksempel på at geosfæren kan endre hydrosfæren på kort tid. NGU har kartlagt et område sørvest for vulkanen Beerenberg. Der er bakken hevet ca. 14 meter, og hevingen henger sammen med utbruddet i 1732 som dannet Eggøya. Forskerne mener at magma, det vil si smeltet stein, trolig trengte opp i skorpen fire–fem kilometer fra selve utbruddet, uten å nå overflaten, og presset bakken opp. Hevingen stengte utløpet fra Nordlaguna, og innsjøen ble avstengt fra havet (NGU, 2021). Geosfæren endret altså hydrosfæren i løpet av kort tid.
 
 ```widget
 SjekkJordsystemene2
@@ -153,7 +155,7 @@ På lang sikt går karbon i en langsom sløyfe mellom atmosfære, hydrosfære og
 
 Ifølge den amerikanske romfartsorganisasjonen National Aeronautics and Space Administration (NASA) bruker karbon 100–200 millioner år på veien gjennom den trege sløyfen (NASA, 2011). Sløyfen går mellom berg, jord, hav og atmosfære. Det raske kretsløpet går gjennom livet. Planter og plankton, altså små organismer som driver i vannet, tar opp CO₂ når de vokser. Karbonet kommer tilbake når de brytes ned, blant annet ved slutten av vekstsesongen (NASA, 2011).
 
-Den trege sløyfen starter med regn. CO₂ fra lufta løser seg i regndråpene. Da blir regnvannet svakt surt, og syren kaller vi karbonsyre. Karbonsyren bryter ned berget kjemisk der det ligger. Når berget brytes ned uten å bli fraktet bort, kaller vi det forvitring (Spjeldnæs, 2025). Særlig viktig er forvitringen av silikatberg, det vil si bergarter av mineraler med silisium og oksygen, som granitt og gneis. Når berget forvitrer, blir det frigjort ioner, altså atomer med elektrisk ladning. Eksempler er kalsium, magnesium, kalium og natrium. Elvene fører ionene til havet. Der binder kalsium seg til karbon og oksygen og blir til kalsiumkarbonat, som er stoffet i kalkstein og skjell. I dagens hav er det ofte organismer med skall som lager kalsiumkarbonatet. Karbonet kan da bli lagret i kalkstein i millioner av år (NASA, 2011).
+Den trege sløyfen starter med regn. CO₂ fra lufta løser seg i regndråpene. Da blir regnvannet svakt surt, og syren kaller vi karbonsyre. Karbonsyren bryter ned berget kjemisk der det ligger. Når berget brytes ned uten å bli fraktet bort, kaller vi det forvitring (Spjeldnæs, 2025). Særlig viktig er forvitringen av silikatberg, det vil si bergarter av mineraler med silisium og oksygen, som granitt og gneis. Når berget forvitrer, blir det frigjort ioner, altså atomer med elektrisk ladning. Eksempler er kalsium, magnesium, kalium og natrium. Karbonet fra CO₂ blir samtidig til hydrogenkarbonat (HCO₃⁻), et ion av hydrogen, karbon og oksygen. Elvene fører ionene til havet. Der binder kalsium seg til karbon og oksygen fra hydrogenkarbonatet og blir til kalsiumkarbonat, som er stoffet i kalkstein og skjell. Det er kalsium og magnesium som på denne måten binder karbonet i berg på lang sikt (Brantley mfl., 2023). Kalium og natrium danner ikke slik kalkstein. I dagens hav er det ofte organismer med skall som lager kalsiumkarbonatet. Karbonet kan da bli lagret i kalkstein i millioner av år (NASA, 2011).
 
 Havbunnen med kalkstein kan til slutt synke ned i en subduksjonssone, det vil si et område der en havplate går ned under en annen plate. Subduksjon er forklart i kapitlet [Platetektonikk](/geofag-1/platetektonikk). Når platen synker, blir karbonatene varmet opp og delvis løst i vann fra platen. Da blir CO₂ frigjort (Kelemen og Manning, 2015). Gassen kommer tilbake til atmosfæren gjennom vulkaner (Vestgarden og Aarnes, 2026). Utbruddene dekker samtidig landet med ferskt silikatberg som regnet kan bryte ned (NASA, 2011). Figur 1.5 viser hele sløyfen trinn for trinn.
 
@@ -169,13 +171,13 @@ Stiger CO₂ i atmosfæren, for eksempel fordi vulkaner slipper ut mer, stiger t
 
 #### 2. Mer regn løser mer berg
 
-Varmere luft gir mer regn. Mer karbonsyre løser mer berg, og elvene fører flere ioner til havet. Forvitringen går også raskere når det er varmt, fordi kjemiske reaksjoner går fortere ved høyere temperatur (Kump mfl., 2000; Spjeldnæs, 2025).
+Varmere luft gir mer regn. Mer regn med karbonsyre løser mer berg, og elvene fører flere ioner til havet. Forvitringen går også raskere når det er varmt, fordi kjemiske reaksjoner går fortere ved høyere temperatur (Kump mfl., 2000; Spjeldnæs, 2025).
 
 #### 3. Mer karbon lagres i kalkstein
 
-Ionene avsettes som kalsiumkarbonat på havbunnen. Da fjernes karbon fra lufta, og temperaturen trekkes tilbake. Det tar noen hundre tusen år før den trege sløyfen er i balanse igjen (Kump mfl., 2000).
+Kalsium og hydrogenkarbonat blir til kalsiumkarbonat som avsettes på havbunnen. Da fjernes karbon fra lufta, og temperaturen trekkes tilbake. Det tar noen hundre tusen år før den trege sløyfen er i balanse igjen (Kump mfl., 2000).
 
-Responsen demper den opprinnelige endringen. Det kalles en negativ tilbakekobling (negative feedback). Fjellkjededannelse leverer ferskt silikatberg til overflaten, så mer berg blir tilgjengelig for regnet. I modellen i figur 1.6 kan du selv endre bryterne og se hvordan sløyfen demper en endring.
+Responsen demper den opprinnelige endringen. Det kalles en negativ tilbakekobling (negative feedback). Fjellkjededannelse leverer ferskt silikatberg til overflaten, så mer berg blir tilgjengelig for regnet. I modellen i figur 1.6 kan du selv endre utslippene fra vulkaner og hvor mye ferskt berg som er blottlagt, og se hvordan sløyfen demper en endring over tid.
 
 ```widget
 JsJordsystemModell
@@ -187,12 +189,12 @@ SjekkJordsystemene3
 
 ## Hvilken tidsskala?
 
-Samme vulkan kan altså virke på to helt ulike klokker. Pinatubo-kjølingen varte i år. Den trege sløyfen bruker noen hundre tusen år på å komme i balanse, og karbonet bruker 100–200 millioner år gjennom den. Det raske kretsløpet går gjennom livet på måneder til år. Det er ikke samme vulkan–klima.
+Samme vulkan kan altså virke på to helt ulike klokker. Pinatubo-kjølingen varte i år. Den trege sløyfen bruker noen hundre tusen år på å komme i balanse, og karbonet bruker 100–200 millioner år gjennom den. Det raske kretsløpet går gjennom livet. Noe av karbonet er tilbake i lufta etter dager eller måneder, mens karbon i trær, jord og myr kan bli værende i tiår, århundrer eller noen tusen år (Vestgarden og Aarnes, 2026). Vulkaner påvirker altså klimaet på to helt ulike måter og tidsskalaer.
 
 | Tidsskala | Vekselvirkning mot geosfære og hydrosfære |
 | --- | --- |
 | Minutter–døgn | skred, flomtopp |
-| Måneder–år | det raske karbonkretsløpet: fotosyntese og nedbrytning |
+| Dager–noen tusen år | det raske karbonkretsløpet: fotosyntese og nedbrytning |
 | År–tiår | elveløp, jordsmonn i pløyelaget, vulkansk SO₂-avkjøling, brefront |
 | Århundrer–årtusener | raviner, innsjø som fylles |
 | 10 000–100 000 år | innlandsis fram og tilbake |
@@ -206,19 +208,19 @@ JsTidsskala
 
 ## Norge: fem kjeder
 
-**Oslofeltet.** I ordovicium og silur, for ca. 487–419 millioner år siden, ble det avsatt kalkstein på havbunnen der Oslofeltet ligger nå. I dag ligger kalksteinen på land (NGU, u.å.-d). For ca. 300 millioner år siden, mot slutten av karbon (for ca. 359–299 millioner år siden), ble skorpa strukket og sprakk opp. En lang blokk sank ned mellom sprekkene. Det kaller vi rifting, og dalen som blir dannet, kalles en riftdal. Riftingen varte gjennom perm, fram til ca. 252 millioner år siden (Bryhni og Fossen, 2024). Osloriften fikk også vulkaner (NGU, u.å.-b). På land strekker Oslofeltet seg fra Langesund til Mjøsa, og riftsystemet fortsetter ut i Skagerrak.
+**Oslofeltet.** I ordovicium og silur, for ca. 487–419 millioner år siden, ble det avsatt kalkstein på havbunnen der Oslofeltet ligger nå. I dag ligger kalksteinen på land (NGU, u.å.-b; Cohen mfl., 2025). For ca. 300 millioner år siden, mot slutten av karbon (for ca. 359–299 millioner år siden; Cohen mfl., 2025), ble skorpa strukket og sprakk opp. En lang blokk sank ned mellom sprekkene. Det kaller vi rifting, og dalen som blir dannet, kalles en riftdal. Riftingen varte gjennom perm, fram til ca. 252 millioner år siden (Bryhni og Fossen, 2024). Osloriften fikk også vulkaner (NGU, u.å.-a). På land strekker Oslofeltet seg fra Langesund til Mjøsa, og riftsystemet fortsetter ut i Skagerrak.
 
-Berggrunnen i Oslofeltet påvirker vannet i elver og innsjøer. Vi måler hvor surt vann er, med pH. Jo lavere pH, desto surere er vannet. Rent regnvann har en pH på ca. 5,6, fordi det inneholder litt karbonsyre. Når det sure vannet renner gjennom kalkstein, løser det opp litt av kalksteinen. Vannet får da mer kalsium, og syren blir nøytralisert. Derfor tåler elver og innsjøer i kalksteinsområdene sur nedbør godt. Med sur nedbør mener vi regn og snø som er blitt ekstra sure på grunn av forurensning. På Sørlandet er berggrunnen for det meste granitt og gneis. Disse bergartene forvitrer langsomt og nøytraliserer lite syre. Der døde fisken i mange innsjøer og elver da nedbøren var surest, på 1970- og 1980-tallet. Bergarten styrer altså vannkjemien, og geosfæren påvirker dermed hydrosfæren.
+Berggrunnen i Oslofeltet påvirker vannet i elver og innsjøer. Vi måler hvor surt vann er, med pH. Jo lavere pH, desto surere er vannet. Rent regnvann har en pH på ca. 5,6, fordi det inneholder litt karbonsyre (EPA, 2026). Når det sure vannet renner gjennom kalkstein, løser det opp litt av kalksteinen. Vannet får da mer kalsium, og syren blir nøytralisert. Derfor tåler elver og innsjøer i kalksteinsområdene sur nedbør godt. Med sur nedbør mener vi regn og snø som er blitt ekstra sure på grunn av forurensning. På Sørlandet er berggrunnen for det meste granitt og gneis. Disse bergartene forvitrer langsomt og nøytraliserer lite syre (Miljødirektoratet, 2016). Forsuringen nådde toppen rundt 1970 og var fortsatt omfattende rundt 1980. Fisken døde i mange innsjøer og elver (Miljødirektoratet, 2016; Nestaas mfl., 2026). Bergarten styrer altså vannkjemien, og geosfæren påvirker dermed hydrosfæren.
 
-**Østlandet og Trøndelag.** Under siste istid presset den tunge isen landet ned. Da isen smeltet, lå derfor mange lave områder under havet. Det høyeste nivået havet nådde, kaller vi marin grense. Rundt Oslo ligger marin grense ca. 220 meter over dagens havnivå, og rundt Trondheim ca. 175 meter (NGU, u.å.-b). Breelvene fraktet fine korn ut i havet, og der ble de avsatt som leire (NGU, u.å.-b). Leire som er avsatt i saltvann, kaller vi marin leire. Saltet i vannet mellom kornene binder leirkornene sammen. Så hevet landet seg, og den gamle havbunnen kom opp på land. Siden har ferskt grunnvann strømmet gjennom leira og vasket ut saltet, og det har tatt flere tusen år. Når det er lite nok salt igjen, blir bindingene svake. Leira kan da bli flytende dersom den blir overbelastet. Slik leire kaller vi kvikkleire.
+**Østlandet og Trøndelag.** Under siste istid presset den tunge isen landet ned. Da isen smeltet, lå derfor mange lave områder under havet. Det høyeste nivået havet nådde, kaller vi marin grense. Rundt Oslo ligger marin grense ca. 220 meter over dagens havnivå, og rundt Trondheim ca. 175 meter (Vorren mfl., 2013). Breelvene fraktet fine korn ut i havet, og der ble de avsatt som leire (NGU, u.å.-a). Leire som er avsatt i saltvann, kaller vi marin leire. Saltet i vannet mellom kornene binder leirkornene sammen. Så hevet landet seg, og den gamle havbunnen kom opp på land. Siden har ferskt grunnvann strømmet gjennom leira og vasket ut saltet, og det tar fra mange hundre til flere tusen år. Når det er lite nok salt igjen, blir bindingene svake. Leira kan da bli flytende dersom den blir overbelastet. Slik leire kaller vi kvikkleire (Gjerdrumutvalget, 2021).
 
-Det er altså ikke elva som lager kvikkleire. Elver og bekker kan derimot grave i foten av en skråning med kvikkleire, og da kan de utløse et skred. Store områder på Østlandet og i Trøndelag har derfor gamle raviner og skredgroper (NGU, u.å.-b). Det mest alvorlige kvikkleireskredet i nyere tid gikk i Gjerdrum 30. desember 2020. Elleve mennesker omkom, blant dem et ufødt barn (Gjerdrumutvalget, 2021). Les mer i kapitlet [Skred](/geofag-1/skred).
+Det er altså ikke elva som lager kvikkleire. Elver og bekker kan derimot grave i foten av en skråning med kvikkleire, og da kan de utløse et skred. Store områder på Østlandet og i Trøndelag har derfor gamle raviner og skredgroper (NGU, u.å.-a). Det mest alvorlige kvikkleireskredet i nyere tid gikk i Gjerdrum 30. desember 2020. Elleve mennesker omkom, blant dem et ufødt barn (Gjerdrumutvalget, 2021). Les mer i kapitlet [Skred](/geofag-1/skred).
 
-**Vestlandet.** For ca. 500–400 millioner år siden, fra sen kambrium til devon, ble den kaledonske fjellkjeden dannet. Kambrium varte fra ca. 539 til ca. 487 millioner år siden, og devon fra ca. 419 til ca. 359 millioner år siden. For ca. 425–405 millioner år siden kolliderte kontinentet Baltika, der «Norge» lå, med Laurentia, som omfattet dagens Nord-Amerika og Grønland (Bryhni og Fossen, 2024). Mye av berget på Vestlandet ble da foldet og skjøvet sammen. Mye senere, i kvartær, grov breisen ut dype daler og fjorder i dette berget. Fjordene er daler som havet fylte etter at isen smeltet. Kryosfæren formet altså geosfæren, og hydrosfæren fylte den.
+**Vestlandet.** For ca. 500–400 millioner år siden, fra sen kambrium til devon, ble den kaledonske fjellkjeden dannet. Kambrium varte fra ca. 539 til ca. 487 millioner år siden, og devon fra ca. 419 til ca. 359 millioner år siden (Cohen mfl., 2025). For ca. 425–405 millioner år siden kolliderte kontinentet Baltika, der «Norge» lå, med Laurentia, som omfattet dagens Nord-Amerika og Grønland (Bryhni og Fossen, 2025). Mye av berget på Vestlandet ble da foldet og skjøvet sammen. Mye senere, i kvartær, grov breisen ut dype daler og fjorder i dette berget. Fjordene er daler som havet fylte etter at isen smeltet. Kryosfæren formet altså geosfæren, og hydrosfæren fylte den.
 
 **Jæren.** Her ligger tykke løsmasser fra kvartær. Isen og havet la igjen materialet som jordbruket på Jæren bygger på.
 
-**Jan Mayen.** Beerenberg er en aktiv vulkan. Utbruddet i 1732 hevet bakken ca. 14 meter og stengte Nordlaguna fra havet (NGU, u.å.-a).
+**Jan Mayen.** Beerenberg er en aktiv vulkan. Samtidig med utbruddet i 1732 som dannet Eggøya, ble bakken sørvest for Beerenberg hevet ca. 14 meter. Hevingen stengte Nordlaguna fra havet (NGU, 2021).
 
 > **To vanlige misforståelser**
 >
@@ -239,7 +241,7 @@ Det er altså ikke elva som lager kvikkleire. Elver og bekker kan derimot grave 
 
 **Biosfære:** Levende organismer og organisk materiale i jord, myr og vegetasjon.
 
-**Vekselvirkning:** En endring i ett delsystem som utløser respons i ett eller flere andre.
+**Vekselvirkning:** En endring i ett delsystem som utløser respons i ett eller flere andre. Sfæren som setter i gang endringen, kaller vi driver, og sfæren som blir endret, kaller vi mottaker.
 
 **Solenergi og indre varme:** De to energikildene som driver vekselvirkningene. Sola driver vannets kretsløp, og varmen i jordas indre driver platebevegelsene.
 
@@ -255,7 +257,7 @@ Det er altså ikke elva som lager kvikkleire. Elver og bekker kan derimot grave 
 
 **Jordsmonn:** Den øvre, omdannede delen av løsmassene, der planter og mikrober virker.
 
-**Grunnvann:** Vann som ligger skjult i bakken.
+**Grunnvann:** Vann i bakken under grunnvannsspeilet, der alle porer og sprekker er helt fylt med vann.
 
 **Erosjon:** Nedsliting pluss transport med vann, is eller tyngdekraft.
 
@@ -265,7 +267,7 @@ Det er altså ikke elva som lager kvikkleire. Elver og bekker kan derimot grave 
 
 **Kvikkleire:** Marin leire der ferskt grunnvann har vasket ut saltet, slik at leira kan bli flytende når den blir overbelastet.
 
-**Karbonat–silikat-syklus:** Langsom sløyfe der regn løser silikatberg, karbon lagres i kalkstein, og vulkaner gir CO₂ tilbake.
+**Karbonat–silikat-syklus:** Langsom sløyfe der regn løser silikatberg, elvene fører karbonet til havet som hydrogenkarbonat, karbonet lagres i kalkstein, og vulkaner gir CO₂ tilbake.
 
 **Tilbakekobling:** Negativ tilbakekobling: en endring utløser en respons som demper den.
 

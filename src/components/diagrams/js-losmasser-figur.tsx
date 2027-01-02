@@ -2,9 +2,9 @@
  * Figur 1.2 (Geofag 1, «Jordsystemene», «Geosfæren: berggrunn, løsmasser og jord»): hvordan kryosfæren,
  * hydrosfæren og biosfæren har bygd løsmassene og jordsmonnet oppå berggrunnen på Østlandet.
  *
- * Tall fra teksten: siste istid (weichsel) ca. 117 000–11 700 år siden (Mangerud, 2025; Cohen mfl., 2026),
- * marin grense ca. 220 moh. rundt Oslo og ca. 175 moh. rundt Trondheim (NGU, u.å.-b), løsmassetypene etter
- * NGU (u.å.-f). Jordsmonn etter Store norske leksikon (SNL, 2026). Snittet er konstruert og ikke i målestokk.
+ * Tall fra teksten: siste istid (weichsel) ca. 117 000–11 700 år siden (Mangerud, 2025; Cohen mfl., 2025),
+ * marin grense ca. 220 moh. rundt Oslo og ca. 175 moh. rundt Trondheim (Vorren mfl., 2013), løsmassetypene etter
+ * NGU (u.å.-d). Jordsmonn etter Store norske leksikon (SNL, 2024). Snittet er konstruert og ikke i målestokk.
  */
 import { type Def, type Lab } from "./steg-figur";
 import { lagFigur, r1 } from "./steg-kit";

@@ -423,13 +423,13 @@ export const SAMMENDRAG: Record<string, readonly string[]> = {
     "Beerenberg på Jan Mayen, 2272 meter over havet, er Norges eneste aktive vulkan. Den ligger på spredningsryggen i Norskehavet, og det siste utbruddet var i 1985.",
   ],
   Jordsystemene: [
-    "Jorda kan deles i fem sfærer som utveksler masse og energi: geosfæren, hydrosfæren, atmosfæren, kryosfæren og biosfæren. I geofag 1 er geosfæren og hydrosfæren mottakerne.",
-    "To energikilder driver vekselvirkningene: Sola driver vannets kretsløp sammen med tyngdekraften, og varmen i jordas indre, særlig fra radioaktive mineraler, driver platebevegelsene.",
+    "Jorda kan deles i fem sfærer som utveksler masse og energi: geosfæren, hydrosfæren, atmosfæren, kryosfæren og biosfæren. Samme sfære kan være driver i én prosess og mottaker i en annen. I geofag 1 følger vi særlig hvordan geosfæren og hydrosfæren påvirkes.",
+    "To energikilder driver vekselvirkningene: Sola driver vannets kretsløp sammen med tyngdekraften, og varmen i jordas indre driver platebevegelsene. Den indre varmen kommer fra radioaktive grunnstoffer og fra da jorda ble dannet.",
     "Oppå berggrunnen ligger løsmasser som isen, havet og elvene har lagt igjen: morene, breelvavsetninger og marin leire. Øverst har biosfæren omdannet løsmassene til jordsmonn.",
     "Elver graver, transporterer og avsetter, og innsjøer fanger sediment. Hydrosfæren former geosfæren, og geosfæren styrer vannet tilbake.",
     "Isbreer grov ut U-daler, botner og fjorder og la igjen morener og breelvavsetninger. Løsmassene i Norge er særlig fra siste istid, ca. 117 000–11 700 år siden.",
     "Et stort utbrudd kan kjøle jorda i noen år fordi SO₂ blir til sulfataerosoler i stratosfæren, slik Pinatubo gjorde i 1991. Vulkansk CO₂ i dag er lite mot de menneskeskapte utslippene.",
-    "I karbonat–silikat-syklusen løser karbonsyre berg, karbonet lagres i kalkstein, og vulkaner gir CO₂ tilbake. Den virker som en termostat med negativ tilbakekobling over noen hundre tusen år.",
+    "I karbonat–silikat-syklusen løser karbonsyre berg, elvene fører karbonet til havet som hydrogenkarbonat, karbonet lagres i kalkstein, og vulkaner gir CO₂ tilbake. Den virker som en termostat med negativ tilbakekobling over noen hundre tusen år.",
     "Samme prosess kan virke på ulike tidsskalaer, fra minutter (skred) til 100–200 millioner år (den trege karbonsløyfen).",
   ],
   Kryo: [
