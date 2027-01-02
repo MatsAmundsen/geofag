@@ -8,6 +8,7 @@ import {
   dagForPosisjon,
   dagligInnstraling,
   deklinasjon,
+  deklinasjonTekst,
   innstralingFarge,
   itczBredde,
   monsunFase,
@@ -54,9 +55,12 @@ describe("insolation-itcz-fysikk", () => {
   });
 
   it("låser deklinasjon, avstand og solhøyde ved jevndøgn og solverv", () => {
-    assert.ok(Math.abs(deklinasjon(80)) < 1.2, `mars ${deklinasjon(80)}`);
-    assert.ok(deklinasjon(172) > 23 && deklinasjon(172) < 23.5);
-    assert.ok(deklinasjon(355) < -23 && deklinasjon(355) > -23.5);
+    assert.equal(deklinasjonTekst(deklinasjon(80)), "0°");
+    assert.equal(deklinasjonTekst(deklinasjon(172)), "23,4° N");
+    assert.equal(deklinasjonTekst(deklinasjon(266)), "0°");
+    assert.equal(deklinasjonTekst(deklinasjon(355)), "23,4° S");
+    assert.ok(Math.abs(solhoydeMiddag(60, deklinasjon(80)) - 30) < 0.2);
+    assert.ok(Math.abs(relativtAreal(solhoydeMiddag(60, deklinasjon(80))) - 2) < 0.02);
     assert.ok(avstandsfaktor(172) < 1);
     assert.ok(avstandsfaktor(3) > 1);
     assert.ok(Math.abs(solhoydeMiddag(0, 0) - 90) < 1e-9);

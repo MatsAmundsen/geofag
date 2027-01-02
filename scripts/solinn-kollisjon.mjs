@@ -43,11 +43,16 @@ async function pause(page) {
 
 async function laasManed(page, maned) {
   await pause(page);
-  await page.locator('input[aria-label="Måned"]').fill(String(maned));
-  await page.waitForFunction((m) => {
-    const felt = document.querySelector('#solinnstraling-itcz input[aria-label="Måned"]');
-    return felt && Number(felt.value) === m;
-  }, maned);
+  await page.locator('#solinnstraling-itcz input[aria-label="Måned"]').fill(String(maned));
+  const navn = ["Januar", "Februar", "Mars", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Desember"][maned];
+  await page.waitForFunction(
+    ({ m, navn }) => {
+      const felt = document.querySelector('#solinnstraling-itcz input[aria-label="Måned"]');
+      const vist = document.querySelector("#solinnstraling-itcz .font-mono")?.textContent;
+      return felt && Number(felt.value) === m && vist === navn;
+    },
+    { m: maned, navn },
+  );
 }
 
 async function ventPaaLayout(page) {
@@ -282,6 +287,17 @@ async function maal(page, bredde) {
             if (slag === "hav" && stedsnavn === "hav") continue;
             if (tekstTrefferFyll(t.boks, flateFyll)) feil.push(`tekst «${t.tekst}» treffer ${slag}`);
           }
+        }
+        for (const t of tekster) {
+          const stedsnavn = t.el.closest("[data-stedsnavn]")?.getAttribute("data-stedsnavn");
+          if (!stedsnavn) continue;
+          const land = fyll.filter((el) => el.getAttribute("data-fyll") === "land");
+          const hav = fyll.filter((el) => el.getAttribute("data-fyll") === "hav");
+          const paaLand = land.some((el) => tekstTrefferFyll(t.boks, el));
+          const paaHav = hav.some((el) => tekstTrefferFyll(t.boks, el));
+          if (stedsnavn === "land" && !paaLand) feil.push(`stedsnavn «${t.tekst}» står ikke på land`);
+          if (stedsnavn === "hav" && paaLand) feil.push(`stedsnavn «${t.tekst}» treffer land`);
+          if (stedsnavn === "hav" && !paaHav) feil.push(`stedsnavn «${t.tekst}» står ikke i havet`);
         }
         for (const m of merker) {
           const navn = m.el.closest("[data-n]")?.getAttribute("data-n");

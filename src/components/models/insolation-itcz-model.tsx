@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { ModelFrame, ModelNote, ModelPanel, ModelTab } from "@/components/models/model-chrome";
 import { useBoxWidth, useInView } from "@/components/diagrams/isbre-kit";
-import { useAnimationPlaying, useChoiceAnnouncement } from "@/components/diagrams/use-motion";
+import { useChoiceAnnouncement } from "@/components/diagrams/use-motion";
 import {
   BREDDER,
   MANEDER,
@@ -12,6 +12,7 @@ import {
   dagForPosisjon,
   dagligInnstralingManed,
   deklinasjon,
+  deklinasjonTekst,
   monsunFase,
   relativtAreal,
   savanneStatus,
@@ -33,8 +34,8 @@ export function InsolationItczModel() {
   const [bredde, setBredde] = useState(60);
   const [fane, setFane] = useState<Fane>("areal");
   const [monsunFaseAnim, setMonsunFaseAnim] = useState(0);
-  const aar = useAnimationPlaying();
-  const varsel = useChoiceAnnouncement(aar.playing);
+  const [spiller, setSpiller] = useState(false);
+  const varsel = useChoiceAnnouncement(spiller);
   const [boksRef, boksBredde] = useBoxWidth<HTMLDivElement>();
   const [synRef, synlig] = useInView<HTMLDivElement>();
   const maalt = boksBredde > 0;
@@ -64,7 +65,7 @@ export function InsolationItczModel() {
   }, []);
 
   useEffect(() => {
-    if (!aar.playing || !synlig) return;
+    if (!spiller || !synlig) return;
     let ramme = 0;
     let forrige: number | null = null;
     const tick = (tid: number) => {
@@ -76,10 +77,21 @@ export function InsolationItczModel() {
     };
     ramme = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(ramme);
-  }, [aar.playing, synlig]);
+  }, [spiller, synlig]);
+
+  const stoppOgFest = () => {
+    setSpiller(false);
+    setPos((p) => Math.round(p) % 12);
+  };
 
   const velgManed = (m: number) => {
+    setSpiller(false);
     varsel.choose(() => setPos(m));
+  };
+
+  const veksleAnimasjon = () => {
+    if (spiller) stoppOgFest();
+    else setSpiller(true);
   };
 
   const velgSteg = (n: number) => {
@@ -96,29 +108,34 @@ export function InsolationItczModel() {
           : "";
   const nabosteg = maned === 3 ? [1, 2] : maned === 7 ? [2, 3] : maned === 9 ? [3, 4] : [];
 
+  const stegTekst = spiller
+    ? MANEDER[maned]
+    : steg === 5
+      ? "Overgang"
+      : `${steg}. ${sesongNavn(steg)}`;
   const statusRa =
     fane === "areal"
       ? hoyde <= 0.4
-        ? `${steg}. ${sesongNavn(steg)}. Ved ${breddeTekst(bredde)} står solen under horisonten ved middag. Deklinasjonen er ${breddeTekst(dekl)}.`
-        : `${steg}. ${sesongNavn(steg)}. Solen står i senit ved ${breddeTekst(dekl)}. Ved ${breddeTekst(bredde)} er solhøyden ${tallGrad(hoyde)}, og samme strålebunt dekker ${tall(areal)} ganger så stort areal som ved senit.`
+        ? `${stegTekst}. Ved ${breddeTekst(bredde)} står solen under horisonten ved middag. Deklinasjonen er ${deklinasjonTekst(dekl)}.`
+        : `${stegTekst}. Solen står i senit ved ${deklinasjonTekst(dekl)}. Ved ${breddeTekst(bredde)} er solhøyden ${tallGrad(hoyde)}, og samme strålebunt dekker ${tall(areal)} ganger så stort areal som ved senit.`
       : fane === "inn"
-        ? `${steg}. ${sesongNavn(steg)}. Daglig middelinnstråling ved toppen av atmosfæren er ${tall(q, 0)} W/m² ved ${breddeTekst(bredde)} og ${tall(qEkv, 0)} W/m² ved ekvator.`
+        ? `${stegTekst}. Daglig middelinnstråling ved toppen av atmosfæren er ${tall(q, 0)} W/m² ved ${breddeTekst(bredde)} og ${tall(qEkv, 0)} W/m² ved ekvator.`
         : monsun === "sommer"
           ? maned === 6
-            ? `${steg}. ${sesongNavn(steg)}. ITCZ ligger nord for ekvator, lengst nord over Sør-Asia. Fuktig luft strømmer inn over India.`
-            : `${steg}. ${sesongNavn(steg)}. ITCZ ligger nord for ekvator. I ${MANEDER[maned].toLowerCase()} ligger monsuntrauet over Sør-Asia litt sør for juliposisjonen. Fuktig luft strømmer inn over India.`
+            ? `${stegTekst}. ITCZ ligger nord for ekvator, lengst nord over Sør-Asia. Fuktig luft strømmer inn over India.`
+            : `${stegTekst}. ITCZ ligger nord for ekvator. I ${MANEDER[maned].toLowerCase()} ligger monsuntrauet over Sør-Asia litt sør for juliposisjonen. Fuktig luft strømmer inn over India.`
           : monsun === "vinter"
-            ? `${steg}. ${sesongNavn(steg)}. ITCZ ligger sør for ekvator. Tørrere luft strømmer ut fra Asia.`
+            ? `${stegTekst}. ITCZ ligger sør for ekvator. Tørrere luft strømmer ut fra Asia.`
             : maned === 8
-              ? `${steg}. ${sesongNavn(steg)}. ITCZ er på vei sørover fra sommerposisjonen. Monsunen skifter retning, og pilene er derfor borte.`
-              : `${steg}. ${sesongNavn(steg)}. ITCZ ligger nær ekvator, og monsunen skifter retning.`;
-  const status = overgang ? `${statusRa} ${overgang}` : statusRa;
+              ? `${stegTekst}. ITCZ er på vei sørover fra sommerposisjonen. Monsunen skifter retning, og pilene er derfor borte.`
+              : `${stegTekst}. ITCZ ligger nær ekvator, og monsunen skifter retning.`;
+  const status = overgang && !spiller ? `${statusRa} ${overgang}` : statusRa;
 
   const kortAreal = [
     {
       kicker: "Senit",
       farge: "text-primary",
-      tittel: `Solen står i senit ved ${breddeTekst(dekl)}`,
+      tittel: `Solen står i senit ved ${deklinasjonTekst(dekl)}`,
       tekst: "Deklinasjonen er breddegraden der solen står rett over hodet ved middag. Den flytter seg fordi jordaksen heller 23,4°.",
       fot: "Vendekretsene ligger ved 23,4° N og 23,4° S.",
     },
@@ -253,6 +270,7 @@ export function InsolationItczModel() {
               aria-label="Måned"
               aria-valuetext={MANEDER[maned]}
               onChange={(e) => velgManed(Number(e.target.value))}
+              onPointerUp={(e) => velgManed(Number((e.target as HTMLInputElement).value))}
               className={`mt-2 w-full cursor-pointer accent-primary ${FOKUS}`}
             />
             <span className="text-[11px] text-muted-foreground">Dra for å flytte senit, skygge og ITCZ.</span>
@@ -344,9 +362,9 @@ export function InsolationItczModel() {
             <button
               type="button"
               className={`min-h-8 rounded-lg border border-border bg-secondary px-3 py-2 text-sm font-medium ${FOKUS}`}
-              onClick={() => aar.toggle()}
+              onClick={() => veksleAnimasjon()}
             >
-              {aar.playing ? "⏸ Pause animasjon" : "▶ Start animasjon"}
+              {spiller ? "⏸ Pause animasjon" : "▶ Start animasjon"}
             </button>
           </div>
           <p className="text-sm leading-relaxed text-muted-foreground" aria-live={varsel.livePlaying ? "off" : "polite"}>
@@ -354,7 +372,7 @@ export function InsolationItczModel() {
           </p>
         </div>
 
-        <div className={`overflow-hidden rounded-xl border border-border bg-[#0a1118] p-2 sm:p-3 ${aar.motionClass}`}>
+        <div className={`overflow-hidden rounded-xl border border-border bg-[#0a1118] p-2 sm:p-3 ${spiller ? "motion-unlocked" : ""}`}>
           {!maalt && <div className="min-h-[28rem]" aria-hidden="true" />}
           {maalt && fane === "areal" && (
             <div className="grid gap-3">
@@ -388,7 +406,7 @@ export function InsolationItczModel() {
           )}
           {maalt && fane === "itcz" && (
             <div id="itcz-og-monsun">
-              <ItczKart id={`${id}-kart`} pos={pos} fase={aar.playing && synlig ? monsunFaseAnim : 0} smal={smal} />
+              <ItczKart id={`${id}-kart`} pos={pos} fase={spiller && synlig ? monsunFaseAnim : 0} smal={smal} />
               <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 px-1 text-sm text-slate-200 sm:grid-cols-3">
                 <li className="flex items-center gap-2">
                   <span className="inline-block h-0.5 w-6 bg-white" aria-hidden="true" />

@@ -25,8 +25,11 @@ export const MANEDER = [
 
 export const MANED_KORT = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"] as const;
 
-/** Representativ dag i hver måned. Mars og september ligger ved jevndøgn, juni og desember ved solverv. */
-export const MANED_DAG = [21, 52, 80, 111, 141, 172, 202, 233, 264, 294, 325, 355] as const;
+/**
+ * Fast dag i hver måned. Mars og september er jevndøgn, juni og desember er solverv.
+ * Øvrige måneder ligger midt i måneden.
+ */
+export const MANED_DAG = [15, 46, 80, 105, 135, 172, 196, 227, 266, 288, 319, 355] as const;
 
 export const BREDDER = [0, 15, 30, 45, 60, 75, 90] as const;
 
@@ -49,6 +52,13 @@ export function tallGrad(v: number): string {
 export function breddeTekst(lat: number): string {
   if (Math.abs(lat) < 0.05) return "0°";
   return `${tallGrad(Math.abs(lat))} ${lat > 0 ? "N" : "S"}`;
+}
+
+/** Vist deklinasjon. Jevndøgn vises som 0°, og solverv vises som 23,4°. */
+export function deklinasjonTekst(dekl: number): string {
+  if (Math.abs(dekl) < 0.3) return "0°";
+  if (Math.abs(dekl) >= 23.35) return dekl > 0 ? "23,4° N" : "23,4° S";
+  return breddeTekst(dekl);
 }
 
 export function dagForPosisjon(pos: number): number {

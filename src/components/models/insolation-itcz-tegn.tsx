@@ -8,6 +8,7 @@ import {
   dagForPosisjon,
   dagligInnstralingManed,
   deklinasjon,
+  deklinasjonTekst,
   innstralingFarge,
   itczBredde,
   monsunFase,
@@ -186,8 +187,8 @@ export function Globus({ id, pos, bredde, smal }: { id: string; pos: number; bre
   const bunn = smal ? 430 : 470;
 
   return (
-    <svg viewBox={vb} className="block h-auto w-full" role="img" aria-label={`Jordkloden i ${MANEDER[Math.round(pos) % 12].toLowerCase()}. Solen står i senit ved ${breddeTekst(dekl)}. Valgt breddegrad er ${breddeTekst(bredde)}.`}>
-      <title>{`Jordkloden med dag og natt, kontinenter og solstråler. Deklinasjonen er ${tallGrad(dekl)}.`}</title>
+    <svg viewBox={vb} className="block h-auto w-full" role="img" aria-label={`Jordkloden i ${MANEDER[Math.round(pos) % 12].toLowerCase()}. Solen står i senit ved ${deklinasjonTekst(dekl)}. Valgt breddegrad er ${breddeTekst(bredde)}.`}>
+      <title>{`Jordkloden med dag og natt, kontinenter og solstråler. Deklinasjonen er ${deklinasjonTekst(dekl)}.`}</title>
       <defs>
         <radialGradient id={`${id}-hav`} cx="38%" cy="36%" r="70%">
           <stop offset="0%" stopColor="#3d8ec4" />
@@ -259,7 +260,7 @@ export function Globus({ id, pos, bredde, smal }: { id: string; pos: number; bre
         anker={sorUt[0] >= cx ? "start" : "end"}
         storrelse={skrift}
       />
-      <Etikett x={14} y={bunn - 40} tekst={`Senit ${breddeTekst(dekl)}`} farge={GUL} anker="start" storrelse={skrift} />
+      <Etikett x={14} y={bunn - 40} tekst={`Senit ${deklinasjonTekst(dekl)}`} farge={GUL} anker="start" storrelse={skrift} />
       <Etikett
         x={14}
         y={bunn - 12}
@@ -326,7 +327,7 @@ export function StraaleSnitt({ id, bredde, dekl, tittel }: { id: string; bredde:
 export function InnstralingFigur({ id, pos, bredde, smal }: { id: string; pos: number; bredde: number; smal: boolean }) {
   const w = smal ? 360 : 820;
   const h = smal ? 300 : 300;
-  const left = smal ? 58 : 68;
+  const left = smal ? 78 : 86;
   const right = w - 52;
   const top = 40;
   const bottom = h - 62;
@@ -354,7 +355,7 @@ export function InnstralingFigur({ id, pos, bredde, smal }: { id: string; pos: n
       {yMerker.map((v) => (
         <g key={v}>
           <line x1={left + 2} y1={yAv(v)} x2={right} y2={yAv(v)} stroke="#334155" strokeWidth={1} data-rolle="stiplet" />
-          <Etikett x={left - 10} y={v === 0 ? yAv(v) - 2 : yAv(v) + 4} tekst={String(v)} farge={SKALA} anker="end" storrelse={13} vekt={600} />
+          <Etikett x={left - 8} y={v === 0 ? yAv(v) - 2 : yAv(v) + 4} tekst={`${v} W/m²`} farge={SKALA} anker="end" storrelse={13} vekt={600} />
         </g>
       ))}
       {merker.map((lat) => (
@@ -379,7 +380,7 @@ export function InnstralingFigur({ id, pos, bredde, smal }: { id: string; pos: n
 export function InnstralingManedFigur({ pos, bredde, smal }: { pos: number; bredde: number; smal: boolean }) {
   const w = smal ? 360 : 820;
   const h = smal ? 270 : 260;
-  const left = smal ? 58 : 68;
+  const left = smal ? 78 : 86;
   const right = w - 20;
   const top = 36;
   const bottom = h - 64;
@@ -396,7 +397,7 @@ export function InnstralingManedFigur({ pos, bredde, smal }: { pos: number; bred
       {[0, 140, 280, 420, 560].map((v) => (
         <g key={v}>
           <line x1={left + 2} y1={yAv(v)} x2={right} y2={yAv(v)} stroke="#334155" strokeWidth={1} data-rolle="stiplet" />
-          <Etikett x={left - 10} y={yAv(v) + 4} tekst={String(v)} farge={SKALA} anker="end" storrelse={13} vekt={600} />
+          <Etikett x={left - 8} y={yAv(v) + 4} tekst={`${v} W/m²`} farge={SKALA} anker="end" storrelse={13} vekt={600} />
         </g>
       ))}
       {MANED_KORT.map((bokstav, m) => (
@@ -595,7 +596,7 @@ export function Banefigur({ pos, smal }: { pos: number; smal: boolean }) {
       <rect width={w} height={h} fill="#12110f" />
       <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke="#475569" strokeWidth={2} data-rolle="akse" />
       <circle cx={cx} cy={cy} r={16} fill="#fde047" />
-      <Etikett x={cx - 40} y={cy + ry + 36} tekst="Solen" farge={GUL} anker="end" storrelse={16} />
+      <Etikett x={cx + 22} y={cy + 5} tekst="Solen" farge={GUL} anker="start" storrelse={16} />
       {MANEDER.map((navn, m) => {
         const a = ((90 + 30 * (m - 2)) * Math.PI) / 180;
         const x = cx + rx * Math.cos(a);
