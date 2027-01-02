@@ -143,13 +143,11 @@ function Traer({ pts, fra, til }: { pts: P[]; fra: number; til: number }) {
   );
 }
 
-function skillMerker(
-  merker: { n: number; x: number; y: number; atX: number; atY: number }[],
-  W: number,
-  H: number,
-) {
+type Merke = { n: number; x: number; y: number; atX: number; atY: number; mal: string; via?: { x: number; y: number }[] };
+
+function skillMerker(merker: Merke[], W: number, H: number) {
   const pos = merker.map((m) => ({ ...m }));
-  const gap = 24;
+  const gap = 30;
   for (let it = 0; it < 36; it++) {
     for (let i = 0; i < pos.length; i++) {
       for (let j = i + 1; j < pos.length; j++) {
@@ -164,12 +162,41 @@ function skillMerker(
           pos[j].y += (dy / d) * push;
         }
       }
-      pos[i].x = Math.min(W - 36, Math.max(16, pos[i].x));
+      pos[i].x = Math.min(W - 42, Math.max(16, pos[i].x));
       pos[i].y = Math.min(H - 18, Math.max(18, pos[i].y));
-      if (pos[i].y < 52) pos[i].x = Math.min(pos[i].x, W - 72);
+      if (pos[i].y < 52 && pos[i].n !== 2) pos[i].x = Math.min(pos[i].x, W - 72);
     }
   }
   return pos;
+}
+
+function leggMerke2Rute(
+  m: Merke,
+  g: {
+    px: number;
+    cy: number;
+    prx: number;
+    pry: number;
+    loddX: number;
+    h: number;
+  },
+): Merke {
+  const x = m.x;
+  const toppY = 34;
+  const malY = g.cy - g.pry - 11;
+  if (g.h >= 2600 || g.cy < 120) {
+    return { ...m, x, y: 22, atX: g.px + 20, atY: malY, via: [] };
+  }
+  return {
+    ...m,
+    x,
+    atX: g.px,
+    atY: malY,
+    via: [
+      { x, y: toppY },
+      { x: g.px, y: toppY },
+    ],
+  };
 }
 
 function bakkeY(pts: P[], x: number): number {
@@ -342,13 +369,13 @@ export function Tverrsnitt(inn: SceneInn) {
   const bakkeStrom = inn.vinter ? bakkeY(pts, px) - 18 : bakkeY(pts, px) - 14;
   const hoydeStrom = topp;
   const pakkeTrefferHoyde = cy + pry + 12 >= hoydeStrom - 12 && cy - pry - 12 <= hoydeStrom + 12;
-  const hoydeKlaring = prx + 24;
-  const hoydeVenstre = pakkeTrefferHoyde ? px - hoydeKlaring : px - 40;
-  const hoydeHoyre = pakkeTrefferHoyde ? px + hoydeKlaring : px + 40;
+  const hoydeKlaring = prx + (inn.smal ? 10 : 24);
+  const hoydeVenstre = pakkeTrefferHoyde ? px - hoydeKlaring : inn.smal ? px - 56 : px - 40;
+  const hoydeHoyre = pakkeTrefferHoyde ? px + hoydeKlaring : inn.smal ? px + 56 : px + 40;
   const hoydeKant = pakkeTrefferHoyde ? Math.max(hoydeStrom + 10, cy + pry + 20) : hoydeStrom;
-  const stromVenstre = Math.max(skalaX + 14, 64);
-  const stromHoyre = W - 64;
-  const loddX = 58;
+  const stromVenstre = inn.smal ? 58 : Math.max(skalaX + 14, 64);
+  const stromHoyre = inn.smal ? 292 : W - 64;
+  const loddX = inn.smal ? 76 : 58;
   const pakkeNaerBakke = cy + pry + 6 >= bakkeStrom - 28;
   const bakkePilY = pakkeNaerBakke ? Math.min(bakkeStrom - 8, cy - pry - 18) : bakkeStrom - 8;
 
@@ -419,31 +446,48 @@ export function Tverrsnitt(inn: SceneInn) {
         [hoydeHoyre, hoydeStrom],
       ];
 
-  const merke2 = {
+  const merke2Gulv = Math.min(bakkeStrom - 38, bakke - 54);
+  const merke2Ra = inn.h >= 2600 ? 22 : Math.min(merke2Gulv, Math.max(58, cy));
+  const merke2Hoyde =
+    visSkybase && Math.abs(merke2Ra - skyY) < 22
+      ? skyY - 28
+      : inn.vinter && Math.abs(merke2Ra - yFor(400)) < 20
+        ? yFor(400) - 26
+        : merke2Ra;
+  const merke2: Merke = {
     n: 2,
-    x: W - 72,
-    y: 40,
+    x: W - 56,
+    y: merke2Hoyde,
     atX: px + prx + 2,
     atY: cy,
+    mal: "pakke",
   };
-  const landX = W * 0.3;
+  const landX = 78;
   const landY = bakkeY(pts, landX);
-  const merke3 = visSkybase
-    ? { n: 3, x: 16, y: Math.min(bakke - 78, Math.max(hoydeStrom + 56, skyY + 40)), atX: skalaX + 18, atY: skyY }
+  const merke3: Merke = visSkybase
+    ? { n: 3, x: 26, y: Math.min(bakkeStrom - 78, skyY + 44), atX: skalaX + 18, atY: skyY, mal: "skybase" }
     : inn.vinter
-      ? { n: 3, x: 78, y: Math.max(hoydeStrom + 46, yFor(400) - 36), atX: W * 0.34, atY: yFor(400) }
-      : { n: 3, x: 78, y: bakke - 92, atX: landX, atY: landY - 6 };
+      ? { n: 3, x: 68, y: yFor(400) + 22, atX: 86, atY: yFor(400) + 1, mal: "inversjon" }
+      : { n: 3, x: 78, y: bakke + 36, atX: landX, atY: landY - 2, mal: "terreng" };
+  const merke4: Merke = {
+    n: 4,
+    x: 112,
+    y: H - 22,
+    atX: inn.lav ? 96 : 88,
+    atY: bakkeStrom + 4,
+    mal: "pil",
+  };
   const merker = inn.smal
     ? skillMerker(
         [
-          { n: 1, x: 24, y: hoydeStrom + 34, atX: stromVenstre + 8, atY: hoydeStrom },
+          { n: 1, x: 22, y: hoydeStrom + 44, atX: stromVenstre + 4, atY: hoydeStrom + 16, mal: "pil" },
           merke2,
           merke3,
-          { n: 4, x: 24, y: bakke - 78, atX: 78, atY: bakkeStrom },
+          merke4,
         ],
         W,
         H,
-      )
+      ).map((m) => (m.n === 2 ? leggMerke2Rute({ ...m, x: W - 56 }, { px, cy, prx, pry, loddX, h: inn.h }) : m))
     : [];
 
   return (
@@ -590,7 +634,7 @@ export function Tverrsnitt(inn: SceneInn) {
               fill="#38bdf8"
               opacity={0.16}
             />
-            <line x1={36} y1={yFor(400)} x2={W - 28} y2={yFor(400)} stroke="#7dd3fc" strokeWidth={1.4} strokeDasharray="6 5" />
+            <line data-rolle="stiplet" x1={36} y1={yFor(400)} x2={W - 28} y2={yFor(400)} stroke="#7dd3fc" strokeWidth={1.4} strokeDasharray="6 5" />
             {inn.fuktig &&
               [0.4, 0.5, 0.6].map((u, i) => {
                 const x = W * u;
@@ -609,11 +653,11 @@ export function Tverrsnitt(inn: SceneInn) {
           </g>
         )}
 
-        <line x1={skalaX} y1={topp} x2={skalaX} y2={bakke} stroke={SKALA} strokeWidth={1.4} />
+        <line data-rolle="akse" x1={skalaX} y1={topp} x2={skalaX} y2={bakke} stroke={SKALA} strokeWidth={1.4} />
         {[0, 1000, 2000, 3000].map((m) => (
           <g key={m}>
-            <line x1={skalaX} y1={yFor(m)} x2={skalaX + 8} y2={yFor(m)} stroke={SKALA} strokeWidth={1.4} />
-            <Etikett x={skalaX - 4} y={m === 0 ? yFor(m) - 6 : yFor(m) + 4} tekst={`${m} m`} farge={SKALA} storrelse={11} anker="end" vekt={600} />
+            <line data-rolle="akse" x1={skalaX} y1={yFor(m)} x2={skalaX + 8} y2={yFor(m)} stroke={SKALA} strokeWidth={1.4} />
+            <Etikett x={skalaX - 9} y={m === 0 ? yFor(m) - 6 : yFor(m) + 4} tekst={`${m} m`} farge={SKALA} storrelse={11} anker="end" vekt={600} />
           </g>
         ))}
         <polygon
@@ -624,7 +668,7 @@ export function Tverrsnitt(inn: SceneInn) {
         />
 
         {visSkybase && (
-          <line x1={skalaX + 8} y1={skyY} x2={W - 28} y2={skyY} stroke="#e8eef2" strokeWidth={1.2} strokeDasharray="6 5" opacity={0.8} />
+          <line data-rolle="stiplet" x1={skalaX + 8} y1={skyY} x2={W - 28} y2={skyY} stroke="#e8eef2" strokeWidth={1.2} strokeDasharray="6 5" opacity={0.8} />
         )}
 
         {visSky && (
@@ -637,7 +681,7 @@ export function Tverrsnitt(inn: SceneInn) {
         {inn.skyrest > 0 && (
           <g data-rolle="sky">
             <Cumulus
-              x={Math.min(W - 58, px + prx + 36 + 22 * inn.skyrest)}
+              x={Math.min(W - (inn.smal ? 96 : 58), px + prx + 36 + 22 * inn.skyrest)}
               base={Math.max(yFor(2500), 36 + 18 * inn.skyrest)}
               bredde={(22 + 16 * inn.skyrest) * (inn.smal ? 0.82 : 1)}
               hoyde={12 + 12 * inn.skyrest}
@@ -666,9 +710,9 @@ export function Tverrsnitt(inn: SceneInn) {
 
         {visSkybase && !inn.smal && (
           <g>
-            <line x1={W - 46} y1={topp + 30} x2={W - 46} y2={skyY} stroke={HALO} strokeWidth={3.2} />
-            <line x1={W - 46} y1={topp + 30} x2={W - 46} y2={skyY} stroke="#e8eef2" strokeWidth={1.4} />
-            <Etikett x={W - 40} y={topp + 24} tekst={`Skybase ${tall(inn.skybase, 0)} m`} storrelse={12} anker="end" />
+            <line x1={W - 34} y1={yFor(1120)} x2={W - 34} y2={skyY} stroke={HALO} strokeWidth={3.2} />
+            <line x1={W - 34} y1={yFor(1120)} x2={W - 34} y2={skyY} stroke="#e8eef2" strokeWidth={1.4} />
+            <Etikett x={W - 40} y={yFor(1220)} tekst={`Skybase ${tall(inn.skybase, 0)} m`} storrelse={12} anker="end" />
           </g>
         )}
 
@@ -690,19 +734,21 @@ export function Tverrsnitt(inn: SceneInn) {
             {inn.vinter && (
               <>
                 <path
+                  data-rolle="akse"
                   d={`M${skalaX + 3} ${yFor(400)} H${skalaX + 9} V${yFor(0)} H${skalaX + 3}`}
                   fill="none"
                   stroke={HALO}
                   strokeWidth={3.6}
                 />
                 <path
+                  data-rolle="akse"
                   d={`M${skalaX + 3} ${yFor(400)} H${skalaX + 9} V${yFor(0)} H${skalaX + 3}`}
                   fill="none"
                   stroke="#e0f2fe"
                   strokeWidth={1.6}
                 />
-                <Etikett x={W - 28} y={yFor(400) - 20} tekst="Bakkeinversjon" storrelse={12} farge="#bae6fd" anker="end" />
-                <Etikett x={W - 28} y={yFor(400) - 6} tekst="0–400 m" storrelse={12} farge="#bae6fd" anker="end" />
+                <Etikett x={W - 28} y={yFor(400) - 28} tekst="Bakkeinversjon" storrelse={12} farge="#bae6fd" anker="end" />
+                <Etikett x={W - 28} y={yFor(400) - 8} tekst="0–400 m" storrelse={12} farge="#bae6fd" anker="end" />
               </>
             )}
             {inn.vinter && inn.fuktig && <Etikett x={W - 28} y={H - 28} tekst="Lav tåke i dalbunnen" storrelse={12} anker="end" />}
@@ -711,21 +757,25 @@ export function Tverrsnitt(inn: SceneInn) {
 
         {inn.smal &&
           merker.map((m) => {
-            const dx = m.atX - m.x;
-            const dy = m.atY - m.y;
-            const len = Math.hypot(dx, dy) || 1;
-            const ux = dx / len;
-            const uy = dy / len;
+            const kjede = [{ x: m.x, y: m.y }, ...(m.via ?? []), { x: m.atX, y: m.atY }];
+            const dx = kjede[1].x - kjede[0].x;
+            const dy = kjede[1].y - kjede[0].y;
+            const len = kjede.slice(1).reduce((sum, p, i) => sum + Math.hypot(p.x - kjede[i].x, p.y - kjede[i].y), 0) || 1;
+            const forste = Math.hypot(dx, dy) || 1;
+            const ux = dx / forste;
+            const uy = dy / forste;
+            const start = { x: m.x + ux * 10, y: m.y + uy * 10 };
+            const d = [`M${start.x} ${start.y}`, ...kjede.slice(1).map((p) => `L${p.x} ${p.y}`)].join(" ");
             return (
-              <g key={m.n}>
+              <g key={m.n} data-rolle="merke" data-n={m.n} data-mal={m.mal}>
                 {len > 16 ? (
                   <>
-                    <line x1={m.x + ux * 10} y1={m.y + uy * 10} x2={m.atX} y2={m.atY} stroke={HALO} strokeWidth={3} />
-                    <line x1={m.x + ux * 10} y1={m.y + uy * 10} x2={m.atX} y2={m.atY} stroke={TEKST} strokeWidth={1.2} />
+                    <path data-rolle="leder" d={d} fill="none" stroke={HALO} strokeWidth={3} />
+                    <path data-rolle="leder" d={d} fill="none" stroke={TEKST} strokeWidth={1.2} />
                     <circle cx={m.atX} cy={m.atY} r={2.2} fill={TEKST} stroke={HALO} />
                   </>
                 ) : null}
-                <circle cx={m.x} cy={m.y} r={10} fill={TEKST} stroke={HALO} strokeWidth={1.6} />
+                <circle data-rolle="merke-sirkel" cx={m.x} cy={m.y} r={10} fill={TEKST} stroke={HALO} strokeWidth={1.6} />
                 <text x={m.x} y={m.y + 4} textAnchor="middle" fontSize={12} fontWeight={800} fill={HALO}>
                   {m.n}
                 </text>
@@ -733,17 +783,17 @@ export function Tverrsnitt(inn: SceneInn) {
             );
           })}
 
-        <rect x={W - 18} y={topp} width={8} height={bakke - topp} rx={2} fill={`url(#${inn.id}-temp)`} stroke={HALO} strokeWidth={0.6} />
+        <rect data-rolle="akse" x={W - 18} y={topp} width={8} height={bakke - topp} rx={2} fill={`url(#${inn.id}-temp)`} stroke={HALO} strokeWidth={0.6} />
         {[25, 0, -25].map((t) => {
           const y = bakke - ((t + 25) / 50) * (bakke - topp);
           return (
             <g key={t}>
-              <line x1={W - 22} y1={y} x2={W - 18} y2={y} stroke={SKALA} strokeWidth={1.2} />
-              <Etikett x={W - 24} y={y + 4} tekst={t < 0 ? "−25" : String(t)} farge={SKALA} storrelse={11} anker="end" vekt={600} />
+              <line data-rolle="akse" x1={W - 22} y1={y} x2={W - 18} y2={y} stroke={SKALA} strokeWidth={1.2} />
+              <Etikett x={W - 31} y={y + 4} tekst={t < 0 ? "−25" : String(t)} farge={SKALA} storrelse={11} anker="end" vekt={600} />
             </g>
           );
         })}
-        <Etikett x={W - 36} y={topp - 8} tekst="°C" farge={SKALA} storrelse={11} anker="end" vekt={600} />
+        <Etikett x={W - 36} y={topp - 16} tekst="°C" farge={SKALA} storrelse={11} anker="end" vekt={600} />
       </g>
     </svg>
   );
