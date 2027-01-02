@@ -744,6 +744,73 @@ function spiralPunkt(kx: number, ky: number, lav: boolean, start: number, u: num
   return { x: kx + radius * Math.cos(vinkel), y: ky - radius * Math.sin(vinkel) };
 }
 
+function kartPunkt(cx: number, cy: number, r: number, vinkel: number) {
+  return { x: cx + r * Math.cos(vinkel), y: cy - r * Math.sin(vinkel) };
+}
+
+/** Isobar med brudd der trykktallet står, slik tallet følger linjen. */
+function isobarBue(cx: number, cy: number, r: number, brudd: number, halv: number) {
+  const a = kartPunkt(cx, cy, r, brudd + halv);
+  const b = kartPunkt(cx, cy, r, brudd - halv);
+  const stor = Math.PI * 2 - 2 * halv > Math.PI ? 1 : 0;
+  return `M ${a.x.toFixed(2)} ${a.y.toFixed(2)} A ${r} ${r} 0 ${stor} 0 ${b.x.toFixed(2)} ${b.y.toFixed(2)}`;
+}
+
+function etikettDreining(vinkel: number) {
+  let rot = Math.atan2(-Math.cos(vinkel), -Math.sin(vinkel));
+  if (rot > Math.PI / 2) rot -= Math.PI;
+  if (rot < -Math.PI / 2) rot += Math.PI;
+  return (rot * 180) / Math.PI;
+}
+
+/** Halve bruddvinkelen, slik isobaren stopper like utenfor trykktallet. */
+function bruddHalv(cx: number, cy: number, r: number, vinkel: number, bredde: number, hoyde: number, innrykk = 0) {
+  const midt = kartPunkt(cx, cy, r - innrykk, vinkel);
+  const rot = (etikettDreining(vinkel) * Math.PI) / 180;
+  const cos = Math.cos(rot);
+  const sin = Math.sin(rot);
+  let halv = 0.08;
+  for (let i = 0; i < 720; i++) {
+    const a = (i / 720) * Math.PI * 2;
+    const q = kartPunkt(cx, cy, r, a);
+    const dx = q.x - midt.x;
+    const dy = q.y - midt.y;
+    const lx = dx * cos - dy * sin;
+    const ly = dx * sin + dy * cos;
+    if (Math.abs(lx) <= bredde / 2 + 3 && Math.abs(ly) <= hoyde / 2 + 2.5) {
+      let d = a - vinkel;
+      while (d > Math.PI) d -= Math.PI * 2;
+      while (d < -Math.PI) d += Math.PI * 2;
+      halv = Math.max(halv, Math.abs(d));
+    }
+  }
+  return halv + 0.015;
+}
+
+function IsobarTall({
+  cx,
+  cy,
+  r,
+  vinkel,
+  tekst,
+  innrykk = 0,
+}: {
+  cx: number;
+  cy: number;
+  r: number;
+  vinkel: number;
+  tekst: string;
+  innrykk?: number;
+}) {
+  const p = kartPunkt(cx, cy, r - innrykk, vinkel);
+  const dreining = etikettDreining(vinkel);
+  return (
+    <g transform={`rotate(${dreining.toFixed(2)} ${p.x.toFixed(2)} ${p.y.toFixed(2)})`}>
+      <Etikett x={p.x} y={p.y + 3.6} tekst={tekst} farge={SKALA} storrelse={11} vekt={600} anker="middle" />
+    </g>
+  );
+}
+
 export function Isobarkart(inn: SceneInn) {
   const W = 320;
   const H = 300;
@@ -779,21 +846,19 @@ export function Isobarkart(inn: SceneInn) {
       {Array.from({ length: intervaller + 1 }, (_, i) => {
         const r = 24 + (108 * i) / Math.max(1, intervaller);
         const trykkverdi = inn.lav ? midt + inn.trykk * (i / Math.max(1, intervaller)) : midt - inn.trykk * (i / Math.max(1, intervaller));
-        const vis = i === 0 || i === intervaller;
+        const innerst = i === 0;
+        const ytterst = i === intervaller;
+        const vinkel = innerst ? Math.PI : (200 * Math.PI) / 180;
+        const halv = bruddHalv(kx, ky, r, vinkel, 46.3, 11.1, innerst ? 2 : 0);
         return (
           <g key={i}>
-            <circle cx={kx} cy={ky} r={r} fill="none" stroke="#cbd5e1" strokeWidth={1.3} opacity={0.72} />
-            {vis && i === 0 && (
-              <Etikett
-                x={kx}
-                y={ky + 30}
-                tekst={`${Math.round(trykkverdi)} hPa`}
-                farge={SKALA}
-                storrelse={11}
-                vekt={600}
-                anker="middle"
-              />
+            {innerst || ytterst ? (
+              <path d={isobarBue(kx, ky, r, vinkel, halv)} fill="none" stroke="#cbd5e1" strokeWidth={1.3} opacity={0.72} />
+            ) : (
+              <circle cx={kx} cy={ky} r={r} fill="none" stroke="#cbd5e1" strokeWidth={1.3} opacity={0.72} />
             )}
+            {innerst && <IsobarTall cx={kx} cy={ky} r={r} vinkel={vinkel} tekst={`${Math.round(trykkverdi)} hPa`} innrykk={2} />}
+            {ytterst && <IsobarTall cx={kx} cy={ky} r={r} vinkel={vinkel} tekst="1012 hPa" />}
           </g>
         );
       })}
@@ -815,7 +880,6 @@ export function Isobarkart(inn: SceneInn) {
       <text x={kx} y={ky + 10} fill={inn.lav ? OPP : NED} fontSize={32} fontWeight={800} textAnchor="middle" stroke={HALO} strokeWidth={4} paintOrder="stroke">
         {inn.lav ? "L" : "H"}
       </text>
-      <Etikett x={8} y={258} tekst="1012 hPa" farge={SKALA} storrelse={11} anker="start" vekt={600} />
       <Etikett x={kx} y={272} tekst={`${midt} hPa i midten, 1012 hPa ytterst`} storrelse={12} />
       <Etikett x={kx} y={290} tekst="4 hPa mellom isobarene" storrelse={12} farge={DEMPET} vekt={600} />
     </svg>
