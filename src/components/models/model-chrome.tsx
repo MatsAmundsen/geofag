@@ -69,7 +69,7 @@ export function ModelTab({
       variant={active ? "default" : "secondary"}
       aria-pressed={active}
       onClick={onClick}
-      className="shrink-0"
+      className="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       {children}
     </Button>
