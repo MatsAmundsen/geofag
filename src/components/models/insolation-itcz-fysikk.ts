@@ -126,22 +126,20 @@ export function polarSirkel(dekl: number): number {
   return 90 - Math.abs(dekl);
 }
 
-/** Sesongsteg 1–4 følger måneden. */
+/** Sesongsteg følger måneden. April, august og oktober er overgang. */
 export function sesongSteg(maned: number): number {
   if (maned === 2) return 1;
+  if (maned === 3 || maned === 7 || maned === 9) return 5;
   if (maned >= 4 && maned <= 6) return 2;
   if (maned === 8) return 3;
-  if (maned === 11 || maned <= 1) return 4;
-  if (maned === 3) return 2;
-  if (maned === 7) return 2;
-  if (maned === 9 || maned === 10) return 4;
-  return 1;
+  return 4;
 }
 
 export function sesongNavn(steg: number): string {
   if (steg === 1) return "Marsjevndøgn";
   if (steg === 2) return "Nordlig sommer";
   if (steg === 3) return "Septemberjevndøgn";
+  if (steg === 5) return "Overgang";
   return "Nordlig vinter";
 }
 
@@ -158,13 +156,16 @@ function lengdeVekt(lon: number, midt: number, bredde: number): number {
 
 /**
  * Skjematisk ITCZ-bredde. Over hav følger sonen deklinasjonen med etterslep.
- * Over Afrika og Sør-Asia flytter den seg lenger fra ekvator, særlig i juli.
+ * Over Afrika og Sør-Asia flytter den seg lenger fra ekvator.
+ * Monsuntrauet over Sør-Asia ligger lengst nord i juli, om lag 20–22° N.
+ * Juni ligger litt sør for juli.
  */
 export function itczBredde(lon: number, pos: number): number {
   const dag = dagForPosisjon(pos);
   const dekl = deklinasjon(dag);
   const hav = 0.42 * dekl;
-  const sommer = Math.sin((2 * PI * (dag - 80)) / 365);
+  // Toppen ligger ved julidagen, ikke ved junisolverv.
+  const sommer = Math.sin((2 * PI * (dag - 111)) / 365);
   const afrika = lengdeVekt(lon, 20, 28);
   const asia = lengdeVekt(lon, 80, 22);
   const amerika = lengdeVekt(lon, -60, 24);
@@ -176,14 +177,16 @@ export function itczBredde(lon: number, pos: number): number {
 }
 
 export function monsunFase(maned: number): "sommer" | "vinter" | "skifte" {
-  if (maned >= 5 && maned <= 8) return "sommer";
+  if (maned >= 5 && maned <= 7) return "sommer";
   if (maned === 11 || maned <= 1) return "vinter";
   return "skifte";
 }
 
-export const REGN_NORD = [0.05, 0.05, 0.1, 0.2, 0.45, 0.85, 1, 0.95, 0.6, 0.25, 0.08, 0.05];
-export const REGN_SOR = [1, 0.9, 0.7, 0.35, 0.12, 0.05, 0.05, 0.05, 0.1, 0.25, 0.55, 0.9];
-export const REGN_INDIA = [0.08, 0.08, 0.1, 0.12, 0.25, 0.85, 1, 0.95, 0.75, 0.35, 0.2, 0.1];
+/** WMO-normaler 1991–2020, månedlig nedbør i mm. */
+export const REGN_NORD = [0.1, 0.4, 4.7, 23.8, 60.8, 83.4, 202.4, 232.1, 142.5, 32, 0.6, 0];
+export const REGN_SOR = [301.4, 236.0, 169.6, 26.0, 3.3, 0.1, 0.3, 0.0, 1.6, 18.5, 107.8, 262.9];
+export const REGN_INDIA = [0.6, 0.4, 0.7, 0.2, 15.9, 506, 768.5, 471.9, 355.6, 81.7, 8.5, 3.4];
+export const REGN_MAKS = 800;
 
 export function savanneStatus(nord: boolean, maned: number): "Regntid" | "Tørketid" | "Overgangstid" {
   const sommer = maned >= 5 && maned <= 7;

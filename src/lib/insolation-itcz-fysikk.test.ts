@@ -73,10 +73,13 @@ describe("insolation-itcz-fysikk", () => {
     const atlanter = itczBredde(-30, juli);
     assert.ok(india > atlanter + 6, `India ${india} hav ${atlanter}`);
     assert.ok(afrika > atlanter + 3, `Afrika ${afrika} hav ${atlanter}`);
-    assert.ok(india > 15, `India juli ${india}`);
+    assert.ok(india > 19 && india < 23, `India juli ${india}`);
+    const indiaJuni = itczBredde(80, 5);
+    assert.ok(indiaJuni < india, `juni ${indiaJuni} juli ${india}`);
     const afrikaJan = itczBredde(25, januar);
     assert.ok(afrikaJan < -4, `Afrika januar ${afrikaJan}`);
     assert.equal(monsunFase(6), "sommer");
+    assert.equal(monsunFase(8), "skifte");
     assert.equal(monsunFase(0), "vinter");
     assert.equal(savanneStatus(true, 6), "Regntid");
     assert.equal(savanneStatus(false, 6), "Tørketid");
@@ -86,6 +89,9 @@ describe("insolation-itcz-fysikk", () => {
   it("lar sesongsteg følge måneden og holder fargeskalaen lineær", () => {
     assert.equal(sesongSteg(2), 1);
     assert.equal(sesongSteg(5), 2);
+    assert.equal(sesongSteg(3), 5);
+    assert.equal(sesongSteg(7), 5);
+    assert.equal(sesongSteg(9), 5);
     assert.equal(sesongSteg(8), 3);
     assert.equal(sesongSteg(11), 4);
     assert.equal(dagForPosisjon(2), 80);
