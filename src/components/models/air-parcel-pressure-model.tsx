@@ -25,7 +25,12 @@ import {
 function stegHoyder(lav: boolean, vinter: boolean, fuktig: boolean, skybase: number): number[] {
   if (lav) {
     const under = skybase > 80 ? Math.round(Math.min(skybase * 0.5, skybase - 50) / 50) * 50 : 50;
-    if (fuktig && skybase <= MAKS) return [0, Math.max(50, under), Math.round(skybase / 50) * 50, MAKS];
+    if (fuktig && skybase <= MAKS) {
+      const sky = Math.min(MAKS - 100, Math.max(50, Math.round(skybase / 50) * 50));
+      const underH = Math.min(sky - 50, Math.max(50, under));
+      const over = Math.min(MAKS - 50, Math.max(sky + 50, Math.round((sky + MAKS) / 2 / 50) * 50));
+      return [0, underH, sky, over, MAKS];
+    }
     return [0, 1000, 2000, MAKS];
   }
   if (vinter) return [MAKS, 1800, 800, 200];
@@ -37,7 +42,7 @@ function naermesteSteg(h: number, hoyder: number[]): number {
   let avstand = Infinity;
   hoyder.forEach((hoyde, i) => {
     const d = Math.abs(hoyde - h);
-    if (d < avstand) {
+    if (d <= avstand) {
       avstand = d;
       best = i;
     }
@@ -45,13 +50,30 @@ function naermesteSteg(h: number, hoyder: number[]): number {
   return best + 1;
 }
 
-function stegEtikett(n: number, lav: boolean, fuktig: boolean, skybase: number): string {
+function stegEtikett(n: number, lav: boolean, fuktig: boolean, skybase: number, antall: number): string {
   if (n === 1) return "1 Start";
   if (n === 2) return "2 Underveis";
-  if (n === 4) return "4 Slutt";
-  if (lav && fuktig && skybase <= MAKS) return "3 Ved skybasen";
+  if (n === antall) return `${n} Slutt`;
+  if (lav && fuktig && skybase <= MAKS && n === 3) return "3 Ved skybasen";
+  if (lav && fuktig && skybase <= MAKS && n === 4) return "4 Over skybasen";
   if (lav && fuktig) return "3 Over 3000 m";
   return "3 Videre";
+}
+
+function paaSteg(h: number, hoyder: number[]): boolean {
+  return hoyder.some((hoyde) => Math.abs(hoyde - h) < 1);
+}
+
+function hoydeTekst(lav: boolean, fuktig: boolean, skybase: number, h: number, forklaring: string): string {
+  if (lav && fuktig && skybase <= MAKS && h > skybase) {
+    return "Luftpakken er over skybasen. Skyen vokser, og vanndampen kondenserer til skydråper.";
+  }
+  if (lav && h > 0 && (!fuktig || h < skybase || skybase > MAKS)) {
+    if (!fuktig) return "Luftpakken stiger. Lufta er tørr, så himmelen holder seg klar.";
+    if (skybase > MAKS) return "Luftpakken stiger. Skybasen ligger over 3000 m, så det dannes ingen sky i figuren.";
+    return "Luftpakken stiger, utvider seg og avkjøles 1,0 °C per 100 m.";
+  }
+  return forklaring;
 }
 
 function stegTekst(
@@ -61,6 +83,7 @@ function stegTekst(
   fuktig: boolean,
   skybase: number,
   forklaring: string,
+  antall: number,
 ): string {
   if (lav) {
     if (steg === 1) return "1. Luftpakken ligger ved bakken. I lavtrykket strømmer luft inn langs bakken og stiger.";
@@ -72,7 +95,10 @@ function stegTekst(
       if (fuktig) return "3. Skybasen ligger over 3000 m, så det dannes ingen sky i figuren.";
       return "3. Lufta er tørr, så himmelen holder seg klar selv om pakken stiger.";
     }
-    return `4. ${forklaring}`;
+    if (fuktig && skybase <= MAKS && steg === 4) {
+      return "4. Over skybasen vokser skyen, og vanndampen kondenserer til skydråper.";
+    }
+    return `${antall}. ${forklaring}`;
   }
   if (steg === 1) return "1. Luftpakken ligger ved 3000 m. I høytrykket strømmer luft sammen i høyden og synker.";
   if (steg === 2) return "2. Luftpakken synker, presses sammen og varmes opp 1,0 °C per 100 m.";
@@ -182,7 +208,9 @@ export function AirParcelPressureModel() {
   };
 
   const aktivtSteg = naermesteSteg(h, hoyder);
-  const status = stegTekst(aktivtSteg, lav, vinter, fuktig, fys.skybase, fys.forklaring);
+  const status = paaSteg(h, hoyder)
+    ? stegTekst(aktivtSteg, lav, vinter, fuktig, fys.skybase, fys.forklaring, hoyder.length)
+    : hoydeTekst(lav, fuktig, fys.skybase, h, fys.forklaring);
   const trykksystem = lav
     ? "Lufta stiger i midten. Ved bakken strømmer luft inn, og i høyden strømmer den fra hverandre. Vinden går i spiral inn mot L, mot urviseren."
     : "Lufta synker i midten. Ved bakken strømmer luft ut, og i høyden strømmer den sammen. Vinden går i spiral ut fra H, med urviseren.";
@@ -423,7 +451,7 @@ export function AirParcelPressureModel() {
                     aktivtSteg === n ? "border-primary bg-primary text-primary-foreground" : "border-border/80 bg-muted/60"
                   }`}
                 >
-                  {stegEtikett(n, lav, fuktig, fys.skybase)}
+                  {stegEtikett(n, lav, fuktig, fys.skybase, hoyder.length)}
                 </button>
               );
             })}

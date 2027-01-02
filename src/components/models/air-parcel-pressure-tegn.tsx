@@ -477,10 +477,8 @@ export function Tverrsnitt(inn: SceneInn) {
           <stop offset="100%" stopColor={temperaturfarge(inn.temp)} stopOpacity="0.95" />
         </radialGradient>
         <linearGradient id={`${inn.id}-temp`} x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0%" stopColor="#60a5fa" />
-          <stop offset="35%" stopColor="#67e8f9" />
-          <stop offset="62%" stopColor="#fef08a" />
-          <stop offset="100%" stopColor="#fb923c" />
+          <stop offset="0%" stopColor={temperaturfarge(-25)} />
+          <stop offset="100%" stopColor={temperaturfarge(25)} />
         </linearGradient>
         <clipPath id={`${inn.id}-klipp`}>
           <rect x="0" y="0" width={W} height={H} rx="10" />
@@ -585,7 +583,7 @@ export function Tverrsnitt(inn: SceneInn) {
               fill="#38bdf8"
               opacity={0.16}
             />
-            <line x1={36} y1={yFor(400)} x2={W - 16} y2={yFor(400)} stroke="#7dd3fc" strokeWidth={1.4} strokeDasharray="6 5" />
+            <line x1={36} y1={yFor(400)} x2={W - 28} y2={yFor(400)} stroke="#7dd3fc" strokeWidth={1.4} strokeDasharray="6 5" />
             {inn.fuktig &&
               [0.4, 0.5, 0.6].map((u, i) => {
                 const x = W * u;
@@ -697,9 +695,15 @@ export function Tverrsnitt(inn: SceneInn) {
           })}
 
         <rect x={W - 18} y={topp} width={8} height={bakke - topp} rx={2} fill={`url(#${inn.id}-temp)`} stroke={HALO} strokeWidth={0.6} />
-        <Etikett x={W - 24} y={topp + 12} tekst="25" farge={SKALA} storrelse={11} anker="end" vekt={600} />
-        <Etikett x={W - 24} y={(topp + bakke) / 2 + 4} tekst="0" farge={SKALA} storrelse={11} anker="end" vekt={600} />
-        <Etikett x={W - 24} y={bakke - 40} tekst="−25" farge={SKALA} storrelse={11} anker="end" vekt={600} />
+        {[25, 0, -25].map((t) => {
+          const y = bakke - ((t + 25) / 50) * (bakke - topp);
+          return (
+            <g key={t}>
+              <line x1={W - 22} y1={y} x2={W - 18} y2={y} stroke={SKALA} strokeWidth={1.2} />
+              <Etikett x={W - 24} y={y + 4} tekst={t < 0 ? "−25" : String(t)} farge={SKALA} storrelse={11} anker="end" vekt={600} />
+            </g>
+          );
+        })}
         <Etikett x={W - 36} y={topp - 8} tekst="°C" farge={SKALA} storrelse={11} anker="end" vekt={600} />
       </g>
     </svg>
@@ -781,13 +785,13 @@ export function Isobarkart(inn: SceneInn) {
             <circle cx={kx} cy={ky} r={r} fill="none" stroke="#cbd5e1" strokeWidth={1.3} opacity={0.72} />
             {vis && (
               <Etikett
-                x={i === 0 ? kx + 34 : 18}
-                y={i === 0 ? ky - 22 : ky + 4}
+                x={i === 0 ? kx : 10}
+                y={i === 0 ? ky + 28 : ky - 2}
                 tekst={`${Math.round(trykkverdi)} hPa`}
                 farge={SKALA}
                 storrelse={11}
                 vekt={600}
-                anker="start"
+                anker={i === 0 ? "middle" : "start"}
               />
             )}
           </g>

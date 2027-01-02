@@ -40,6 +40,7 @@ describe("luftpakke-fysikk", () => {
 
   it("låser temperaturskalaen for pakken", () => {
     assert.equal(temperaturfarge(-25), "rgb(96, 165, 250)");
+    assert.equal(temperaturfarge(0), "rgb(174, 156, 155)");
     assert.equal(temperaturfarge(25), "rgb(251, 146, 60)");
     assert.equal(temperaturfarge(-40), "rgb(96, 165, 250)");
     assert.equal(temperaturfarge(40), "rgb(251, 146, 60)");

@@ -22,24 +22,17 @@ export function tall(v: number, desimaler = 1): string {
 export const metning = (t: number) => 6.112 * Math.exp((17.62 * t) / (243.12 + t));
 export const fuktighet = (t: number, td: number) => klem((100 * metning(td)) / metning(t), 0, 100);
 
-export const FARGESTOPP: readonly (readonly [number, number, number, number])[] = [
-  [-25, 96, 165, 250],
-  [-10, 56, 189, 248],
-  [0, 103, 232, 249],
-  [6, 186, 230, 253],
-  [11, 254, 240, 138],
-  [18, 251, 191, 36],
-  [25, 251, 146, 60],
-];
+export const TEMP_MIN = -25;
+export const TEMP_MAKS = 25;
+const FARGE_KALD = [96, 165, 250] as const;
+const FARGE_VARM = [251, 146, 60] as const;
 
+/** Lineær fargeskala fra −25 °C til 25 °C, samme skala som temperatursøylen. */
 export function temperaturfarge(t: number): string {
-  const v = klem(t, FARGESTOPP[0][0], FARGESTOPP[FARGESTOPP.length - 1][0]);
-  const i = Math.max(1, FARGESTOPP.findIndex((s) => s[0] >= v));
-  const [t0, r0, g0, b0] = FARGESTOPP[i - 1];
-  const [t1, r1, g1, b1] = FARGESTOPP[i];
-  const a = (v - t0) / (t1 - t0);
+  const v = klem(t, TEMP_MIN, TEMP_MAKS);
+  const a = (v - TEMP_MIN) / (TEMP_MAKS - TEMP_MIN);
   const bland = (fra: number, til: number) => Math.round(fra + (til - fra) * a);
-  return `rgb(${bland(r0, r1)}, ${bland(g0, g1)}, ${bland(b0, b1)})`;
+  return `rgb(${bland(FARGE_KALD[0], FARGE_VARM[0])}, ${bland(FARGE_KALD[1], FARGE_VARM[1])}, ${bland(FARGE_KALD[2], FARGE_VARM[2])})`;
 }
 
 export function styrkeFraTrykk(trykk: number): number {
