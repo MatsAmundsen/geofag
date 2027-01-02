@@ -164,9 +164,9 @@ function skillMerker(
           pos[j].y += (dy / d) * push;
         }
       }
-      pos[i].x = Math.min(W - 58, Math.max(16, pos[i].x));
+      pos[i].x = Math.min(W - 36, Math.max(16, pos[i].x));
       pos[i].y = Math.min(H - 18, Math.max(18, pos[i].y));
-      if (pos[i].y < 52) pos[i].x = Math.min(pos[i].x, W - 74);
+      if (pos[i].y < 52) pos[i].x = Math.min(pos[i].x, W - 72);
     }
   }
   return pos;
@@ -270,7 +270,7 @@ function Pakke({
   const farge = temperaturfarge(temp);
   const pil = stiger ? 1 : -1;
   return (
-    <g>
+    <g data-rolle="pakke">
       <ellipse cx={x} cy={y} rx={rx} ry={ry} fill={`url(#${id}-pakke)`} opacity={0.92} />
       <ellipse cx={x} cy={y} rx={rx} ry={ry} fill={farge} opacity={0.38} />
       <ellipse cx={x} cy={y} rx={rx} ry={ry} fill="none" stroke="#f8fafc" strokeWidth={1.4} opacity={0.85} />
@@ -317,9 +317,9 @@ function Pakke({
 
 export function Tverrsnitt(inn: SceneInn) {
   const W = inn.smal ? 360 : 430;
-  const H = inn.smal ? 430 : 400;
-  const bakke = inn.smal ? 348 : 322;
-  const topp = 42;
+  const H = inn.smal ? 478 : 448;
+  const bakke = inn.smal ? 396 : 370;
+  const topp = 90;
   const yFor = (h: number) => bakke - (h * (bakke - topp)) / MAKS;
   const pts = terrengPunkter(inn.vinter, bakke, W);
   const skalaX = 54;
@@ -333,106 +333,113 @@ export function Tverrsnitt(inn: SceneInn) {
   const cy = yFor(inn.h) - 18 * (1 - andel);
   const skyY = yFor(Math.min(inn.skybase, MAKS));
   const vekst = inn.vekst;
-  const skyB = (75 + 100 * Math.sqrt(vekst)) * (inn.smal ? 0.72 : 0.78);
-  const skyH = Math.max(14, Math.min(skyY - 52, 28 + Math.max(0, skyY - (cy - pry)) + 18 * vekst));
+  const skyB = Math.min((75 + 100 * Math.sqrt(vekst)) * (inn.smal ? 0.72 : 0.78), inn.smal ? 72 : 84);
+  const skyH = Math.max(14, Math.min(skyY - (topp + 42), 28 + Math.max(0, skyY - (cy - pry)) + 18 * vekst));
   const visSky = inn.lav && inn.fuktig && inn.mettetLav && inn.skybase <= MAKS;
   const visRegn = visSky && vekst > 0.18;
   const visSkybase = inn.lav && inn.fuktig && inn.skybase <= MAKS;
   const stromFarge = inn.lav ? OPP : NED;
   const bakkeStrom = inn.vinter ? bakkeY(pts, px) - 18 : bakkeY(pts, px) - 14;
-  const hoydeStrom = topp + 28;
+  const hoydeStrom = topp;
+  const pakkeTrefferHoyde = cy + pry + 12 >= hoydeStrom - 12 && cy - pry - 12 <= hoydeStrom + 12;
+  const hoydeKlaring = prx + 24;
+  const hoydeVenstre = pakkeTrefferHoyde ? px - hoydeKlaring : px - 40;
+  const hoydeHoyre = pakkeTrefferHoyde ? px + hoydeKlaring : px + 40;
+  const hoydeKant = pakkeTrefferHoyde ? Math.max(hoydeStrom + 10, cy + pry + 20) : hoydeStrom;
+  const stromVenstre = Math.max(skalaX + 14, 64);
+  const stromHoyre = W - 64;
+  const loddX = 58;
+  const pakkeNaerBakke = cy + pry + 6 >= bakkeStrom - 28;
+  const bakkePilY = pakkeNaerBakke ? Math.min(bakkeStrom - 8, cy - pry - 18) : bakkeStrom - 8;
 
   const innVenstre: P[] = inn.lav
     ? [
         [36, bakkeStrom],
         [90, bakkeStrom - 4],
-        [px - prx - 16, bakkeStrom],
+        [px - prx - 30, bakkeStrom],
       ]
     : [
-        [px - prx - 16, bakkeStrom],
+        [px - prx - 30, bakkeStrom],
         [inn.vinter ? 104 : 90, bakkeStrom - 4],
         [inn.vinter ? 78 : 36, bakkeStrom],
       ];
   const innHoyre: P[] = inn.lav
     ? [
-        [W - 58, bakkeStrom],
+        [inn.vinter && !inn.smal ? W - 148 : W - 58, bakkeStrom],
         [W - 108, bakkeStrom - 4],
-        [px + prx + 16, bakkeStrom],
+        [px + prx + 30, bakkeStrom],
       ]
     : [
-        [px + prx + 16, bakkeStrom],
+        [px + prx + 30, bakkeStrom],
         [W - 108, bakkeStrom - 4],
-        [W - 58, bakkeStrom],
+        [inn.vinter && !inn.smal ? W - 148 : W - 58, bakkeStrom],
       ];
   const oppVenstre: P[] = inn.lav
     ? [
-        [px - 58, bakkeStrom - 8],
-        [px - 70, (bakkeStrom + hoydeStrom) / 2],
-        [px - 52, hoydeStrom],
+        [px - loddX, bakkePilY],
+        [px - loddX - 12, (bakkePilY + hoydeKant) / 2],
+        [px - loddX + 6, hoydeKant],
       ]
     : [
-        [px - 52, hoydeStrom],
-        [px - 70, (bakkeStrom + hoydeStrom) / 2],
-        [px - 58, bakkeStrom - 8],
+        [px - loddX + 6, hoydeKant],
+        [px - loddX - 12, (bakkePilY + hoydeKant) / 2],
+        [px - loddX, bakkePilY],
       ];
   const oppHoyre: P[] = inn.lav
     ? [
-        [px + 58, bakkeStrom - 8],
-        [px + 70, (bakkeStrom + hoydeStrom) / 2],
-        [px + 52, hoydeStrom],
+        [px + loddX, bakkePilY],
+        [px + loddX + 12, (bakkePilY + hoydeKant) / 2],
+        [px + loddX - 6, hoydeKant],
       ]
     : [
-        [px + 52, hoydeStrom],
-        [px + 70, (bakkeStrom + hoydeStrom) / 2],
-        [px + 58, bakkeStrom - 8],
+        [px + loddX - 6, hoydeKant],
+        [px + loddX + 12, (bakkePilY + hoydeKant) / 2],
+        [px + loddX, bakkePilY],
       ];
   const utVenstre: P[] = inn.lav
     ? [
-        [px - 40, hoydeStrom],
+        [hoydeVenstre, hoydeStrom],
         [90, hoydeStrom - 6],
-        [40, hoydeStrom],
+        [stromVenstre, hoydeStrom],
       ]
     : [
-        [40, hoydeStrom],
+        [stromVenstre, hoydeStrom],
         [90, hoydeStrom - 6],
-        [px - 40, hoydeStrom],
+        [hoydeVenstre, hoydeStrom],
       ];
   const utHoyre: P[] = inn.lav
     ? [
-        [px + 40, hoydeStrom],
+        [hoydeHoyre, hoydeStrom],
         [W - 90, hoydeStrom - 6],
-        [W - 32, hoydeStrom],
+        [stromHoyre, hoydeStrom],
       ]
     : [
-        [W - 32, hoydeStrom],
+        [stromHoyre, hoydeStrom],
         [W - 90, hoydeStrom - 6],
-        [px + 40, hoydeStrom],
+        [hoydeHoyre, hoydeStrom],
       ];
 
-  const pakkeHoyre = px + prx;
-  const brukHoyreMerke2 = pakkeHoyre + 28 < W - 58 && cy > 78;
-  const merke2Y = cy > bakke - 56 ? Math.max(64, cy - pry - 22) : Math.min(bakke - 52, Math.max(64, cy));
   const merke2 = {
     n: 2,
-    x: brukHoyreMerke2 ? pakkeHoyre + 18 : Math.max(28, px - prx - 18),
-    y: merke2Y,
-    atX: brukHoyreMerke2 ? pakkeHoyre + 2 : px - prx - 2,
+    x: W - 72,
+    y: 40,
+    atX: px + prx + 2,
     atY: cy,
   };
   const landX = W * 0.3;
   const landY = bakkeY(pts, landX);
   const merke3 = visSkybase
-    ? { n: 3, x: 88, y: Math.max(hoydeStrom + 40, skyY - 26), atX: W * 0.36, atY: skyY }
+    ? { n: 3, x: 16, y: Math.min(bakke - 78, Math.max(hoydeStrom + 56, skyY + 40)), atX: skalaX + 18, atY: skyY }
     : inn.vinter
-      ? { n: 3, x: 88, y: Math.max(hoydeStrom + 40, yFor(400) - 28), atX: W * 0.34, atY: yFor(400) }
-      : { n: 3, x: 96, y: bakke - 86, atX: landX, atY: landY - 6 };
+      ? { n: 3, x: 78, y: Math.max(hoydeStrom + 46, yFor(400) - 36), atX: W * 0.34, atY: yFor(400) }
+      : { n: 3, x: 78, y: bakke - 92, atX: landX, atY: landY - 6 };
   const merker = inn.smal
     ? skillMerker(
         [
-          { n: 1, x: 28, y: hoydeStrom + 22, atX: W * 0.42, atY: hoydeStrom },
+          { n: 1, x: 24, y: hoydeStrom + 34, atX: stromVenstre + 8, atY: hoydeStrom },
           merke2,
           merke3,
-          { n: 4, x: 34, y: bakke - 62, atX: 78, atY: bakkeStrom },
+          { n: 4, x: 24, y: bakke - 78, atX: 78, atY: bakkeStrom },
         ],
         W,
         H,
@@ -620,19 +627,36 @@ export function Tverrsnitt(inn: SceneInn) {
           <line x1={skalaX + 8} y1={skyY} x2={W - 28} y2={skyY} stroke="#e8eef2" strokeWidth={1.2} strokeDasharray="6 5" opacity={0.8} />
         )}
 
-        {visSky && <Cumulus x={px} base={skyY} bredde={skyB} hoyde={skyH} id={inn.id} opacity={0.92} />}
+        {visSky && (
+          <g data-rolle="sky">
+            <Cumulus x={px} base={skyY} bredde={skyB} hoyde={skyH} id={inn.id} opacity={0.92} />
+          </g>
+        )}
         <Nedbor x={px - skyB * 0.55} base={skyY} bredde={skyB * 0.45} fase={inn.fase} synlig={visRegn} />
         <Nedbor x={px + skyB * 0.55} base={skyY} bredde={skyB * 0.45} fase={inn.fase + 0.3} synlig={visRegn} />
         {inn.skyrest > 0 && (
-          <Cumulus x={px - 92} base={yFor(2680)} bredde={42 + 54 * inn.skyrest} hoyde={20 + 40 * inn.skyrest} id={inn.id} opacity={Math.max(0.45, inn.skyrest)} />
+          <g data-rolle="sky">
+            <Cumulus
+              x={Math.min(W - 58, px + prx + 36 + 22 * inn.skyrest)}
+              base={Math.max(yFor(2500), 36 + 18 * inn.skyrest)}
+              bredde={(22 + 16 * inn.skyrest) * (inn.smal ? 0.82 : 1)}
+              hoyde={12 + 12 * inn.skyrest}
+              id={inn.id}
+              opacity={Math.max(0.45, inn.skyrest)}
+            />
+          </g>
         )}
 
-        <Pil pts={innVenstre} farge={stromFarge} w={3.4} />
-        <Pil pts={innHoyre} farge={stromFarge} w={3.4} />
-        <Pil pts={oppVenstre} farge={stromFarge} w={3.6} />
-        <Pil pts={oppHoyre} farge={stromFarge} w={3.6} />
-        <Pil pts={utVenstre} farge={stromFarge} w={3.4} />
-        <Pil pts={utHoyre} farge={stromFarge} w={3.4} />
+        <Pakke x={px} y={cy} rx={prx} ry={pry} temp={inn.temp} id={inn.id} stiger={inn.lav} />
+
+        <g data-rolle="pil">
+          <Pil pts={innVenstre} farge={stromFarge} w={3.4} />
+          <Pil pts={innHoyre} farge={stromFarge} w={3.4} />
+          <Pil pts={oppVenstre} farge={stromFarge} w={3.6} />
+          <Pil pts={oppHoyre} farge={stromFarge} w={3.6} />
+          <Pil pts={utVenstre} farge={stromFarge} w={3.4} />
+          <Pil pts={utHoyre} farge={stromFarge} w={3.4} />
+        </g>
         <Strom pts={innVenstre} farge="#f1f5f9" antall={3} fase={inn.fase} r={3.2} />
         <Strom pts={innHoyre} farge="#f1f5f9" antall={3} fase={inn.fase + 0.3} r={3.2} />
         <Strom pts={oppVenstre} farge={stromFarge} antall={4} fase={inn.fase} r={3.4} />
@@ -640,19 +664,17 @@ export function Tverrsnitt(inn: SceneInn) {
         <Strom pts={utVenstre} farge="#f1f5f9" antall={3} fase={inn.fase + 0.1} r={3.2} />
         <Strom pts={utHoyre} farge="#f1f5f9" antall={3} fase={inn.fase + 0.4} r={3.2} />
 
-        <Pakke x={px} y={cy} rx={prx} ry={pry} temp={inn.temp} id={inn.id} stiger={inn.lav} />
-
         {visSkybase && !inn.smal && (
           <g>
-            <line x1={W - 148} y1={skyY} x2={W - 116} y2={skyY - 16} stroke={HALO} strokeWidth={3.2} />
-            <line x1={W - 148} y1={skyY} x2={W - 116} y2={skyY - 16} stroke="#e8eef2" strokeWidth={1.4} />
-            <Etikett x={W - 32} y={skyY - 16} tekst={`Skybase ${tall(inn.skybase, 0)} m`} storrelse={12} anker="end" />
+            <line x1={W - 46} y1={topp + 30} x2={W - 46} y2={skyY} stroke={HALO} strokeWidth={3.2} />
+            <line x1={W - 46} y1={topp + 30} x2={W - 46} y2={skyY} stroke="#e8eef2" strokeWidth={1.4} />
+            <Etikett x={W - 40} y={topp + 24} tekst={`Skybase ${tall(inn.skybase, 0)} m`} storrelse={12} anker="end" />
           </g>
         )}
 
         {!inn.smal && (
           <>
-            <Etikett x={W / 2} y={18} tekst={inn.lav ? "Divergens i høyden" : "Konvergens i høyden"} storrelse={13} />
+            <Etikett x={W / 2} y={20} tekst={inn.lav ? "Divergens i høyden" : "Konvergens i høyden"} storrelse={13} />
             <Etikett
               x={W / 2}
               y={H - 12}
@@ -679,8 +701,8 @@ export function Tverrsnitt(inn: SceneInn) {
                   stroke="#e0f2fe"
                   strokeWidth={1.6}
                 />
-                <Etikett x={px} y={yFor(400) + 18} tekst="Bakkeinversjon" storrelse={12} farge="#bae6fd" />
-                <Etikett x={px} y={yFor(400) + 32} tekst="0–400 m" storrelse={12} farge="#bae6fd" />
+                <Etikett x={W - 28} y={yFor(400) - 20} tekst="Bakkeinversjon" storrelse={12} farge="#bae6fd" anker="end" />
+                <Etikett x={W - 28} y={yFor(400) - 6} tekst="0–400 m" storrelse={12} farge="#bae6fd" anker="end" />
               </>
             )}
             {inn.vinter && inn.fuktig && <Etikett x={W - 28} y={H - 28} tekst="Lav tåke i dalbunnen" storrelse={12} anker="end" />}
