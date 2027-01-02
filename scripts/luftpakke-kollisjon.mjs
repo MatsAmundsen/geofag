@@ -265,6 +265,15 @@ async function maal(page) {
     }
 
     for (const m of merker) {
+      if (m.n === "2" && m.leder.length > 1) {
+        let lengde = 0;
+        for (let i = 1; i < m.leder.length; i++) lengde += Math.hypot(m.leder[i].x - m.leder[i - 1].x, m.leder[i].y - m.leder[i - 1].y);
+        if (lengde > 12 * px) feil.push(`lederstrek 2 er ${lengde.toFixed(1)} px`);
+      }
+      for (const sky of figurer.filter((f) => f.rolle === "sky" && synlig(f.boks))) {
+        const dSky = minstePunktBoks(m.punkter, sky.boks) - m.halv;
+        if (dSky < minste) feil.push(`merke ${m.n} mot sky har ${dSky.toFixed(1)} px`);
+      }
       for (const pil of piler) {
         const dSirkel = minstePunktSett(m.punkter, pil.punkter) - m.halv - pil.halv;
         if (dSirkel < minste) feil.push(`merke ${m.n} mot pil har ${dSirkel.toFixed(1)} px`);

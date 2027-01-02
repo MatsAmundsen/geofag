@@ -170,33 +170,63 @@ function skillMerker(merker: Merke[], W: number, H: number) {
   return pos;
 }
 
-function leggMerke2Rute(
+function ovalHoyre(px: number, cy: number, prx: number, pry: number, y: number) {
+  const t = (y - cy) / (pry || 1);
+  if (Math.abs(t) >= 1) return px;
+  return px + prx * Math.sqrt(1 - t * t);
+}
+
+function plasserMerke2(
   m: Merke,
   g: {
     px: number;
     cy: number;
     prx: number;
     pry: number;
-    loddX: number;
-    h: number;
+    lav: boolean;
+    hoydeStrom: number;
+    bakkeStrom: number;
+    linjeY: number;
+    skyrestVenstre: number;
+    skyrestHoyre: number;
+    skyrestTopp: number;
+    skyrestBunn: number;
   },
 ): Merke {
-  const x = m.x;
-  const toppY = 34;
-  const malY = g.cy - g.pry - 11;
-  if (g.h >= 2600 || g.cy < 120) {
-    return { ...m, x, y: 22, atX: g.px + 20, atY: malY, via: [] };
-  }
-  return {
-    ...m,
-    x,
-    atX: g.px,
-    atY: malY,
-    via: [
-      { x, y: toppY },
-      { x: g.px, y: toppY },
-    ],
+  const hvit = g.lav ? 20 : 8;
+  const plass = (yy: number) => {
+    const y = Math.min(g.cy + g.pry - 8, Math.max(g.cy - g.pry + 8, yy));
+    const kant = ovalHoyre(g.px, g.cy, g.prx, g.pry, y);
+    const ut = Math.abs(y - g.cy) < 16 ? hvit : 10;
+    return { y, x: kant + ut + 18 };
   };
+
+  let p = plass(g.cy);
+  if (!g.lav && Math.abs(g.cy - g.bakkeStrom) < 22) {
+    const y = Math.max(g.cy - g.pry + 8, g.cy - 26);
+    const kant = ovalHoyre(g.px, g.cy, g.prx, g.pry, y);
+    p = { y, x: kant + 28 };
+  }
+  if (g.cy < g.hoydeStrom + 22) {
+    const y = g.hoydeStrom + 28;
+    p = { y, x: g.px + g.prx + (g.lav ? 36 : 22) };
+  }
+  if (g.linjeY > 0 && Math.abs(p.y - g.linjeY) < 20) {
+    const underY = g.linjeY + 24;
+    const overY = g.linjeY - 24;
+    const brukUnder = Math.abs(underY - g.bakkeStrom) >= 26 && underY <= g.cy + g.pry - 4;
+    const y = brukUnder ? underY : overY;
+    const kant = ovalHoyre(g.px, g.cy, g.prx, g.pry, Math.min(g.cy + g.pry, Math.max(g.cy - g.pry, y)));
+    p = { y, x: Math.max(kant + 24, g.px + g.prx + (g.lav ? 36 : 28)) };
+  }
+  if (g.skyrestHoyre > 0 && p.x + 12 > g.skyrestVenstre - 8 && p.y + 12 > g.skyrestTopp - 8) {
+    const y = Math.max(g.hoydeStrom + 20, Math.min(p.y, g.skyrestTopp - 24));
+    p = { y, x: Math.max(p.x, g.px + g.prx + 22) };
+  }
+
+  const x = Math.min(p.x, 304);
+  const y = Math.max(26, p.y);
+  return { ...m, x, y, atX: x, atY: y, via: [] };
 }
 
 function bakkeY(pts: P[], x: number): number {
@@ -376,6 +406,7 @@ export function Tverrsnitt(inn: SceneInn) {
   const stromVenstre = inn.smal ? 58 : Math.max(skalaX + 14, 64);
   const stromHoyre = inn.smal ? 292 : W - 64;
   const loddX = inn.smal ? 76 : 58;
+  const loddHoyre = inn.smal ? 112 : 58;
   const pakkeNaerBakke = cy + pry + 6 >= bakkeStrom - 28;
   const bakkePilY = pakkeNaerBakke ? Math.min(bakkeStrom - 8, cy - pry - 18) : bakkeStrom - 8;
 
@@ -392,14 +423,14 @@ export function Tverrsnitt(inn: SceneInn) {
       ];
   const innHoyre: P[] = inn.lav
     ? [
-        [inn.vinter && !inn.smal ? W - 148 : W - 58, bakkeStrom],
-        [W - 108, bakkeStrom - 4],
-        [px + prx + 30, bakkeStrom],
+        [inn.vinter ? (inn.smal ? W - 96 : W - 148) : W - 58, bakkeStrom],
+        [inn.smal ? W - 72 : W - 108, bakkeStrom - 4],
+        [px + prx + (inn.smal && inn.h < 1400 ? 58 : 30), bakkeStrom],
       ]
     : [
-        [px + prx + 30, bakkeStrom],
-        [W - 108, bakkeStrom - 4],
-        [inn.vinter && !inn.smal ? W - 148 : W - 58, bakkeStrom],
+        [px + prx + (inn.smal && !inn.vinter && inn.h < 1400 ? 58 : 30), bakkeStrom],
+        [inn.smal ? W - 80 : W - 108, bakkeStrom - 4],
+        [inn.vinter ? (inn.smal ? W - 96 : W - 148) : W - 58, bakkeStrom],
       ];
   const oppVenstre: P[] = inn.lav
     ? [
@@ -414,14 +445,14 @@ export function Tverrsnitt(inn: SceneInn) {
       ];
   const oppHoyre: P[] = inn.lav
     ? [
-        [px + loddX, bakkePilY],
-        [px + loddX + 12, (bakkePilY + hoydeKant) / 2],
-        [px + loddX - 6, hoydeKant],
+        [px + loddHoyre, bakkePilY],
+        [px + loddHoyre + 12, (bakkePilY + hoydeKant) / 2],
+        [px + loddHoyre - 6, hoydeKant],
       ]
     : [
-        [px + loddX - 6, hoydeKant],
-        [px + loddX + 12, (bakkePilY + hoydeKant) / 2],
-        [px + loddX, bakkePilY],
+        [px + loddHoyre - 6, hoydeKant],
+        [px + loddHoyre + (inn.smal && inn.vinter ? 2 : 12), (bakkePilY + hoydeKant) / 2],
+        [px + loddHoyre, bakkePilY],
       ];
   const utVenstre: P[] = inn.lav
     ? [
@@ -446,18 +477,13 @@ export function Tverrsnitt(inn: SceneInn) {
         [hoydeHoyre, hoydeStrom],
       ];
 
-  const merke2Gulv = Math.min(bakkeStrom - 38, bakke - 54);
-  const merke2Ra = inn.h >= 2600 ? 22 : Math.min(merke2Gulv, Math.max(58, cy));
-  const merke2Hoyde =
-    visSkybase && Math.abs(merke2Ra - skyY) < 22
-      ? skyY - 28
-      : inn.vinter && Math.abs(merke2Ra - yFor(400)) < 20
-        ? yFor(400) - 26
-        : merke2Ra;
+  const skyrestX = Math.min(W - (inn.smal ? 96 : 58), px + prx + 36 + 22 * inn.skyrest);
+  const skyrestBredde = (22 + 16 * inn.skyrest) * (inn.smal ? 0.82 : 1);
+  const skyrestBase = Math.max(yFor(2500), 36 + 18 * inn.skyrest) + (inn.smal ? 12 : 0);
   const merke2: Merke = {
     n: 2,
-    x: W - 56,
-    y: merke2Hoyde,
+    x: px + prx + 28,
+    y: cy,
     atX: px + prx + 2,
     atY: cy,
     mal: "pakke",
@@ -471,10 +497,10 @@ export function Tverrsnitt(inn: SceneInn) {
       : { n: 3, x: 78, y: bakke + 36, atX: landX, atY: landY - 2, mal: "terreng" };
   const merke4: Merke = {
     n: 4,
-    x: 112,
-    y: H - 22,
-    atX: inn.lav ? 96 : 88,
-    atY: bakkeStrom + 4,
+    x: 124,
+    y: Math.min(H - 22, bakkeStrom + 22),
+    atX: inn.lav ? 108 : 100,
+    atY: bakkeStrom + 2,
     mal: "pil",
   };
   const merker = inn.smal
@@ -487,7 +513,26 @@ export function Tverrsnitt(inn: SceneInn) {
         ],
         W,
         H,
-      ).map((m) => (m.n === 2 ? leggMerke2Rute({ ...m, x: W - 56 }, { px, cy, prx, pry, loddX, h: inn.h }) : m))
+      ).map((m) =>
+        m.n === 2
+          ? plasserMerke2(m, {
+              px,
+              cy,
+              prx,
+              pry,
+              lav: inn.lav,
+              hoydeStrom,
+              bakkeStrom,
+              linjeY: visSkybase ? skyY : inn.vinter ? yFor(400) : 0,
+              skyrestVenstre: inn.skyrest > 0 ? skyrestX - skyrestBredde : 0,
+              skyrestHoyre: inn.skyrest > 0 ? skyrestX + skyrestBredde : 0,
+              skyrestTopp: skyrestBase - (12 + 12 * inn.skyrest),
+              skyrestBunn: skyrestBase + 10,
+            })
+          : m.n === 4
+            ? { ...m, x: 112, y: Math.min(H - 22, bakkeStrom + 34) }
+            : m,
+      )
     : [];
 
   return (
@@ -681,8 +726,8 @@ export function Tverrsnitt(inn: SceneInn) {
         {inn.skyrest > 0 && (
           <g data-rolle="sky">
             <Cumulus
-              x={Math.min(W - (inn.smal ? 96 : 58), px + prx + 36 + 22 * inn.skyrest)}
-              base={Math.max(yFor(2500), 36 + 18 * inn.skyrest)}
+              x={skyrestX}
+              base={skyrestBase}
               bredde={(22 + 16 * inn.skyrest) * (inn.smal ? 0.82 : 1)}
               hoyde={12 + 12 * inn.skyrest}
               id={inn.id}
