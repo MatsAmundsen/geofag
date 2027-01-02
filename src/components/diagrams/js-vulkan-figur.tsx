@@ -4,8 +4,8 @@
  *
  * Tall fra teksten: Pinatubo 15. juni 1991, 20 millioner tonn SO₂ til ca. 32 km høyde, ca. 0,5 °C kjøligere i
  * ca. tre år (Newhall mfl., 1997; USGS, u.å.). Vulkansk CO₂ 0,13–0,44 gigatonn per år (USGS, u.å.) mot
- * 37,8 gigatonn CO₂ fra fossilt brensel i 2024 (Friedlingstein mfl., 2026). Høydene er i målestokk,
- * bredden er ikke det.
+ * 37,8 gigatonn CO₂ fra fossilt brensel i 2024 (Friedlingstein mfl., 2026). Høydeaksen er i målestokk,
+ * men vulkanen er forstørret, og bredden er ikke i målestokk.
  */
 import { type Def, type Lab } from "./steg-figur";
 import { lagFigur, r1 } from "./steg-kit";
@@ -24,7 +24,9 @@ type S = { utb: number; aske: number; so2: number; sol: number; co2: number };
 const rA = tilfeldig(3);
 const ASKE = Array.from({ length: 40 }, () => ({ x: 150 + rA() * 120, h: 6 + rA() * 26, r: 1.4 + rA() * 2.2 }));
 const AERO = Array.from({ length: 90 }, () => ({ x: rA() * 960, km: 18 + rA() * 9, r: 1.2 + rA() * 1.6 }));
-const CO2 = Array.from({ length: 14 }, () => ({ x: 330 + rA() * 380, km: 1.5 + rA() * 8 }));
+// CO₂ blandes i hele lufta. Punktene ligger på et forskjøvet rutenett, fri fra etiketten og stolpediagrammet.
+const VH = 30; // vulkanens tegnede høyde i piksler
+const CO2 = Array.from({ length: 24 }, (_, i) => ({ x: 90 + (i % 6) * 108 + (Math.floor(i / 6) % 2) * 40 + rA() * 30, km: [5, 21, 31, 41][Math.floor(i / 6)] + rA() * 5 }));
 
 const etiketter: Lab[][] = [
   [
@@ -49,7 +51,7 @@ const etiketter: Lab[][] = [
     L("ca. 0,5 °C kjøligere i ca. tre år", 520, 440, { color: BG.kaldLys, at: [520, BAKKE - 6], badge: [520, 440] }),
   ],
   [
-    L("CO₂ blir værende i lufta", 520, y(13.5), { color: BG.varmLys, at: [520, y(6)], badge: [520, y(13.5)] }),
+    L("CO₂ blandes i hele lufta og blir værende", 420, y(16), { color: BG.varmLys, at: [420, y(11.5)], badge: [420, y(16)] }),
     L("drivhusgass: virker oppvarmende over lang tid", 480, 516, { color: BG.varmLys, size: 13, at: [470, BAKKE - 6], badge: [470, 516] }),
     Skala("gigatonn CO₂ per år", 860, 120),
   ],
@@ -69,7 +71,7 @@ const def: Def<S> = {
     "2. Askekornene er tunge. De faller ut i løpet av dager til uker, så asken har liten virkning på klimaet.",
     "3. SO₂ blir omdannet til sulfataerosoler, svært små dråper som svever. I stratosfæren blir det nesten ikke dannet regn, så aerosolene blir hengende og spres rundt hele jorda.",
     "4. Aerosolene reflekterer en del av sollyset tilbake mot verdensrommet. Mindre sollys når bakken, og overflaten blir ca. 0,5 °C kjøligere i ca. tre år.",
-    "5. CO₂ er en drivhusgass og blir værende i lufta lenge. Vulkanene slipper likevel ut lite CO₂ sammenlignet med fossilt brensel, som stolpene viser.",
+    "5. CO₂ er en drivhusgass som blandes i hele lufta og blir værende lenge. Vulkanene slipper likevel ut lite CO₂ sammenlignet med fossilt brensel, som stolpene viser.",
   ],
   bilder: [
     { utb: 0, aske: 0, so2: 0, sol: 0, co2: 0 },
@@ -77,7 +79,7 @@ const def: Def<S> = {
     { utb: 0.4, aske: 1, so2: 0, sol: 0, co2: 0 },
     { utb: 0, aske: 0.2, so2: 1, sol: 0, co2: 0 },
     { utb: 0, aske: 0, so2: 1, sol: 1, co2: 0 },
-    { utb: 0, aske: 0, so2: 0.25, sol: 0.2, co2: 1 },
+    { utb: 0, aske: 0, so2: 0, sol: 0, co2: 1 },
   ],
   etiketter,
   keys: [
@@ -85,7 +87,7 @@ const def: Def<S> = {
     { text: "sulfataerosoler", color: BG.gul, kind: "dot" },
     { text: "CO₂", color: BG.varmLys, kind: "dot" },
   ],
-  notes: ["Høyden er i målestokk, bredden er ikke det"],
+  notes: ["Høydeaksen er i målestokk. Vulkanen er forstørret, og bredden er ikke i målestokk"],
   viewBox: "0 0 960 540",
   tegn: (s, { sek }) => {
     const fase = (sek * 0.3) % 1;
@@ -110,10 +112,10 @@ const def: Def<S> = {
         ))}
         <rect x={0} y={BAKKE} width={960} height={60} fill="#5c4a3d" data-nocheck="" />
         <rect x={0} y={BAKKE} width={960} height={6} fill="#3f6b45" data-nocheck="" />
-        <Vulkan x={200} y={BAKKE} h={60} w={200} aktiv={s.utb} />
+        <Vulkan x={200} y={BAKKE} h={VH} w={130} aktiv={s.utb} />
         <g opacity={op(s.utb)}>
-          <path d={"M190 " + (BAKKE - 58) + " C170 " + y(12) + " 150 " + y(22) + " 160 " + y(30) + " Q200 " + y(34) + " 240 " + y(30) + " C250 " + y(22) + " 230 " + y(12) + " 210 " + (BAKKE - 58) + " Z"} fill="#78716c" opacity={0.85} />
-          <path d={"M200 " + (BAKKE - 60) + " L200 " + y(28)} stroke={BG.magmaLys} strokeWidth={3} opacity={0.5} data-nocheck="" />
+          <path d={"M193 " + (BAKKE - VH + 2) + " C170 " + y(12) + " 150 " + y(22) + " 160 " + y(30) + " Q200 " + y(34) + " 240 " + y(30) + " C250 " + y(22) + " 230 " + y(12) + " 207 " + (BAKKE - VH + 2) + " Z"} fill="#78716c" opacity={0.85} />
+          <path d={"M200 " + (BAKKE - VH) + " L200 " + y(28)} stroke={BG.magmaLys} strokeWidth={3} opacity={0.5} data-nocheck="" />
         </g>
         <g opacity={op(s.aske)}>
           {ASKE.map((a, i) => (

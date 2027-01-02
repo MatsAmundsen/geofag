@@ -86,15 +86,15 @@ const KS_STEPS = ["1 CO₂ i lufta", "2 Regn løser berg", "3 Elva fører ioner"
 const KS_STATUS = [
   "1. Vulkaner slipper ut CO₂. Stiger CO₂ i atmosfæren, stiger temperaturen.",
   "2. Regn med karbonsyre løser silikatberget og frisetter ioner. Varmere luft gir mer regn, og forvitringen går raskere når det er varmt.",
-  "3. Elvene fører ionene (kalsium, magnesium, kalium og natrium) til havet.",
-  "4. I havet dannes kalsiumkarbonat, ofte av organismer med skall. Karbonet lagres i kalkstein på havbunnen i millioner av år, og CO₂ fjernes fra lufta.",
+  "3. Elvene fører karbonet til havet som hydrogenkarbonat (HCO₃⁻), sammen med kalsium og magnesium fra berget.",
+  "4. I havet blir kalsium og hydrogenkarbonat til kalsiumkarbonat, ofte laget av organismer med skall. Karbonet lagres i kalkstein på havbunnen i millioner av år, og CO₂ fjernes fra lufta.",
   "5. Havbunnen med kalkstein synker ned i en subduksjonssone. Karbonatene varmes opp og løses delvis i vann fra platen, og CO₂ kommer tilbake til atmosfæren gjennom vulkaner.",
 ];
 
 const KS_STEP_LABELS: Lab[][] = [
   [{ text: "CO₂ fra vulkanen", x: 250, y: 36, at: [200, 70], color: "#ffc59a", anchor: "start", badge: [400, 110] }],
   [{ text: "Regn med karbonsyre løser berget", x: 470, y: 112, at: [362, 150], color: C.rain, anchor: "start", badge: [410, 128] }],
-  [{ text: "Elva fører Ca²⁺, Mg²⁺, K⁺ og Na⁺", x: 560, y: 206, at: [536, 250], color: "#8fd3e0", anchor: "start", badge: [540, 222] }],
+  [{ text: "Elva fører Ca²⁺, Mg²⁺ og HCO₃⁻", x: 560, y: 206, at: [536, 250], color: "#8fd3e0", anchor: "start", badge: [540, 222] }],
   [{ text: "Skall av CaCO₃ synker", x: 700, y: 238, at: [760, 306], color: "#efe6c8", anchor: "start", badge: [740, 280] }],
   [{ text: "Karbonat varmes, CO₂ frigjøres", x: 250, y: 384, at: [236, 506], color: "#ffb38a", anchor: "start", badge: [280, 470] }],
 ];
@@ -147,7 +147,7 @@ export function KarbonatSilikatFigur({
       ];
   const dots = motion.playing && !stores ? [0, 0.33, 0.66].map((o) => along(KS_PATH[i], phase * 0.999 + o)) : [];
   const status = stores
-    ? "Lagre og flukser i det raske og det trege kretsløpet (IPCC AR6). Den trege sløyfen flytter lite karbon per år, men styrer klimaet over millioner av år."
+    ? "Lagre og flukser i det raske og det trege kretsløpet (Canadell mfl., 2021). Den trege sløyfen flytter lite karbon per år, men styrer klimaet over millioner av år."
     : KS_STATUS[i];
   return (
     <div ref={wrapRef}>
@@ -157,7 +157,7 @@ export function KarbonatSilikatFigur({
         heading={heading}
         caption={
           caption ??
-          "Den trege sløyfen: regn løser berg, elvene fører ioner til havet, karbon lagres i kalkstein, og vulkaner gir CO₂ tilbake. Karbon bruker 100–200 millioner år gjennom sløyfen (NASA, 2011), og det tar noen hundre tusen år før den er i balanse igjen etter en endring (Kump mfl., 2000). Visningen «Lagre og flukser» bruker IPCC (2021), AR6 WG1 figur 5.12. Snittet er skjematisk og uten målestokk."
+          "Den trege sløyfen: regn løser berg, elvene fører ioner til havet, karbon lagres i kalkstein, og vulkaner gir CO₂ tilbake. Karbon bruker 100–200 millioner år gjennom sløyfen (NASA, 2011), og det tar noen hundre tusen år før den er i balanse igjen etter en endring (Kump mfl., 2000). Visningen «Lagre og flukser» bruker figur 5.12 i IPCCs sjette hovedrapport (Canadell mfl., 2021). Snittet er skjematisk og uten målestokk."
         }
         playing={motion.playing}
         action={<PlayPauseToggle isPlaying={motion.playing} onToggle={motion.toggle} />}
@@ -176,7 +176,7 @@ export function KarbonatSilikatFigur({
         keys={KS_KEYS}
         notes={[
           "Skjematisk snitt, uten målestokk",
-          "Vulkaner: 0,13–0,44 Gt CO₂/år (USGS) ≈ 0,04–0,12 GtC/år (× 12/44)",
+          "Vulkaner: 0,13–0,44 Gt CO₂/år (USGS, u.å.) ≈ 0,04–0,12 GtC/år (× 12/44)",
         ]}
         remark="Termostaten: mer CO₂ → varmere → mer regn og raskere forvitring → mer karbon i kalkstein → mindre CO₂. Responsen demper endringen. Det er en negativ tilbakekobling."
         viewBox="0 0 960 540"

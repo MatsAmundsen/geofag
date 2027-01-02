@@ -2,7 +2,7 @@
  * Figur 1.7 (Geofag 1, «Jordsystemene», «Hvilken tidsskala?»): vekselvirkningene ordnet på en logaritmisk
  * tidsakse fra minutter til hundrevis av millioner år. Spennene følger tabellen i kapitlet: Pinatubo-kjølingen
  * ca. tre år (Newhall mfl., 1997), den trege sløyfen i balanse etter noen hundre tusen år (Kump mfl., 2000) og
- * karbon gjennom den trege sløyfen på 100–200 millioner år (NASA, 2011). Istidssyklusene og de andre spennene
+ * karbon gjennom den trege sløyfen på 100–200 millioner år (NASA, 2011), det raske kretsløpet på dager til noen tusen år (Vestgarden og Aarnes, 2026). Istidssyklusene og de andre spennene
  * er omtrentlige.
  */
 import { type Def, type Lab } from "./steg-figur";
@@ -28,13 +28,14 @@ type Sf = keyof typeof SFARE;
 const RADER: { steg: number; fra: number; til: number; y: number; sf: Sf; navn: string }[] = [
   { steg: 1, fra: MIN, til: TIME, y: 110, sf: "geo", navn: "skred" },
   { steg: 1, fra: 3 * TIME, til: 4 * DOGN, y: 150, sf: "hydro", navn: "flomtopp" },
-  { steg: 2, fra: 30 * DOGN, til: 2 * AAR, y: 190, sf: "bio", navn: "fotosyntese og nedbrytning" },
-  { steg: 2, fra: 1 * AAR, til: 3 * AAR, y: 230, sf: "atmo", navn: "SO₂-kjøling etter Pinatubo" },
-  { steg: 2, fra: 2 * AAR, til: 50 * AAR, y: 270, sf: "kryo", navn: "brefront og elveløp" },
-  { steg: 3, fra: 200 * AAR, til: 8000 * AAR, y: 310, sf: "hydro", navn: "raviner og innsjø som fylles" },
-  { steg: 4, fra: 1e4 * AAR, til: 1e5 * AAR, y: 350, sf: "kryo", navn: "innlandsis fram og tilbake" },
-  { steg: 5, fra: 2e5 * AAR, til: 6e5 * AAR, y: 390, sf: "atmo", navn: "treg sløyfe i balanse" },
-  { steg: 5, fra: 1e8 * AAR, til: 2e8 * AAR, y: 430, sf: "geo", navn: "karbon gjennom treg sløyfe" },
+  { steg: 2, fra: 2 * DOGN, til: 2000 * AAR, y: 190, sf: "bio", navn: "det raske karbonkretsløpet" },
+  { steg: 2, fra: 1 * AAR, til: 3 * AAR, y: 226, sf: "atmo", navn: "SO₂-kjøling etter Pinatubo" },
+  { steg: 2, fra: 2 * AAR, til: 50 * AAR, y: 260, sf: "kryo", navn: "brefront" },
+  { steg: 2, fra: 2 * AAR, til: 50 * AAR, y: 294, sf: "hydro", navn: "elveløp" },
+  { steg: 3, fra: 200 * AAR, til: 8000 * AAR, y: 328, sf: "hydro", navn: "raviner og innsjø som fylles" },
+  { steg: 4, fra: 1e4 * AAR, til: 1e5 * AAR, y: 364, sf: "kryo", navn: "innlandsis fram og tilbake" },
+  { steg: 5, fra: 2e5 * AAR, til: 6e5 * AAR, y: 402, sf: "atmo", navn: "treg sløyfe i balanse" },
+  { steg: 5, fra: 1e8 * AAR, til: 2e8 * AAR, y: 440, sf: "geo", navn: "karbon gjennom treg sløyfe" },
 ];
 
 const AKSE: [number, string][] = [
@@ -46,7 +47,7 @@ const lab = (r: (typeof RADER)[number], tekst: string, venstre = false): Lab => 
   const xb = xT(r.til);
   const midt = (xa + xb) / 2;
   const tx = venstre ? xa - 12 : xb + 12;
-  return L(tekst, tx, r.y + 5, { anchor: venstre ? "end" : "start", color: SFARE[r.sf], size: 13, at: [r1(midt), r.y], badge: [r1(Math.max(30, Math.min(930, midt))), r.y - 18] });
+  return L(tekst, tx, r.y + 5, { anchor: venstre ? "end" : "start", color: SFARE[r.sf], size: 13, at: [r1(xb - xa > 150 ? xb - 10 : midt), r.y], badge: [r1(Math.max(30, Math.min(930, midt))), r.y - 18] });
 };
 
 const etiketter: Lab[][] = [1, 2, 3, 4, 5].map((k) =>
@@ -59,13 +60,13 @@ const def: Def<S> = {
   tekst: {
     heading: "Fra minutter til millioner av år",
     title:
-      "En logaritmisk tidsakse fra ett minutt til 300 millioner år. Steg for steg kommer det til stolper for vekselvirkninger med ulik tidsskala: skred og flomtopp på minutter til døgn, fotosyntese og nedbrytning på måneder til år, SO₂-kjøling etter Pinatubo i ca. tre år, brefront og elveløp på år til tiår, raviner og innsjøer som fylles på århundrer til årtusener, innlandsis fram og tilbake på 10 000–100 000 år, den trege karbonsløyfen i balanse etter noen hundre tusen år og karbon gjennom den trege sløyfen på 100–200 millioner år. Fargen viser hvilken sfære som driver endringen.",
+      "En logaritmisk tidsakse fra ett minutt til 300 millioner år. Steg for steg kommer det til stolper for vekselvirkninger med ulik tidsskala: skred og flomtopp på minutter til døgn, det raske karbonkretsløpet på dager til noen tusen år, SO₂-kjøling etter Pinatubo i ca. tre år, brefront og elveløp på år til tiår, raviner og innsjøer som fylles på århundrer til årtusener, innlandsis fram og tilbake på 10 000–100 000 år, den trege karbonsløyfen i balanse etter noen hundre tusen år og karbon gjennom den trege sløyfen på 100–200 millioner år. Fargen viser hvilken sfære som driver endringen.",
     caption: "",
   },
   faser: ["Minutter til døgn", "Måneder til tiår", "Århundrer og årtusener", "Istidene", "Den trege sløyfen"],
   status: [
     "1. Noen vekselvirkninger skjer svært raskt. Et skred går på minutter, og en flomtopp passerer på timer til dager.",
-    "2. Planter tar opp og gir fra seg karbon gjennom året. Kjølingen etter Pinatubo varte i ca. tre år, og brefronter og elveløp endrer seg over år til tiår.",
+    "2. Planter tar opp og gir fra seg karbon gjennom året, men noe karbon blir i trær og jord i tiår eller lenger. Kjølingen etter Pinatubo varte i ca. tre år, og brefronter og elveløp endrer seg over år til tiår.",
     "3. Raviner graves ut, og innsjøer fylles med sediment over århundrer til årtusener.",
     "4. Innlandsisene har vokst og smeltet igjen gjennom kvartær. Én runde tar titusener av år.",
     "5. Den trege karbonsløyfen trenger noen hundre tusen år på å komme i balanse etter en endring. Karbonet bruker 100–200 millioner år på hele veien gjennom sløyfen.",

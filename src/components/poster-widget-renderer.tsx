@@ -2000,14 +2000,14 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
   ...POSTER_WIDGETS_JS,
   FjordFoto: () => (
     <PhotoFigure
-      src="/images/fig-vestlandet.jpg"
-      alt="Vestlandsk fjordlandskap med dype U-daler og bratte fjellsider formet av isbreer"
+      src="/images/kap1-geirangerfjorden.jpg"
+      alt="Geirangerfjorden sett fra Flydalsjuvet, med bratte dalsider på begge sider og bygda Geiranger i dalbunnen der fjorden begynner"
       heading="Dal og fjord gravd av is"
-      caption="Breisen grov ut dype daler og fjorder. Fjorden er dalen som havet fylte etter at isen smeltet."
+      caption="Geirangerfjorden sett fra Flydalsjuvet. Breisen grov ut dalen, og havet fylte den delen som ligger under havnivå. Beskåret. Foto: Diego Delso, delso.photo (2019), CC BY-SA 4.0, via Wikimedia Commons. Lisens: https://creativecommons.org/licenses/by-sa/4.0/"
       marks={[
-        { x: 32, y: 45, n: "1", text: "Bratt dalside", tone: "cold" },
-        { x: 74, y: 38, n: "2", text: "Hengende sidedal", tone: "warm" },
-        { x: 50, y: 72, n: "3", text: "Fjord", tone: "teal" },
+        { x: 8, y: 36, n: "1", text: "Bratt dalside", tone: "cold" },
+        { x: 54, y: 80, n: "2", text: "Dalbunn på land", tone: "warm", align: "center" },
+        { x: 47, y: 58, n: "3", text: "Fjord", tone: "teal", align: "center" },
       ]}
       points={[
         {
@@ -2018,7 +2018,7 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
         {
           n: "2",
           label:
-            "En mindre sidebre eroderte svakere enn hovedbreen, så sidedalen kan munne høyt oppe i fjellsiden.",
+            "Her ligger dalbunnen over havnivå. Dalen på land og fjorden er samme dal, gravd ut av den samme isen.",
         },
         {
           n: "3",
@@ -2032,7 +2032,8 @@ const POSTER_WIDGETS: Record<string, () => JSX.Element> = {
       <p>
         En vekselvirkning er en endring i ett delsystem som utløser respons i ett eller flere
         andre. Elva som graver en dal, er hydrosfære som endrer geosfæren. Breen som sliper berget,
-        er kryosfære som svarer. Neste ord du trenger, er tidsskala: hvor lang tid responsen tar.
+        er kryosfære som endrer geosfæren. Neste ord du trenger, er tidsskala: hvor lang tid
+        responsen tar.
       </p>
     </Callout>
   ),

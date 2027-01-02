@@ -1,128 +1,82 @@
 import { Arrow, C, Diagram, L } from "./svg-kit";
 
 function Sphere({
-  cx,
-  cy,
-  r,
+  x,
+  y,
+  w,
   stroke,
   fill,
   name,
-  role,
+  parts,
 }: {
-  cx: number;
-  cy: number;
-  r: number;
+  x: number;
+  y: number;
+  w: number;
   stroke: string;
   fill: string;
   name: string;
-  role: string;
+  parts: string;
 }) {
   return (
     <g>
-      <circle cx={cx} cy={cy} r={r} fill={fill} stroke={stroke} strokeWidth="2.2" />
-      <L x={cx} y={cy - 4} fill={C.fg} size={14} anchor="middle" weight={600}>
+      <rect x={x} y={y} width={w} height={62} rx={14} fill={fill} stroke={stroke} strokeWidth="2" />
+      <L x={x + w / 2} y={y + 27} fill={C.fg} size={17} anchor="middle" weight={600}>
         {name}
       </L>
-      <L x={cx} y={cy + 14} fill={C.muted} size={12} anchor="middle">
-        {role}
+      <L x={x + w / 2} y={y + 48} fill={stroke} size={13} anchor="middle">
+        {parts}
       </L>
     </g>
   );
 }
 
-export function SpheresDiagram({ heading = "Drivere og mottakere" }: { heading?: string } = {}) {
+function Note({ x, y, lines, fill, anchor = "start" }: { x: number; y: number; lines: string[]; fill: string; anchor?: "start" | "middle" | "end" }) {
   return (
-    <div className="mx-auto w-full max-w-lg">
+    <g>
+      {lines.map((line, i) => (
+        <L key={line} x={x} y={y + i * 16} fill={fill} size={13.5} anchor={anchor}>
+          {line}
+        </L>
+      ))}
+    </g>
+  );
+}
+
+export function SpheresDiagram({ heading = "Vekselvirkninger mellom sfærene" }: { heading?: string } = {}) {
+  return (
+    <div className="mx-auto w-full max-w-xl">
       <Diagram
-        title="Fem sfærer med piler inn mot berg, jord, elv og grunnvann. Atmosfære, kryosfære og biosfære er drivere. Geosfære og hydrosfære er mottakere."
+        title="Fem sfærer med eksempler på vekselvirkninger. Regn fra atmosfæren løser berg, og vulkaner i geosfæren sender gass til atmosfæren. Livet i biosfæren danner jordsmonn i geosfæren. Isbreer i kryosfæren sliper berg og gir smeltevann til hydrosfæren. Elver graver i geosfæren, og berggrunnen styrer vannkjemien i hydrosfæren."
         heading={heading}
-        caption="Atmosfære, kryosfære og biosfære graver, løser og avsetter. Geosfære og hydrosfære er mottakerne i geofag 1."
-        viewBox="0 0 440 530"
+        caption="Hver pil går fra sfæren som driver endringen, til sfæren som tar imot. Samme sfære kan ha begge rollene. I geofag 1 følger vi særlig hvordan geosfæren og hydrosfæren påvirkes. Figuren viser noen eksempler fra kapitlet."
+        viewBox="0 0 520 470"
       >
         {(m) => (
           <>
-            <L x="220" y="28" fill={C.muted} size={13} anchor="middle">
-              drivere
-            </L>
-            <Sphere
-              cx={70}
-              cy={92}
-              r={48}
-              stroke={C.cold}
-              fill="#16303a"
-              name="atmosfære"
-              role="driver"
-            />
-            <Sphere
-              cx={220}
-              cy={92}
-              r={48}
-              stroke={C.white}
-              fill="#1a2832"
-              name="kryosfære"
-              role="driver"
-            />
-            <Sphere
-              cx={370}
-              cy={92}
-              r={48}
-              stroke={C.teal}
-              fill="#1a3038"
-              name="biosfære"
-              role="driver"
-            />
+            <Sphere x={14} y={20} w={156} stroke={C.cold} fill="#16303a" name="atmosfære" parts="regn, CO₂, SO₂" />
+            <Sphere x={182} y={20} w={156} stroke={C.teal} fill="#1a3038" name="biosfære" parts="planter og mikrober" />
+            <Sphere x={350} y={20} w={156} stroke={C.white} fill="#1a2832" name="kryosfære" parts="isbre og innlandsis" />
 
-            <Arrow d="M 70 142 L 150 208" marker={m.cold} color={C.cold} width={2.2} />
-            <Arrow d="M 220 142 L 220 208" marker={m.fg} color={C.white} width={2.2} />
-            <Arrow d="M 370 142 L 290 208" marker={m.teal} color={C.teal} width={2.2} />
+            <Sphere x={14} y={220} w={392} stroke={C.sand} fill="#2a241c" name="geosfære" parts="berg, løsmasser og jord" />
+            <Sphere x={14} y={388} w={492} stroke={C.rain} fill="#163038" name="hydrosfære" parts="elver, innsjøer og grunnvann" />
 
-            <rect
-              x="88"
-              y="210"
-              width="264"
-              height="118"
-              rx="12"
-              fill="#152028"
-              stroke={C.sand}
-              strokeWidth="1.8"
-            />
-            <L x="154" y="256" fill={C.sand} size={16} anchor="middle" weight={600}>
-              berg
-            </L>
-            <L x="286" y="256" fill={C.sand} size={16} anchor="middle" weight={600}>
-              jord
-            </L>
-            <L x="154" y="300" fill={C.rain} size={16} anchor="middle" weight={600}>
-              elv
-            </L>
-            <L x="286" y="300" fill={C.rain} size={16} anchor="middle" weight={600}>
-              grunnvann
-            </L>
+            <Arrow d="M 84 88 L 84 212" marker={m.cold} color={C.cold} />
+            <Note x={76} y={140} lines={["regn løser", "berg"]} fill={C.cold} anchor="end" />
+            <Arrow d="M 108 214 L 108 90" marker={m.sand} color={C.sand} />
+            <Note x={116} y={140} lines={["vulkan gir", "gass"]} fill={C.sand} />
 
-            <Arrow d="M 125 378 L 160 334" marker={m.warm} color={C.sand} width={2.2} />
-            <Arrow d="M 315 378 L 280 334" marker={m.cold} color={C.rain} width={2.2} />
+            <Arrow d="M 220 88 L 220 212" marker={m.teal} color={C.teal} />
+            <Note x={228} y={140} lines={["livet danner", "jordsmonn"]} fill={C.teal} />
 
-            <Sphere
-              cx={125}
-              cy={428}
-              r={50}
-              stroke={C.sand}
-              fill="#2a241c"
-              name="geosfære"
-              role="mottaker"
-            />
-            <Sphere
-              cx={315}
-              cy={428}
-              r={50}
-              stroke={C.rain}
-              fill="#163038"
-              name="hydrosfære"
-              role="mottaker"
-            />
-            <L x="220" y="508" fill={C.muted} size={13} anchor="middle">
-              mottakere
-            </L>
+            <Arrow d="M 388 88 L 388 212" marker={m.fg} color={C.fg} />
+            <Note x={376} y={176} lines={["isen sliper", "berg"]} fill={C.fg} anchor="end" />
+            <Arrow d="M 424 88 L 424 380" marker={m.fg} color={C.fg} />
+            <Note x={432} y={300} lines={["smeltevann", "til elva"]} fill={C.fg} />
+
+            <Arrow d="M 196 382 L 196 290" marker={m.rain} color={C.rain} />
+            <Note x={188} y={340} lines={["elva graver"]} fill={C.rain} anchor="end" />
+            <Arrow d="M 224 288 L 224 380" marker={m.sand} color={C.sand} />
+            <Note x={232} y={332} lines={["berget styrer", "vannkjemien"]} fill={C.sand} />
           </>
         )}
       </Diagram>

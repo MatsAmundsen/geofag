@@ -9,6 +9,8 @@ export const COPY_RESEEDS_B: CopyReseed[] = [
   { flag: "g1-geologisk-tid-trinnfigurer-kap7-2026-12-05", slug: "geologisk-tid", stale: ["prinsippene brukes sammen (figur 1)"] },
   // Geofag 1 kapittel 1 Jordsystemene: nye trinnfigurer (løsmasser og jordsmonn, isbreen som kobling, vulkanen på to klokker, tidsskalaer), figurnumre 1.1–1.7 og tekst om energikildene og jordsmonn.
   { flag: "g1-jordsystemene-trinnfigurer-kap1-2026-12-08", slug: "jordsystemene", stale: ["\nSpheresDiagram\n"] },
+  // Geofag 1 kapittel 1 Jordsystemene: rettelser etter faglig gjennomgang (drivere og mottakere, definisjoner og kildehenvisninger).
+  { flag: "g1-jordsystemene-fagrettelser-2027-01-02", slug: "jordsystemene", stale: ["I geofag 1 er geosfæren og hydrosfæren mottakerne."] },
   // Geofag 1 Jordskjelv: nye trinnfigurer (spenning og tilbakefjæring, seismiske bølger, episenter, magnitude og intensitet, grunnforhold, tidlig varsling) og tekst om grunnforhold og varsling.
   { flag: "g1-jordskjelv-trinnfigurer-2026-12-05", slug: "jordskjelv", stale: ["\nElasticRebound\n"] },
   // Geofag 1 kapittel 5 Tsunami: to nye trinnfigurer (vindbølge og tsunami, Storeggaskredet), figurnumre 5.1–5.9 for modellene M1–M7 og tekst om konturitt, skredmekanisme og datering av Storegga.
